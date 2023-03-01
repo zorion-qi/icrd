@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<assembly>
+  <item path="http://localhost/ees/dlls/empa/custom.dll" />
+</assembly>

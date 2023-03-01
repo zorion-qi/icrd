@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<configuration>
+   <dbinfos>
+    <dbinfo key="DEFAULT" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/EES/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>
+    <dbinfo key="EDCP" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/eDCPWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>
+    <dbinfo key="EMET" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/eMETWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>
+    <dbinfo key="EFDC" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/eFDCWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>
+    <dbinfo key="ESPC" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/eSPCWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>   
+    <dbinfo key="ER2R" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/eR2RWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>   
+    <dbinfo key="ER2REXT" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/eR2RExtWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>  
+    <dbinfo key="ECOMMON" value="Provider=Gauss;DSN=zenith;DLLPATH=/var/www/html/CommonWebService/bin/BISTel.PeakPerformance.DAS2.Gauss.dll;UID=eesadm;PWD=bistel_01" querytimeout="120"/>	
+  </dbinfos>
+</configuration>

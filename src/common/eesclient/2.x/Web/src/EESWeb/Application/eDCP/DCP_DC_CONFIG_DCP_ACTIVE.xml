@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="DC_CONFIG_DCP_ACTIVE" sourcename="DC_CONFIG_DCP_ACTIVE" pagename="DC_CONFIG_DCP_ACTIVE">
+    <Header key="DC_CONFIG_DCP_ACTIVE">
+      <Column index="0">
+        <HeaderKey>TYPE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>TYPE</Field>
+        <Width>100</Width>
+        <MaxLength>64</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>DCP_EQP_MODEL</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>EQP_MODEL</Field>
+        <Width>400</Width>
+        <MaxLength>64</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

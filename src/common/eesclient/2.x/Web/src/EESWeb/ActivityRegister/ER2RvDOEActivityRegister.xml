@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>
+  <!-- BISTel Inc. R2R Virtual DOE Activities -->
+<Activity name = "BLC-EWMAController">
+  <ActivityType></ActivityType>
+  <DesignClassName>BISTel.eR2R.FlowActivity.BLC_EWMAControllerActivity</DesignClassName>
+  <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.BLC_EWMAController.dll</DesignClassPath>
+  <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.BLC_EWMAControllerActivity</RuntimeClassName>
+  <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eR2R\BLC_EWMAControllerActivity.class</RuntimeClassPath>
+  <RuntimeCodeType>CL</RuntimeCodeType>
+  <IsVisible>True</IsVisible>
+  <Description>BISTel Learning Controller Type EWMA</Description>
+</Activity>
+<Activity name = "BLC-PController">
+  <ActivityType></ActivityType>
+  <DesignClassName>BISTel.eR2R.FlowActivity.BLC_PControllerActivity</DesignClassName>
+  <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.BLC_PController.dll</DesignClassPath>
+  <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.BLC_PControllerActivity</RuntimeClassName>
+  <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eR2R\BLC_PControllerActivity.class</RuntimeClassPath>
+  <RuntimeCodeType>CL</RuntimeCodeType>
+  <IsVisible>True</IsVisible>
+  <Description>BISTel Learning Controller Type P</Description>
+</Activity>
+<Activity name = "BLC-QController">
+  <ActivityType></ActivityType>
+  <DesignClassName>BISTel.eR2R.FlowActivity.BLC_QControllerActivity</DesignClassName>
+  <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.BLC_QController.dll</DesignClassPath>
+  <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.BLC_QControllerActivity</RuntimeClassName>
+  <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eR2R\BLC_QControllerActivity.class</RuntimeClassPath>
+  <RuntimeCodeType>CL</RuntimeCodeType>
+  <IsVisible>True</IsVisible>
+  <Description>BISTel Learning Controller Type Q</Description>
+</Activity>
+</Activities>

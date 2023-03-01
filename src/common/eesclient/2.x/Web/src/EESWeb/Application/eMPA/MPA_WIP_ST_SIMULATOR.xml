@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_WIP_ST_SIMULATOR" sourcename="WIPSTSimulator">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_SELECT</HeaderKey>
+        <HeadName />
+        <Field>_SELECT</Field>
+        <Width>55</Width>
+        <MaxLength>55</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>SELECT</ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_RULE_NAME</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CODE</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_DESCRIPTION</HeaderKey>
+        <HeadName></HeadName>
+        <Field>DESCRIPTION</Field>
+        <Width>180</Width>
+        <MaxLength>180</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_PARAMETER1</HeaderKey>
+        <HeadName></HeadName>
+        <Field>PARAMETER1</Field>
+        <Width>90</Width>
+        <MaxLength>90</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_PARAMETER2</HeaderKey>
+        <HeadName></HeadName>
+        <Field>PARAMETER2</Field>
+        <Width>90</Width>
+        <MaxLength>90</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_STANDTIME_SEC</HeaderKey>
+        <HeadName></HeadName>
+        <Field>STANDETIME</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_SIMULATION</HeaderKey>
+        <HeadName></HeadName>
+        <Field>SIMULATION</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>BUTTON</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_SIGMA</HeaderKey>
+        <HeadName></HeadName>
+        <Field>SIGMA</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

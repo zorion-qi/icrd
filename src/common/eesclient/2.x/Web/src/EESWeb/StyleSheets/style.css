@@ -1,0 +1,180 @@
+/*
+Common Style Setting
+*/
+body{margin-left:0;margin-top:0;margin-right:0;margin-bottom:0}
+
+.marginSmall{height:3px;width:100%}
+	
+.strCondition{font-family:"Verdana","Helvetica","sans-serif";font-size:13px;font-weight:bold;}
+.strBottom{font-family:"Verdana","Helvetica","sans-serif";font-size:12px;}
+.tdWordWrap{word-break:break-all;}
+
+/*
+Link text type
+*/
+A {font-family:Verdana; font-size:11px; text-decoration: none; color:Black;}
+A:hover { font-family:Verdana; font-size:11px; text-decoration: none; color:Black;}
+A:visited { font-family:Verdana; font-size:11px; text-decoration: none;	color:Black;}
+
+/*=============================================== 
+Body text type  
+================================================*/ 	
+BODY, SPAN,TEXTAREA,SELECT { font-family:Verdana; font-size:11px;}
+FONT, P { font-family:verdana; font-size:11px;} 
+TD { font-family:Verdana; font-size:11px; line-Height:160%;}
+
+/*
+View Screen Style
+*/
+.marginLeftView{width:10px}
+.marginRightView{width:10px}
+.marginTopView{height:10px;width:100%}
+.marginTitleView{height:20px;width:100%}
+.marginBtnUpView{height:20px;width:100%}
+
+.viewContentsDIV
+{
+	BORDER-RIGHT: gainsboro 1px solid #666666; BORDER-TOP: gainsboro 1px solid #666666; 
+	BORDER-LEFT: gainsboro 1px solid #666666; BORDER-BOTTOM: gainsboro 1px solid #666666; 
+	HEIGHT: 100%; WIDTH: 100%; OVERFLOW: auto; 
+}
+.viewTable{background-color:#A9A9A9;}
+.viewTable A:link {color: #000099; text-decoration: underline} 
+.viewTable A:active {color: #000099; text-decoration: underline} 
+.viewTable A:visited {color: #000099; text-decoration: underline} 
+.viewTable A:hover {color: #000099; text-decoration: underline}   
+.viewSelected{background-color:#C8D9E9;font-family:"Verdana","Helvetica","sans-serif";font-size:12px;}
+.viewHeader{background-color:#006699;font-family:"Verdana","Helvetica","sans-serif";font-weight:bold;color:#FFFFFF;font-size:12px;}
+.viewItem{background-color:#FFFFFF;font-family:Verdana;color:#003366;font-size:12px;}
+.viewAlter{background-color:#D0D0D0;font-family:"Verdana","Helvetica","sans-serif";color:#003366;font-size:12px;}
+.viewMerge{font-family:Verdana;color:#003366;font-size:11px;background:#FFFFFF}
+
+.viewpDdl{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif"; font-size:12px; color:#333333;onBlur-this.style.backgroundColor:white ;onFocus-this.style.backgroundColor:#A3D4F6;}
+.viewCheck{}
+
+.txtInitMsg{font-family:"Verdana";font-weight:bold;color:#666666;font-size:12px;}
+.txtNoDataMsg{font-family:"Verdana";font-weight:bold;color:#666666;font-size:12px;}
+.txtSucessMessage{font-family:"Verdana";font-weight:bold;color:#666666;font-size:12px;width:100%;text-align:center;}
+
+/*
+Property Screen Style
+*/
+.marginLeftProp{width:5px}
+.marginRightProp{width:5px}
+.marginTopProp{height:10px;width:100%}
+.marginBottomView{height:10px}
+.marginTitleProp{height:10px;width:100%}
+.marginBlockProp{height:10px;width:100%}
+.marginBtnUpProp{height:15px;width:100%}
+
+.sparePartDIV
+{
+	width:550;left:120;top:200;position:absolute;
+	BORDER-RIGHT: gainsboro 3px solid #666666; BORDER-TOP: gainsboro 1px solid #666666; 
+	BORDER-LEFT: gainsboro 1px solid #666666; BORDER-BOTTOM: gainsboro 3px solid #666666;
+	padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px;
+	background-color: #FFFFFF;
+}
+.sparePartDIV_BM
+{
+	width:550;left:120;top:160;position:absolute;
+	BORDER-RIGHT: gainsboro 3px solid #666666; BORDER-TOP: gainsboro 1px solid #666666; 
+	BORDER-LEFT: gainsboro 1px solid #666666; BORDER-BOTTOM: gainsboro 3px solid #666666;
+	padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px;
+	background-color: #FFFFFF;
+}
+.WOCalendarDIV
+{
+	left:120;top:140;position:absolute;
+	BORDER-RIGHT: gainsboro 3px solid #666666; BORDER-TOP: gainsboro 1px solid #666666; 
+	BORDER-LEFT: gainsboro 1px solid #666666; BORDER-BOTTOM: gainsboro 3px solid #666666;
+	padding-top: 10px; padding-bottom: 10px; padding-left: 10px; padding-right: 10px;
+	background-color: #FFFFFF;
+}
+.propContentsDIV
+{
+	BORDER-RIGHT: gainsboro 1px solid #666666; BORDER-TOP: gainsboro 1px solid #666666; 
+	BORDER-LEFT: gainsboro 1px solid #666666; BORDER-BOTTOM: gainsboro 1px solid #666666; 
+	WIDTH: 100%; OVERFLOW: auto; 
+}
+.propExam{font-size:11px;font-family:"Verdana","Helvetica","sans-serif";color:#0099CC;}
+.propTitle{background:#0000cc;font-family:"Verdana","Helvetica","sans-serif";font-size:14px;font-weight:bold;color:#ffffff;height:30px;vertical-align:middle;padding-left:10;}
+.propMainTD{padding-left:5px;padding-right:5px;}
+.propTable{background-color:#A9A9A9;}
+.propHeader{background-color:#DBDDE1;font-family:"Verdana";font-size:11px;height:25px;width:120px;}
+.propHeaderTR{background-color:#A8C8F8;font-family:"Verdana";font-size:11px;height:25px;}
+.propTD{background-color:#FFFFFF;font-family:"Verdana","Helvetica","sans-serif";font-size:12px;}
+.propAlter{background-color:#D0D0D0;font-family:"Verdana","Helvetica","sans-serif";font-size:12px;}
+
+.propWinBottom{font-family:"Verdana","Helvetica","sans-serif";font-size:12px;font-weight:bold;}
+.propWinBottom A:link {text-decoration: none} 
+.propWinBottom A:active {text-decoration: none} 
+.propWinBottom A:visited {text-decoration: none} 
+.propWinBottom A:hover {color: #0099CC; text-decoration: none}
+
+.propTxt{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;}
+.propTxtFix{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;width:130px}
+.propTxtMulti{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;width:230px;height:80px;}
+.propDdl{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif"; font-size:12px; color:#333333;onBlur-this.style.backgroundColor:white ;onFocus-this.style.backgroundColor:#A3D4F6;}
+.propTxtMail{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;overflow:visible;width:250px}
+.propTxtMailBody{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;width:350px;height:120px;}
+
+.pnlMultiCheck{position:absolute;background-color:#A3D4F6;border:1px solid black;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;padding:2px;}
+.multiTxt{background-color:white;border:1 solid #999999;font-family:"Arial","Helvetica","sans-serif";font-size:12px;color:#333333;width:130px}
+
+/*
+Property Screen Style2
+*/
+.pptHeader { background-color:"#91A5CE"; font-family:"Verdana"; font-weight :bold; font-size:11px;
+	color:#FFFFFF; line-height:25px; padding-left:10px;}
+.pptTitle { font-family:"Verdana"; font-weight :bold; font-size:11px; line-height:25px;}
+.pptFooter { font-family:"Verdana";	font-weight :bold; font-size:11px; line-height:25px;}
+.pptFooter A:link {color: #000099; text-decoration: none} 
+.pptFooter A:active {color: #000099; text-decoration: underline} 
+.pptFooter A:visited {color: #000099; text-decoration: none} 
+.pptFooter A:hover {color: #000099; text-decoration: underline}
+
+/*=============================================== 
+Context Menu Type 
+================================================*/ 	
+.tblContextMenu { BACKGROUND: #666666;border:1px solid balck;border-right:2px solid black;border-bottom:2px solid black; }
+.tdContextLine{BACKGROUND: #999999; height:1px}
+.tdContextMenu { PADDING-RIGHT: 10px; PADDING-LEFT: 5px; FONT-SIZE: 11px; BACKGROUND: #e1e9f7; COLOR: #333333; FONT-FAMILY: Verdana; HEIGHT: 11px; TEXT-ALIGN: left }
+.tdContextMenu A:link { COLOR: #333333; TEXT-DECORATION: none }
+.tdContextMenu A:hover { COLOR: #333333; TEXT-DECORATION: none }
+.tdContextMenu A:visited { COLOR: #333333; TEXT-DECORATION: none }
+.tdContextMenu A:active { COLOR: #333333; TEXT-DECORATION: none }
+.tdContextMenuOver { PADDING-RIGHT: 10px; PADDING-LEFT: 5px; FONT-SIZE: 11px; BACKGROUND: #6699cc; COLOR: #ff9900; FONT-FAMILY: Verdana; HEIGHT: 11px; TEXT-ALIGN: left; TEXT-DECORATION: underline }
+.tdContextMenuOver A:hover { COLOR: #f13775; TEXT-DECORATION: none }
+
+/*=============================================== 
+Button Type (add by thomas : 2004/03/02)
+================================================*/ 	
+.btnStrTD{font-family:"Verdana","Helvetica","sans-serif";color:#666666;font-size:11px;padding-left:5px;padding-right:5px;}
+.btnStrTD A:link {color: #666666;text-decoration: none} 
+.btnStrTD A:active {color: blue;text-decoration: none} 
+.btnStrTD A:visited {color: #666666;text-decoration: none} 
+.btnStrTD A:hover {color: #FF9900; text-decoration: none}
+.btnStrTD2{font-family:"Verdana","Helvetica","sans-serif";color:blue;font-size:11px;font-weight:bold;padding-left:2px;padding-right:5px;}
+.btnStrTD2 A:link {color: blue;text-decoration: none} 
+.btnStrTD2 A:active {color: blue;text-decoration: none} 
+.btnStrTD2 A:visited {color: blue;text-decoration: none} 
+.btnStrTD2 A:hover {color: #DD55AA; text-decoration: none}
+/*=============================================== 
+State Text (add by thomas : 2004/04/07)
+================================================*/
+.stateCreated{font-family:"Verdana";color:#00FF00;font-size:11px;}
+.stateApproved{font-family:"Verdana";color:#9900FF;font-size:11px;}
+.stateWorking{font-family:"Verdana";color:#FF9933;font-size:11px;}
+.stateVerifying{font-family:"Verdana";color:#CCCC00;font-size:11px;}
+.stateCompleted{font-family:"Verdana";color:#6666FF;font-size:11px;}
+.backCreated{background-color:#00FF00;width:10px;height:10px;}
+.backApproved{background-color:#9900FF;width:10px;height:10px;}
+.backWorking{background-color:#FF9933;width:10px;height:10px;}
+.backVerifying{background-color:#CCCC00;width:10px;height:10px;}
+.backCompleted{background-color:#00FF00;width:10px;height:10px;}
+.backCompleted{background-color:#6666FF;}
+/*===============================================
+eMPA Customize (add by by : 2004/09/10)
+================================================*/
+.propNude{background-color:white;border:1 solid white;font-family:"Arial","Helvetica","sans-serif";font-size:11px;color:#003366;overflow:hidden;}

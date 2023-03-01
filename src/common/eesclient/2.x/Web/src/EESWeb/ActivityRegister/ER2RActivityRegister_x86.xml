@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>	
+  	<!-- BISTel Inc. R2R Common & R2R Activities Common -->
+	<Activity name = "BISTel.eR2R.Activity.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eR2R.Activity.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.Common.dll</DesignClassPath>	
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Common Library for R2R Activity</Description>
+	</Activity>
+	<Activity name = "BISTel.eR2R.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eR2R.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Common.dll</DesignClassPath>		
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>	
+		<Description>Common Library for R2R</Description>	
+	</Activity>
+  	<!-- BISTel Inc. R2R Activities -->
+  <Activity name = "Allocator">			
+    <ActivityType></ActivityType>		
+    <DesignClassName>BISTel.eR2R.DataActivity.AllocatorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.Allocator.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.AllocatorActivity</RuntimeClassName>		
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\AllocatorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>				
+    <IsVisible>True</IsVisible>
+    <Description>Assigning data from various sources to various targets</Description>		
+  </Activity>
+  <Activity name = "APIFunction">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.APIFunctionActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.APIFunction.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.APIFunctionActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\APIFunctionActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Call API Function (Java Method) Activity</Description>
+  </Activity>  
+  <Activity name = "Calculator">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.CalculatorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Calculator.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.CalculatorActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\CalculatorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Calculating a formula</Description>
+  </Activity>
+  <Activity name = "Controller">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.ControllerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Controller.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.ControllerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\ControllerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined Control algorithm</Description>
+  </Activity>
+  <Activity name = "DataFilter">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.DataFilterActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.DataFilter.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.DataFilterActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\DataFilterActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Filtering out data</Description>
+  </Activity>
+  <Activity name = "Deadband">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.DeadbandActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Deadband.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.DeadbandActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\DeadbandActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined Band checking algorithm</Description>
+  </Activity>
+  <Activity name = "EventGenerator">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.EventGeneratorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.EventGenerator.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.EventGeneratorActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\EventGeneratorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Triggering internal event</Description>
+  </Activity>
+  <Activity name = "ExMIMOController">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.ExMIMOControllerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.ExMIMOController.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.ExMIMOControllerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\ExMIMOControllerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Extended Multi Input Multi Output Controller</Description>
+  </Activity>
+  <Activity name = "Feedforward">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.FeedforwardActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.Feedforward.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.FeedforwardActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\FeedforwardActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Saving feedforward metrology</Description>
+  </Activity>
+  <Activity name = "Formula">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.FormulaActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Formula.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.FormulaActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\FormulaActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Excute formulas which from Formula UI page defined</Description>
+  </Activity>
+  <Activity name = "LotData">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.LotDataActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.LotData.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.LotDataActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\LotDataActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Managing data related LOT</Description>
+  </Activity>
+  <Activity name = "Matrix">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.MatrixActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Matrix.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.MatrixActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\MatrixActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Calculating a matrix formula</Description>
+  </Activity>
+  <Activity name = "MIMOController">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.MIMOControllerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.MIMOController.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.MIMOControllerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\MIMOControllerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Multi Input Multi Output Controller</Description>
+  </Activity>
+  <Activity name = "Optimizer">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.OptimizerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Optimizer.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.OptimizerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\OptimizerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined optimization algorithm</Description>
+  </Activity>
+  <Activity name = "Predictor">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.PredictorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Predictor.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.PredictorActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\PredictorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined prediction algorithm</Description>
+  </Activity>
+  <Activity name = "R2REnd">
+    <ActivityType>E</ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.R2REndActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.R2REnd.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.R2REndActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\R2REndActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description>End of R2R workflow</Description>
+  </Activity>
+  <Activity name = "R2RStart">
+    <ActivityType>S</ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.R2RStartActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.R2RStart.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.R2RStartActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\R2RStartActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description>Start of R2R workflow</Description>
+  </Activity>
+  <Activity name = "R2RSubWorkflow">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.R2RSubWorkflowActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.R2RSubWorkflow.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.R2RSubWorkflowActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\R2RSubWorkflowActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>SubWorkflow for R2R workflow</Description>
+  </Activity>   
+  <Activity name = "SetupData">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.SetupDataActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.SetupData.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.SetupDataActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\SetupDataActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Load SetupData</Description>
+  </Activity>
+  <Activity name = "ShareState">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.ShareStateActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.ShareState.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.ShareStateActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\ShareStateActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Managing data related R2R ShareState</Description>
+  </Activity>    
+  <Activity name = "State">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.StateActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.State.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.StateActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\StateActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Managing data related R2R State</Description>
+  </Activity>
+  <Activity name = "Statistics">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.StatisticsActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Statistics.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.StatisticsActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\StatisticsActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Calculating in statistical functions</Description>
+  </Activity>
+  <Activity name = "Transform">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.TransformActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.Transform.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.TransformActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\TransformActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Transforming data</Description>
+  </Activity>
+  <Activity name = "SetupParameter">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.SetupParameterActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.SetupParameter.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.SetupParameterActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\SetupParameterActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>SetupParameter data</Description>
+  </Activity>
+  <Activity name = "UserQuery">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.UserQueryActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.UserQuery.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.UserQueryActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\UserQueryActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>When user defined sql input, it work into server</Description>
+  </Activity>
+  <Activity name = "ValueFilter">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.FlowActivity.ValueFilterActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.FlowActivity.ValueFilter.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.ValueFilterActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\ValueFilterActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>ValueFilter data</Description>
+  </Activity>
+  <Activity name = "CustomTable">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.DataActivity.CustomTableActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eR2R\BISTel.eR2R.DataActivity.CustomTable.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.CustomTableActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eR2R\CustomTableActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Custom Table</Description>
+  </Activity>  
+</Activities>

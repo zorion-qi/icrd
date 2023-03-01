@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <Product key="eFDC" pagekey="BISTel.eFDC.Page.View.TraceDataViewPUC">
+    <Context key="FDC_SEARCH_LEVEL">
+      <Header>
+        VALUEDATA,DISPLAYDATA,CODE_ORDER
+      </Header>
+      <Value>
+        EQP,EQP,2
+      </Value>
+    </Context>
+  </Product>
+</Settings>

@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ManualSendConfiguration id="PHL_COAT History View">
+  <!--
+    Node
+        Title : 
+			It will be shown at the Title bar
+			default = History View
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = N
+	    EditableBackColor:
+		    It is option to editable parameter values back color.
+		GroupColumn:
+			
+		SearchCondition file:
+			Setting the SearchCondition file name;
+    -->
+  <Title>CD History View</Title>
+  <EditableSend>Y</EditableSend>
+  <SendConfirm>Y</SendConfirm>
+  <EditableBackColor>#FA8072</EditableBackColor>
+  <GroupColumn>EQP_ID,UNIT_ID,SUB_UNIT_ID,OPERATION_ID,PRODUCT_ID,RECIPE_ID,LOT_ID,GLASS_ID</GroupColumn>
+  <SearchCondition file="CF_EXP_PWR_SHOT.SearchCondition.xml"></SearchCondition>
+  <PopupNotice>*只允许输入整数</PopupNotice>
+  <ButtonList>
+    <Button name="CHART_R2R">
+		<DLL>
+			<Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+			<Namespace>BISTel.eR2R.Ext.Page</Namespace>
+			<ClassName>Class1</ClassName>
+			<FunctionName>insertData</FunctionName>
+		</DLL>
+	</Button>
+	<Button name="INPUT_R2R">
+		<DLL>
+			<Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+			<Namespace>BISTel.eR2R.Ext.Page.ManualSend</Namespace>
+			<ClassName>test1</ClassName>
+			<FunctionName>insertData</FunctionName>
+		</DLL>
+	</Button>
+  </ButtonList>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+ 
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+  <DataConfig useSQL="Y">
+    <ViewName>VW_R2R_CVD_DATA_TEST</ViewName>
+    <!--
+            visible :
+            editable :
+                if editable = Y, the column should be shown as edit-mode on the Send Pop-up UI
+                Before open the Send Pop-up UI, it should check for 1.EditableSend, 2.Authority, 3.Column editable
+        -->
+    <ColumnList>
+      <Column HeadName="CHK" Field="CHK" Width="30" ColumnAttribute="NULL" ColumnType="CHECKBOX" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Center" RegexPattern="" />
+	  <Column HeadName="MODEL_GRP_NAME" Field="MODEL_GRP_NAME" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="EQP_ID" Field="EQP_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="UNIT_ID" Field="UNIT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SUB_UNIT_ID" Field="SUB_UNIT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="OPERATION_ID" Field="OPERATION_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="PRODUCT_ID" Field="PRODUCT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="RECIPE_ID" Field="RECIPE_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="LOT_ID" Field="LOT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="GLASS_ID" Field="GLASS_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="MEA_TYPE" Field="MEA_TYPE" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="DOWNLOAD_UNIT" Field="DOWNLOAD_UNIT" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="EQP_SHOT_NO" Field="EQP_SHOT_NO" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SHOT_PRO_PWR" Field="SHOT_PRO_PWR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SHOT_MEA_AVG" Field="SHOT_MEA_AVG" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SHOT_MEA_TARGET" Field="SHOT_MEA_TARGET" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SHOT_ADJ_PWR" Field="SHOT_ADJ_PWR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SHOT_R2R_PWR" Field="SHOT_R2R_PWR" Width="120" ColumnAttribute="" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SHOT_DOWN_R2R_PWR" Field="SHOT_DOWN_R2R_PWR" Width="120" ColumnAttribute="" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="^(0|[1-9][0-9]*|-[1-9][0-9]*)$" />
+      <Column HeadName="PWR_WEIGHT" Field="PWR_WEIGHT" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="GAP_PRO_PWR" Field="GAP_PRO_PWR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="GAP_ADJ_PWR" Field="GAP_ADJ_PWR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="GAP_R2R_PWR" Field="GAP_R2R_PWR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="MEASURE_EXCEPTION" Field="MEASURE_EXCEPTION" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="CREATE_BY" Field="CREATE_BY" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="CREATE_DTTS" Field="CREATE_DTTS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="LAST_UPDATE_BY" Field="LAST_UPDATE_BY" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="LAST_UPDATE_DTTS" Field="LAST_UPDATE_DTTS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+    </ColumnList>
+	<PopupColumn useDLL="Y">
+		<ColumnList>
+			<Column HeadName="EQP_ID" Field="EQP_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="UNIT_ID" Field="UNIT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="SUB_UNIT_ID" Field="SUB_UNIT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="OPERATION_ID" Field="OPERATION_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="PRODUCT_ID" Field="PRODUCT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="RECIPE_ID" Field="RECIPE_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="LOT_ID" Field="LOT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+		</ColumnList>
+		<ColumnList>
+			<Column HeadName="GLASS_ID" Field="GLASS_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="DOWNLOAD_UNIT" Field="DOWNLOAD_UNIT" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="EQP_SHOT_NO" Field="EQP_SHOT_NO" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />		
+			<Column HeadName="SHOT_DOWN_R2R_PWR" Field="SHOT_DOWN_R2R_PWR" Width="120" ColumnAttribute="" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="^(0|[1-9][0-9]*|-[1-9][0-9]*)$" />
+		</ColumnList>
+		<DLL>
+			<Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+			<Namespace>BISTel.eR2R.Ext.Page</Namespace>
+			<ClassName>Class1</ClassName>
+			<FunctionName>GetData</FunctionName>
+		</DLL>
+	</PopupColumn>  
+	
+    <!--
+            Need to thinking... How to implement for dynamic SQL in the configuration.
+            The content in QueryParam > refer must be mapping with search condition item.
+        -->
+    <SQL>
+		<SqlScript>
+	<![CDATA[
+
+WITH CONDITION_DATA
+     AS (SELECT DISTINCT LH.RAWID,
+                         LH.MODEL_GRP_NAME,
+                         CL.MODEL_NAME,
+                         LH.EQP_ID,
+                         CL.UNIT_NAME,
+                         CL.SUBUNIT_NAME AS SUB_UNIT_ID,
+                         LH.OPERATION_ID,
+                         LH.PRODUCT_ID,
+                         LH.RECIPE_ID,
+                         LH.LOT_ID,
+                         CL.SUBSTRATE_ID,
+                         LH.CREATE_BY,
+                         LH.CREATE_DTTS,
+                         CL.LAST_UPDATE_BY,
+                         CL.LAST_UPDATE_DTTS
+           FROM LOT_HST_R2R LH, CALC_PHL_EXP_HST_R2R_HKC4 CL
+          WHERE LH.RAWID = CL.LOT_HST_RAWID AND LH.AREA = 'PHOTO_CF' 
+                AND REGEXP_LIKE (CL.MODEL_NAME, '(CD)')
+                $1
+				$2
+				$3
+				$4
+				$5
+				$6
+				$7
+				$8
+                                                                             ),
+     RESULT_ALL_DATA
+     AS (  SELECT CONDITION_DATA.RAWID AS LOT_HST_RAWID,
+                  CONDITION_DATA.MODEL_GRP_NAME,
+                  CONDITION_DATA.MODEL_NAME,
+                  CONDITION_DATA.EQP_ID,
+                  CONDITION_DATA.OPERATION_ID,
+                  CONDITION_DATA.PRODUCT_ID,
+                  CONDITION_DATA.RECIPE_ID,
+                  CONDITION_DATA.LOT_ID,
+                  CONDITION_DATA.UNIT_NAME,
+                  CONDITION_DATA.SUB_UNIT_ID,
+                  SUBSTR (CONDITION_DATA.SUBSTRATE_ID,
+                          0,
+                          LENGTH (CONDITION_DATA.SUBSTRATE_ID) - 3)
+                     AS SUBSTRATE_ID,
+                  MAX (DECODE (CL.R2R_NAME, 'SD_DOWN_SHOT_YN', CL.R2R_VALUE))
+                     AS DOWNLOAD_UNIT,
+                  MAX (DECODE (CL.R2R_NAME, 'PRO_SHOT_PWR', CL.R2R_VALUE))
+                     AS SHOT_PRO_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'SHOT_MEA_AVG', CL.R2R_VALUE))
+                     AS SHOT_MEA_AVG,
+                  MAX (DECODE (CL.R2R_NAME, 'SD_MEA_TARGET', CL.R2R_VALUE))
+                     AS SHOT_MEA_TARGET,
+                  MAX (DECODE (CL.R2R_NAME, 'SHOT_ADJ_PWR', CL.R2R_VALUE))
+                     AS SHOT_ADJ_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'SHOT_PWR', CL.R2R_VALUE))
+                     AS SHOT_R2R_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'DOWN_SHOT_PWR', CL.R2R_VALUE))
+                     AS SHOT_DOWN_R2R_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'SD_PWR_WEIGHT', CL.R2R_VALUE))
+                     AS PWR_WEIGHT,
+                  MAX (DECODE (CL.R2R_NAME, 'PRO_GAP_PWR', CL.R2R_VALUE))
+                     AS GAP_PRO_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'GAP_ADJ_PWR', CL.R2R_VALUE))
+                     AS GAP_ADJ_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'GAP_PWR', CL.R2R_VALUE))
+                     AS GAP_R2R_PWR,
+                  MAX (DECODE (CL.R2R_NAME, 'MEASURE_EXCEPTION', CL.R2R_VALUE))
+                     AS MEASURE_EXCEPTION,
+                  MAX (DECODE (CL.R2R_NAME, 'SHOTPWR_PARAM', CL.R2R_VALUE))
+                     AS SHOT_PRO_PARAM,
+                  MAX (
+                     DECODE (
+                        CL.MEASURE_TYPE,
+                        'CD', DECODE (CL.R2R_NAME, 'SD_CD_PARAM', CL.R2R_VALUE),
+                        'DH', DECODE (CL.R2R_NAME, 'MEA_PARAM', CL.R2R_VALUE)))
+                     AS SHOT_MEA_PARAM,
+                  MAX (DECODE (CL.R2R_NAME, 'SD_MEASURE_POINT', CL.R2R_VALUE))
+                     AS POINT_NO,
+                  MAX (DECODE (CL.R2R_NAME, 'SHOT_MEA_RAWS', CL.R2R_VALUE))
+                     AS MEA_VALUE,
+                  MAX (DECODE (CL.R2R_NAME, 'SD_GAPPWR_PARAM', CL.R2R_VALUE))
+                     AS GAP_PRO_PARAM,
+                  CL.MEASURE_TYPE AS MEA_TYPE,
+                  CL.SHOT_NO,
+                  CONDITION_DATA.CREATE_BY,
+                  MAX (CONDITION_DATA.CREATE_DTTS) AS CREATE_DTTS,
+                  CONDITION_DATA.LAST_UPDATE_BY,
+                  CONDITION_DATA.LAST_UPDATE_DTTS AS LAST_UPDATE_DTTS,
+                  CL.UNIT_ID
+             FROM CALC_PHL_EXP_HST_R2R_HKC4 CL, CONDITION_DATA
+            WHERE     CL.LOT_HST_RAWID = CONDITION_DATA.RAWID
+                  AND CL.SUBSTRATE_ID = CONDITION_DATA.SUBSTRATE_ID
+                  AND CL.SUBUNIT_NAME = CONDITION_DATA.SUB_UNIT_ID
+                  AND CL.LAST_UPDATE_DTTS = CONDITION_DATA.LAST_UPDATE_DTTS
+         GROUP BY CONDITION_DATA.RAWID,
+                  CONDITION_DATA.MODEL_GRP_NAME,
+                  CONDITION_DATA.MODEL_NAME,
+                  CONDITION_DATA.EQP_ID,
+                  CONDITION_DATA.OPERATION_ID,
+                  CONDITION_DATA.PRODUCT_ID,
+                  CONDITION_DATA.RECIPE_ID,
+                  CONDITION_DATA.LOT_ID,
+                  CONDITION_DATA.UNIT_NAME,
+                  CONDITION_DATA.SUB_UNIT_ID,
+                  CONDITION_DATA.SUBSTRATE_ID,
+                  CONDITION_DATA.CREATE_BY,
+                  CONDITION_DATA.LAST_UPDATE_BY,
+                  CONDITION_DATA.LAST_UPDATE_DTTS,
+                  CL.MEASURE_TYPE,
+                  CL.SHOT_NO,
+                  CL.UNIT_ID),
+     RESULT_SINGLE_DATA
+     AS (  SELECT CHAD.LOT_HST_RAWID,
+                  CHAD.MODEL_NAME,
+                  CHAD.SUBSTRATE_ID,
+                  CHAD.SHOT_NO,
+                  MAX (CHAD.LAST_UPDATE_DTTS) AS LAST_UPDATE_DTTS,
+                  CHAD.SUB_UNIT_ID
+             FROM RESULT_ALL_DATA CHAD
+         GROUP BY CHAD.LOT_HST_RAWID,
+                  CHAD.MODEL_NAME,
+                  CHAD.SUBSTRATE_ID,
+                  CHAD.SHOT_NO,
+                  CHAD.SUB_UNIT_ID),
+     RESULT_DATA
+     AS (SELECT CHAD.LOT_HST_RAWID,
+                CHAD.MODEL_GRP_NAME,
+                CHAD.MODEL_NAME,
+                CHAD.EQP_ID,
+                CHAD.OPERATION_ID,
+                CHAD.PRODUCT_ID,
+                CHAD.RECIPE_ID,
+                CHAD.LOT_ID,
+                CHAD.UNIT_NAME,
+                CHAD.SUB_UNIT_ID,
+                CASE
+                   WHEN TO_NUMBER (CHAD.UNIT_ID) < 10
+                   THEN
+                      CHAD.SUBSTRATE_ID || '^0' || CHAD.UNIT_ID
+                   ELSE
+                      CHAD.SUBSTRATE_ID || '^' || CHAD.UNIT_ID
+                END
+                   AS SUBSTRATE_ID,
+                CHAD.SHOT_NO,
+                CHAD.DOWNLOAD_UNIT,
+                CHAD.SHOT_PRO_PWR,
+                CHAD.SHOT_MEA_AVG,
+                CHAD.SHOT_MEA_TARGET,
+                CHAD.SHOT_ADJ_PWR,
+                CHAD.SHOT_R2R_PWR,
+                CHAD.SHOT_DOWN_R2R_PWR,
+                CHAD.PWR_WEIGHT,
+                CHAD.GAP_PRO_PWR,
+                CHAD.GAP_ADJ_PWR,
+                CHAD.GAP_R2R_PWR,
+                CHAD.MEASURE_EXCEPTION,
+                CHAD.SHOT_PRO_PARAM,
+                CHAD.SHOT_MEA_PARAM,
+                CHAD.POINT_NO,
+                CHAD.MEA_VALUE,
+                CHAD.GAP_PRO_PARAM,
+                CHAD.MEA_TYPE,
+                CHAD.CREATE_BY,
+                CHAD.CREATE_DTTS,
+                CHAD.LAST_UPDATE_BY,
+                CHAD.LAST_UPDATE_DTTS
+           FROM    RESULT_ALL_DATA CHAD
+                INNER JOIN
+                   RESULT_SINGLE_DATA CHSD
+                ON     CHAD.LOT_HST_RAWID = CHSD.LOT_HST_RAWID
+                   AND CHAD.MODEL_NAME = CHSD.MODEL_NAME
+                   AND CHAD.SUBSTRATE_ID = CHSD.SUBSTRATE_ID
+                   AND CHAD.SHOT_NO = CHSD.SHOT_NO
+                   AND CHAD.LAST_UPDATE_DTTS = CHSD.LAST_UPDATE_DTTS
+                   AND CHAD.SUB_UNIT_ID = CHSD.SUB_UNIT_ID 
+				   $9
+                                                          ),
+     TYPE_DATA
+     AS (SELECT RESULT_DATA.SUBSTRATE_ID,
+                RESULT_DATA.LOT_HST_RAWID,
+                RESULT_DATA.DOWNLOAD_UNIT,
+                RESULT_DATA.PWR_WEIGHT,
+                RESULT_DATA.GAP_PRO_PWR,
+                RESULT_DATA.GAP_ADJ_PWR,
+                RESULT_DATA.GAP_R2R_PWR,
+                RESULT_DATA.MEA_TYPE,
+                RESULT_DATA.MEASURE_EXCEPTION,
+                RESULT_DATA.GAP_PRO_PARAM,
+                RESULT_DATA.SUB_UNIT_ID,
+                RESULT_DATA.SHOT_MEA_PARAM,
+                RESULT_DATA.MODEL_NAME
+           FROM RESULT_DATA
+          WHERE RESULT_DATA.SHOT_NO = '-')
+  SELECT RESULT_DATA.LOT_HST_RAWID,
+         RESULT_DATA.SUBSTRATE_ID AS SUBSTRATE_SLOT,
+         RESULT_DATA.MODEL_GRP_NAME,
+         RESULT_DATA.MODEL_NAME,
+         RESULT_DATA.EQP_ID,
+         RESULT_DATA.UNIT_NAME AS UNIT_ID,
+         NVL (RESULT_DATA.SUB_UNIT_ID, '') AS SUB_UNIT_ID,
+         RESULT_DATA.OPERATION_ID,
+         RESULT_DATA.PRODUCT_ID,
+         RESULT_DATA.RECIPE_ID,
+         RESULT_DATA.LOT_ID,
+         SUBSTR (RESULT_DATA.SUBSTRATE_ID,
+                 0,
+                 LENGTH (RESULT_DATA.SUBSTRATE_ID) - 3)
+            AS GLASS_ID,
+         TYPE_DATA.MEA_TYPE,
+         DECODE (TYPE_DATA.DOWNLOAD_UNIT,  'TRUE', 'SHOT',  'FALSE', 'GAP')
+            AS DOWNLOAD_UNIT,
+         RESULT_DATA.SHOT_NO AS EQP_SHOT_NO,
+         RESULT_DATA.SHOT_PRO_PARAM,
+         RESULT_DATA.SHOT_PRO_PWR,
+         DECODE (TYPE_DATA.MEA_TYPE,
+                 'CD', RESULT_DATA.SHOT_MEA_PARAM,
+                 'DH', TYPE_DATA.SHOT_MEA_PARAM)
+            AS SHOT_MEA_PARAM,
+         RESULT_DATA.POINT_NO,
+         RESULT_DATA.MEA_VALUE,
+         RESULT_DATA.SHOT_MEA_AVG,
+         RESULT_DATA.SHOT_MEA_TARGET,
+         RESULT_DATA.SHOT_ADJ_PWR,
+         RESULT_DATA.SHOT_R2R_PWR,
+         RESULT_DATA.SHOT_DOWN_R2R_PWR,
+         TYPE_DATA.PWR_WEIGHT,
+         TYPE_DATA.GAP_PRO_PARAM,
+         TYPE_DATA.GAP_PRO_PWR,
+         TYPE_DATA.GAP_ADJ_PWR,
+         TYPE_DATA.GAP_R2R_PWR,
+         TYPE_DATA.MEASURE_EXCEPTION,
+         RESULT_DATA.CREATE_BY,
+         TO_CHAR (RESULT_DATA.CREATE_DTTS, 'YYYY-MM-DD HH24:MI:SS.FF3')
+            AS CREATE_DTTS,
+         RESULT_DATA.LAST_UPDATE_BY,
+         TO_CHAR (RESULT_DATA.LAST_UPDATE_DTTS, 'YYYY-MM-DD HH24:MI:SS.FF3')
+            AS LAST_UPDATE_DTTS
+    FROM RESULT_DATA, TYPE_DATA
+   WHERE     RESULT_DATA.SHOT_NO <> '-'
+         AND RESULT_DATA.SUBSTRATE_ID = TYPE_DATA.SUBSTRATE_ID
+         AND RESULT_DATA.LOT_HST_RAWID = TYPE_DATA.LOT_HST_RAWID
+         AND RESULT_DATA.SUB_UNIT_ID = TYPE_DATA.SUB_UNIT_ID
+         AND RESULT_DATA.MODEL_NAME = TYPE_DATA.MODEL_NAME
+         AND (TYPE_DATA.GAP_R2R_PWR IS NOT NULL
+              OR RESULT_DATA.SHOT_DOWN_R2R_PWR IS NOT NULL)
+		AND TYPE_DATA.DOWNLOAD_UNIT = 'TRUE'
+ORDER BY RESULT_DATA.LAST_UPDATE_DTTS DESC,
+         RESULT_DATA.SUBSTRATE_ID,
+         LENGTH (RESULT_DATA.SHOT_NO),
+         RESULT_DATA.SHOT_NO ASC,
+         CASE
+            WHEN RESULT_DATA.SHOT_NO = '-' THEN 0
+            ELSE CAST (RESULT_DATA.SHOT_NO AS NUMBER)
+         END
+        ]]>
+			</SqlScript>
+			<QueryParam>
+			<item id="$1" refer="START_TIME">AND CL.LAST_UPDATE_DTTS BETWEEN TO_DATE (:START_TIME,'YYYYMMDD HH24MISS') AND TO_DATE (:END_TIME,'YYYYMMDD HH24MISS') </item>
+		
+            <item id="$2" refer="EQP_ID">AND LH.EQP_ID=:EQP_ID   </item>
+			
+			<item id="$3" refer="UNIT_ID">AND LH.UNIT_ID=:UNIT_ID   </item>
+			
+			<item id="$4" refer="OPERATION_ID">AND LH.OPERATION_ID=:OPERATION_ID   </item>
+			
+			<item id="$5" refer="PRODUCT_ID">AND LH.PRODUCT_ID=:PRODUCT_ID   </item>
+			
+			<item id="$6" refer="RECIPE_ID">AND LH.RECIPE_ID=:RECIPE_ID   </item>
+			
+			<item id="$7" refer="LOT_ID">AND LH.LOT_ID=:LOT_ID   </item>
+			
+			<item id="$8" refer="SUB_UNIT_ID">AND CL.SUBUNIT_NAME=:SUB_UNIT_ID   </item>
+			
+			<item id="$9" refer="GLASS_ID">AND CHSD.SUBSTRATE_ID=:GLASS_ID   </item>
+			
+			
+        </QueryParam>
+        </SQL>
+
+        
+  </DataConfig>
+  </DataSources>
+  <SendConfig>
+    <!--
+        Node
+            SendToServer : It is option to send a message to R2R Server or not (default 'N')
+            SendInterface :
+                available option : EES | Custom
+                EES - Use Client Interface Configuration
+                Custom - Use the configuration data in the CustomInterface Node
+            CustomInterfaceConfig :
+ 
+        -->
+    <SendToServer>N</SendToServer>
+    <SendInterface>Custom</SendInterface>
+	<SendTargetConfig>SEND_SERVER_TIB</SendTargetConfig> <!-- if SendInterface is EES,need to setting target config -->
+    <CustomInterfaceConfig>
+      <Type>Custom</Type>
+      <!-- TIB | AMQ | Custom -->
+      <Service />
+      <Network />
+      <Daemon />
+      <BrokerUrl />
+      <Subject>HKC.H4.TEST.$EQP_ID</Subject>
+	  <DestinationType />
+	  <CustomAssemblyPath></CustomAssemblyPath>
+	  <CustomAssemblyInfo>BISTel.eR2R.Ext.Page</CustomAssemblyInfo>
+      <CustomClassName>Class1</CustomClassName>
+      ...
+    </CustomInterfaceConfig>
+    <ValueMapping>
+      <!--
+            Node
+                item
+                    attribute
+                        id : it will be used as key in the message template
+                        type : fix | datetime | variable | list
+ 
+                    item node value must be one of the searched data column
+            -->
+      <item id="messagename" type="fix">MeasurementResultSend</item>
+      <item id="transactionid" type="variable">TRXID</item>
+      <item id="eqpid" type="variable">EQP_ID</item>
+	  <item id="lotid" type="variable">LOT_ID</item>
+      <item id="recipeid" type="variable">RECIPE_ID</item>
+      <item id="unitid" type="variable">UNIT_ID</item>
+      <item id="subunitname" type="variable">SUB_UNIT_ID</item>
+	  <item id="glassid" type="variable">GLASS_ID</item>
+	  <item id="meatype" type="variable">MEA_TYPE</item>
+	  <item id="measuretime" type="variable">LAST_UPDATE_DTTS</item>
+      <item id="paraname" type="list">EQP_SHOT_NO</item>
+      <item id="paravalue" type="list">SHOT_DOWN_R2R_PWR</item>
+      <item id="returncode" type="fix">0</item>
+      <item id="returnmessage" type="fix" />
+    </ValueMapping>
+    <SendMessage>
+      <![CDATA[
+<MESSAGE>
+	<HEADER>
+		<MESSAGENAME>{messagename}</MESSAGENAME>
+		<SHOPNAME>CF</SHOPNAME>
+		<MACHINENAME>{eqpid}</MACHINENAME>
+		<TRANSACTIONID>{transactionid}</TRANSACTIONID>
+		<ORIGINALSOURCESUBJECTNAME>HKC.H4.EAS.R2R.PRD.FAB.R2Rsvr</ORIGINALSOURCESUBJECTNAME>
+		<SOURCESUBJECTNAME>HKC.H4.EAS.R2R.PRD.FAB.R2Rsvr</SOURCESUBJECTNAME>
+		<TARGETSUBJECTNAME>HKC.H4.R2R.EAS.PRD.FAB.F4PHL12</TARGETSUBJECTNAME>
+		<EVENTUSER>R2R</EVENTUSER>
+		<EVENTCOMMENT>MANUAL</EVENTCOMMENT>
+	</HEADER>
+	<BODY>
+		<MACHINENAME>{eqpid}</MACHINENAME>
+		<MACHINERECIPENAME>{recipeid}</MACHINERECIPENAME>
+		<UNITLIST>
+			<UNIT>
+				<UNITNAME>{unitid}</UNITNAME>
+				<UNITPARAMETERLIST/>
+				<SUBUNITLIST>
+					<SUBUNIT>
+						<SUBUNITNAME>{subunitname}</SUBUNITNAME>
+						<MEASUREMENTTYPE>{meatype}</MEASUREMENTTYPE>
+						<PRODUCTNAME>{glassid}</PRODUCTNAME>
+						<INSPECTIONTIME>{measuretime}</INSPECTIONTIME>
+						<GAPPWR/>
+						<MEASUREMENTLIST>
+							[[LOOP id="paraidx" count="paraname"]]
+							<MEASUREMENT>
+								<SHOTNO>{paraname}</SHOTNO>
+								<SHOTPWR>{paravalue}</SHOTPWR>
+							</MEASUREMENT>
+							[[ENDLOOP id="paraidx"]]
+						</MEASUREMENTLIST>
+					</SUBUNIT>
+				</SUBUNITLIST>
+			</UNIT>
+		</UNITLIST>
+	</BODY>
+	<RETURN>
+		<RETURNCODE>0</RETURNCODE>
+		<RETURNMESSAGE />
+	</RETURN>
+</MESSAGE>
+]]>
+    </SendMessage>
+  </SendConfig>
+  <PostAction>
+    <!--
+            describe the table/column info
+        -->
+    <Insert>
+      <Table name="LOT_HST_R2R" multiItem="F" multiRow="F">
+        <item id="RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_GRP_NAME" type="list">MODEL_GRP_NAME</item>
+        <item id="AREA" type="fix">PHOTO_CF</item>
+        <item id="PRODUCT_ID" type="list">PRODUCT_ID</item>
+        <item id="OPERATION_ID" type="list">OPERATION_ID</item>
+        <item id="RECIPE_ID" type="list">RECIPE_ID</item>
+        <item id="LOT_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$</item>
+        <item id="EQP_ID" type="list">EQP_ID</item>
+        <item id="UNIT_ID" type="list">UNIT_ID</item>
+		<item id="TRACK_IN_DTTS" type="SYSDATE" />
+        <item id="TRACK_OUT_DTTS" type="SYSDATE" />
+      </Table>
+	  <Table name="CALC_PHL_EXP_HST_R2R_HKC4" multiItem="T" multiRow="T">
+        <item id="RAWID" type="SEQUENCE">SEQ_CALC_PHL_EXP_HST_R2R_HKC4</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="list">MODEL_NAME</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">G_$yyyyMMddHHmmss$^00</item>
+        <item id="UNIT_ID" type="fix">0</item>
+		<MultiItem>
+          <Items>
+            <item id = "R2R_NAME" type = "fix">DOWN_SHOT_PWR</item>
+            <item id = "R2R_VALUE" type = "list">SHOT_DOWN_R2R_PWR</item>
+          </Items>
+        </MultiItem>
+        <item id="UNIT_NAME" type="list">UNIT_ID</item>
+        <item id="SUBUNIT_NAME" type="list">SUB_UNIT_ID</item>
+        <item id="SHOT_NO" type="list">EQP_SHOT_NO</item>
+		<item id="MEASURE_TYPE" type="list">MEA_TYPE</item>
+      </Table>
+	  <Table name="CALC_PHL_EXP_HST_R2R_HKC4" multiItem="T" multiRow="F">
+        <item id="RAWID" type="SEQUENCE">SEQ_CALC_PHL_EXP_HST_R2R_HKC4</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="list">MODEL_NAME</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">G_$yyyyMMddHHmmss$^00</item>
+        <item id="UNIT_ID" type="fix">0</item>
+		<MultiItem>
+          <Items>
+            <item id = "R2R_NAME" type = "fix">SD_DOWN_SHOT_YN</item>
+            <item id = "R2R_VALUE" type = "fix">TRUE</item>
+          </Items>
+		  <Items>
+            <item id = "R2R_NAME" type = "fix">MEASURE_EXCEPTION</item>
+            <item id = "R2R_VALUE" type = "fix">-</item>
+          </Items>
+        </MultiItem>
+        <item id="UNIT_NAME" type="list">UNIT_ID</item>
+        <item id="SUBUNIT_NAME" type="list">SUB_UNIT_ID</item>
+        <item id="SHOT_NO" type="fix">-</item>
+		<item id="MEASURE_TYPE" type="list">MEA_TYPE</item>
+      </Table>
+    </Insert>
+    <!--
+            describe the class name and method name
+            UI should crate an instance of the below class, and call the method
+        -->
+    <Delegate>
+	  <!--
+	  <AssemblyInfo></AssemblyInfo>
+      <Class>Custom.Test.TestCustom</Class>
+      <Method>insertData</Method>
+	  -->
+    </Delegate>
+  </PostAction>
+</ManualSendConfiguration>

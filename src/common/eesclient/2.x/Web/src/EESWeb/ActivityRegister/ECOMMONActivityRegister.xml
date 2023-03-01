@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>
+	<!-- Common Activities -->
+	<Activity name = "DateTime">			
+		<ActivityType>C</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.DateTimeActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.DateTime.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "FootPrint">			
+		<ActivityType>C</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.FootPrintActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.FootPrint.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "Note">			
+		<ActivityType>C</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.NoteActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.Note.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "String">			
+		<ActivityType>C</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.StringActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.String.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "SubWorkflow">			
+		<ActivityType>C</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.SubWorkflowActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.SubWorkflow.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "Variable">			
+		<ActivityType>C</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.VariableActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.Variable.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+  <Activity name = "Mail">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.MailActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.CommonActivity.Mail.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+	<!-- Flow Activities -->
+	<Activity name = "Break">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.BreakActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.Break.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "Continue">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.ContinueActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.Continue.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "For">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.ForActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.For.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "If-else">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.IfElseActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.IfElse.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "If-elseCond">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.IfElseConditionActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.IfElseCondition.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "Switch">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.SwitchActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.Switch.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "SwitchCase">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.SwitchCaseActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.SwitchCase.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "Terminate">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.TerminateActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.Terminate.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "While">			
+		<ActivityType>F</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.WhileActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.While.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "Start">			
+		<ActivityType>S</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.StartActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.Start.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>False</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "End">			
+		<ActivityType>E</ActivityType>		
+		<DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.EndActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCommon\BISTel.Common.GraphicalWorkflow.FlowActivity.End.dll</DesignClassPath>
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>False</IsVisible>
+		<Description></Description>		
+	</Activity>
+</Activities>

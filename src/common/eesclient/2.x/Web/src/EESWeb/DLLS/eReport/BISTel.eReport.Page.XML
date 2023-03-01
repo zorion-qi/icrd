@@ -1,0 +1,247 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BISTel.eReport.Page</name>
+    </assembly>
+    <members>
+        <member name="F:BISTel.eReport.Page.ReportDesign.ReportDesignRegisterUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportDesign.ReportDesignRegisterUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportDesign.ReportDesignRegisterUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportTemplate.ReportTemplateRegisterUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportTemplate.ReportTemplateRegisterUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportTemplate.ReportTemplateRegisterUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportSchedule.ReportScheduleRegisterUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportSchedule.ReportScheduleRegisterUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportSchedule.ReportScheduleRegisterUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportBase.ReportViewUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportViewUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportViewUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportViewUC.InitData(System.Windows.Forms.Form,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            
+            </summary>
+            <param name="form"></param>
+            <param name="datas">STATUS(REPORT_VIEW),REPORT_LAYOUT,DATA,QUERY,DC_NAME,PAGE_KEY</param>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportBase.ReportPopupForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportPopupForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportPopupForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:BISTel.eReport.Page.ReportBase.ReportDesignControl">
+            <summary>
+            Demonstrates a custom End-User Report Designer that can be integrated
+            into your applications to allow users to modify report layouts.
+            
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportBase.ReportDesignControl.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportDesignControl.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportDesignControl.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportSchedule.ReportScheduleListPUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportSchedule.ReportScheduleListPUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportSchedule.ReportScheduleListPUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:BISTel.eReport.Page.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:BISTel.eReport.Page.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:BISTel.eReport.Page.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportDesign.ReportDesignListPUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportDesign.ReportDesignListPUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportDesign.ReportDesignListPUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportBase.ReportExportUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportExportUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportExportUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportExportUC.btnSaveFile_Click(System.Object,System.EventArgs)">
+            <summary>
+            btnSaveFile_Click - selects filename to use to save the exported report
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportView.ReportViewListPUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportView.ReportViewListPUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportView.ReportViewListPUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportBase.ReportRawDataUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportRawDataUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportBase.ReportRawDataUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:BISTel.eReport.Page.ReportTemplate.ReportTemplateListPUC.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportTemplate.ReportTemplateListPUC.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BISTel.eReport.Page.ReportTemplate.ReportTemplateListPUC.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+    </members>
+</doc>

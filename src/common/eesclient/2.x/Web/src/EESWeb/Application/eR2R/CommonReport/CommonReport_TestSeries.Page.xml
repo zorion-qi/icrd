@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommonReportConfiguration id="PIL Chart Report">
+  <!--
+    Node
+        Title : It will be shown at the Title bar
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            Confirm dialog box always will be shown.
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = Y
+    -->
+  <Title>CommonReportV2</Title>
+  <SearchCondition file="CommonReport_TestSeries.SearchCondition.xml"></SearchCondition>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+  
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+    <DataConfig id="ds01" useSQL="Y" useDLL="N" useWebService="N">
+      <!--
+              Need to thinking... How to implement for dynamic SQL in the configuration.
+              The content in QueryParam > refer must be mapping with search condition item.
+          -->
+      <!---->
+      <SQL>
+        <SqlScript>
+            <![CDATA[
+SELECT * FROM DATA_COMMON_BAR LH WHERE 1 = 1 $1 $dd $3
+   ]]></SqlScript>
+        <QueryParam>
+	  		  <item id="$1" refer="CREATE_DTTS" alias="LH">PERIOD</item>
+          <item id="$dd" refer="EQP_ID" fuzzy="N">AND LH.EQP_ID = :EQP_ID</item>
+          <item id="$3" refer="LOT_ID" fuzzy="N">AND LH.LOT_ID = :LOT_ID</item>
+        </QueryParam>
+      </SQL>
+      <WebService />
+        <DLL>
+          <Path>C:\Users\uaeje\Source\Repos\TestInvoke\TestInvoke\bin\Debug\TestInvoke.dll</Path>
+          <Namespace>TestInvoke</Namespace>
+          <ClassName>Class1</ClassName>
+          <FunctionName>GetData</FunctionName>
+        </DLL>
+    </DataConfig>
+  </DataSources>
+  <ReportTabs>
+    <ReportTab title="Data Chart1" xlsSheetName="9980腰">
+    <Buttons>
+      <button ButtonKey="CHART_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Modify Chart" />
+      <button ButtonKey="COPYTO_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Copy to clipboard" />
+      <button ButtonKey="EXPORT_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Export" />
+	  <button ButtonKey="REFRESH_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Refresh" />
+    </Buttons>	
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart visible="F" useDataSource="ds01" />
+    </ReportTab>
+    <ReportTab title="Data Chart29999999999999" xlsSheetName="9980腰">
+	    <Buttons>
+      <button ButtonKey="CHART_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Modify Chart" />
+      <button ButtonKey="COPYTO_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Copy to clipboard" />
+      <button ButtonKey="EXPORT_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Export" />
+	  <button ButtonKey="REFRESH_R2R" ButtonVisible="true" UserContextMenu="true" ToolTip="Refresh" />
+    </Buttons>	
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart id="TEST01" visible="T" useDataSource="ds01">
+        <!--It can define multi chart.-->
+        <Title>PIL Chart</Title>
+        <!--<GroupType>ALL_IN_ONE|EACH_CHART</GroupType>-->
+        <GroupType>ALL_IN_ONE</GroupType>
+        <Legend visible="T" location="left" />
+        <!-- if source is SQL_DEFINE, the content would be column name , otherwise would be standard value -->
+        <Standard source="XML_DEFINE" visible="T" vertAxis="RIGHT">
+          <USL>35</USL>
+          <LSL>15</LSL>
+          <Target>20</Target>
+        </Standard>
+        <Axes>
+          <Axis location="Top" visible="T" automatic="F" angle="0">
+		      <IsDate>false</IsDate>
+		      <LabelFormat>##.00</LabelFormat>
+			  <Minimum>8</Minimum>
+			  <Maximum>4</Maximum>
+			  <Increment>0.5</Increment>		  
+		  </Axis>			  
+          <Axis location="Bottom" visible="T" automatic="F">
+		      <IsDate>true</IsDate>
+		      <LabelFormat>yyyy/MM/dd HH:mm:ss</LabelFormat>
+			  <Minimum>2020/08/01 19:50:00</Minimum>
+			  <Maximum>2020/08/30 19:50:00</Maximum>
+			  <Increment>0.1</Increment>
+		  </Axis>
+          <Axis location="Left" visible="T" automatic="T" angle="0"/>
+          <Axis location="Right" visible="T" automatic="T" angle="0"></Axis>
+        </Axes>
+        <Serieses>
+          <Series visible="Y">
+            <VertAxis>Right</VertAxis>
+            <HorizAxis>Top</HorizAxis>
+            <SeriesType>LINE</SeriesType>
+            <XMember>X</XMember>
+            <YMember>COL1</YMember>
+            <Group>GLASS_ID</Group>
+            <ToolTip>GLASS ID={GLASS_ID} \n LOT_ID={LOT_ID} \n CREATE_DTTS NO={CREATE_DTTS} \n COL1={COL1}</ToolTip>
+            <Pointer visible="Y">
+              <Style>CIRCLE</Style>
+              <Hollow>Y</Hollow>
+              <PanColor>#FF00CC</PanColor>
+              <Size>5</Size>
+            </Pointer>
+          </Series>		
+          <Series visible="Y">
+            <VertAxis>Right</VertAxis>
+            <HorizAxis>Bottom</HorizAxis>
+            <SeriesType>BAR</SeriesType>
+            <XMember>CREATE_DTTS</XMember>
+            <YMember>COL1</YMember>
+            <Group>GLASS_ID</Group>
+            <ToolTip>GLASS ID={GLASS_ID} \n LOT_ID={LOT_ID} \n CREATE_DTTS NO={CREATE_DTTS} \n COL1={COL1}</ToolTip>
+            <Pointer visible="Y">
+              <Style>CIRCLE</Style>
+              <Hollow>Y</Hollow>
+              <PanColor>#FF00CC</PanColor>
+              <Size>5</Size>
+            </Pointer>
+          </Series>
+        </Serieses>
+      </Chart>
+    </ReportTab>
+  </ReportTabs>
+</CommonReportConfiguration>

@@ -1,0 +1,17 @@
+﻿<Settings>
+  <page key="SCHEMA_LIST" sourcename="SetupSchemaPopup" format="2.0">
+    <Header>
+	  <Column	HeaderKey="CHK" HeadName="CHK" Field="" Width="30" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="true" ColumnVisible="true" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_SETUP_SCHEMA_RAWID" HeadName="" Field="SETUP_SCHEMA_RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_SETUP_SCHEMA" HeadName="" Field="SETUP_SCHEMA_NAME" Width="150" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="USER_LIST" sourcename="SetupSchemaPopup" format="2.0">   
+    <Header>
+	  <Column	HeaderKey="CHK" HeadName="CHK" Field="" Width="30" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="true" ColumnVisible="true" Alignment="Left" />
+      <Column	HeaderKey="USER_RAWID" HeadName="USER_RAWID" Field="USER_RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_USER_ID" HeadName="USER_ID" Field="USER_ID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />	  
+      <Column	HeaderKey="R2R_HEADER_USER_NAME" HeadName="USER_NAME" Field="USER_NAME" Width="130" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+</Settings>

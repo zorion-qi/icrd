@@ -1,0 +1,430 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="EQP_EFFICIENCY_REPORT" sourcename="EQPEfficiency">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_DATE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>DATES</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_SHIFT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>CUTOFF_CYCLE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_EQUIPMENTID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>MODULE_NAME</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_EFF_OEE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_OEE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_EFF_AE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_AE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_EFF_PE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_PE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_EFF_OE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_OE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_EFF_RE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_RE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>MPA_COLUMN_EFF_QE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_QE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>MPA_COLUMN_MOVEMENT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>MOVEMENT</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>MPA_COLUMN_EFF_PR</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_PR</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>50</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+       <Column index="11">
+        <HeaderKey>MPA_COLUMN_EFF_SB</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_SB</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>MPA_COLUMN_EFF_EN</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_EN</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="13">
+        <HeaderKey>MPA_COLUMN_EFF_SD</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_SD</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="14">
+        <HeaderKey>MPA_COLUMN_EFF_UD</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_UD</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="15">
+        <HeaderKey>MPA_COLUMN_EFF_NS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EFF_NS</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

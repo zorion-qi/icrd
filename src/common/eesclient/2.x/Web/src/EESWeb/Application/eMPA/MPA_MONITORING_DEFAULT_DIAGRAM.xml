@@ -1,0 +1,348 @@
+<dataweb_nshape version="4">
+  <project id="PROJECT_1" last_saved_utc="2010-12-10 00:58:44">
+    <libraries>
+      <library name="GeneralShapes" assembly_name="BISTel.eMPA.Monitoring.StandardShapes, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" repository_version="3" />
+    </libraries>
+     <color_styles>
+      <color_style id="STYLE_1" name="Background" title="" color="-4144960" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_2" name="Black" title="" color="-16777216" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_3" name="Blue" title="" color="-12156236" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_4" name="Gray" title="" color="-8355712" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_5" name="Green" title="" color="-16744448" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_6" name="Highlight" title="" color="-29696" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_7" name="HighlightText" title="" color="-16777088" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_8" name="LightBlue" title="" color="-5383962" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_9" name="LightGray" title="" color="-2894893" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_10" name="LightGreen" title="" color="-7278960" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_11" name="LightRed" title="" color="-24454" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_12" name="LightYellow" title="" color="-32" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_13" name="Red" title="" color="-65536" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_14" name="Text" title="" color="-16777216" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_15" name="Transparent" title="" color="16777215" transparency="100" converttogray="False"></color_style>
+      <color_style id="STYLE_16" name="White" title="" color="-1" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_17" name="Yellow" title="" color="-256" transparency="50" converttogray="False"></color_style>
+      <color_style id="STYLE_53" name="Gold" title="" color="-10496" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_55" name="Goldenrod" title="" color="-2448096" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_61" name="IndianRed" title="" color="-3318692" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_62" name="Cyan" title="" color="-16711681" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_63" name="Magenta" title="" color="-65281" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_64" name="Brown" title="" color="-5952982" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_65" name="Orange" title="" color="-23296" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_66" name="DarkRed" title="" color="-7667712" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_67" name="DarkOrchid" title="" color="-6737204" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_68" name="Pink" title="" color="-16181" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_69" name="Silver" title="" color="-4144960" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_101" name="AliceBlue" title="" color="-984833" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_102" name="AntiqueWhite" title="" color="-332841" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_103" name="Aqua" title="" color="-16711681" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_104" name="Beige" title="" color="-657956" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_105" name="BlueViolet" title="" color="-7722014" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_106" name="Chocolate" title="" color="-2987746" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_107" name="DarkBlue" title="" color="-16777077" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_108" name="DarkGreen" title="" color="-16751616" transparency="50" convert_to_gray="False"></color_style>      
+      <color_style id="STYLE_110" name="LightSkyBlue" title="" color="-7876870" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_111" name="LightSeaGreen" title="" color="-14634326" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_112" name="LimeGreen" title="" color="-13447886" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_113" name="Lime" title="" color="-16711936" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_114" name="OliveDrab" title="" color="-9728477" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_115" name="Lavender" title="" color="-1644806" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_116" name="Khaki" title="" color="-989556" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_117" name="Ivory" title="" color="-16" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_118" name="MediumAquamarine" title="" color="-10039894" transparency="50" convert_to_gray="False"></color_style>      
+      <color_style id="STYLE_120" name="SkyBlue" title="" color="-7876885" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_121" name="SteelBlue" title="" color="-12156236" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_122" name="SpringGreen" title="" color="-16711809" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_123" name="Teal" title="" color="-16744320" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_124" name="YellowGreen" title="" color="-6632142" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_125" name="LemonChiffon" title="" color="-1331" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_126" name="DimGray" title="" color="-9868951" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_127" name="DodgerBlue" title="" color="-14774017" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_128" name="Firebrick" title="" color="-5103070" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_129" name="FloralWhite" title="" color="-1296" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_130" name="ForestGreen" title="" color="-14513374" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_131" name="Fuchsia" title="" color="-65281" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_132" name="Gainsboro" title="" color="-2302756" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_133" name="GhostWhite" title="" color="-460545" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_134" name="HotPink" title="" color="-38476" transparency="50" convert_to_gray="False"></color_style>      
+      <color_style id="STYLE_136" name="LawnGreen" title="" color="-8586240" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_137" name="PowderBlue" title="" color="-5185306" transparency="50" convert_to_gray="False"></color_style>      
+      <color_style id="STYLE_138" name="RosyBrown" title="" color="-4419697" transparency="50" convert_to_gray="False"></color_style>
+      <color_style id="STYLE_139" name="YellowGradation" title="" color="-10496" transparency="0" convert_to_gray="False"></color_style>
+    </color_styles>
+    <cap_styles>
+      <cap_style id="STYLE_18" name="Arrow" title="" cap_shape="1" cap_size="12" color_style="STYLE_16"></cap_style>
+      <cap_style id="STYLE_19" name="None" title="" cap_shape="0" cap_size="12" color_style="STYLE_16"></cap_style>
+      <cap_style id="STYLE_20" name="Special1" title="" cap_shape="3" cap_size="6" color_style="STYLE_16"></cap_style>
+      <cap_style id="STYLE_21" name="Special2" title="" cap_shape="5" cap_size="6" color_style="STYLE_16"></cap_style>
+    </cap_styles>
+    <character_styles>
+      <character_style id="STYLE_22" name="Caption" title="" font_name="Tahoma" size="800" decoration="0" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_23" name="Heading1" title="" font_name="Tahoma" size="3600" decoration="1" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_24" name="Heading2" title="" font_name="Tahoma" size="2400" decoration="1" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_25" name="Heading3" title="" font_name="Tahoma" size="1600" decoration="1" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_26" name="Normal" title="" font_name="Tahoma" size="800" decoration="0" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_27" name="Subtitle" title="" font_name="Tahoma" size="1200" decoration="1" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_70" name="Consolas6" title="Consolas6" font_name="Consolas" size="600" decoration="0" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_71" name="Tahoma6" title="" font_name="Tahoma" size="650" decoration="0" color_style="STYLE_14"></character_style>
+      <character_style id="STYLE_72" name="Tahoma7" title="Tahoma7" font_name="Tahoma" size="725" decoration="0" color_style="STYLE_14"></character_style>
+    </character_styles>
+    <fill_styles>
+      <fill_style id="STYLE_28" name="Black" title="" base_color_style="STYLE_2" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_29" name="Blue" title="" base_color_style="STYLE_3" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_30" name="Green" title="" base_color_style="STYLE_5" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_31" name="Red" title="" base_color_style="STYLE_13" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_32" name="Transparent" title="" base_color_style="STYLE_15" additional_color_style="STYLE_15" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_33" name="White" title="" base_color_style="STYLE_16" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_34" name="Yellow" title="" base_color_style="STYLE_17" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_54" name="Gold" title="" base_color_style="STYLE_53" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_56" name="Goldenrod" title="" base_color_style="STYLE_55" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_81" name="IndianRed" title="" base_color_style="STYLE_61" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_82" name="Cyan" title="" base_color_style="STYLE_62" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_83" name="Magenta" title="" base_color_style="STYLE_63" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_84" name="Brown" title="" base_color_style="STYLE_64" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_85" name="Orange" title="" base_color_style="STYLE_65" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_86" name="DarkRed" title="" base_color_style="STYLE_66" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_87" name="Gray" title="" base_color_style="STYLE_4" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_88" name="DarkOrchid" title="" base_color_style="STYLE_67" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_89" name="Pink" title="" base_color_style="STYLE_68" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_90" name="Silver" title="" base_color_style="STYLE_69" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_201" name="AliceBlue" title="" base_color_style="STYLE_101" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_202" name="AntiqueWhite" title="" base_color_style="STYLE_102" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_203" name="Aqua" title="" base_color_style="STYLE_103" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_204" name="Beige" title="" base_color_style="STYLE_104" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_205" name="BlueViolet" title="" base_color_style="STYLE_105" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_206" name="Chocolate" title="" base_color_style="STYLE_106" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_207" name="DarkBlue" title="" base_color_style="STYLE_107" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_208" name="DarkGreen" title="" base_color_style="STYLE_108" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>     
+      <fill_style id="STYLE_210" name="LightSkyBlue" title="" base_color_style="STYLE_110" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_211" name="LightSeaGreen" title="" base_color_style="STYLE_111" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_212" name="LimeGreen" title="" base_color_style="STYLE_112" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_213" name="Lime" title="" base_color_style="STYLE_113" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_214" name="OliveDrab" title="" base_color_style="STYLE_114" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_215" name="Lavender" title="" base_color_style="STYLE_115" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_216" name="Khaki" title="" base_color_style="STYLE_116" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_217" name="Ivory" title="" base_color_style="STYLE_117" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_218" name="MediumAquamarine" title="" base_color_style="STYLE_118" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>      
+      <fill_style id="STYLE_220" name="SkyBlue" title="" base_color_style="STYLE_120" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_221" name="SteelBlue" title="" base_color_style="STYLE_121" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_222" name="SpringGreen" title="" base_color_style="STYLE_122" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_223" name="Teal" title="" base_color_style="STYLE_123" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_224" name="YellowGreen" title="" base_color_style="STYLE_124" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_227" name="LemonChiffon" title="" base_color_style="STYLE_125" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_228" name="DimGray" title="" base_color_style="STYLE_126" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_229" name="DodgerBlue" title="" base_color_style="STYLE_127" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_230" name="Firebrick" title="" base_color_style="STYLE_128" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_231" name="FloralWhite" title="" base_color_style="STYLE_129" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_232" name="ForestGreen" title="" base_color_style="STYLE_130" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_233" name="Fuchsia" title="" base_color_style="STYLE_131" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_234" name="Gainsboro" title="" base_color_style="STYLE_132" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_235" name="GhostWhite" title="" base_color_style="STYLE_133" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_236" name="HotPink" title="" base_color_style="STYLE_136" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>    
+      <fill_style id="STYLE_237" name="PowderBlue" title="" base_color_style="STYLE_137" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_238" name="RosyBrown" title="" base_color_style="STYLE_138" additional_color_style="STYLE_16" fill_mode="0" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+      <fill_style id="STYLE_239" name="YellowGradation" title="" base_color_style="STYLE_139" additional_color_style="STYLE_16" fill_mode="1" fill_pattern="3" convert_to_gray_scale="False" image_layout="5" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" image_file_name="" image=""></fill_style>
+    </fill_styles>
+    <line_styles>
+      <line_style id="STYLE_35" name="Blue" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_3"></line_style>
+      <line_style id="STYLE_36" name="Dashed" title="" line_width="1" dash_type="1" dash_cap="2" line_join="2" color_style="STYLE_2"></line_style>
+      <line_style id="STYLE_37" name="Dotted" title="" line_width="1" dash_type="2" dash_cap="2" line_join="2" color_style="STYLE_2"></line_style>
+      <line_style id="STYLE_38" name="Green" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_5"></line_style>
+      <line_style id="STYLE_39" name="Highlight" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_6"></line_style>
+      <line_style id="STYLE_40" name="HighlightDashed" title="" line_width="1" dash_type="1" dash_cap="2" line_join="2" color_style="STYLE_6"></line_style>
+      <line_style id="STYLE_41" name="HighlightDotted" title="" line_width="1" dash_type="2" dash_cap="2" line_join="2" color_style="STYLE_6"></line_style>
+      <line_style id="STYLE_42" name="HighlightThick" title="" line_width="3" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_6"></line_style>
+      <line_style id="STYLE_43" name="None" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_15"></line_style>
+      <line_style id="STYLE_44" name="Normal" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_2"></line_style>
+      <line_style id="STYLE_45" name="Red" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_13"></line_style>
+      <line_style id="STYLE_46" name="Special1" title="" line_width="1" dash_type="3" dash_cap="2" line_join="2" color_style="STYLE_2"></line_style>
+      <line_style id="STYLE_47" name="Special2" title="" line_width="1" dash_type="4" dash_cap="2" line_join="2" color_style="STYLE_2"></line_style>
+      <line_style id="STYLE_48" name="Thick" title="" line_width="3" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_2"></line_style>
+      <line_style id="STYLE_49" name="Yellow" title="" line_width="1" dash_type="0" dash_cap="2" line_join="2" color_style="STYLE_17"></line_style>
+    </line_styles>
+    <paragraph_styles>
+      <paragraph_style id="STYLE_50" name="Label" title="" alignment="16" trimming="3" padding_left="3" padding_top="3" padding_right="3" padding_bottom="3" word_wrap="False"></paragraph_style>
+      <paragraph_style id="STYLE_51" name="Text" title="" alignment="1" trimming="3" padding_left="3" padding_top="3" padding_right="3" padding_bottom="3" word_wrap="True"></paragraph_style>
+      <paragraph_style id="STYLE_52" name="Title" title="" alignment="32" trimming="3" padding_left="3" padding_top="3" padding_right="3" padding_bottom="3" word_wrap="True"></paragraph_style>
+    </paragraph_styles>
+    <shape_styles>
+    </shape_styles>
+    <model id="00000000-0000-0000-0000-000000000001">
+      <model_objects>
+      </model_objects>
+    </model>
+    <templates>
+      <template id="TEMPLATE_1" name="Polyline" title="" description="">
+        <no_model></no_model>
+        <polyline id="9b8a9a24-3d54-4f11-8172-7b34f56ed77e" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" start_cap_style="STYLE_19" end_cap_style="STYLE_19">
+          <vertices>
+            <point point_index="0" point_id="1" x="0" y="0" />
+            <point point_index="1" point_id="2" x="20" y="20" />
+          </vertices>
+        </polyline>
+        <connection_point_mappings />
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_2" name="CircularArc" title="" description="">
+        <no_model></no_model>
+        <circular_arc id="17144e4d-d148-4467-9cd7-b5c6ab06e2b4" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" start_cap_style="STYLE_19" end_cap_style="STYLE_19">
+          <vertices>
+            <point point_index="0" point_id="1" x="0" y="0" />
+            <point point_index="1" point_id="2" x="0" y="0" />
+          </vertices>
+        </circular_arc>
+        <connection_point_mappings />
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_3" name="Text" title="" description="">
+        <no_model></no_model>
+        <text id="7dbab17b-4d74-4481-907b-b93de996c648" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_43" angle="0" fill_style="STYLE_32" character_style="STYLE_26" paragraph_style="STYLE_52" text="Text" module_id="" param_string="" module_type="" width="50" height="34" auto_size="True"></text>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_4" name="Label" title="" description="">
+        <no_model></no_model>
+        <label id="112effa7-a418-45f1-a0c5-5ed512eec792" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_43" angle="0" fill_style="STYLE_32" character_style="STYLE_26" paragraph_style="STYLE_52" text="Text" module_id="" param_string="" module_type="" width="50" height="34" auto_size="True" glue_point_x="-35" glue_point_y="-27" maintain_orientation="True"></label>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_5" name="IsoscelesTriangle" title="" description="">
+        <no_model></no_model>
+        <isosceles_triangle id="07fc7ab9-f040-4c12-8269-93902ec2da15" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="40" height="40"></isosceles_triangle>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="1" terminal_id="0" />
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="3" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_6" name="Ellipse" title="" description="">
+        <no_model></no_model>
+        <ellipse id="19128bd0-0d7d-497c-9730-f2e4cf279f0e" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="60" height="40"></ellipse>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+          <connection_point_mapping point_id="10" terminal_id="0" />
+          <connection_point_mapping point_id="11" terminal_id="0" />
+          <connection_point_mapping point_id="12" terminal_id="0" />
+          <connection_point_mapping point_id="13" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_7" name="Circle" title="" description="">
+        <no_model></no_model>
+        <circle id="c2eb7116-7e9c-480c-af67-fe31698349f0" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" diameter="40"></circle>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+          <connection_point_mapping point_id="10" terminal_id="0" />
+          <connection_point_mapping point_id="11" terminal_id="0" />
+          <connection_point_mapping point_id="12" terminal_id="0" />
+          <connection_point_mapping point_id="13" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_8" name="Box" title="" description="">
+        <no_model></no_model>
+        <box id="06c70da0-401d-4c26-8792-fa6d7949e267" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="60" height="40"></box>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="1" terminal_id="0" />
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="3" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="6" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="8" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_9" name="Square" title="" description="">
+        <no_model></no_model>
+        <square id="b181d661-aa77-474d-8f3b-a2a59d44a5b8" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" diameter="40"></square>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="1" terminal_id="0" />
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="3" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="6" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="8" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_10" name="Diamond" title="" description="">
+        <no_model></no_model>
+        <diamond id="c6755ef5-bd85-4093-909c-8e3aae603181" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="60" height="40"></diamond>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+          <connection_point_mapping point_id="10" terminal_id="0" />
+          <connection_point_mapping point_id="11" terminal_id="0" />
+          <connection_point_mapping point_id="12" terminal_id="0" />
+          <connection_point_mapping point_id="13" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_11" name="RoundedBox" title="" description="">
+        <no_model></no_model>
+        <rounded_box id="2aabc847-2c3d-4e77-8b39-3709f603b83b" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_29" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="60" height="40"></rounded_box>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="1" terminal_id="0" />
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="3" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="6" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="8" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_12" name="Picture" title="" description="">
+        <no_model></no_model>
+        <picture id="6f775d89-37d3-4880-b8da-3500d1663653" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_43" angle="0" fill_style="STYLE_32" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="60" height="40" image_layout="3" image_transparency="0" image_gamma_correction="1" image_compression_quality="100" convert_to_gray_scale="False" image_file_name="" image="" image_transparent_color="0"></picture>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="1" terminal_id="0" />
+          <connection_point_mapping point_id="2" terminal_id="0" />
+          <connection_point_mapping point_id="3" terminal_id="0" />
+          <connection_point_mapping point_id="4" terminal_id="0" />
+          <connection_point_mapping point_id="5" terminal_id="0" />
+          <connection_point_mapping point_id="6" terminal_id="0" />
+          <connection_point_mapping point_id="7" terminal_id="0" />
+          <connection_point_mapping point_id="8" terminal_id="0" />
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+      <template id="TEMPLATE_13" name="Annotation" title="" description="">
+        <no_model></no_model>
+        <annotation id="6f775d89-37d3-4880-b8da-3500d1663654" template="00000000-0000-0000-0000-000000000000" model_object="00000000-0000-0000-0000-000000000000" x="0" y="0" z_order="0" layers="0" security_domain_name="A" line_style="STYLE_44" angle="0" fill_style="STYLE_239" character_style="STYLE_26" paragraph_style="STYLE_52" text="" module_id="" param_string="" module_type="" width="24" height="16"></annotation>
+        <connection_point_mappings>
+          <connection_point_mapping point_id="9" terminal_id="0" />
+        </connection_point_mappings>
+        <model_mappings></model_mappings>
+      </template>
+    </templates>
+    [@DiagramData]
+  </project>
+</dataweb_nshape>
+

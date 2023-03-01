@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<menus>
+  <menu name="Admin" func="BASE_CODE" visible="T">
+    <item name="SDWT" func="SDWT" property="ADD,DELETE,SAVE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_SDWT" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="EQP Management" func="EQPMGT" property=""   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_EQP" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="BM Code" func="BMCODE" property="ADD,DELETE,SAVE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_BMCode" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="PM Code" func="PMCODE" property="ADD,DELETE,SAVE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_PMCode" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Code Copy" func="CODECOPY" property="SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_CodeCopy" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Down Type" func="DOWNTYPE" property="SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_DownType" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="CBM Parameter" func="CBMADMINVIEW" property="ADD,ADD_PARAMETER,DELETE,SAVE,EXPORT,IMPORT,EXCELFORMAT_PPM"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBM_Admin_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Assign User To SDWT" func="ASSIGNSDWT" property="EXPORT,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.BaseCode_AssignSDWT" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+  </menu>
+  <menu name="Modeling" func="MODELING" visible="T">
+    <item name="Task" func="TASK" property="ADD,DELETE,SAVE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Task_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Job Plan" func="JOBPLAN" property="MODIFYDETAIL_PPM,ADD,DELETE,SAVE,EXPORT,SAVEAS,PREMODELING,PREVIEWPMCARD,ASSIGNTASK,REFRESH"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.JobPlan_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Mailing Module" func="MAILING_MODULE" property="SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Mailing_Module" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Mailing Save AS" func="MAILING_SAVE_AS" property="SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Mailing_SaveAs" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+  </menu>
+  <menu name="PM" func="PM" visible="T">
+    <item name="TBM" func="TBM" property="MODIFYDETAIL_PPM,ADD,DELETE,SAVE,SAVEAS,EXPORT,PREVIEWPMCARD,REFRESH"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.TBM_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="CBM" func="CBM" property="MODIFYDETAIL_PPM,SAVE,SPEC_COPY_PPM,PREVIEWPMCARD,EXPORT,VIEW_CBMHST_PPM,VIEWWODETAIL"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBM_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Manual CBM" func="MANUAL_CBM" property="SAVE,IMPORT,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBM_Manual_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Reset CBM " func="RESET_CBM" property="SAVE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBM_Reset" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="EC Modeling" func="EC_MODELING" property="ADD,DELETE,SAVE,MODIFYDETAIL_PPM,EXPORT,ADD_PARAMETER,REFRESH"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.EC_Modeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="PM Calendar" func="PM_CALENDAR" property=""   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.PMCalendar_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="CBM Simulator" func="CBM_SIMULATOR" property="EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBM_Simul_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <!-- 완성된 기능이 아니기에 비활성화 2012.11.29 Amy.Kim-->
+    <!--  <item name="TOOL" func="TOOL" property="ADD,MODIFY,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.TOOL_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf"  />-->
+     <!-- <item name="TOOL CBM" func="TOOL_CBM" property="ADD,MODIFYDETAIL_PPM,SAVE,EXPORT,VIEW_TOOLCBMHST_PPM"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.TOOL_CBM_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />-->
+  </menu>
+  <menu name="Work Order" func="WORKORDER_MAIN" visible="T">
+    <item name="Work Order" func="WORKORDER" property="MODIFYDETAIL_PPM,ADD_WORKORDER,DELETE,SAVE,EXPORT,CHANGEJOBPLAN,CHANGEDESC,ASSIGNPMID,CLOSE,PREVIEWPMCARD,REFRESH,ADD,EXPECTPARTS"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.WO_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="EC Work Order" func="EC_WORKORDER" property="ADDEC_PPM,DELETE,MODIFYDETAIL_PPM,EXPORT,SAVE,CLOSE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.EC_WO_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+  </menu>
+  <menu name="Parts" func="PARTS_MAIN" visible="T">
+    <item name="Parts Inventory Control" func="PARTS_INVENTORY_CONTROL" property="PARTS_REGIST,IMPORT,EXPORT,EXCELFORMAT_PPM,MANUAL_PARTS_INPUT,INCOMING_INSPECTION,PARTSN_PPM,ADD,DELETE,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_Inventory_Control_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Parts Due Dilligence" func="PARTS_DUE_DILLIGENCE" property="APPLY_PPM,SUBMIT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_Due_Dilligence_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Parts Request Commit" func="PARTS_REQUEST_COMMIT" property="EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_Requestcommit" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Parts" func="PARTS" property="ADD,PARTSN_PPM,DELETE,SAVE,PARTS_REQUEST,PARTS_REQUEST_COMMIT,ADD_PROP"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Input Parts Information" func="INPUT_PARTS_INFORMATION" property="EXPORT,INCOMING_INSPECTION"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_Information" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />    
+    <item name="Parts SN History" func="PARTS_SN_HISTORY" property=""   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.PartsSN_History_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Parts Recommended Stock" func="PARTS_RECOMMENDEDSTOCK" property="SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_RecommandedStock_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Warehouse" func="WAREHOUSE" property="ADD,SAVE,EXPORT,EXCELFORMAT_PPM,IMPORT,DELETE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Warehouse_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Parts SN Location" func="PARTS_SN_LOCATION" property="VIEWWODETAIL,SAVE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_SN_Location_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" /> 
+    <item name="Parts Location Link" func="PARTS_LOCATION_LINK" property="SAVE,REFRESH"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Parts_Location_Link_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+  </menu>
+  <menu name="Approval" func="APPROVAL_MAIN" visible="T">
+    <item name="Approval" func="APPROVAL" property="VIEW,VIEWIFNOTE,PREVIEWPMCARD"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Approval_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+  </menu>
+  <menu name="Report" func="REPORT_MAIN" visible="T">    
+    <item name="Work Type Summary" func="RE_WORKTYPE_SUMMARY" property="VIEW,EXPORT" dll="DLLS/ePPM/BISTel.ePPM.Page.dll"  classname="BISTel.ePPM.Page.Re_WOType_Summary" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="BM PM History" func="RE_BMPMHISTORY" property="EXPORT" dll="DLLS/ePPM/BISTel.ePPM.Page.dll"  classname="BISTel.ePPM.Page.Re_BMPMHistory" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Interval Time" func="RE_INTERVALTIME" property="VIEW,EXPORT" dll="DLLS/ePPM/BISTel.ePPM.Page.dll"  classname="BISTel.ePPM.Page.Re_IntervalTime" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Trouble List"  func="RE_TROUBLELIST" property="VIEWIFNOTE,EXPORT" dll="DLLS/ePPM/BISTel.ePPM.Page.dll"  classname="BISTel.ePPM.Page.Re_TroubleList" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <itme name="TBM SCHD History" func="RE_TBM_SCHD_HISTORY" property="EXPORT" dll="DLLS/ePPM/BISTel.ePPM.Page.dll"  classname="BISTel.ePPM.Page.Re_TBM_SCHD_History" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="Trouble CounterPlan"  func="RE_TROUBLECOUNTER" property="VIEWIFNOTE,COUNTER_PLAN_COMPLETE,EXPORT" dll="DLLS/ePPM/BISTel.ePPM.Page.dll"  classname="BISTel.ePPM.Page.Re_TroubleCounter" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+    <item name="CBM Result" func="CBM_RESULT" property="VIEWWODETAIL,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBM_Result" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+  </menu>
+    <menu name="Inform Note" func="INFORMNOTE" visible="T" >
+        <item name="Inform Note" func="INFORM_NOTE" property="ADD_PM,ADD_BM,ALARM,EXPORT,ADD_PROP,DELETE,SAVE,MODIFYDETAIL_PPM,REFRESH,ADD"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Inform_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+        <item name="Inform Notice" func="INFORM_NOTICE" property="ADD,MODIFY,VIEW"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Inform_Notice_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" helpurl="Application/ePPM/Help/PPM_UG.pdf" />
+     <!-- <item name="Inform Note(Custom)" func="INFORM_NOTE" property="ADD_INFORM,MODIFY_INFORM_PPM,DELETE,VIEW_INFORM_PPM,VIEW_OR_ADD_INFORM_REMARK_PPM,EXPORT"   dll="DLLS/ePPMLED/BISTel.ePPM.LED.Page.dll" classname="BISTel.ePPM.LED.Page.InformNote_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/> -->
+    </menu>
+    <!-- Site기능이기에 제품에서 비활성화 2012.11.29 Amy.Kim-->
+     <!-- <menu name="Loss Management" func="Loss Management" visible="T">-->
+    <!-- <item name="Loss Input" func="LOSS_INPUT" property="VIEW,ADD,EXPORT"   dll="DLLS/ePPMLED/BISTel.ePPM.LED.Page.dll" classname="BISTel.ePPM.LED.Page.Loss_Mgmt_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/> -->
+      <!--  <item name="DownType Mapping" func="DOWNTYPE_MAPPING" property="SAVE,EXPORT,IMPORT,EXCELFORMAT_PPM"   dll="DLLS/ePPMLED/BISTel.ePPM.LED.Page.dll" classname="BISTel.ePPM.LED.Page.Loss_Mgmt_DownType_Mapping" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/ePPM/Help/PPM_UG.pdf" />-->
+    <!-- <item name="Loss History" func="LOSS_HISTORY" property="EXPORT"   dll="DLLS/ePPMLED/BISTel.ePPM.LED.Page.dll" classname="BISTel.ePPM.LED.Page.Loss_Mgmt_History" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/> -->
+    <!--</menu>-->
+</menus>

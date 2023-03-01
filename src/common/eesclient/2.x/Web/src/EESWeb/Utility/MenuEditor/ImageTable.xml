@@ -1,0 +1,79 @@
+<Images>
+	<Tile name = "Tile1">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile1\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile1\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile1\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile1\tile_#0c5fa1.png"/>
+	</Tile>
+	<Tile name = "Tile2">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile2\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile2\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile2\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile2\tile_#ff9400.png"/>
+	</Tile>
+	<Tile name = "Tile3">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile3\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile3\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile3\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile3\tile_#339933.png"/>
+	</Tile>
+	<Tile name = "Tile4">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile4\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile4\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile4\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile4\tile_#630e6b.png"/>
+	</Tile>
+	<Tile name = "Tile5">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile5\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile5\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile5\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile5\tile_#f47320.png"/>
+	</Tile>
+	<Tile name = "Tile6">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile6\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile6\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile6\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile6\tile_#3a5898.png"/>
+	</Tile>
+	<Tile name = "Tile7">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile7\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile7\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile7\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile7\tile_#996600.png"/>
+	</Tile>
+	<Tile name = "Tile8">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile8\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile8\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile8\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile8\tile_#f47320.png"/>
+	</Tile>
+	<Tile name = "Tile9">
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\tile9\icon_delete.png"/>
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\tile9\icon_refresh.png"/>
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\tile9\icon_setting.png"/>
+		<Image name = "background" src = "\menuEditor_sliced\tiles\tile9\tile_#3a5898.png"/>
+	</Tile>
+	<Background name = "mainBackground">
+		<Image name = "mainBackground" src = "\menuEditor_sliced\layout_background.png" />
+	</Background>
+	<Header>
+		<Image name = "appList" src = "\menuEditor_sliced\panelHeader_blue.png" />
+		<Image name = "menuList" src = "\menuEditor_sliced\panelHeader_yellow.png" />
+		<Image name = "attributeList" src = "\menuEditor_sliced\panelHeader_green.png" />
+	</Header>
+	<MouseHover>
+		<Image name = "delete" src = "\menuEditor_sliced\tiles\icon_delete_hover.png" />	
+		<Image name = "refresh" src = "\menuEditor_sliced\tiles\icon_refresh_hover.png" />
+		<Image name = "setting" src = "\menuEditor_sliced\tiles\icon_setting_hover.png" />
+	</MouseHover>
+  <Icon>
+    <Image name ="search" src ="\menuEditor_sliced\icon_search.png" />
+    <Image name ="addnewmainmenu" src ="\menuEditor_sliced\icon_addNewmainmenu.png" />
+    <Image name ="fileadd" src ="\menuEditor_sliced\icon_fileAdd.png" />
+  </Icon>
+  <CheckBox>
+    <Image name ="basic" src ="\menuEditor_sliced\checkbox_basic.png" />
+    <Image name ="hover" src ="\menuEditor_sliced\checkbox_hover.png" />
+    <Image name ="selected" src ="\menuEditor_sliced\checkbox_selected.png" />
+  </CheckBox>
+</Images>

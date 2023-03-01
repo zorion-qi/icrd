@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="OEE_GTP_REPORT" sourcename="GTPReport">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_DATE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>DATES</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength></MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_RE_TARGET</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>RE_TARGET</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_RE_ACTUAL</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>RE_ACTUAL</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_PR_PER</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>PR_PER</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_SB_PER</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>SB_PER</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_EN_PER</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EN_PER</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_SD_PER</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>SD_PER</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_UD_PER</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>UD_PER</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>MPA_COLUMN_NS_PER</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>NS_PER</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>95</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

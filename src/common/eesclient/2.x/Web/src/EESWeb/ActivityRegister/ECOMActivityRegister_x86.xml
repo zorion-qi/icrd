@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>
+	<!-- eCOM Activities -->
+	<Activity name = "BISTel.eCOM.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Common.dll</DesignClassPath>		
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>	
+		<Description>Common Library for COM</Description>	
+	</Activity>
+	<Activity name = "BISTel.eCOM.Activity.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.Common.dll</DesignClassPath>	
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Common Library for COM Activity</Description>
+	</Activity>	
+	<!-- eCOM START, END Activities -->
+	<Activity name = "COMStart">			
+		<ActivityType>S</ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMStartActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMStart.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMStartActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMStartActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>False</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "COMEnd">			
+		<ActivityType>E</ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMEndActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMEnd.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMEndActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMEndActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>False</IsVisible>
+		<Description></Description>		
+	</Activity>
+	
+	
+	<!-- eCOM Activities -->
+	<Activity name = "COMAllocator">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMAllocatorActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMAllocator.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMAllocatorActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMAllocatorActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "COMBlockControl">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMBlockControlActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMBlockControl.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMBlockControlActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMBlockControlActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+	<Activity name = "COMCalculator">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMCalculatorActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMCalculator.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMCalculatorActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMCalculatorActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "COMConfiguration">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMConfigurationActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMConfiguration.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMConfigurationActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMConfigurationActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+	<Activity name = "COMDataFilter">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMDataFilterActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMDataFilter.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMDataFilterActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMDataFilterActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+	<Activity name = "COMEQPInfo">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMEQPInfoActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMEQPInfo.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMEQPInfoActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMEQPInfoActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+	<Activity name = "COMExclusion">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMExclusionActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMExclusion.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMExclusionActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMExclusionActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+	<Activity name = "COMMultiState">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMMultiStateActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMMultiState.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMMultiStateActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMMultiStateActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+	<Activity name = "COMOCAP">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMOCAPActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMOCAP.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMOCAPActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMOCAPActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+	<Activity name = "COMOCAPSave">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMOCAPSaveActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMOCAPSave.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMOCAPSaveActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMOCAPSaveActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>			
+	<Activity name = "COMState">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eCOM.Activity.COMStateActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMState.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMStateActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMStateActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>
+  <Activity name = "COMRepeatedOCAP">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eCOM.Activity.COMRepeatedOCAPActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files (x86)\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMRepeatedOCAP.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMRepeatedOCAPActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eCOM\COMRepeatedOCAPActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>  
+  <Activity name = "COMMultiOCAP">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eCOM.Activity.COMMultiOCAPActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eCOM\BISTel.eCOM.Activity.COMMultiOCAP.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.COM.Flow.Activity.COMMultiOCAPActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eCOM\COMMultiOCAPActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+</Activities>

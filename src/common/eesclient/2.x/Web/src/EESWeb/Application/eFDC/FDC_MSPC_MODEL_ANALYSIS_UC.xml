@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="FDC_MSPC_MODEL_ANALYSIS_UC" sourcename="FDC_MSPC_MODEL_ANALYSIS_UC" pagename="Model Analysis">
+    <!--<Buttons key="BTN_FDC_MSPC_MODEL_MANAGEMENT_SAVE">
+      <button index="0">
+        <ButtonKey>MSPC_SAVE_MODEL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>MSPC_DELETE_MODEL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>MSPC_LOAD_MODEL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTN_FDC_MSPC_MODEL_MANAGEMENT_UPDATE">
+      <button index="0">
+        <ButtonKey>MSPC_UPDATE_MODEL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>MSPC_DELETE_MODEL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>MSPC_LOAD_MODEL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTN_FDC_MSPC_MODEL_ANALYZE">
+      <button index="0">
+        <ButtonKey>MSPC_DATASET_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>MSPC_RELOAD_DATA_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>MSPC_STATISTICS_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>MSPC_CORRELATION_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>MSPC_OVERVIEW_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>MSPC_VARIANCE_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>MSPC_SCORES_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>MSPC_LOADINGS_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>MSPC_HOTELLINGS_T2_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>MSPC_SPE_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTN_FDC_MSPC_MODEL_TUNING">
+      <button index="0">
+        <ButtonKey>MSPC_SELECT_POINT_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>MSPC_EXCLUDE_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>MSPC_REMOVE_OUTLIER_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>MSPC_OVERRIDE_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>MSPC_OPTION_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>MSPC_BUILD_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTN_FDC_MSPC_MODEL_LAYOUT">
+      <button index="0">
+        <ButtonKey>MSPC_LAYOUT_CASCADE_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>MSPC_LAYOUT_HORIZONTAL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>MSPC_LAYOUT_VERTICAL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>MSPC_LAYOUT_CLOSE_ALL_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>MSPC_LAYOUT_CLOSE_ALL_BUT_ACT_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>-->
+    <Header key="FDC_MSPC_MODEL_ANALYSIS_DATA">
+      <Column index="0">
+        <HeaderKey>FDC_NO</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>NUM</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>10</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_TUNING_REV</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>TUNING_REV</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_MVA_TYPE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>MODEL_TYPE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>FDC_PC_N</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PC_N</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>FDC_SAMPLE_N</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SAMPLE_N</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>FDC_R2X_CUM</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>R2X_CUM</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>FDC_MVA_DATETIME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DATETIME</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>30</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>FDC_MVA_COMMENT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>COMMENT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>300</Width>
+        <MaxLength>512</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

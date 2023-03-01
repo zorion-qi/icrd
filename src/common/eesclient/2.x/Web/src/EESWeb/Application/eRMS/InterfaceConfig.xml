@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Config>
+  <data name="SEND_CLIENT_AMQ_RMS" active="false" type ="AMQ" timeout="2000">
+    <!-- SERVER REVOKE MESSAGE-->
+    <item name="SEND_CLIENT_AMQ_RMSR" type="REVOKE"/>
+  </data>
+  <data name="SEND_CLIENT_TIB_RMS" active="true"  type ="TIB" timeout="2000">
+    <!-- SERVER REVOKE MESSAGE-->
+    <item name="SEND_CLIENT_TIB_RMSR" type="REVOKE"/>
+  </data>
+</Config>

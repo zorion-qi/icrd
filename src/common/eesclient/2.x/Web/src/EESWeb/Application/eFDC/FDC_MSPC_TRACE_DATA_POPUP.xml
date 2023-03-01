@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="" sourcename="" pagename="">
+    <Additionals key ="Additional">
+      <Additional index ="0">
+        <SeriesColor>Transparent</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType></SeriesType>
+        <LabelColumn>step</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index ="1">
+        <SeriesColor>Yellow</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType>Points</SeriesType>
+        <LabelColumn>slot</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index ="2">
+        <SeriesColor>Linen</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType>Points</SeriesType>
+        <LabelColumn>substrateid</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>false</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>    
+    </Additionals>
+    <ToolTips key="CHART">
+      <ToolTip index ="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LOT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_SLOT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_SUBSTRATE_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_RECIPE_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_STEP_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_NAME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_STEP_NAME_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PRODUCT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_PRODUCT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TIME_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="8">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PARAM_NAME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_PARAM_ALIAS_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="9">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_VALUE</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_VALUE_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="10">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LHL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LHL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="11">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LSL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LSL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="12">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LCL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="13">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TARGET</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TARGET_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="14">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UCL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="15">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_USL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_USL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="16">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UHL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UHL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+    </ToolTips>
+  </page>
+</Settings>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="FDC_MSPC_RESULT_DATA_PUC" sourcename="FDC_MSPC_RESULT_DATA_PUC" pagename="MSPC Result Data">
+    <Buttons>
+      <button index="0">
+        <ButtonKey>VIEW_SUMMARY_DATA_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>    
+    </Buttons>
+    <ChartButtons key="FDC_MSPC_T2_CHART">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ToolTips key="FDC_MSPC_T2_CHART" key_multilanguage="false" attatch_rsd_col="false">
+      <ToolTip index ="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>LOT_ID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>SUBSTRATE_ID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>RECIPE_ID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>STEP_ID</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>TIME</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_VALUE</ToolTipLabel>
+        <ToolTipKey>T2_VALUE</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UCL</ToolTipLabel>
+        <ToolTipKey>UCL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_USL</ToolTipLabel>
+        <ToolTipKey>USL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+    </ToolTips>
+    <ChartButtons key="FDC_MSPC_SUMMARY_DATA_CHART">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_INITIALIZE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ToolTips key="FDC_MSPC_SUMMARY_DATA_CHART">
+      <ToolTip index ="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>LOTID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+        <ToolTipKey>SLOT</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>SUBSTRATEID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>RECIPE</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>STEP</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>TIME</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PARAM_NAME</ToolTipLabel>
+        <ToolTipKey>PARAM_ALIAS</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_VALUE</ToolTipLabel>
+        <ToolTipKey>SUM_VALUE</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+    </ToolTips>
+  </page>
+</Settings>

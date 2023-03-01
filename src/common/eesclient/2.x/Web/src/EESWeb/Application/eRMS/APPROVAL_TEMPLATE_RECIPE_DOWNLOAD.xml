@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <body type="DELETE_EQUIPMENT_RECIPE">
+    <class>
+      <style type='text/css'>
+        table
+        {
+        border-collapse:collapse; border: 1px solid #58ACFA;
+        }
+
+        tr, th
+        {
+        height:28;border-collapse:collapse; border: 1px solid #58ACFA;
+        }
+
+        td {font:12px arial,sans-serif;color:#000000; text-align: left; width:120; border: 1px solid #58ACFA;padding-left: 3px;}
+        td.field_center {font:12px arial,sans-serif;color:#000000; text-align: center; width:120; border: 1px solid #58ACFA;padding-right: 3px;}
+        td.field_right {font:12px arial,sans-serif;color:#000000; text-align: right; width:120; border: 1px solid #58ACFA;}
+
+        td.title {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+        td.title_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+        td.title_center {border-width:1px;border-style:solid;border-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+        td.title_center_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-right-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+      </style>
+    </class>
+    <download_recipe  title="RMS_APPROVAL_TITLE_DOWNLOAD_RECIPE">      
+      <table type="label">
+        <tr>
+          <td	name="RMS_COLUMN_SITE" type="label" class="title" />
+          <td	name="SITE" type="field"/>
+          <td	name="RMS_COLUMN_FAB" type="label" class="title" />
+          <td	name="FAB" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_LINE" type="label" class="title" />
+          <td	name="LINE" type="field"/>
+          <td	name="RMS_COLUMN_AREA" type="label" class="title" />
+          <td	name="AREA" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_EQPMODEL" type="label" class="title" />
+          <td	name="EQP_MODEL" type="field"/>
+          <td	name="RMS_COLUMN_EQPTYPE" type="label" class="title" />
+          <td	name="EQP_TYPE" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_RMMODEL" type="label" class="title" />
+          <td	name="RM_MODEL" type="field"/>
+          <td	name="RMS_COLUMN_EQPID" type="label" class="title" />
+          <td	name="EQP_ID" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_CHAMBER_ID" type="label" class="title"/>
+          <td	name="CHAMBER_ID" type="field"/>
+          <td	name="RMS_COLUMN_RCP_ID" type="label"  class="title"/>
+          <td	name="RCP_ID" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_RCP_TYPE" type="label" class="title"/>
+          <td	name="RCP_TYPE" type="field"/>
+          <td	name="RMS_COLUMN_RCP_CLASS" type="label" class="title"/>
+          <td	name="MAIN_CLASS" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN" type="label" class="title" />
+          <td	name="GOLDEN_RCP_YN" type="field"/>
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN" type="label" class="title" />
+          <td	name="MODEL_SPEC_YN" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_HYBRID_YN" type="label" class="title_r" />
+          <td	name="HYBRID_YN" type="field"/>
+          <td	name="EQP HAS RECIPE" type="label"  class="title" />
+          <td	name="EQPHasRecipe" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_STEP_COUNT" type="label"  class="title" />
+          <td	name="STEP_COUNT" type="field"/>
+          <td	name="" type="label" class="title_r" />
+          <td	name="" type="field"/>
+        </tr>
+      </table>
+      <table type="label_rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"          class="title_center_r" />
+          <td	name="RMS_COLUMN_ACTION_NAME" field="ACTION_NAME"   class="title_center_r" />
+          <td	name="RMS_COLUMN_MODULE_NAME" field="MODULE_NAME"   class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"  field="CHAMBER_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"      field="RCP_ID"        class="title_center_r" />
+          <td	name="RMS_COLUMN_SUB_RCP_ID"  field="SUB_RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"    field="RCP_TYPE"      class="title_center_r" />
+          <td	name="RMS_COLUMN_ROW_ORDER"   field="ROW_ORDER"     class="title_center_r" />
+          <td	name="RMS_COLUMN_COL_ORDER"   field="COL_ORDER"     class="title_center_r" />                   
+        </tr>
+      </table>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_ACTION_NAME" field="ACTION_NAME"  class="title_center_r" />          
+          <td	name="RMS_COLUMN_PARAM_NAME"  field="ALIAS"        class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_NAME"   field="STEP_NAME"    class="title_center_r" />
+          <td	name="RMS_COLUMN_TARGET"      field="TARGET"       class="title_center_r" />          
+        </tr>
+      </table>
+    </download_recipe>
+</body>
+</Settings>

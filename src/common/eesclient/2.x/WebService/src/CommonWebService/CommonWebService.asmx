@@ -1,0 +1,1 @@
+<%@ WebService Language="C#" CodeBehind="CommonWebService.asmx.cs" Class="BISTel.PeakPerformance.Web.CommonWebService.CommonWebService" %>

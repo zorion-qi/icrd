@@ -1,0 +1,894 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<multilanguage>
+  <!--Message Description matching with Multi Language Code-->
+  <message>
+    <!--Message : Confirm-->
+    <code name="RMS_CONFIRM_ALL_ECVALUE_DOWNLOAD">전체 EC Value 다운로드 됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_ALL_ECVALUE_UPLOAD">전체 EC Value가 업로드 됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_ALLOW_ADD_NEW_PARAMETER">이전에 저장되지 않은 새로운 파라미터 정보가 업로드되었습니다. 편집 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_APPROVAL">승인하시겠습니까?</code>
+    <code name="RMS_CONFIRM_APPROVAL_CANCEL">결재 취소하시겠습니까?</code>
+    <code name="RMS_CONFIRM_APPROVAL_CREATE">결재 상신하시겠습니까?</code>
+    <code name="RMS_CONFIRM_APPROVAL_DELETE">삭제하시겠습니까?</code>
+    <code name="RMS_CONFIRM_APPROVAL_REJECT">반려하시겠습니까?</code>
+
+    <code name="RMS_CONFIRM_CHANGE_RMMODEL">RM MODEL 변경시 해당설비에 RM MODEL로 등록된 레시피가 삭제됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_COMPARE_NO_TARGETRECIPE">비교 대상이 되는 레시피가 없습니다. COMPARE_YN 의 값을 'Y'로 변경하시겠습니까?</code>
+    <code name="RMS_CONFIRM_COMPARE_RECIPE_AGAIN">저장할 데이터가 없습니다. 레시피 비교를 다시 수행 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_COMPARERECIPE_WITH_EQUALRECIPE">저장하기 전에, 다른 장비의 다른 레시피와 이 레시피를 비교 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_COMPARERECIPE_WITH_SAMEEQUIPMENT">저장하기 전에, 동일한 장비의 다른 레시피와 이 레시피를 비교 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_COMPARERECIPE_WITH_SAMEMODELEQUIPMENT">저장하기 전에, 동일한 모델에 속한 모든 장비의 다른 레시피와 이 레시피를 비교 하시겠습니까?</code>
+
+    <code name="RMS_CONFIRM_DELETE_EC_EQP">설비 삭제시 설비에 대한 EC LIST, EC SPEC이 삭제됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_DELETE_EC_SPEC">장비에 대한 EC SPEC 삭제시에 MANAGE를 NO로 설정하시겠습니까?</code>
+    <code name="RMS_CONFIRM_DELETE_EQP">설비 삭제시 해당 설비로 등록된 레시피도 삭제 됩니다.삭제 하시겠습니까 ? </code>
+    <code name="RMS_CONFIRM_DELETE_EQP_RECIPE_WITH_SPEC">레시피 및 레시피 SPEC정보가 삭제됩니다. 삭제 하시겠습니까 ?</code>
+    <code name="RMS_CONFIRM_DELETE_ERMS_RECIPE">eRMS에 등록된 레시피도 삭제 하시겠습니까? </code>
+    <code name="RMS_CONFIRM_DELETE_GOLDEN_RECIPE">Golden 레시피를 삭제하면 Golden 레시피와 SPEC정보는 물론이고 Golden 레시피의 Target 과 SPEC으로 관리되는 레시피가 모두 삭제됩니다. 삭제 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_DELETE_MODEL_RECIPE">Golden 레시피가 아닌 Model 레시피를 삭제시 Model SPEC을 사용하는 설비 레시피를 삭제 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_DELETE_RMMODEL">RM MODEL 삭제시 등록된 설비 및 레시피도 삭제 됩니다.삭제 하시겠습니까 ? </code>
+    <code name="RMS_CONFIRM_DEMOTE_RECIPE_FROM_GOLDEN">이 레시피를 Golden 레시피에서 장비 레시피로 강등하면, 같은 모델(및 같은 Chamber Id)의 다른 장비에 적용될 레시피를 추가적으로 생성해야합니다.&#xA;&#xD;그래도 진행하겠습니까?</code>
+    <code name="RMS_CONFIRM_DOWNLOAD_RECIPE">선택하신 설비로 다운로드 하시겠습니까?</code>
+
+    <code name="RMS_CONFIRM_ECSPEC_COPY">EC ID 중 out of spec이 존재합니다. 해당 EC ID Spec은 제외하고 전체 장비 대상으로 Spec Copy하시겠습니까?</code>
+    
+    <code name="RMS_CONFIRM_IDLE_TIME_INITIALIZATION">선택한 레시피의 유휴 시간을 현재 시간으로 초기화 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_INLINE_EXIST">다른 장비에 INLINE으로 설정된 장비가 포함되어있습니다. 진행하시겠습니까?</code>
+
+    <code name="RMS_CONFIRM_MERGE_RECIPE_FOR_PROMOTE">이 레시피를 골든레시피로 승급하면 {0}개의 개별 장비 레시피가 강제로 통폐합됩니다.&#xA;&#xD;그래도 진행하겠습니까?</code>
+    <code name="RMS_CONFIRM_MODELSPEC_COPY">모델 스펙 복사를 실행하면, 이 레시피는 SPEC을 가지게 되며 더 이상 모델스펙으로 관리하지 않게 됩니다. 진행하겠습니까?</code>
+    <code name="RMS_CONFIRM_MODELSPEC_DELETE_OPTION1">모델 레시피와 이 레시피를 따르는 장비레시피 전체를 모두 삭제합니다.</code>
+    <code name="RMS_CONFIRM_MODELSPEC_DELETE_OPTION2">모델 레시피만을 삭제하고, 이 레시피를 따르는 장비레시피 각각에 모델 레시피의 스펙 정보를 복사합니다.</code>
+    <code name="RMS_CONFIRM_MODELSPEC_DELETE_SELECT_OPTION">레시피를 삭제하려면 아래의 두가지 선택사항 중 하나를 선택해주세요.</code>
+    <code name="RMS_CONFIRM_MODIFY_APPROVER">결재자를 변경하시겠습니까?</code>
+    <code name="RMS_CONFIRM_MODIFY_ATTACHMENT">첨부파일을 변경하시겠습니까?</code>
+    <code name="RMS_CONFIRM_MULTI_APPROVAL">Multi 등록 결재를 하시면 한꺼번에 결재를 요청 할 수 있습니다.  Multi 등록 결재를 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_MULTIAPPROVAL_CANCEL">Multi 결재 등록 예정인 Recipe입니다. 취소 후 Upload를 진행 하시겠습니까?</code>
+
+    <code name="RMS_CONFIRM_NOT_MODELSPEC">저장할 경우 MODEL SPEC을 따르지 않는 설비 SPEC으로 저장됩니다. 진행 하시겠습니까?</code>
+    
+    <code name="RMS_CONFIRM_PROCEED">계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_PROCEED_DELETE">지워지는 데이터가 존재합니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_PROCESS_INTERRUPTED">프로세스가 중지되었습니다.</code>
+    <code name="RMS_CONFIRM_PROMOTE_RECIPE">이 레시피를 골든레시피로 승급합니다.&#xA;&#xD; 진행하겠습니까?</code>
+    
+    <code name="RMS_CONFIRM_SAVING_MODELSPEC_OPTION1">이 레시피를 하이브리드 모델스펙 레시피로 변경하고 저장을 계속 진행합니다.</code>
+    <code name="RMS_CONFIRM_SAVING_MODELSPEC_OPTION2">이 레시피를 장비 레시피로 변경하고 저장을 계속 진행합니다.</code>
+    <code name="RMS_CONFIRM_SELECT_ANYVALUE_FROM_CONDITION">When You didn't select any value for 'RM Model' and 'EQP ID' from Search Condition, It may take several minutes to receive data. Would you proceed?</code>
+    <code name="RMS_CONFIRM_SELECT_SAVING_MODELSPEC_OPTION">모델 스펙과 다른 값을 가지는 스펙이 발견되었습니다. 레시피를 저장하려면 아래의 두가지 선택사항 중 하나를 선택해주세요. 저장을 취소하려면 Cancel을 눌러주세요.</code>
+    <code name="RMS_CONFIRM_SELECTED_ECVALUE_DOWNLOAD">선택한 EC에 대해서만 EC VALUE를 다운로드됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_SELECTED_ECVALUE_UPLOAD">선택한 EC에 대해서만 EC VALUE가 upload됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_SPEC_TYPE_CONTROL">레시피 타입이 'CONTROL'인 파라미터는 다음과 같은 파라미터를 입력할 수 없습니다 :  </code>
+    <code name="RMS_CONFIRM_SPEC_TYPE_SET">스펙 타입이 'SET'인 파라미터는 다음과 같은 파라미터를 입력할 수 없습니다 :  </code>
+    <code name="RMS_CONFIRM_SPEC_TYPE_SET_MODIFY">SPEC TYPE을 SET으로 변경하였습니다. 이러한 경우 레시피 Validation에서 실패할 수 있습니다.(예 : LSL : 10 , Target : 10.0, USL : 10 ->Validation 실패) 변경을 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_SUB_RECIPE_UPLOAD">(Recipe ID :{0})를(을) Upload 요청 하시겠습니까? </code>
+    <code name="RMS_CONFIRM_SWITCH_TO_EQP_RECIPE">이 레시피는 장비 스펙레시피로 변경됩니다. 계속 진행하시겠습니까?</code>
+    
+    <code name="RMS_CONFIRM_UP_RECIPE_VERSION">변경된 Target 값이 발견되었습니다. 버전을 올리시겠습니까?</code>
+    <code name="RMS_CONFIRM_UPDATE_RECIPE">레시피의 속성값이 변경됩니다. 계속 진행하시겠습니까?</code>
+
+    <code name="RMS_CONFIRM_VALIDATION_SIMULATION">레시피가 변경되었습니다. 시뮬레이션은 DB SPEC기준으로 실행됩니다. 계속 진행하시겠습니까?</code>
+    <code name="RMS_CONFIRM_VAR_NO_INTERLOCKCOUNT">설정된 InterLock이 하나도 없습니다. 그대로 저장하시겠습니까?</code>
+    <code name="RMS_CONFIRM_VAR_NO_INTERLOCKCOUNT_MODELRECIPE">설정된 InterLock이 하나도 없습니다.  저장할 경우 MODEL SPEC 을 따르지 않는 설비 SPEC으로 저장됩니다.  저장하시겠습니까?</code>
+    <code name="RMS_CONFIRM_VAR_SPEC_SETTING">SPEC Control Type이 'SET'인 파라미터는 TARGET, LSL 및 USL 값이 동일해야합니다. TARGET, LSL 및 USL 을 동일한 값으로 설정 하시겠습니까?</code>
+    <code name="RMS_CONFIRM_VAR_SPEC_SETTING2">SPEC Control Type이 'SET'인 파라미터는 TARGET, LSL 및 USL 값이 동일해야합니다.</code>
+
+    
+    <!--Message : Error-->
+    <code name="RMS_ERROR_APPROVAL_NO_APPROVER_LIST">선택할 수 있는 승인자가 없습니다.</code>
+
+    <code name="RMS_ERROR_BLANK_VAL_AT_MANDATORY">값이 필수인 컬럼값이 비어있습니다.</code>
+    <code name="RMS_ERROR_BLANK_AT_FIELD">[{0}] field is must be input.</code>
+
+    <code name="RMS_ERROR_CANCEL_AUTO_APPLY">자동 적용이 취소되었습니다. 변경점은 모두 원복될 것입니다.</code>
+    <code name="RMS_ERROR_CANNOT_USE_DECIMAL_TO_INT_AND_UINT"><![CDATA[INT / UINT 데이터 타입의 경우, 소숫점이 포함된 실수를 사용하실 수 없습니다.]]></code>
+    <code name="RMS_ERROR_CONTAIN_NON_NUMERIC_CHARACTER">The Value contains non-numeric character.</code>
+    <code name="RMS_ERROR_COPY_RECIPE_EXIST_RECIPE">복사하려는 레시피가 이미 존재합니다.</code>
+
+    <code name="RMS_ERROR_DEVISION_BY_ZERO">0에 의한 나누기는 허용되지 않습니다.</code>
+    <code name="RMS_ERROR_DIFF_RECIPE_TYPE">선택하신 레시피의 타입이 서로 다릅니다.</code>
+    <code name="RMS_ERROR_DIFF_RECIPE_RMMODEL">선택하신 레시피의 RM MODEL이 서로 다릅니다.</code>
+    <code name="RMS_ERROR_DISMATCH_COL_EXCEL">[{0}] 컬럼은 지원하지 않는 컬럼 이름입니다.</code>
+    <code name="RMS_ERROR_DUPLICATED_FORMULA_ALREADY_REGISTERED">동일한 (또는 순서가 반대인) 공식이 이미 등록되어 있습니다.</code>
+    <code name="RMS_ERROR_DUPLICATED_VALUE">동일한 값을 가진 열이 존재합니다.</code>
+
+    <code name="RMS_ERROR_EQUIPMENT_RECIPE_ONLY">레시피를 덮어 쓸 소스 레서피로 장비 레시피 만 선택할 수 있습니다.</code>
+    <code name="RMS_ERROR_EXCEED_MAX_COUNT">{0}명 이하의 승인자를 선택할 수 있습니다.</code>
+    <code name="RMS_ERROR_EXCEL_IMPORT">Excel 파일이 유효한 데이터를 가지고 있지 않습니다.</code>
+
+    <code name="RMS_ERROR_FAILED_TO_SAVE_DATA">You failed to Save Data to DataBase.</code>
+
+    <code name="RMS_ERROR_INPUT_NUMBER_TYPE">잘못된 형태의 데이터를 입력하셨습니다.  오로지 '숫자' 형태만 사용이 가능합니다.</code>
+    <code name="RMS_ERROR_INPUT_TYPE">잘못된 데이터를 입력하셨습니다. '숫자|숫자' 나 '숫자' 형태의 데이터만 입력 가능합니다.</code>
+    <code name="RMS_ERROR_INPUT_VALUE_EXIST">동일한 값이 이미 있습니다.</code>
+
+    <code name="RMS_ERROR_MULTI_CHECKEDITEM">하나의 항목만 선택하실 수 있습니다.</code>
+    <code name="RMS_ERROR_MULTI_CHECKEDROW">한 줄만 선택하실 수 있습니다.</code>
+
+    <code name="RMS_ERROR_NEED_TO_COMPLETE_FORM">서식을 완성하여야 합니다.</code>
+    <code name="RMS_ERROR_NO_CHECKEDROW">항목을 선택하여 주십시오.</code>
+    <code name="RMS_ERROR_NO_COPY_GOLDENRECIPE">Golden Recipe 복사가 불가합니다.</code>
+    <code name="RMS_ERROR_NO_COPY_TAGET">복사하려는 대상모델이 없습니다.</code>
+    <code name="RMS_ERROR_NO_EDIT">변경된 데이터가 없습니다.</code>
+    <code name="RMS_ERROR_NO_FORMULA_SELECTED">선택된 포뮬러가 없습니다.</code>
+    <code name="RMS_ERROR_NO_INPUT_STEP_INFO">신규 PARTIAL 레시피는 스텝정보를 입력하지 않으면 업로드를 할 수 없습니다. 진행을 종료합니다.</code>
+    <code name="RMS_ERROR_NO_ITEM_SELECTED">선택된 항목이 없습니다.</code>
+    <code name="RMS_ERROR_NO_PARAMETER_SELECTED">Not any parameter is selected.</code>
+    <code name="RMS_ERROR_NO_RMMODEL_SELECTED">선택된 RM MODEL이 없습니다. 먼저 조회버튼을 눌러 원하는 RM MODEL을 선택하여 주시기 바랍니다.</code>
+    <code name="RMS_ERROR_NO_SEARCH_DATA">조회한 DATA가 존재하지 않습니다. </code>
+    <code name="RMS_ERROR_NO_STEP_SELECTED">STEP이 선택되지 않았습니다. </code>
+    <code name="RMS_ERROR_NO_STEP_INFO_FOUND">관련된 스텝정보가 발견되지 않았습니다. 진행을 종료합니다.</code>
+    <code name="RMS_ERROR_NOT_ALLOW_EMPTY_DECIMAL_PLACES">소수점 이하 자리는 비워 둘 수 없습니다.</code>
+    <code name="RMS_ERROR_NOT_COL_MATCH">Import 하려는 Excel파일의 Column Count와 기준 정보의 Column Count가 맞지 않습니다.</code>
+    <code name="RMS_ERROR_NOT_FOUND_ON_SOURCE">작업에서 제외됩니다 : ECID [ {0} ] 는 원본 항목에서 찾을 수 없습니다.</code>
+    <code name="RMS_ERROR_NOT_MANAGED_EXIST">관리대상이 아닌 항목이 존재합니다.</code>
+    <code name="RMS_ERROR_NOT_UPLOADED_EXIST">업로드되지 않은 항목이 존재합니다.</code>
+
+    <code name="RMS_ERROR_OCCURRED_FOLLOWING">그러나 아래와 같은 에러가 발생하였습니다 : </code>
+    <code name="RMS_ERROR_ONLY_APPLY_TO_PROCESS_RECIPE">이 기능은 프로세스 레시피에 한해 적용됩니다.</code>
+    <code name="RMS_ERROR_ONLY_EQP_RECIPE_CAN_BE_PROMOTED">장비 레시피만 골든레시피로 승급하실 수 있습니다.</code>
+    <code name="RMS_ERROR_ONLY_GOLDEN_RECIPE_CAN_BE_DEMOTED">골든 레시피만 장비 레시피로 강등하실 수 있습니다.</code>
+    <code name="RMS_ERROR_OVER_MAX_RECIPE">선택하신 Recipe의 갯수가 한번에 수행될 수 있는 허용치를 초과하였습니다. 허용치는 {0}개 입니다.</code>
+
+    <code name="RMS_ERROR_PARAMETER_ALREADY_REGISTERED">이 파라미터는 이미 등록되어 있습니다.</code>
+    <code name="RMS_ERROR_PROMOTE_NOT_POSSIBLE_SINCE_MODEL_RECIPE_EXIST">모델레시피가 이미 존재하므로 작업을 진행하실 수 없습니다.</code>
+
+    <code name="RMS_ERROR_RANGE_PASTE_PROHIBIT">대상 영역에는 붙여넣기가 금지된 컬럼이 포함되어 있습니다.</code>
+
+    <code name="RMS_ERROR_SAME_TARGET_EQP">소스 장비와 복사하려는 장비가 동일합니다.</code>
+    <code name="RMS_ERROR_SAME_TARGET_MODEL">소스 모델과 복사하려는 모델이 동일합니다.</code>
+    <code name="RMS_ERROR_SAVE_BEFORE_PROCEED">해당 기능을 실행하기 전에 변경사항을 저장하셔야 합니다.</code>
+    <code name="RMS_ERROR_SPEC_TYPE_CONTROL_UNIT_TYPE">SPEC Type이 'CONTROL'인 경우 Unit type은 'ASCII','BINARY','BOOLEAN'로 정의할 수 없습니다. </code>
+    <code name="RMS_ERROR_SPEC_TYPE_SET_MODIFY">파라미터의 SPEC 타입이 'SET'인 경우, SPEC OPTION, SPEC LIMIT, SCALING VALUE 컬럼의 값은 NULL로 변경됩니다. NULL로 변경되도록 하시겠습니까?</code>
+    <code name="RMS_ERROR_SWITCHING_RECIPE_FAILED_FOR_CHANGES">Switching(Converting) Recipe can not be performed because of changes.</code>
+
+    <code name="RMS_ERROR_UINT_NOT_ALLOW_LESS_THAN_0">데이터 타입이 'UINT'인 경우 0보다 작은 수를 입력할 수 없습니다.</code>
+    <code name="RMS_ERROR_UNABLE_RECIPE_UPDATE">업데이트를 진행할 수 없습니다 : {0}</code>
+    <code name="RMS_ERROR_UPLOAD_NOT_EXECUTED">업로드가 수행되지 않은 상태에서는 다운로드를 할 수 없습니다.</code>
+
+    <code name="RMS_ERROR_VAL_EMPTY_SPEC_TYPE">정의된 SPEC Type이 없습니다.</code>
+    <code name="RMS_ERROR_VAL_LSL_OUT_OF_MAX">LSL 값이 최대 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_LSL_OUT_OF_MIN">LSL 값이 최소 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_LSL_OUT_OF_USL">LSL 값이 USL 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_NO_INTERLOCK">TARGET 또는 LSL, USL이 존재하지 않는 경우에는 Interlock 설정을 할 수 없습니다.</code>
+    <code name="RMS_ERROR_VAL_NOT_ASCII_DEFINED">SPEC Type이 'CONTROL'인 경우 Data Type을 'ASCII'로 정의 할 수 없습니다.</code>
+    <code name="RMS_ERROR_VAL_OUT_OF_CONTROL_RANGE">이 파라미터는 'CTRL WINDOW' 속성의 영향을 받습니다.@@n CONTROL OPTION / LIMIT : {3}{4}@@n 허용되는 {0} 범위 : {1} ~ {2}</code>
+    <code name="RMS_ERROR_VAL_TARGET_OUT_OF_LSL">Target 값이 LSL 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_TARGET_OUT_OF_MAX">Target 값이 최대 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_TARGET_OUT_OF_MIN">Target 값이 최소 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_TARGET_OUT_OF_USL">Target 값이 USL 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_USL_OUT_OF_MIN">USL 값이 최소 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VAL_USL_OUT_OF_MAX">USL 값이 최대 값의 범위를 벗어납니다.</code>
+    <code name="RMS_ERROR_VALIDATION_DESCRIPTION">Validation Data 를 Parsing 하는 중에 에러가 발생하였습니다.</code>
+    <code name="RMS_ERROR_VALIDATION_OLDVALUE">이전값을 Parsing 하는 중에 에러가 발생하였습니다.</code>
+    <code name="RMS_ERROR_VAR_NO_INTERLOCK"> TARGET, LSL 또는 USL이 존재하지 않는 경우에는 Interlock 설정을 할 수 없습니다.</code>
+    <code name="RMS_ERROR_VAR_NO_UNITTYPE">TARGET, LSL 및 USL 의 Cell Validation을 수행하기 위한 UNIT TYPE이 지정되지 않았습니다.</code>
+    <code name="RMS_ERROR_VAR_NOTEQUAL_SPEC">SPEC Control Type이 'SET'인 Parameter의 TARGET, LSL, USL 값이 동일해야합니다.    다시 확인하세요. </code>
+    <code name="RMS_ERROR_VAR_NOTEQUAL_TARGET_AND_MAX">TARGET 값이 최대 값의 동일하지 않습니다.</code>
+    <code name="RMS_ERROR_VAR_NOTEQUAL_TARGET_AND_MIN">TARGET 값이 최소 값과 동일하지 않습니다.</code>
+    <code name="RMS_ERROR_VAR_NOTEQUAL_TARGET_AND_SPEC">SPEC Type이 'SET'인 TARGET, LSL, USL 값은 동일해야합니다.</code>
+    <code name="RMS_ERROR_VAR_NOTEQUAL_TARGET_AND_SPEC2"> TARGET, LSL, USL 값은 동일해야합니다. </code>
+
+    <code name="RMS_ERROR_WRONG_TYPE">잘못된 데이터를 입력하셨습니다.</code>
+
+    <!--Message : Information-->
+    <code name="RMS_INFO_ACTIVATE_MAIN_EQP">Main 장비가 등록되지 않은 상태에서는 Chamber를 등록하실 수 없습니다.</code>
+    <code name="RMS_INFO_ACTIVATE_RECIPE"> 선택하신 버젼은 [ACTIVATE] 상태입니다. </code>
+    <code name="RMS_INFO_AGREE_PROCEED">계속 진행하겠습니까?(Y)</code>
+    <code name="RMS_INFO_APPROVAL_CANCEL">결재가 취소되었습니다.</code>
+    <code name="RMS_INFO_APPROVAL_CANCEL_FAIL">결재가 취소가 실패하였습니다.</code>
+    <code name="RMS_INFO_APPROVAL_CANCEL_SUCESS">결재취소가 성공하였습니다.</code>
+    <code name="RMS_INFO_APPROVAL_DELETING">현재 삭제 진행 중입니다.</code>
+    <code name="RMS_INFO_APPROVAL_EQP">현재 결재 진행중인 설비입니다.</code>
+    <code name="RMS_INFO_APPROVAL_FAIL">{1}이(가) 실패하였습니다.</code>    
+    <code name="RMS_INFO_APPROVAL_ING">결재 진행 중 입니다. 결재완료 후 사용하시기 바랍니다.</code>
+    <code name="RMS_INFO_APPROVAL_ING_RECIPE">The recipe is still waiting for its approval.</code>
+    <code name="RMS_INFO_APPROVAL_MODEL">모델 레시피가 결재 진행 중 입니다. 결재완료 후 사용하시기 바랍니다.</code>
+    <code name="RMS_INFO_APPROVAL_SUCESS">{0}이(가) 성공하였습니다.</code>
+    <code name="RMS_INFO_APPROVAL_SUCESS_SAVE">결재 상신이 성공하였습니다. 결재 완료후 등록을 확인하여 주십시요.</code>
+    <code name="RMS_INFO_APPROVAL_SUCESS_DELETE">결재 상신이 성공하였습니다. 결재 완료후 삭제을 확인하여 주십시요.</code>
+    <code name="RMS_INFO_APPROVAL_COMMENT_MANDATORY">Approval Comment는 필수 입력 항목입니다.</code>
+    <code name="RMS_INFO_APPROVAL_ALREADY_COMPLETED">다른 결재자에 의해 이미 완료된 항목입니다.</code>
+    <code name="RMS_INFO_APPROVAL_NO_ATTAHCMENT">There is no file to attach. Please open the file you want to attach first.</code>
+    <code name="RMS_INFO_APPROVAL_CHECK_TO_DELETE_ITEM">Please select an attachment to delete first.</code>
+    <code name="RMS_INFO_APPROVAL_CHECK_TO_DOWNLOAD_ITEM">Please select an attachment to download first.</code>
+    <code name="RMS_INFO_APPROVAL_DOWNLOAD_ATTACHMENT_SUCCESS">Download attachment successful.</code>
+    <code name="RMS_INFO_APPROVAL_DOWNLOAD_ATTACHMENT_FAILURE">Download attachment failed.</code>
+    <code name="RMS_INFO_APPROVAL_DOWNLOAD_ATTACHMENT_NOTHING">다운로드할 첨부파일이 없습니다.</code>
+    <code name="RMS_INFO_APPROVAL_LIMIT_NUMBER_OF_FILES">최대 {0}개의 파일을 첨부할 수 있습니다.</code>
+    <code name="RMS_INFO_APPROVAL_LIMIT_SIZE_OF_FILES">파일 크기는 {0}Mbytes를 초과할 수 없습니다.</code>
+    <code name="RMS_INFO_APPROVAL_NOT_ALLOWED_ZERO_BYTE">파일 크기가 0인 파일은 첨부할 수 없습니다.</code>
+    <code name="RMS_INFO_APPROVAL_NOT_ALLOWED_MAX_BYTE">AttachmentMaxSize cannot be set to a value greater than 10 Mbytes.</code>
+    <code name="RMS_INFO_APPROVAL_ADD_AFTER_DELETING">You can add file(s) again after deleting it.</code>
+    <code name="RMS_INFO_ASSIGN_EQP">Assign EQP 기능을 통해 다른 장비로 GOLDEN RECIPE를 관리하도록 변경 가능합니다.(N)</code>
+    <code name="RMS_INFO_ASSIGN_EQP_DIFF_MODULENAME">Exists different Module name in save data.Would you proceed?</code>
+    <code name="RMS_INFO_AUTO_SAVE_RESERVATION">자동 저장이 예약되어 있습니다.</code>
+    <code name="RMS_INFO_AUTO_SAVE_RESERVATION_AS_MODEL">Recipe is reserved Auto Save Process as MODEL SPEC. Can not Save Recipe</code>
+    <code name="RMS_INFO_AUTOSAVE_GONDEN_RECIPE">Golden Reicpe는 {0} 조건으로 한 개의 장비만 선택이 가능합니다.</code>
+    <code name="RMS_INFO_AUTOSAVE_MODELING">This recipe is already Scheduled to AUTOSAVE.</code>
+    <code name="RMS_INFO_AUTOSAVE_MODELSPEC_RECIPE">Model SPEC Reicpe는 {0} 조건으로 한 개의 장비만 선택이 가능합니다.</code>
+    <code name="RMS_INFO_AUTOSAVE_MODIFY_NOT_ALLOWED">이 레시피는 자동 저장 예약조건을 변경, 취소 할 수 없습니다.</code>
+    <code name="RMS_INFO_AUTOSAVE_NOT_ALLOWED_INPROGRESS">이 레시피는 처리 대기중인 상태이므로 자동 저장 예약조건을 {0}  할 수 없습니다.</code>
+
+    <code name="RMS_INFO_CAN_NOT_COPY_MULTILINE_CELL_TO_SINGLELINE_CELL">여러 행을 가진 값을 단일행의 셀에 복사하실 수 없습니다.</code>
+    <code name="RMS_INFO_CAN_NOT_ENTER">{0}이 존재하지 않습니다. {0}을 설정 후 입력 하세요.</code>
+    <code name="RMS_INFO_CHANGE_APPLIED_TO_RECIPE">레시피에 User Parameter 의 변경사항이 반영되었습니다.</code>
+    <code name="RMS_INFO_CHANGE_GOLDEN_AFFECT_EVERY_EQP">골든 레시피를 덮어씌울 경우 관련된 모든 장비의 레시피가 동시에 적용됩니다. 그래도 진행하시겠습니까?</code>
+    <code name="RMS_INFO_CHECK_EXCEL_FILE">잘못된 Excel Format을 Import하였는지 또는 Excel 파일이 열려있는지 확인하시기 바랍니다.</code>
+    <code name="RMS_INFO_CHECK_IMPORTANT_PARAMETER">중요 파라메타 인 경우 관리 대상이여야 합니다.</code>
+    <code name="RMS_INFO_COMPARE_CANCEL">레시피 비교를 취소하였습니다.</code>
+    <code name="RMS_INFO_COMPARE_NO_TARGETRECIPE">비교 대상이 되는 레시피가 없습니다. 저장이 진행됩니다.</code>
+    <code name="RMS_INFO_COPYFAIL_NOEC">[{0}] 복사하려는 EC ID중 일부가 존재하지 않아 복사되지 않은 데이터가 {1}건 있습니다. 해당 장비의 EC ID를 확인하세요.</code>
+    <code name="RMS_INFO_COPYFAIL_NOTARGET">[{0}] SPEC을 복사하려는 EC ID중 Target에 값이 존재하지 않아 복사되지 않은 데이터가 {1}건 있습니다. 해당 장비의 Target값을 확인하세요.</code>    
+    <code name="RMS_INFO_COPY_SINGLE_AREA">Copy/Paste 기능은 하나, 혹은 한 열에 속한 연속된 셀에 대해서만 가능합니다.</code>
+    <code name="RMS_INFO_COPY_TO_CLIPBOARD">클립보드로 복사가 완료되었습니다.</code>
+    
+    <code name="RMS_INFO_DELETE_CANCEL">장비 삭제를 취소하였습니다.</code>
+    <code name="RMS_INFO_DELETE_EQP">레시피 삭제가 불가한 설비입니다. 다시 확인 하세요.</code>
+    <code name="RMS_INFO_DELETE_FAIL">삭제가 실패하였습니다.</code>
+    <code name="RMS_INFO_DELETE_INLINE_FAIL">삭제하려는 설비가 INLINE EQP로 사용중입니다.</code>
+    <code name="RMS_INFO_DELETE_RECIPE_FAIL">레시피 삭제가 실패하였습니다.</code>
+    <code name="RMS_INFO_DELETE_RECIPE_SUCCESS">레시피 삭제가 정상적으로 실행되었습니다.</code>
+    <code name="RMS_INFO_DOWNLOAD_EQP">이 장비에서는 다운로드 사용이 불가능합니다. 장비 등록화면에서 설정을 확인하세요.</code>
+    <code name="RMS_INFO_DOWNLOAD_FAIL">다운로드가 실패하였습니다.</code>
+    <code name="RMS_INFO_DOWNLOAD_SUCCESS">다운로드가 성공하였습니다.</code>
+    <code name="RMS_INFO_DUPLICATE_INLINE_EQP">중복되는 In Line 장비가 존재합니다. 다시 확인 하세요.</code>
+    <code name="RMS_INFO_DUPLICATED_CHAMBERID_EXIST">중복되는 Chamber ID가 존재합니다.</code>
+    <code name="RMS_INFO_DUPLICATED_ECID_EXIST">중복되는 EC가 존재합니다.</code>
+    <code name="RMS_INFO_DUPLICATED_PARAM_EXIST">CHAMBER TYPE, CCODE, CATEGORY, ITEM NAME이 중복되는 Parameter가 존재합니다.</code>
+    <code name="RMS_INFO_DENY_VALIDATION_MODELRCP">MODEL SPEC입니다. 장비를 선택하여 Valdation Simulation을 수행하세요.</code>
+
+    <code name="RMS_INFO_EXCLUDED_EQUIPMENT_FROM_SEARCHING">다음의 장비는 등록된 EC가 없어 조회대상에서 제외됩니다.</code>
+    <code name="RMS_INFO_EXCLUDED_PARAMETER_FROM_IMPORT">가져오기에서 제외된 파라미터는 다음과 같습니다 : </code>
+    <code name="RMS_INFO_EXIST_CHANGEDATA">수정된 EC가 존재합니다. 저장 후 다운로드 하세요. </code>
+    <code name="RMS_INFO_EXIST_GOLDENRECIPE">선택한 레코드에 Golden Recipe를 만든 장비가 존재합니다. 해당 장비를 삭제 할 시 골든 레시피도 삭제됩니다.</code>
+    <code name="RMS_INFO_EXPORT_CANCEL">EXPORT가 취소하였습니다.</code>
+
+    <code name="RMS_INFO_FAIL_IDLE_TIME_INITIALIZATION">유휴 시간을 초기화 하는 작업이 실패 하였습니다.</code>
+    <code name="RMS_INFO_FAIL_RECIPE_APPROVAL_READY_CANCEL">멀티결재 대기중인 Recipe 취소작업이 실패하였습니다.</code>
+    <code name="RMS_INFO_FAIL_SETRECIPEBODY">Recipe Body 설정에 실패하였습니다.RMS 데이터베이스에 파라미터 정보가 없습니다.</code>
+    <code name="RMS_INFO_FAIL_UPLOAD">Recipe Body Upload에 실패하였습니다. </code>
+    <code name="RMS_INFO_FINDCOLUMNDATA_CLICK_SEARCH">조회결과가 정상적으로 표시된 뒤에 'Find Data' 기능을 사용하실 수 있습니다.</code>
+    <code name="RMS_INFO_FINDCOLUMNDATA_NO_MATCH_DATA">조건에 부합하는 조회결과가 없습니다.</code>
+    <code name="RMS_INFO_FINDCOLUMNDATA_SELECT_COLUMN">데이터를 검색하고자 하는 컬럼을 선택해 주십시오.</code>
+
+    <code name="RMS_INFO_GENERATED_DATA">{0}이(가) 이미 생성 되었습니다.</code>
+    <code name="RMS_INFO_GENERATING_SPREAD">스프레드 데이터를 구성하고 있습니다...</code>
+    <code name="RMS_INFO_GOLDEN_COPIED_AS_ONLY_EQPRCP">골든레시피는 장비레시피 형태로만 복사가 가능합니다.</code>
+
+    <code name="RMS_INFO_IMPORTING_DATA">파일 데이터를 가져오고 있습니다...</code>
+    <code name="RMS_INFO_IMPOSSIBLE">{0}는 불가능 합니다.</code>
+
+    <code name="RMS_INFO_JOB_CANCELLED">The Job was cancelled.</code>
+
+    <code name="RMS_INFO_LOADING_DATA">데이터를 조회중입니다.</code>
+    <code name="RMS_INFO_LOCKED_RECIPE">잠긴 레시피 입니다. 잠금 해제 후 사용하세요.</code>
+    
+    <code name="RMS_INFO_MAXVALUE_NOT_MINVALUE"> 최대값이 최소값 보다 작습니다. </code>
+    <code name="RMS_INFO_MINVALUE_NOT_MAXVALUE"> 최소값이 최대값 보다 큽니다. </code>
+    <code name="RMS_INFO_MODELSPEC_CHANGE_TO_EQP">모델스펙 레시피는 일반 장비 레시피로 변경됩니다. 진행하시겠습니까?</code>
+    <code name="RMS_INFO_MORE_COPIED_DATA">보이는 것보다 더 많은 줄의 자료가 복사됩니다.</code>
+    <code name="RMS_INFO_MORE_PASTED_DATA">숨겨진 행에도 자료가 붙여넣기 되어질 수 있습니다.</code>
+    <code name="RMS_INFO_MULTI_APPROVAL">선택한 Recipe 중에서 Multi 결재 대기중인 Recipe가 없습니다.</code>
+    <code name="RMS_INFO_MULTI_APPROVAL_ING">멀티 결재 대기중입니다. </code>
+
+    <code name="RMS_INFO_NO_ATTACHMENT">변경가능한 첨부파일이 없습니다.</code>
+    <code name="RMS_INFO_NO_CHAMBERID_PROCESS_RCP"> Chamber ID가 없습니다.</code>
+    <code name="RMS_INFO_NO_CHANGED_RECIPE">변경된 사항을 적용할 레시피가 없습니다.</code>
+    <code name="RMS_INFO_NO_DATA">Data가 존재하지 않습니다.</code>
+    <code name="RMS_INFO_NO_DATA_FOR_IMPORT">덮어씌울 데이터가 존재하지 않습니다. 가져오기를 진행할 수 없습니다.</code>
+    <code name="RMS_INFO_NO_DOWNLOAD_DATA">다운로드할 데이타가 없습니다.</code>
+    <code name="RMS_INFO_NO_EQP">등록된 설비가 없습니다.</code>
+    <code name="RMS_INFO_NO_EXIST_RECIPE_MULTISAVE">이미 등록된 Recipe는 Auto Save를 할 수 없습니다.</code>
+    <code name="RMS_INFO_NO_RMMODEL">LINE, AREA, EQPMODEL로 등록된 RM MODEL이 없습니다.</code>
+    <code name="RMS_INFO_NO_SEARCHED">조건에 대해 먼저 검색해 주시기 바랍니다.</code>
+    <code name="RMS_INFO_NO_SEARCHWORD">검색어를 입력하세요.</code>
+    <code name="RMS_INFO_NO_SELECTED_APPROVER">결재자를 선택 하세요.</code>
+    <code name="RMS_INFO_NO_SELECTED_RECIPE">선택된 레시피가 존재 하지 않습니다. 다시 확인 하세요.</code>
+    <code name="RMS_INFO_NO_SPEC_IMPORTANT_PARAMETER">중요 파라메타 인 경우 반드시 SPEC을 설정 하여야 합니다.</code>
+    <code name="RMS_INFO_NO_USERGROUP">[{0}]에 대한 권한이 없습니다.    권한을 다시 확인하세요. </code>
+    <code name="RMS_INFO_NOT_ACTIVATE_DELETE">현재 화면에서는 [ACTIVATE] 상태인 Version에 대해 삭제가 불가합니다.</code>
+    <code name="RMS_INFO_NOT_AVAILABLE_AUTOSAVE">[{0}] 모델에 속한 장비에는 자동 레시피 저장 기능을 사용하실 수 없습니다. RM Model 페이지로 가셔서 설정을 확인해주시기 바랍니다.</code>
+    <code name="RMS_INFO_NOT_AVAILABLE_EDIT_TYPE_FIX">SPEC OPTION이 'FIX'인 경우는 수정하실 수 없습니다.</code>
+    <code name="RMS_INFO_NOT_CHARACTER">{0} 은(는) 입력이 불가한 문자형식입니다.</code>
+    <code name="RMS_INFO_NOT_COPY_ITEM">복사 또는 붙이기가 불가한 항목입니다.</code>
+    <code name="RMS_INFO_NOT_EQUALS_FIX_LSL"> SPEC OTION이 'FIX'이면, LSL 값은 SPEC LIMIT에 정의된 LSL값과 동일하여야 합니다.</code>
+    <code name="RMS_INFO_NOT_EQUALS_FIX_USL"> SPEC OTION이 'FIX'이면, USL 값은 SPEC LIMIT에 정의된 USL값과 동일하여야 합니다.</code>
+    <code name="RMS_INFO_NOT_EQUALS_FORMAT">{0}이(의) 입력 형식이 맞지 않습니다.</code>
+    <code name="RMS_INFO_NOT_EXIST_ECSPEC">등록되지 않은 SPEC이거나 수정된 SPEC은 Copy할 수 없습니다. 저장 후 진행 하세요. </code>    
+    <code name="RMS_INFO_NOT_EXISTS_RECIPE">존재하지 않는 Recipe 입니다.</code>
+    <code name="RMS_INFO_NOT_GOLDENRECIPE">이미 golden을 따르지 않는  설비 recipe가 존재하여 golden을 정의 할 수없습니다.</code>
+    <code name="RMS_INFO_NOT_MODIFY_PARAMETER">Parameter는 변경이 불가합니다.</code>
+    <code name="RMS_INFO_NOT_MORETHE_FIVE_CHOOSE">5개 이상의 Recipe는 저장할 수 없습니다.</code>
+    <code name="RMS_INFO_NOT_REGISTERED_RECIPE">등록된 레시피가 아닙니다. 레시피 등록 후에 다시 시도해 주세요.</code>
+    <code name="RMS_INFO_NOT_SUPPORT_CONTEXT_MENU">이 페이지에서는 컨텍스트 메뉴를 지원하지 않습니다.</code>
+    <code name="RMS_INFO_NOTALLOWED_CHAMBERID_ALL">'ALL' 은 CHAMBER ID 로 사용할 수 없습니다.</code>    
+    <code name="RMS_INFO_NOTALLOWED_COPYSPEC">이 레시피는 MODEL SPEC 복사를 허용하지 않습니다. PROCESS 타입의 MODEL Recipe를 선택해 주세요.</code>
+    <code name="RMS_INFO_NOTALLOWED_COPYSPEC_CHANGE_MODELSPECYN">이 레시피는 더이상 모델스펙을 사용하지 않습니다.</code>
+    <code name="RMS_INFO_NOTALLOWED_COPYSPEC_GOLDEN_PROCESS">프로세스 타입의 골든 레시피는 스펙 복사를 할 수 없습니다.</code>
+    <code name="RMS_INFO_NOTALLOWED_COPYSPEC_LOCKED">레시피가 LOCK 상태이므로 MODEL SPEC 복사를 할 수 없습니다.</code>
+    <code name="RMS_INFO_NOTALLOWED_COPYSPEC_NOEXISTMODEL">MODEL Recipe가 존재하지 않습니다.</code>
+    <code name="RMS_INFO_NOTALLOWED_EXCEED_MAX_LENGTH">The input value cannot exceed 128 characters. {0}</code>
+    <code name="RMS_INFO_NOTALLOWED_MODIFY_APPROVER">일부 결재자가 승인한 경우, 결재자를 변경할 수 없습니다.</code>
+    
+    <code name="RMS_INFO_ONLY_INTEGER_CAN_BE_ENTERED">정수만 입력하실 수 있습니다.</code>
+    <code name="RMS_INFO_ONLY_NUMERIC_CAN_BE_ENTERED">정상적인 숫자를 입력해 주세요.</code>
+    <code name="RMS_INFO_OPERATION_CANCELED">작업이 취소되었습니다.</code>    
+    
+    <code name="RMS_INFO_PARAM_COMPOSITION_CHANGED">파라미터의 구성이 변경되었습니다.</code>
+    <code name="RMS_INFO_PARAMEDIT_GOLDENRCP_APPLY">GOLDEN Recipe의 {0}을 수정하였습니다. 해당 레시피에 관련한 모든 장비의 {0}이 값이 변경됩니다. 진행하시겠습니까?</code>
+    <code name="RMS_INFO_PARAMEDIT_MODELSPEC_BREAK">{0}을 변경하면 더 이상 MODEL SPEC으로 관리 되지 않습니다. 진행하시겠습니까?</code>    
+
+    <code name="RMS_INFO_RECIPE_EXPIRED">이 레시피는 유효기간을 초과하였습니다.</code>
+    <code name="RMS_INFO_RECIPE_NULL">Recipe Id는 조회의 필수값입니다.</code>
+    <code name="RMS_INFO_RECIPE_REPLACE_WHEN_AGREED">'예'를 누르시면 저장된 데이터를 업로드된 시퀀스 레시피의 정보로 대체합니다.</code>
+    <code name="RMS_INFO_RECIPESAVE_AS_EQP">동일한 Recipe에 대해 MODEL SPEC으로 관리되는 Recipe로 생성하기로 Auto Save Modeling 되어 있습니다. 그럼에도 EQP 관리 SPEC으로 생성하겠습니까?</code>
+    <code name="RMS_INFO_REQUIRED_FIELDS_PARAMETER">{0} 칼럼은(는) 필수 입력 항목입니다.</code>
+    <code name="RMS_INFO_RESULT_DELETE_EQUIPMENT_RECIPE">레시피 삭제 요청 결과는 아래와 같습니다.</code>
+    <code name="RMS_INFO_REVISION_DATA_NOT_EDITABLE">버전 데이터는 편집하실 수 없습니다.</code>
+
+    <code name="RMS_INFO_SANCTION_FAIL">결재요청이 실패하였습니다.</code>
+    <code name="RMS_INFO_SAVE_CANCEL">저장을 취소하였습니다.</code>
+    <code name="RMS_INFO_SAVE_DATA">저장 한 후에 사용하실 수 있습니다.</code>
+    <code name="RMS_INFO_SELECT_ANOTHER_FOR_LOCKED">이 레시피는 잠겨 있습니다. 다른 레시피를 선택해 주세요.</code>
+    <code name="RMS_INFO_SELECT_ANOTHER_FOR_UNDER_APPROVAL">이 레시피는 결재 진행중에 있습니다. 다른 레시피를 선택해 주세요.</code>
+    <code name="RMS_INFO_SELECT_ECSPECONLY">SPEC 복사만을 선택하였습니다. 선택한 ECID의 Target 값이 존재하지 않는 경우, SPEC은 복사되지 않습니다. 대상장비의 Target값을 먼저 확인해 주세요.</code>
+    <code name="RMS_INFO_SELECT_ECSPECORTARGET">Target이나 SPEC 중 복사 할 항목을 선택 하세요.</code>
+    <code name="RMS_INFO_SELECT_EQP">골든레시피입니다. Valdation Simulation을 수행할 장비를 선택 하세요.</code>
+    <code name="RMS_INFO_SELECTCELL">{0} 을(를) 선택하여 주시기 바랍니다.</code>
+    <code name="RMS_INFO_SELECTED_UPLOAD_EQP">Upload할 설비를 선택하세요.</code>
+    <code name="RMS_INFO_SEQUENCE_STRUCTURE_CHANGED">시퀀스 레시피의 구조가 변경되었습니다.</code>
+    <code name="RMS_INFO_SERVER_REPLY_MESSAGE">그리고 서버가 다음과 같은 메시지를 보내왔습니다 : </code>
+    <code name="RMS_INFO_SPECOPTION_AND_SPECLIMIT">SPEC OPTION 과 SPEC LIMIT은 함께 입력되어야 합니다.</code>
+    <code name="RMS_INFO_START_OVER_END">시작일이 종료일 보다 큽니다.</code>
+    <code name="RMS_INFO_STILL_HAVE_FORMULA">다음과 같은 파라미터는 등록된 공식을 아직 가지고 있습니다.</code>
+    <code name="RMS_INFO_STILL_HAVE_RELATION">선택된 공식은 아직 {0}개의 하위 관계를 가지고 있습니다.</code>
+    <code name="RMS_INFO_STILL_IN_PROCESS">The requested operation is still in progress. Please wait some more time.</code>
+    <code name="RMS_INFO_SUCCESS_IDLE_TIME_INITIALIZATION">유휴 시간을 초기화 하는 작업이 성공 하였습니다.</code>
+    <code name="RMS_INFO_SWITCHING_MODELSPEC_TO_EQPSPEC_SUCCEEDED">모델스펙 레시피를 장비스펙 레시피로 변경하는데 성공하였습니다.</code>
+
+    <code name="RMS_INFO_TOOLTIP_FOR_CONTROLWINDOW">'control window'옵션은 파라미터별로 TARGET / LSL / USL의 값을 에디터에서 변경하는 한계를 설정하는 데 사용됩니다. @@n 이 옵션은 'SPEC OPTION'이 활성화 된 경우에만 사용할 수 있습니다 (FIX는 지원하지 않습니다).</code>
+
+    <code name="RMS_INFO_UNMATCH_STEPS">저장되어있는 STEP 정보와 업로드된 STEP 정보가 일치하지 않습니다.</code>
+    <code name="RMS_INFO_USED_EQP">사용이 불가한 설비입니다. [EC Tool Registration]화명에서 USED Flag를 확인하세요.</code>
+
+    <!--Message : Progress-->
+    <code name="RMS_PROGRESS_APPLYING_CHANGE_RECIPE">레시피에 변경 사항을 자동으로 적용하는 중입니다....</code>
+    <code name="RMS_PROGRESS_APPROVAL">결재 처리 중 입니다.</code>
+    <code name="RMS_PROGRESS_APPROVAL_CANCEL">결재취소 중입니다.</code>
+    <code name="RMS_PROGRESS_CREATE_DATA">저장 할 데이타를 확인중 입니다.</code>
+    <code name="RMS_PROGRESS_DATABINDING">데이타를 바인딩 중입니다.</code>
+    <code name="RMS_PROGRESS_DELETING">데이타를 삭제 중입니다.</code>
+    <code name="RMS_PROGRESS_DOWNLOAD">Recipe를 다운로드 중입니다.</code>
+    <code name="RMS_PROGRESS_EC_DOWNLOAD">EC VALUE를 다운로드 중입니다.</code>
+    <code name="RMS_PROGRESS_GENERATING_DOWNLOAD_DATA">다운로드를 수행할 데이터를 생성하는 중입니다.</code>
+    <code name="RMS_PROGRESS_IN_PROCESS">처리중입니다.</code>
+    <code name="RMS_PROGRESS_SIMULATION_VALIDATION">레시피검증 시뮬레이션이 진행중입니다.</code>
+    <code name="RMS_PROGRESS_TOOL_DELETE">처리중입니다.</code>
+    <code name="RMS_PROGRESS_UPLOADING_DATA">장비에서 데이터를 업로드 받는 중입니다....</code>
+    <code name="RMS_PROGRESS_VALIDATING_DATA">지금 변경사항을 레시피에 적용하기 위해 데이터를 검증하고 있는 중입니다....</code>
+  </message>
+
+  <variable>
+    <!--Title matching with Multi Language Name-->
+    <code name="RMS_TITLE_ACTIVATE_AND_DEACTIVATE">Activate/Deactivate</code>
+    <code name="RMS_TITLE_APPROVAL_LIST">결재항목 목록</code>
+    <code name="RMS_TITLE_APPROVER">결재 상세 조회</code>
+    <code name="RMS_TITLE_APPROVER_CREATE">결재 상신</code>
+    <code name="RMS_TITLE_ASSIGN_EQP_TO_GOLDEN_RCP">골든 레시피의 장비 변경/할당</code>
+    <code name="RMS_TITLE_ATTACHMENT_LIST">첨부파일 목록</code>
+    <code name="RMS_TITLE_AUTOSAVE_MODELING">Auto Save Modeling</code>
+    
+    <code name="RMS_TITLE_CHANGE_INFORMATION">Change Information</code>
+    <code name="RMS_TITLE_CHANGE_VALUES">Change Values</code>
+    <code name="RMS_TITLE_CHART">차트</code>
+    <code name="RMS_TITLE_COMPARERECIPE_SELECT">비교대상 레시피 선택</code>
+    <code name="RMS_TITLE_CONFIRM">확정</code>
+    <code name="RMS_TITLE_COPY_EC">Copy EC</code>
+    <code name="RMS_TITLE_COPY_PARAMETER">파라미터 복사</code>
+    <code name="RMS_TITLE_COPY_RECIPE">레시피 복사</code>
+    <code name="RMS_TITLE_COPY_TO_LIST">CopyTo 목록</code>
+
+    <code name="RMS_TITLE_DATA">Data</code>
+    <code name="RMS_TITLE_DATA_KEY">Data Key Values</code>
+    <code name="RMS_TITLE_DELETE_RECIPE">레시피 삭제</code>
+    <code name="RMS_TITLE_DETAIL_CONDITION">Detailed conditions</code>
+    <code name="RMS_TITLE_DETAIL_RECIPE_MAP">Detail Recipe Map</code>
+    <code name="RMS_TITLE_DIFF_DATA_DOWNLOAD_RECIPE">다운로드 정보</code>
+    <code name="RMS_TITLE_DOWNLOAD_RECIPE">레시피 다운로드</code>
+    
+    <code name="RMS_TITLE_EC_COMPARE">EC Compare</code>
+    <code name="RMS_TITLE_EC_EDITOR">EC Editor</code>
+    <code name="RMS_TITLE_EC_LIST"> EC List</code>
+    <code name="RMS_TITLE_ECM_EC_HISTORY_LIST">장비상수 변경 이력(ECM)</code>
+    <code name="RMS_TITLE_ECM_ECSPEC_HISTORY_LIST">장비상수 스펙 변경 이력(ECM)</code>
+    <code name="RMS_TITLE_ECM_EQP_HISTORY_LIST">장비 변경 이력(ECM)</code>
+    <code name="RMS_TITLE_ECM_MODELING_STATUS_REPORT">장비상수 모델링 현황(ECM)</code>
+    <code name="RMS_TITLE_ECM_REGISTERED_EC_CHART">Registered EC Chart(ECM)</code>
+    <code name="RMS_TITLE_ECM_REGISTERED_EC_LIST">Registered EC List(ECM)</code>
+    <code name="RMS_TITLE_ECM_REGISTERED_EQP_CHART">Registered Equipment Chart(ECM)</code>
+    <code name="RMS_TITLE_ECM_REGISTERED_EQP_LIST">Registered Equipment List(ECM)</code>
+    <code name="RMS_TITLE_ECM_VALIDATION_DAILY_FAILURE">일별 검증오류 발생 추이(ECM)</code>
+    <code name="RMS_TITLE_ECM_VALIDATION_FAILURE_DETAIL">검증 오류 원인별 상세(ECM)</code>
+    <code name="RMS_TITLE_ECM_VALIDATION_HISTORY_LIST">장비상수 검증 이력(ECM)</code>
+    <code name="RMS_TITLE_ECM_VALIDATION_RESULT">장비상수 검증 결과(ECM)</code>
+    <code name="RMS_TITLE_EQP_HISTORY_LIST">EQP History List</code>
+    <code name="RMS_TITLE_EQP_INFO_DATA">EQP Info. Data</code>
+    <code name="RMS_TITLE_EQP_INFO_LIST">EQP Info. List</code>
+    <code name="RMS_TITLE_EQP_RECIPE_LIST">Tool Recipe List</code>
+    <code name="RMS_TITLE_EQUIPMENT_LIST">Tool List</code>
+    <code name="RMS_TITLE_ERROR">Error</code>
+    <code name="RMS_TITLE_ERROR_DESCRIPTION">Failure Description</code>
+
+    <code name="RMS_TITLE_GOLDEN_RECIPE_EQP_RELATION_VIEW">골든레시피로 연결된 장비리스트</code>
+    
+    <code name="RMS_TITLE_INFORMATION">Information</code>
+    <code name="RMS_TITLE_INSERT_STEPINFO">스텝정보 입력</code>
+    
+    <code name="RMS_TITLE_MODEL_RECIPE_LIST">RMS 모델 레시피 목록</code>
+    <code name="RMS_TITLE_MODELRECIPE_DELETE_WARNING">레시피 삭제 경고</code>
+    <code name="RMS_TITLE_MODIFY_RECIPE_PROPERTY">레시피 속성 변경</code>
+
+    <code name="RMS_TITLE_PARAM_HISTORY_LIST">파라미터 히스토리</code>
+    <code name="RMS_TITLE_PARAM_INFO">파라미터 정보</code>
+    <code name="RMS_TITLE_PARAM_LIST">파라미터 일람</code>
+    <code name="RMS_TITLE_PARAMETER">파라미터 복사</code>
+    <code name="RMS_TITLE_PARAMETER_EDITOR">파라미터 편집기</code>
+    <code name="RMS_TITLE_PROCESS_RECIPE_COMPARE">프로세스 레시피 비교</code>
+    <code name="RMS_TITLE_PROCESS_RECIPE_DATA"> 프로세스 레시피 정보</code>
+    <code name="RMS_TITLE_PROCESS_RECIPE_PARAMETER_LIST">프로세스 레시피 파라미터 일람</code>
+
+    <code name="RMS_TITLE_REAL_TIME_LIST">실시간 레시피 목록</code>
+    <code name="RMS_TITLE_RECIPE_COMPARE">레시피 비교</code>
+    <code name="RMS_TITLE_RECIPE_COPY">레시피 복사</code>
+    <code name="RMS_TITLE_RECIPE_HISTORY_LIST">레시피 히스토리</code>
+    <code name="RMS_TITLE_RECIPE_INFO">레시피 정보</code>
+    <code name="RMS_TITLE_RECIPE_INFORMATION">Recipe Information</code>
+    <code name="RMS_TITLE_RECIPE_LIST">레시피 일람</code>
+    <code name="RMS_TITLE_RECIPE_RELATION_MAP">Recipe Relation Map</code>
+    <code name="RMS_TITLE_REGISTERED_EQP_CHART">등록된 장비 차트</code>
+    <code name="RMS_TITLE_REGISTERED_EQP_LIST">등록된 장비 일람</code>
+    <code name="RMS_TITLE_REGISTERED_RECIPE_LIST">등록된 레시피 일람</code>
+    <code name="RMS_TITLE_RENAME_RECIPE">레시피 명칭 변경</code>
+    <code name="RMS_TITLE_REVISION_DATA">버전변경 추이</code>
+    <code name="RMS_TITLE_RM_MODEL_INFO">RM 모델 정보</code>
+    <code name="RMS_TITLE_RMS_RECIPE_LIST">RMS 레시피 목록</code>
+
+    <code name="RMS_TITLE_SAVEAS_RECIPE">레시피 새이름으로 저장하기</code>
+    <code name="RMS_TITLE_SELECT_CLASS">클래스 선택</code>
+    <code name="RMS_TITLE_SELECTED_ITEM">선택된 항목</code>
+    <code name="RMS_TITLE_SELECTION_AREA">Area 선택</code>
+    <code name="RMS_TITLE_SEQUENCE_RECIPE_COMPARE">시퀀스 레시피 비교</code>
+    <code name="RMS_TITLE_SEQUENCE_RECIPE_EDITOR">시퀀스 레시피 편집기</code>
+    <code name="RMS_TITLE_SEQUENCE_RECIPE_PARAMETER_LIST">시퀀스 레시피 파라미터 일람</code>
+    <code name="RMS_TITLE_STEP">스텝 정보</code>
+    
+    <code name="RMS_TITLE_TOOL_RECIPE_LIST">설비별 레시피 목록</code>
+    
+    <code name="RMS_TITLE_USER_INFO_DATA">사용자 정보 상세</code>
+    <code name="RMS_TITLE_USER_INFORMATION">사용자 정보</code>
+    <code name="RMS_TITLE_USER_LIST">사용자 일람</code>
+    <code name="RMS_TITLE_USER_PARAM_RELATION">User Parameter Relation Setting</code>    
+    
+    <code name="RMS_TITLE_VALIDATION_DAILY_FAILURE_COUNT">일별 검증오류 발생 추이(RMS)</code>
+    <code name="RMS_TITLE_VALIDATION_DETAILED_RESULT_ON_FAILURE">검증 오류 원인별 상세(RMS)</code>
+    <code name="RMS_TITLE_VALIDATION_HISTORY_LIST">검증 히스토리</code>
+    <code name="RMS_TITLE_VALIDATION_RESULT">검증 결과</code>
+    <code name="RMS_TITLE_VALIDATION_RESULT_REPORT">레시피 검증 결과(RMS)</code>
+    
+    <code name="RMS_TITLE_WARNING">Warning</code>
+    
+    <!--label Names matching with Multi Language Name-->
+    <code name="RMS_LABEL_ACTIVATE">Activate</code>
+    <code name="RMS_LABEL_ALL">모두</code>
+    <code name="RMS_LABEL_ALL_CHECK">모두 선택</code>
+    <code name="RMS_LABEL_ALL_INTERLOCK">모두 인터락</code>
+    <code name="RMS_LABEL_ALL_INTERLOCK_TARGET_TO_SPEC">Target을 SPEC으로 전체 설정</code>
+    <code name="RMS_LABEL_ALL_INTERLOCK_VALUE_TO_SPEC_OR_TARGET">Value를 Targer과 SPEC으로 전체 설정</code>
+    <code name="RMS_LABEL_ALL_NO_INTERLOCK">전체 인터락 해지</code>
+    <code name="RMS_LABEL_ALL_UNCHECK">모두 선택해제</code>
+    <code name="RMS_LABEL_AREA">Area</code>
+    <code name="RMS_LABEL_APPROVAL_COMMENT">결재 댓글</code>
+    <code name="RMS_LABEL_APPROVAL_PATH"> 결재선 </code>
+    <code name="RMS_LABEL_APPROVER">승인자</code>
+    <code name="RMS_LABEL_AUTO_SAVE_RESERVATION">Auto Save Reservation</code>
+    <code name="RMS_LABEL_AUTO_SAVE_RESERVATION_DELETE">Delete Auto Save Reservation</code>
+    <code name="RMS_LABEL_AUTO_SAVE_RESERVATION_MODIFY">Modify Auto Save Reservation</code>
+    <code name="RMS_LABEL_AUTOSAVE_RECIPE">자동저장 레시피</code>
+    <code name="RMS_LABEL_ATTACHMENT">Attachment</code>
+    <code name="RMS_LABEL_ATTACHMENT_LIMIT">Max {0} Files, {1}Mbytes</code>
+    <code name="RMS_LABEL_ATTACHMENT_FILENAME">Attachment File Name</code>
+    
+    <code name="RMS_LABEL_CAPTION_SPEC_SETTING">레시피 타입이 'SET'인 레시피의 파라미터 SPEC 설정</code>
+    <code name="RMS_LABEL_CHARACTER_PARAM">캐릭터 파라미터</code>
+    <code name="RMS_LABEL_COLUMNS">컬럼</code>
+    <code name="RMS_LABEL_COMMENT">댓글</code>
+    <code name="RMS_LABEL_CONTENTS">내용</code>
+    <code name="RMS_LABEL_COPY_TO_TARGET_FROM_VALUE">Value에서 Target으로 값 복사</code>
+    <code name="RMS_LABEL_CREATE_COMMENT">상신 댓글</code>
+
+    <code name="RMS_LABEL_DAILY">Daily</code>
+    <code name="RMS_LABEL_DELETE_ITEM">삭제할 항목 </code>    
+    <code name="RMS_LABEL_DELETING"> 삭제 진행 중 </code>
+    <code name="RMS_LABEL_DIFFERENT_VALUES">상호 불일치 값</code>
+
+    <code name="RMS_LABEL_EQP_EA">EQP EA</code>
+    <code name="RMS_LABEL_EQPMODEL">장비 모델</code>
+    <code name="RMS_LABEL_EQPTYPE">장비 타입</code>
+    
+    <code name="RMS_LABEL_FAB">Fab</code>
+    <code name="RMS_LABEL_FAIL_EA">Fail EA.</code>
+    <code name="RMS_LABEL_FIND">찾기</code>
+    <code name="RMS_LABEL_FLOW_RECIPE_UPLOAD">RECIPE UPLOAD</code>
+
+    <code name="RMS_LABEL_INTERLOCK">Interlock</code>
+    <code name="RMS_LABEL_ITEM">항목</code>
+
+    <code name="RMS_LABEL_LINE">Line</code>
+
+    <code name="RMS_LABEL_MANAGED_EC">관리되는 장비 상수</code>
+    <code name="RMS_LABEL_MANAGED_PARAMETERS">관리되는 파라미터</code>
+    <code name="RMS_LABEL_MATCH_RATE"> 일치율 : {0} </code>
+    <code name="RMS_LABEL_MODELSPEC_COPY">MODEL SPEC을 장비레시피로 복사</code>
+    <code name="RMS_LABEL_MODELSPEC_COPY_DELETE">모델 레시피 삭제 및 스펙 복사</code>
+    <code name="RMS_LABEL_MULTI_APPROVAL">멀티결재중 레시피</code>
+    
+    <code name="RMS_LABEL_NOT_MANGED_EC">관리되지 않는 장비 상수</code>
+    <code name="RMS_LABEL_NOT_MANGED_PARAMETERS">관리되지 않는 파라메터</code>
+    
+    <code name="RMS_LABEL_OOS">SPEC범위 초과</code>
+
+    <code name="RMS_LABEL_PARMATER_INFO">파라미터 정보</code>
+    <code name="RMS_LABEL_PREVENTED">Recipe Hold</code>
+    <code name="RMS_LABEL_PROCESS_APPROVAL">결재 대기중인 Process Recipe</code>
+    <code name="RMS_LABEL_PROCESS_EQPSPEC">장비별 SPEC을 관리하는 Process Recipe</code>
+    <code name="RMS_LABEL_PROCESS_GOLDEN">Golden Process Recipe</code>
+    <code name="RMS_LABEL_PROCESS_MODELSPEC">Model Spec을 따르는 Process  Recipe</code>
+    <code name="RMS_LABEL_PROCESS_UNREGISTERRED">eRMS에 등록되지 않은 Process Recipe</code>
+
+    <code name="RMS_LABEL_SELECT_ALL_CHECKBOX">{0} 열 전체 선택</code>
+    <code name="RMS_LABEL_SELECTED_COMPARE">선택된 아이템</code>
+    <code name="RMS_LABEL_SEQUENCE_APPROVAL">결재 대기중인 Sequence Recipe</code>
+    <code name="RMS_LABEL_SEQUENCE_EQPSPEC">장비별로 관리되는 Sequence Recipe</code>
+    <code name="RMS_LABEL_SEQUENCE_GOLDEN">Golden Sequence Recipe</code>
+    <code name="RMS_LABEL_SEQUENCE_UNREGISTERRED">eRMS에 등록되지 않은 Sequence Recipe</code>
+    <code name="RMS_LABEL_SET_SPEC_FROM_TARGET">Target값을 기준으로 SPEC값 설정</code>    
+    <code name="RMS_LABEL_SHOW_ALL_COLUMN">모든 컬럼 보기</code>
+    <code name="RMS_LABEL_SHOW_ALL_EC">Show All Equipment Constants</code>
+    <code name="RMS_LABEL_SHOW_ALL_PARAMETERS">모든 파라미터 보기</code>
+    <code name="RMS_LABEL_SHOW_DIFF_VALUE">변경된 값 보기</code>
+    <code name="RMS_LABEL_SHOW_EC">Show Equipment Constants</code>
+    <code name="RMS_LABEL_SHOW_ERROR_DESCRIPTION">Error Description</code>
+    <code name="RMS_LABEL_SHOW_PARAMETERS">Show Parametes</code>
+    <code name="RMS_LABEL_SHOW_PROPERTY_UPDATE">Show Property Updated</code>
+    <code name="RMS_LABEL_SITE">사이트</code>
+    <code name="RMS_LABEL_SPEC">스펙</code>
+    <code name="RMS_LABEL_STEP_NAME">스텝 명</code>
+
+    <code name="RMS_LABEL_TITLE">제목</code>
+
+    <code name="RMS_LABEL_UNDEFINED_PARAMETER">정의되지 않은 파라미터</code>
+    <code name="RMS_LABEL_UNDER_APPROVAL">결재중 레시피 </code>
+    <code name="RMS_LABEL_UNDER_APPROVAL_WAIT">결재 진행 중</code>
+    <code name="RMS_LABEL_UNREGISTERED_PARAMETERS">등록되지 않은 파라미터</code>
+    <code name="RMS_LABEL_UNREGISTERED_RECIPES">등록되지 않은 레시피</code>
+    <code name="RMS_LABEL_USER_REGISTERED_RECIPE">사용자 등록</code>
+    
+    <code name="RMS_LABEL_VALIDATION_EA">EA</code>
+    <code name="RMS_LABEL_VALIDATION_FAILED_TARGET_TO_SPEC">Target에 대한 검증이 실패한 항목만 Target을 SPEC으로 설정</code>
+    <code name="RMS_LABEL_VALIDATION_FAILED_VALUE_TO_SPEC_OR_TARGET">Target에 대한 검증이 실패한 항목만 Value를 Targer과 SPEC으로 설정</code>
+    <code name="RMS_LABEL_VALUE_VALIDATION_FAILED_VALUE_TO_SPEC_OR_TARGET">Value에 대한 검증이 실패한 항목만 Value를 Targer과 SPEC으로 설정</code>
+
+    <!--button Names matching with Multi Language Name-->
+    <code name="ALL">ALL</code>
+    <code name="APPROVAL">결재</code>
+    <code name="APPROVAL_CANCEL">상신취소</code>
+    <code name="APPROVAL_MODIFY_ATTACHMENT">첨부파일 변경</code>
+    <code name="APPROVAL_MODIFY_USER">결재자변경</code>
+    <code name="CLEAR_ROW_DATA">Clear Row</code>
+    <code name="DISPLAY_YN">Display Parameter</code>
+    <code name="DRAFTING">기안</code>
+    <code name="EXCEL_EXPORT">엑셀파일 내보내기</code>
+    <code name="EXCEL_IMPORT">엑셀파일 가져오기</code>
+    <code name="EXPAND">펼치기</code>
+    <code name="IMPORTANT_YN">Important Parameter</code>
+    <code name="MANAGE_YN">Managevalue</code>
+    <code name="MULTISAVE_RECIPE">멀티레시피 저장</code>
+    <code name="NEW">새로만들기</code>
+    <code name="NOTIFY">알림</code>
+    <code name="OLD">Old</code>
+    <code name="RECIPE_COMPARE">Recipe Compare</code>
+    <code name="RMS_FREEZE">고정하기</code>
+    <code name="SAVE">저장</code>
+    <code name="SAVEAS">새 이름으로 저장하기</code>
+    <code name="SORT">정렬</code>
+    <code name="UNCHECKED">Unchecked</code>
+    <code name="UPLOAD_RECIPE">레시피 업로드</code>
+    <code name="VALIDATION_FAILED">Validation Failed</code>
+
+    <!--button Names matching with Multi Language Name-->
+    <code name="RMS_BUTTON_ADD">추가</code>
+    <code name="RMS_BUTTON_APPROVAL">승인</code>
+    <code name="RMS_BUTTON_ATTACH">Attach</code>
+    <code name="RMS_BUTTON_CANCEL">취소</code>
+    <code name="RMS_BUTTON_CLOSE">닫기</code>
+    <code name="RMS_BUTTON_COMPARE">비교</code>
+    <code name="RMS_BUTTON_COPY_CHART">차트 복사</code>
+    <code name="RMS_BUTTON_DELETE">삭제</code>
+    <code name="RMS_BUTTON_DELETE_SPECCOPY">삭제 및 복사</code>
+    <code name="RMS_BUTTON_DOWNLOAD">다운로드</code>
+    <code name="RMS_BUTTON_DOWNLOAD_ALL">모두 다운로드</code>
+    <code name="RMS_BUTTON_EDITOR">편집</code>
+    <code name="RMS_BUTTON_EXCEL_EXPORT">엑셀파일 내보내기</code>
+    <code name="RMS_BUTTON_MODIFY_ATTACHMENT">첨부파일 변경</code>
+    <code name="RMS_BUTTON_NO">아니오</code>
+    <code name="RMS_BUTTON_OK">예</code>
+    <code name="RMS_BUTTON_OPEN">열기</code>
+    <code name="RMS_BUTTON_REJECT">거부</code>
+    <code name="RMS_BUTTON_SEARCH">조회</code>
+    <code name="RMS_BUTTON_UPLOAD">업로드</code>
+
+    <!--Start button icon Names matching with Multi Language Name-->
+    <code name="ECM_ECID_EDITOR">EC Editor</code>
+    <code name="ECM_EQP_INFO">EQP Info</code>
+    <code name="ECM_VALIDATION_HISTORY">validation history</code>
+    <code name="RMS_COPY_CHART"	>Copy chart</code>
+    <code name="RMS_CREATE_MODEL" >Create RM Model</code>
+    <code name="RMS_DELETE_RECIPE" >Delete recipe</code>
+    <code name="RMS_DETAIL_SEARCH" >Detail search</code>
+    <code name="RMS_DOWNLOAD_RECIPE" >Download recipe</code>
+    <code name="RMS_DRAW_CHART"	>Draw chart</code>
+    <code name="RMS_EXPORT">Export File</code>
+    <code name="RMS_FIND_DATA">Find data</code>
+    <code name="RMS_IMPORT">Import File</code>
+    <code name="RMS_MODELSPEC_COPY">Model SPEC Copy to EQP Recipe</code>
+    <code name="RMS_MULTIAPPROVAL">Multi approval </code>
+    <code name="RMS_MULTISAVE">Multi Save Recipe </code>
+    <code name="RMS_PARAM_COPY">Parameter copy</code>
+    <code name="RMS_PARAM_EDIT" >Parameter edit</code>
+    <code name="RMS_RECIPE_CLASS">Modify Recipe class</code>
+    <code name="RMS_RECIPE_COMPARE">Recipe compare</code>
+    <code name="RMS_RECIPE_COPY">Recipe copy</code>
+    <code name="RMS_RECIPE_EDITOR" >Recipe editor</code>
+    <code name="RMS_RECIPE_EDITOR_PROCESS">Process Recipe editor</code>
+    <code name="RMS_RECIPE_HISTORY" >Recipe history</code>
+    <code name="RMS_RECIPE_PROPERTY">Modify recipe properties</code>
+    <code name="RMS_RECIPE_RENAME">Recipe rename</code>
+    <code name="RMS_RECIPE_UPLOAD_SUBRECIPE">Upload Process/Sub Sequence Recipe</code>
+    <code name="RMS_RECIPE_VALIDATION_HISTORY">Recipe validation history</code>
+    <code name="RMS_REVISION_TIME">Revision Time</code>
+    <code name="RMS_SWITCH_TO_EQPSPEC">Switch to Eqp Recipe</code>
+    <code name="RMS_UPDATE_RECIPE_STRUCTURES">Update recipe structures</code>
+    <code name="RMS_UPLOAD_RECIPE"  >Upload a recipe</code>
+    <code name="RMS_UPLOAD_SEQUENCE_RECIPE">Sequence Recipe Upload</code>
+    <code name="RMS_VALIDATION_SIMULATION" >Simulation for Recipe Validation</code>
+    <code name="RMS_VIEW_DETAIL_EQP_INFO" >View detail Equipment Information</code>
+    <code name="RMS_VIEW_DETAIL_RECIPE_INFO" >View detail recipe information</code>
+    <!--End button icon Names matching with Multi Language Name-->
+
+    <!--Approval matching with Multi Language Name-->
+    <code name="RMS_APPROVAL_APPROVAL">승인</code>
+    <code name="RMS_APPROVAL_COMPLETE">결재완료</code>
+    <code name="RMS_APPROVAL_DELETING">삭제중</code>
+    <code name="RMS_APPROVAL_DELETING_EQUIPMENT_RECIPE">설비 레시피 삭제중</code>
+    <code name="RMS_APPROVAL_FAIL">결재실패</code>
+    <code name="RMS_APPROVAL_NEW_CREATING">결재 작성중</code>
+    <code name="RMS_APPROVAL_REJECT">반려</code>
+    <code name="RMS_APPROVAL_WAITING">결재 대기중</code>
+    <code name="RMS_APPROVAL_ALL_AGREEMENT">모두 동의</code>
+
+    <!--column header Names matching with Multi Language Name-->
+    <!-- A -->
+    <code name="RMS_COLUMN_ACTION_NAME">ACTION NAME</code>
+    <code name="RMS_COLUMN_ALIAS">ALIAS</code>
+    <code name="RMS_COLUMN_APPLY_RATE">APPLY RATE(%)</code>
+    <code name="RMS_COLUMN_APPROVAL_STATUS">APPROVAL STATUS</code>
+    <code name="RMS_COLUMN_APPROVAL_TYPE">APPROVAL TYPE</code>
+    <code name="RMS_COLUMN_APPROVAL_YN">APPROVAL</code>
+    <code name="RMS_COLUMN_APPROVAL_UNANIMITY">UNANIMITY</code>
+    <code name="RMS_COLUMN_APPROVER">APPROVER</code>
+    <code name="RMS_COLUMN_APPROVER_YN">APPROVER</code>
+    <code name="RMS_COLUMN_AREA">AREA</code>
+    <code name="RMS_COLUMN_ATTRIBUTE_NAME">ATTRIBUTE NAME</code>
+    <code name="RMS_COLUMN_AUTO_SAVE_INTERVAL">AUTOSAVE INTERVAL(SEC)</code>
+    <code name="RMS_COLUMN_AUTO_SAVE_TIME">AUTOSAVE TIME</code>
+    <code name="RMS_COLUMN_AUTO_SAVE_YN">AUTOSAVE</code>
+    <code name="RMS_COLUMN_ATTACHMENT">ATTACHMENT</code>
+    <code name="RMS_COLUMN_ATTACH_FILENAME">FILE NAME</code>
+    <!-- C -->
+    <code name="RMS_COLUMN_CATEGORY">CATEGORY</code>
+    <code name="RMS_COLUMN_CCODE">COMMAND CODE</code>
+    <code name="RMS_COLUMN_CHAMBER_ID">CHAMBER ID</code>
+    <code name="RMS_COLUMN_CHAMBER_ID_EQP">EQP. CHAMBER ID</code>
+    <code name="RMS_COLUMN_CHAMBER_TYPE">CHAMBER TYPE</code>
+    <code name="RMS_COLUMN_COL_ORDER">COL ORDER</code>
+    <code name="RMS_COLUMN_CONTROL_WINDOW">CTRL WINDOW</code>
+    <code name="RMS_COLUMN_CORRECT_VALUE">SCALING VALUE</code>
+    <code name="RMS_COLUMN_COUNT">COUNT</code>
+    <code name="RMS_COLUMN_CREATE_BY">CREATE BY</code>
+    <code name="RMS_COLUMN_CREATE_DTTS">CREATED TIME</code>
+    <code name="RMS_COLUMN_CREATE_EQP_ID">CREATED EQP ID</code>
+    <code name="RMS_COLUMN_CREATE_EQP_RAWID">CREATED EQP RAWID</code>
+    <code name="RMS_COLUMN_CODE">CODE</code>
+    <code name="RMS_COLUMN_COMPARE_YN">COMPARED</code>
+    <!-- D -->
+    <code name="RMS_COLUMN_DATA_TYPE">DATA TYPE</code>
+    <code name="RMS_COLUMN_DATE">DATE</code>
+    <code name="RMS_COLUMN_DEFAULT_VALUE">DEFAULT VALUE</code>
+    <code name="RMS_COLUMN_DESCRIPTION">DESCRIPTION</code>
+    <code name="RMS_COLUMN_DISPLAY_YN">DISPLAY</code>
+    <code name="RMS_COLUMN_DOWNLOAD_MODE">DOWNLOAD MODE</code>
+    <code name="RMS_COLUMN_DOWNLOAD_YN">DOWNLOAD</code>
+    <!-- E -->
+    <code name="RMS_COLUMN_EC_COUNT">EC COUNT</code>
+    <code name="RMS_COLUMN_EC_RAWID">EC_RAWID</code>
+    <code name="RMS_COLUMN_EC_NAME">NAME</code>
+    <code name="RMS_COLUMN_ECID">ECID</code>
+    <code name="RMS_COLUMN_ECM_APPLY">ECM APPLIED</code>
+    <code name="RMS_COLUMN_ECM_EQP">ECM EQP</code>
+    <code name="RMS_COLUMN_ECM_NOTIFY_YN">RECEIVE ECM NOTICE</code>
+    <code name="RMS_COLUMN_EES_EQP">EES EQP</code>
+    <code name="RMS_COLUMN_EMAILADDRESS">E-MAIL</code>
+    <code name="RMS_COLUMN_ENUM">ENUM</code>
+    <code name="RMS_COLUMN_ENUM_VALUE">ENUM VALUE</code>
+    <code name="RMS_COLUMN_EQP_MODEL">EQP MODEL</code>
+    <code name="RMS_COLUMN_EQP_MODEL_RAWID">EQP MODEL RAWID</code>
+    <code name="RMS_COLUMN_EQP_TYPE">EQP TYPE</code>
+    <code name="RMS_COLUMN_EQP_VERSION">EQP. VERSION</code>
+    <code name="RMS_COLUMN_EQPID">EQP ID</code>
+    <code name="RMS_COLUMN_EQPMODEL">EQP MODEL</code>
+    <code name="RMS_COLUMN_EQPTYPE">EQP TYPE</code>
+    <code name="RMS_COLUMN_ERROR_CODE">ERROR CODE</code>
+    <code name="RMS_COLUMN_ERROR_DESC">ERROR DESCRIPTION</code>
+    <code name="RMS_COLUMN_EXCLUDE_LIST">EXCLUDE LIST</code>
+    <!-- F -->
+    <code name="RMS_COLUMN_FAB">FAB</code>
+    <code name="RMS_COLUMN_FAIL">FAIL</code>
+    <code name="RMS_COLUMN_FAILURE_CAUSE">FAILURE CAUSE</code>
+    <code name="RMS_COLUMN_FINE_TUNING_YN">FINE TUNING</code>
+    <code name="RMS_COLUMN_FORMULA">FORMULA</code>
+    <!-- G -->
+    <code name="RMS_COLUMN_GOLDEN">GOLDEN RECIPE</code>
+    <code name="RMS_COLUMN_GOLDEN_RCP_YN">GOLDEN</code>
+    <!-- H -->
+    <code name="RMS_COLUMN_HYBRID_YN">HYBRID</code>
+    <!-- I -->
+    <code name="RMS_COLUMN_IDLE_TIME">IDLE TIME</code>
+    <code name="RMS_COLUMN_IDLE_TIMEOUT">IDLE TIMEOUT(DAY)</code>
+    <code name="RMS_COLUMN_IL_RATE">I/L RATE(%)</code>
+    <code name="RMS_COLUMN_IMPORTANT_YN">IMPORTANT PARAMETER</code>
+    <code name="RMS_COLUMN_INIT_IDLETIME_YN">IDLE TIME RESET</code>
+    <code name="RMS_COLUMN_INLINE_EQP">INLINE EQP</code>
+    <code name="RMS_COLUMN_INTERLOCK_SEND_YN">I/L SEND</code>
+    <code name="RMS_COLUMN_INTERLOCK">I/L</code>
+    <code name="RMS_COLUMN_ITEM">ITEM</code>
+    <code name="RMS_COLUMN_ITEM_INDEX">ITEM INDEX</code>
+    <code name="RMS_COLUMN_ITEM_NAME">ITEM NAME</code>
+    <!-- L -->
+    <code name="RMS_COLUMN_LAB_TIME">ELAPSED TIME</code>
+    <code name="RMS_COLUMN_LAST_UPDATE_BY">UPDATE BY</code>
+    <code name="RMS_COLUMN_LAST_UPDATE_DTTS">UPDATED TIME</code>
+    <code name="RMS_COLUMN_LAST_VALIDATION_CODE">LAST VALIDATION CODE</code>
+    <code name="RMS_COLUMN_LAST_VALIDATION_RAWID">LAST VALIDATION RAWID</code>
+    <code name="RMS_COLUMN_LAST_VALIDATION_TIME">LAST VALIDATION TIME</code>
+    <code name="RMS_COLUMN_LENGTH">LENGTH</code>
+    <code name="RMS_COLUMN_LINE">LINE</code>
+    <code name="RMS_COLUMN_LINK">LINK</code>
+    <code name="RMS_COLUMN_LOCKED_REASON">LOCKED REASON</code>
+    <code name="RMS_COLUMN_LOCKED_RECIPE">LOCKED RECIPE</code>
+    <code name="RMS_COLUMN_LOCKED_YN">LOCKED</code>
+    <code name="RMS_COLUMN_LOT_ID">LOT ID</code>
+    <code name="RMS_COLUMN_LSL">LSL</code>
+    <!-- M -->
+    <code name="RMS_COLUMN_MAIL_YN">MAIL</code>
+    <code name="RMS_COLUMN_MANAGE_YN">MANAGE</code>
+    <code name="RMS_COLUMN_MAX_VALUE">MAX VALUE</code>
+    <code name="RMS_COLUMN_MIN_VALUE">MIN VALUE</code>
+    <code name="RMS_COLUMN_MODEL">MODEL</code>
+    <code name="RMS_COLUMN_MODEL_NAME">MODEL NAME</code>
+    <code name="RMS_COLUMN_MODEL_RAWID">RM MODEL RAWID</code>
+    <code name="RMS_COLUMN_MODEL_SPEC">MODEL SPEC</code>
+    <code name="RMS_COLUMN_MODEL_SPEC_YN">MODEL SPEC</code>
+    <code name="RMS_COLUMN_MODULE_ID">MODULE ID</code>
+    <code name="RMS_COLUMN_MODULE_NAME">MODULE NAME</code>
+    <code name="RMS_COLUMN_MODULE_TYPE">MODULE TYPE</code>
+    <!-- N -->
+    <code name="RMS_COLUMN_NAME">NAME</code>
+    <code name="RMS_COLUMN_NEW_VALUE">NEW VALUE</code>
+    <!-- O -->
+    <code name="RMS_COLUMN_OLD_VALUE">OLD VALUE</code>
+    <code name="RMS_COLUMN_OWNER">CREATE BY</code>
+    <!-- P -->
+    <code name="RMS_COLUMN_PARA_NAME">PARA NAME</code>
+    <code name="RMS_COLUMN_PARAM_ALIAS">PARAMETER ALIAS</code>
+    <code name="RMS_COLUMN_PARAM_INDEX">PARAMETER INDEX</code>
+    <code name="RMS_COLUMN_PARAM_INFO">PARAMETER INFO</code>
+    <code name="RMS_COLUMN_PARAM_NAME">PARAMETER NAME</code>
+    <code name="RMS_COLUMN_PARAM_RAWID">PARAMETER RAWID</code>
+    <code name="RMS_COLUMN_PARAM_UNIT">UNIT</code>
+    <code name="RMS_COLUMN_PARSING_FLAG">PARSING FLAG</code>
+    <code name="RMS_COLUMN_PARTIAL_YN">PARTIAL</code>
+    <code name="RMS_COLUMN_PASS">PASS</code>
+    <code name="RMS_COLUMN_PHONE_NO">PHONE NO.</code>
+    <code name="RMS_COLUMN_POSITION">POSITION</code>
+    <code name="RMS_COLUMN_POSTFIX_NAME">POSTFIX NAME</code>
+    <code name="RMS_COLUMN_PPID_RULE">PPID RULE</code>
+    <code name="RMS_COLUMN_PRE_POST_RECIPE_NAME">PRE POST RECIPE NAME</code>
+    <code name="RMS_COLUMN_PREFIX_NAME">PREFIX NAME</code>
+    <code name="RMS_COLUMN_PROCESS_TYPE">PROCESS TYPE</code>
+    <!-- R -->
+    <code name="RMS_COLUMN_RAWDATA_YN">RawData</code>
+    <code name="RMS_COLUMN_RCP_CLASS">RECIPE CLASS</code>
+    <code name="RMS_COLUMN_RCP_ID">RECIPE ID</code>
+    <code name="RMS_COLUMN_RCP_ID_EQP">EQP. RECIPE ID</code>
+    <code name="RMS_COLUMN_RCP_STATE">RECIPE STATE</code>
+    <code name="RMS_COLUMN_RCP_TYPE">RECIPE TYPE</code>
+    <code name="RMS_COLUMN_RDL_FILE_NAME">RDL FILE</code>
+    <code name="RMS_COLUMN_RDL_NAME">RDL</code>
+    <code name="RMS_COLUMN_RECIPE_DELETE_YN">RECIPE DELETE</code>
+    <code name="RMS_COLUMN_REGISTERED_RECIPE">REGISTERED RECIPE</code>
+    <code name="RMS_COLUMN_REGISTRATION_RATE">REGISTRATION RATE(%)</code>
+    <code name="RMS_COLUMN_REPORTER">REPORTER</code>
+    <code name="RMS_COLUMN_RESULT">RESULT</code>
+    <code name="RMS_COLUMN_RMMODEL">RM MODEL</code>
+    <code name="RMS_COLUMN_RMS_APPLY">RMS APPLY</code>
+    <code name="RMS_COLUMN_RMS_EQP">RMS EQP</code>
+    <code name="RMS_COLUMN_RMS_NOTIFY_YN">RECEIVE RMS NOTICE</code>
+    <code name="RMS_COLUMN_RMS_UNIT">RMS UNIT</code>
+    <code name="RMS_COLUMN_ROW_ORDER">ROW ORDER</code>
+    <!-- S -->
+    <code name="RMS_COLUMN_SELECT">SELECT</code>
+    <code name="RMS_COLUMN_SENDWAIT_YN">SEND-WAIT</code>
+    <code name="RMS_COLUMN_SEQUENCE">RECIPE TYPE</code>
+    <code name="RMS_COLUMN_SEQUENCE_TYPE_CHAR">SEQUENCE TYPE CHAR</code>
+    <code name="RMS_COLUMN_SIGN_TYPE">SIGN TYPE</code>
+    <code name="RMS_COLUMN_SIMULATION_YN">SIMULATION</code>
+    <code name="RMS_COLUMN_SITE">SITE</code>
+    <code name="RMS_COLUMN_SMS_YN">SMS</code>
+    <code name="RMS_COLUMN_STEP_COUNT">STEP COUNT</code>
+    <code name="RMS_COLUMN_STEP_INFO">STEP INFO</code>
+    <code name="RMS_COLUMN_STEP_NAME">STEP NAME</code>
+    <code name="RMS_COLUMN_SPEC_OPTION">SPEC OPTION</code>
+    <code name="RMS_COLUMN_SPEC_RAWID">SPEC_RAWID</code>
+    <code name="RMS_COLUMN_SPEC_UNIT">SPEC LIMIT</code>
+    <code name="RMS_COLUMN_SPEC_YN">SPEC</code>
+    <code name="RMS_COLUMN_SUB_RCP_ID">SUB RECIPE ID</code>
+    <code name="RMS_COLUMN_STATUS">STATUS</code>
+    <code name="RMS_COLUMN_SYSTEM">SYSTEM</code>
+    <!-- T -->
+    <code name="RMS_COLUMN_TARGET">TARGET</code>
+    <code name="RMS_COLUMN_TARGET_VALUE">TARGET</code>
+    <code name="RMS_COLUMN_TITLE">TITLE</code>
+    <code name="RMS_COLUMN_TOTAL">TOTAL</code>
+    <code name="RMS_COLUMN_TYPE">TYPE</code>
+    <!-- U -->
+    <code name="RMS_COLUMN_UNIT_TYPE">UNIT TYPE</code>
+    <code name="RMS_COLUMN_UNIT">SECS UNIT</code>
+    <code name="RMS_COLUMN_UPLOAD_YN">UPLOAD</code>
+    <code name="RMS_COLUMN_USE_GOLDEN">GOLDEN</code>
+    <code name="RMS_COLUMN_USE_MODEL_SPEC">MODEL SPEC</code>
+    <code name="RMS_COLUMN_USED">USED</code>
+    <code name="RMS_COLUMN_USER_ID">USER ID</code>
+    <code name="RMS_COLUMN_USER_NAME">USER NAME</code>
+    <code name="RMS_COLUMN_USING_RATE">USING RATE(%)</code>
+    <code name="RMS_COLUMN_USL">USL</code>
+    <code name="RMS_COLUMN_UDC_01">UDC 01</code>
+    <code name="RMS_COLUMN_UDC_02">UDC 02</code>
+    <code name="RMS_COLUMN_UDC_03">UDC 03</code>
+    <code name="RMS_COLUMN_UDC_YN_01">UDC YN 01</code>
+    <code name="RMS_COLUMN_UDC_YN_02">UDC YN 02</code>
+    <code name="RMS_COLUMN_UDC_YN_03">UDC YN 03</code>
+    <!-- V -->
+    <code name="RMS_COLUMN_VALIDATION_CODE">VALIDATION CODE</code>
+    <code name="RMS_COLUMN_VALIDATION_DESC">VALIDATION DESCRIPTION</code>
+    <code name="RMS_COLUMN_VALIDATION_FAILED">VALIDATION FAILED</code>
+    <code name="RMS_COLUMN_VALIDATION_MODE">VALIDATION MODE</code>
+    <code name="RMS_COLUMN_VALIDATION_YN">VALIDATION</code>
+    <code name="RMS_COLUMN_VALUE">VALUE</code>
+    <code name="RMS_COLUMN_VALUE_TYPE">SPEC TYPE</code>
+    <code name="RMS_COLUMN_VERSION">VERSION</code>
+    <!-- W -->
+    <code name="RMS_COLUMN_WATING_APPROVAL">WAITING APPROVAL</code>
+    <code name="RMS_COLUMN_WORKFLOW_NAME">WORKFLOW</code>
+  </variable>
+</multilanguage>

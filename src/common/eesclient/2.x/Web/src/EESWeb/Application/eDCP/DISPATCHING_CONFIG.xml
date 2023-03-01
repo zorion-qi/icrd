@@ -1,0 +1,971 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="DISPATCHING_CONFIG" sourcename="DISPATCHING_CONFIG" pagename="Dispatching Config">
+    <Buttons key="DISPATCHING_CONFIG">
+      <button index="0">
+        <ButtonKey>REFRESH</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>ADD</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>SAVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>DICTIONARY_POPUP_DCP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="DICTIONARY_CONFIG">
+      <button index="0">
+        <ButtonKey>ADD</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SAVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Header key="DISPATCHING_CONFIG">
+      <Column index="0">
+        <HeaderKey>DCP_V_INSERT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_INSERT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>70</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>ADD</ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>DCP_V_MODIFY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_MODIFY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>70</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>DCP_V_DELETE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_DELETE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>70</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>DELETE_CHECK</ContextMenuName>
+      </Column>
+      <Column index="3">
+        <HeaderKey>DCP_RAWID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DISPATCHER_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>90</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>KEY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>DCP_DICTIONARY_RAWID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DICTIONARY_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>86</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>DCP_E_FILED_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>E_FIELD_NAME</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>160</Width>
+        <MaxLength>64</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>DCP_I_FILED_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>I_FIELD_NAME</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>160</Width>
+        <MaxLength>64</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>DCP_APPLICATION_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>APPLICATION_NAME</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>180</Width>
+        <MaxLength>64</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>DCP_DOMAIN_CODE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DOMAIN_CD</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>160</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>DCP_CONTEXT_SERVICE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>CONTEXT_SERVICE_CD</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>180</Width>
+        <MaxLength>64</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>CONTEXT_SERVICE</CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>DCP_CREATE_BY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>CREATE_BY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>90</Width>
+        <MaxLength>256</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>DCP_CREATE_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>CREATE_DTTS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>140</Width>
+        <MaxLength>256</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>DCP_LAST_UPDATE_BY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>LAST_UPDATE_BY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>90</Width>
+        <MaxLength>256</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="13">
+        <HeaderKey>DCP_LAST_UPDATE_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>LAST_UPDATE_DTTS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>140</Width>
+        <MaxLength>256</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+    <Header key="DICTIONARY_CONFIG">
+      <Column index="0">
+        <HeaderKey>DCP_V_INSERT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_INSERT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>ADD</ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>DCP_V_MODIFY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_MODIFY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>DCP_V_DELETE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_DELETE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>DELETE_CHECK</ContextMenuName>
+      </Column>
+      <Column index="3">
+        <HeaderKey>DCP_RAWID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>RAWID</Field>
+        <Width>60</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>KEY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>DCP_E_FIELD_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>E_FIELD_NAME</Field>
+        <Width>150</Width>
+        <MaxLength>64</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>DCP_I_FIELD_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>I_FIELD_NAME</Field>
+        <Width>150</Width>
+        <MaxLength>64</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>DCP_FIELD_CD</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>FIELD_CD</Field>
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>COMBOBOXCODELIST</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>DCP_FIELD</CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>DCP_CONTROL_TYPE_CD</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>CONTROL_TYPE_CD</Field>
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>COMBOBOXCODELIST</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>DCP_CONTROL_TYPE</CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>DCP_DESCRIPTION</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>DESCRIPTION</Field>
+        <Width>100</Width>
+        <MaxLength>256</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>DCP_CREATE_BY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>CREATE_BY</Field>
+        <Width>80</Width>
+        <MaxLength>12</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>DCP_CREATE_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>CREATE_DTTS</Field>
+        <Width>110</Width>
+        <MaxLength>12</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>DCP_LAST_UPDATE_BY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>LAST_UPDATE_BY</Field>
+        <Width>80</Width>
+        <MaxLength>12</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>DCP_LAST_UPDATE_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>LAST_UPDATE_DTTS</Field>
+        <Width>110</Width>
+        <MaxLength>12</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+    <Header key="DICTIONARY_LIST">
+      <Column index="0">
+        <HeaderKey>DCP_V_SELECT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SELECT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>DCP_RAWID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>RAWID</Field>
+        <Width>60</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="2">
+        <HeaderKey>DCP_E_FIELD_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>E_FIELD_NAME</Field>
+        <Width>150</Width>
+        <MaxLength>64</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="3">
+        <HeaderKey>DCP_I_FIELD_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>I_FIELD_NAME</Field>
+        <Width>150</Width>
+        <MaxLength>64</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="4">
+        <HeaderKey>DCP_FIELD_CD</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>FIELD_CD</Field>
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="5">
+        <HeaderKey>DCP_CONTROL_TYPE_CD</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>CONTROL_TYPE_CD</Field>
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="6">
+        <HeaderKey>DCP_DESCRIPTION</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>DESCRIPTION</Field>
+        <Width>100</Width>
+        <MaxLength>256</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+    </Header>
+  </page>
+</Settings>

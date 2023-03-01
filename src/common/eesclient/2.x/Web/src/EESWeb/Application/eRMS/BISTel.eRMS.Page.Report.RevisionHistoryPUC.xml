@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+	<page key="RMS_REVISION_HISTORY_SELECTION_PARAM" sourcename="REVISIONHISTORY" format="2.0">
+		<Buttons>
+			<button ButtonKey="SEARCH" ButtonVisible="true" UserContextMenu="true" />
+		</Buttons>
+		<Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT"       HeadName="" Field="V_SELECT"    width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable=""    ColumnAttribute="OPTIONAL" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_PARAM_NAME"   HeadName="" Field="ALIAS"       width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable=""    ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CATEGORY"     HeadName="" Field="CATEGORY"    width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable=""    ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MANAGE_YN"    HeadName="" Field="MANAGE_YN"   width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable=""    ColumnAttribute="Readonly" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_RAWID"        HeadName="" Field="PARAM_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable=""    ColumnAttribute="Key"      ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+		</Header>
+	</page>
+  <page key="RMS_REVISION_HISTORY_CHART" sourcename="REVISIONHISTORY" format="2.0">
+    <Buttons>
+      <button ButtonKey="COPY_CHART" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+  </page>
+  <page key="RMS_REVISION_HISTORY_DATA" sourcename="REVISIONHISTORY" format="2.0">
+    <Buttons>
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+  </page>
+</Settings>

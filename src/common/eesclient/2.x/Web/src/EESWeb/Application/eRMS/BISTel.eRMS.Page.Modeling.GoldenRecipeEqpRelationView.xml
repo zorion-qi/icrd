@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_GOLDEN_RECIPE_EQP_LIST" sourcename="GoldenRecipeEqpRelationView" format="2.0">
+    <Buttons>      
+      <button ButtonKey="SAVE" ButtonVisible="false" UserContextMenu="false" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_RMMODEL" HeadName="" Field="RM_MODEL" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CREATE_EQP_RAWID" HeadName="" Field="CREATE_EQP_RAWID" width="90" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_EQPID" HeadName="" Field="EQP_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="" ColumnType="Null" ColumnData="Null" CodeGroupText="" DefaultValue="" ComboVisible="True" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MODULE_NAME" HeadName="" Field="MODULE_NAME" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID" HeadName="" Field="CHAMBER_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID" HeadName="" Field="RCP_ID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_TYPE" HeadName="" Field="RCP_TYPE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_LOCATION_RAWID" HeadName="" Field="LOCATION_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_AREA_RAWID" HeadName="" Field="AREA_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />      
+    </Header>
+  </page>
+</Settings>

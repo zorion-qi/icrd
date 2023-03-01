@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_WIP_PR_ALARM_HISTORY" sourcename="WIPProductRate">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_EQP_ID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>EQUIPMENTID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>A</Key>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_MODULE_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>MODULENAME</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>B</Key>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_UNITID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>UNITID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>90</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <Key>C</Key>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_SUBUNIT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>SUBUNIT</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>90</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <Key>D</Key>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_AL_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>AL_DTTS</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>E</Key>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_ALID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>ALARM_ID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>F</Key>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_AL_CODE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>ALARM_CODE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>G</Key>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_AL_TEXT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>ALARM_TEXT</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>H</Key>
+      </Column>
+      <Column index="8">
+        <HeaderKey>MPA_COLUMN_AL_TYPE</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>ALARM_TYPE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>I</Key>
+      </Column>
+      <Column index="9">
+        <HeaderKey>MPA_COLUMN_LOTID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>LOTID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>J</Key>
+      </Column>
+      <Column index="10">
+        <HeaderKey>MPA_COLUMN_SUBSTRATE_ID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>SUBSTRATEID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>K</Key>
+      </Column>
+      <Column index="11">
+        <HeaderKey>MPA_COLUMN_PRODUCTID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>PRODUCTID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>L</Key>
+      </Column>
+      <Column index="12">
+        <HeaderKey>MPA_COLUMN_RECIPEID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>RECIPEID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>M</Key>
+      </Column>
+      <Column index="13">
+        <HeaderKey>MPA_COLUMN_PPID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>PPID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>N</Key>
+      </Column>
+      <Column index="14">
+        <HeaderKey>MPA_COLUMN_STEPID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>STEPID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>O</Key>
+      </Column>
+      <Column index="15">
+        <HeaderKey>MPA_COLUMN_SLOTID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>SLOTID</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>P</Key>
+      </Column>
+    </Header>
+  </page>
+</Settings>

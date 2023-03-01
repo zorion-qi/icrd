@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="ECM_EC_COMPARE_MODELING_INS" sourcename="ECCOMPAREMODELINGPUC">
+    <Buttons>
+      <button index="0">
+        <ButtonKey>SAVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>REMOVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>      
+    </Buttons>
+    <Header>
+      <Column index="0">
+        <HeaderKey>ECM_COLUMN_INSERT</HeaderKey>
+        <HeadName></HeadName>
+        <Field></Field>
+        <Width>60</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>      
+      <Column index="1">
+        <HeaderKey>ECM_COLUMN_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <Field>V_SELECT</Field>
+        <Width>60</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>ECM_COLUMN_EQ_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>EQPID</Field>
+        <Width>200</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+    
+  </page>
+</Settings>

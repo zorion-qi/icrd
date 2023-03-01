@@ -1,0 +1,27 @@
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.Properties.Resources.resources
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.StartForm_V3.resources
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.GenerateResource.cache
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe.config
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe.manifest
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.application
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.pdb
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.CoreCompileInputs.cache
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe.manifest
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.application
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe
+E:\code\EES_2021\src\client\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe.config
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe.manifest
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.application
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.AssemblyReference.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.Properties.Resources.resources
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.StartForm_V3.resources
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.GenerateResource.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.CoreCompileInputs.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe.manifest
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.application
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.pdb

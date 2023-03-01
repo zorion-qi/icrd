@@ -1,0 +1,1889 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="SUMMARY_DATA" sourcename="FDC_SUMMARY_DATA_VIEW_PUC" pagename="SUMMARY DATA VIEW">
+    <Buttons key="FDC_BTNLIST_RESULT">
+      <button index="0">
+        <ButtonKey>DELETE_ROW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>DISCARD_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>DRAW_CHART_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>CHANGE_SEARCH_PERIOD_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="FDC_BTNLIST_DRAW_TRACE_CHART">
+      <button index="0">
+        <ButtonKey>DELETE_ROW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>DRAW_CHART_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="FDC_BTNLIST_SUMMARY">
+      <button index="0">
+        <ButtonKey>BTN_FDC_METROLOGY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTN_FDC_ROUND_RIGHT">
+      <button index="0">
+        <ButtonKey>DOWN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+	  </Buttons>
+    <Buttons key="BTN_FDC_ROUND_LEFT">
+      <button index="0">
+        <ButtonKey>UP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <ChartButtons key="CHART_TRACE">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_SERIES_DETAIL_ANALYSIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_NORMALIZATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_ADDITIONAL_TOOL</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="14">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="15">
+        <ButtonKey>BTN_X_AXIS_ALIGN</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="16">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="17">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="18">
+        <ButtonKey>BTN_EVENT_DISPLAY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="19">
+        <ButtonKey>BTN_REALTIME</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="20">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="21">
+        <ButtonKey>BTN_RAW_DATA</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="CHART_SUMMARY">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_SERIES_DETAIL_ANALYSIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_NORMALIZATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_ADDITIONAL_TOOL</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="14">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="15">
+        <ButtonKey>BTN_X_AXIS_ALIGN</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="16">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="17">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="18">
+        <ButtonKey>BTN_EVENT_DISPLAY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="19">
+        <ButtonKey>BTN_REALTIME</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="20">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="21">
+        <ButtonKey>BTN_RAW_DATA</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+	<ChartButtons key="PARAM_CHART">
+	  <button index="0">
+			  <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+			  <ButtonVisible>true</ButtonVisible>
+			  <UserContextMenu>true</UserContextMenu>
+		  </button>
+	  <button index="1">
+			  <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="2">
+			  <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="3">
+			  <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+			  <ButtonVisible>true</ButtonVisible>
+			  <UserContextMenu>true</UserContextMenu>
+		  </button>
+	  <button index="4">
+			  <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+			  <ButtonVisible>true</ButtonVisible>
+			  <UserContextMenu>true</UserContextMenu>
+		  </button>
+	  <button index="5">
+			  <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="6">
+			  <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="7">
+			  <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="8">
+			  <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="9">
+			  <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="10">
+			  <ButtonKey>BTN_VARIATION</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="11">
+			  <ButtonKey>BTN_REALTIME</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="12">
+			  <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="13">
+			  <ButtonKey>BTN_COPY_CHART</ButtonKey>
+			  <ButtonVisible>true</ButtonVisible>
+			  <UserContextMenu>true</UserContextMenu>
+		  </button>
+	  <button index="14">
+			  <ButtonKey>BTN_SERIES_DETAIL_ANALYSIS</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="15">
+			  <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="16">
+			  <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="17">
+			  <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="18">
+			  <ButtonKey>BTN_ADDITIONAL_TOOL</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="19">
+			  <ButtonKey>BTN_USER_COMMENT</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="20">
+			  <ButtonKey>BTN_X_AXIS_ALIGN</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="21">
+			  <ButtonKey>BTN_NORMALIZATION</ButtonKey>
+			  <ButtonVisible>false</ButtonVisible>
+			  <UserContextMenu>false</UserContextMenu>
+		  </button>
+	  <button index="22">
+			  <ButtonKey>BTN_RAW_DATA</ButtonKey>
+			  <ButtonVisible>true</ButtonVisible>
+			  <UserContextMenu>true</UserContextMenu>
+		  </button>
+    </ChartButtons>
+    <ToolTips key="CHART_TRACE">
+      <ToolTip index ="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>LOTID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+        <ToolTipKey>SLOT</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>SUBSTRATEID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>RECIPE</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>STEP</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>TIME</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PARAM_NAME</ToolTipLabel>
+        <ToolTipKey>PARAM_ALIAS</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_VALUE</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_VALUE_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="8">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LSL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LSL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="9">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LCL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="10">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TARGET</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TARGET_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="11">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UCL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="12">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_USL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_USL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="13">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UHL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UHL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+    </ToolTips>
+    <ToolTips key="CHART_SUMMARY">
+      <ToolTip index ="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>LOTID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+        <ToolTipKey>SLOT</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>SUBSTRATEID</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PRODUCT_ID</ToolTipLabel>
+        <ToolTipKey>PRODUCT</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>RECIPE</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>STEP</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>TIME</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PARAM_NAME</ToolTipLabel>
+        <ToolTipKey>PARAM_ALIAS</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="8">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_VALUE</ToolTipLabel>
+        <ToolTipKey>SUM_VALUE</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="9">
+        <ToolTipLabel>MIN Value</ToolTipLabel>
+        <ToolTipKey>MI</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="10">
+        <ToolTipLabel>MAX Value</ToolTipLabel>
+        <ToolTipKey>MA</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="11">
+        <ToolTipLabel>MEAN Value</ToolTipLabel>
+        <ToolTipKey>ME</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="12">
+        <ToolTipLabel>RANGE Value</ToolTipLabel>
+        <ToolTipKey>RA</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="13">
+        <ToolTipLabel>STD Value</ToolTipLabel>
+        <ToolTipKey>ST</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="14">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LSL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LSL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="15">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LCL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="16">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TARGET</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TARGET_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="17">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UCL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="18">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_USL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_USL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="19">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UHL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UHL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+    </ToolTips>
+	<ToolTips key="PARAM_CHART">
+	  <ToolTip index ="0">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_LOT_ID_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="1">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_SLOT_ID_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="2">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_SUBSTRATE_ID_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="3">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_RECIPE_ID_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="4">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_STEP_ID_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="4">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_PRODUCT_ID</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_PRODUCT_ID_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="5">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_TIME_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="6">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_X_PARAM</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_X_PARAM_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="7">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_Y_PARAM</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_Y_PARAM_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="8">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_X</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_X_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="9">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_Y</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_Y_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="10">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_LHL</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_LHL_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="11">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_LSL</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_LSL_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="12">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_LCL</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_LCL_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="13">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_TARGET</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_TARGET_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="14">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_UCL</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_UCL_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="15">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_USL</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_USL_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	  <ToolTip index ="16">
+		  <ToolTipLabel>FDC_CHART_TOOL_TIP_UHL</ToolTipLabel>
+		  <ToolTipKey>FDC_CHART_TOOL_TIP_UHL_COL</ToolTipKey>
+		  <ToolTipVisible>true</ToolTipVisible>
+	  </ToolTip>
+	</ToolTips>
+    <Additionals key ="Additional">
+      <Additional index ="0">
+        <SeriesColor>Transparent</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType></SeriesType>
+        <LabelColumn>step</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index ="1">
+        <SeriesColor>Yellow</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType>Points</SeriesType>
+        <LabelColumn>slot</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index="2">
+        <SeriesColor>Linen</SeriesColor>
+        <XColumn>
+        </XColumn>
+        <YColumn>
+        </YColumn>
+        <SeriesType>Points</SeriesType>
+        <LabelColumn>substrateid</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>false</IsVisible>
+        <Style>
+        </Style>
+        <ConstantValue>
+        </ConstantValue>
+        <ContentName>
+        </ContentName>
+        <AddColorValueString>
+        </AddColorValueString>
+        <AddColorValueColor>
+        </AddColorValueColor>
+      </Additional>
+    </Additionals>
+    <Header key="RESULT_PARAM_LIST">
+      <Column index="0">
+        <HeaderKey>FDC_V_INSERT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_INSERT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+        <ContextMenuName>ADD</ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_V_MODIFY</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_MODIFY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_V_DELETE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_DELETE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+        <ContextMenuName>REMOVE</ContextMenuName>
+      </Column>
+      <Column index="3">
+        <HeaderKey>FDC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>V_SELECT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>FDC_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>FDC_CATEGORY_CD</HeaderKey>
+        <HeadName></HeadName>
+        <Field>DATA_CATEGORY_CD</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>FDC_CATEGORY</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_TYPE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>FDC_EQP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>FDC_EQP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>70</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>FDC_MODULE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>MODULE_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>250</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>FDC_PRODUCT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_PRODUCT_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>FDC_RECIPE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RECIPE_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>100</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>FDC_STEP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>STEP_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>100</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="13">
+        <HeaderKey>FDC_PARAM_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="14">
+        <HeaderKey>EQP_PARAM_ALIAS</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_PARAM_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="15">
+        <HeaderKey>FDC_SUM_PARAM_ALIAS</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SUM_PARAM_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>200</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="16">
+        <HeaderKey>FDC_UNIT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>UNIT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="17">
+        <HeaderKey>FDC_RECIPE_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RECIPE_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="18">
+        <HeaderKey>FDC_STEP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>STEP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="19">
+        <HeaderKey>FDC_DCP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DCP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="20">
+        <HeaderKey>FDC_SUM_CATEGORY_CD</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SUM_CATEGORY_CD</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="21">
+        <HeaderKey>FDC_SUM_PARAM_FAULT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SUM_PARAM_FAULT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+    <Header>
+      <Column index="0">
+        <HeaderKey>FDC_PARAMETER_NAME</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAMETER_NAME</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>250</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_RIGHT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RIGHT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>50</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_SPEC</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SPEC</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>50</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+    <Header key="FDC_TRACE_DRAW_CHART">
+      <Column index="0">
+        <HeaderKey>FDC_LOT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>lotid</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_SUBSTRATE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>substrateid</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_PRODUCT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>product</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>FDC_MODULE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>MODULE_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>FDC_RECIPE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>recipe</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>FDC_STEP</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>STEP</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>FDC_PARAM_ALIAS</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+    <Header key="RESULT_PARAM_LIST_WITH_PERIOD">
+      <Column index="0">
+        <HeaderKey>FDC_V_INSERT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_INSERT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+        <ContextMenuName>ADD</ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_V_MODIFY</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_MODIFY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_V_DELETE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_DELETE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+        <ContextMenuName>REMOVE</ContextMenuName>
+      </Column>
+      <Column index="3">
+        <HeaderKey>FDC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>V_SELECT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>FDC_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>FDC_CATEGORY_CD</HeaderKey>
+        <HeadName></HeadName>
+        <Field>DATA_CATEGORY_CD</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>FDC_CATEGORY</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_TYPE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>FDC_EQP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>FDC_EQP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>70</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>FDC_MODULE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>MODULE_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>250</Width>
+        <MaxLength>300</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>FDC_PRODUCT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_PRODUCT_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>FDC_RECIPE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RECIPE_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>100</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>FDC_STEP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>STEP_ID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>100</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="13">
+        <HeaderKey>FDC_PARAM_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="14">
+        <HeaderKey>EQP_PARAM_ALIAS</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_PARAM_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="15">
+        <HeaderKey>FDC_SUM_PARAM_ALIAS</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SUM_PARAM_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>200</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="16">
+        <HeaderKey>FDC_UNIT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>UNIT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="17">
+        <HeaderKey>FDC_RECIPE_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RECIPE_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="18">
+        <HeaderKey>FDC_STEP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>STEP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="19">
+        <HeaderKey>FDC_DCP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DCP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="20">
+        <HeaderKey>FDC_SUM_CATEGORY_CD</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SUM_CATEGORY_CD</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="21">
+        <HeaderKey>FDC_SUM_PARAM_FAULT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SUM_PARAM_FAULT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="22">
+        <HeaderKey>FDC_START_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>START_DTTS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="23">
+        <HeaderKey>FDC_END_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>END_DTTS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+    <ChartMenus key = "CHART_SUMMARY">
+      <ChartMenu title = "Additional Info">
+        <MenuItem index="0" key="FDC_CHART_MENU_ALARM_LIST"           name="Alarm List"                     visible="true" icon="" />
+        <MenuItem index="1" key="FDC_CHART_MENU_LOT_INFO"             name="Lot And Substrate Information"  visible="true" icon="" />
+        <MenuItem index="2" key="FDC_CHART_MENU_CONFIGURABLE_TOOLTIP" name="Configurable Tooltip"           visible="true" icon="" />
+        <MenuItem index="3" key="FDC_CHART_MENU_METROLOGY_DATA"       name="Metrology Data"                 visible="true" icon="" />
+        <MenuItem index="4" key="FDC_CHART_MENU_NORMAL_DISTRIBUTION"  name="Normal Distribution Chart"      visible="true" icon="" />
+        <MenuItem index="5" key="FDC_CHART_MENU_EXTERNAL_EVENT"       name="External Event"                 visible="true" icon="" />
+        <MenuItem index="6" key="FDC_CHART_MENU_EXTERNAL_LINK"        name="External System Link"           visible="false" icon="" >
+          <SubMenuItem index="0" key="DAVIS_LINK_CMD"     name="DaVis"      visible="true" icon="" />
+          <SubMenuItem index="1" key="ANSUR_LINK_CMD"     name="Ansur"      visible="true" icon="" />
+          <SubMenuItem index="2" key="SHIFTLOG_LINK_URL"  name="Shift Log"  visible="false" icon="" />
+        </MenuItem>
+      </ChartMenu>
+    </ChartMenus>
+  </page>
+</Settings>

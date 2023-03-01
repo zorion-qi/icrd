@@ -1,0 +1,915 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{75016756-CA5F-4F9B-BD60-BCD4D7DAAA81}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EESMainContainer</RootNamespace>
+    <AssemblyName>EES</AssemblyName>
+    <SignManifests>true</SignManifests>
+    <ManifestCertificateThumbprint>798E261B3F5A13407F676525F6A31159782AEC49</ManifestCertificateThumbprint>
+    <ManifestKeyFile>Sign\bistelcert_20200306-20230423.pfx</ManifestKeyFile>
+    <TargetZone>LocalIntranet</TargetZone>
+    <GenerateManifests>true</GenerateManifests>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <ApplicationIcon>EES_Sys.ico</ApplicationIcon>
+    <ManifestTimestampUrl>http://timestamp.digicert.com</ManifestTimestampUrl>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <SignAssembly>false</SignAssembly>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <DelaySign>false</DelaySign>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <TrackFileAccess>false</TrackFileAccess>
+    <PublishUrl>C:\EESClickOnce\test\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>true</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>http://localhost/ees/</InstallUrl>
+    <ProductName>EES</ProductName>
+    <PublisherName>BISTEL</PublisherName>
+    <MinimumRequiredVersion>2.17.0.19</MinimumRequiredVersion>
+    <TrustUrlParameters>true</TrustUrlParameters>
+    <ApplicationRevision>19</ApplicationRevision>
+    <ApplicationVersion>2.17.0.19</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <BootstrapperComponentsUrl>http://m11ees.hynix.com/ees/dotnetfx</BootstrapperComponentsUrl>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <CodeAnalysisLogFile>bin\Debug\EES.exe.CodeAnalysisLog.xml</CodeAnalysisLogFile>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisIgnoreBuiltInRuleSets>true</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisRuleDirectories>;C:\Program Files\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <CodeAnalysisIgnoreBuiltInRules>true</CodeAnalysisIgnoreBuiltInRules>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisLogFile>bin\Release\EES.exe.CodeAnalysisLog.xml</CodeAnalysisLogFile>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisRuleDirectories>;C:\Program Files\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Apache.NMS">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Apache.NMS.dll</HintPath>
+    </Reference>
+    <Reference Include="Apache.NMS.ActiveMQ, Version=1.5.1.2341, Culture=neutral, PublicKeyToken=82756feee3957618, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Apache.NMS.ActiveMQ.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.DirectX, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.DirectX.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.DirectXFiles, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.DirectXFiles.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.DirectXInit, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.DirectXInit.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.Licensing, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.Licensing.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.RenderingDefinitions, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.RenderingDefinitions.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.RenderingEngine, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.RenderingEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.RenderingEngine11, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.RenderingEngine11.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.RenderingEngine9, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.RenderingEngine9.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.WinForms.Charting.LightningChartUltimate, Version=8.3.2.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.WinForms.Charting.LightningChartUltimate.dll</HintPath>
+    </Reference>
+    <Reference Include="Arction.WinForms.SignalProcessing.SignalTools, Version=8.4.1.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Arction.WinForms.SignalProcessing.SignalTools.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.Business.Server, Version=1.6.0.21, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.Business.Server.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.Common, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.Data.Server, Version=1.6.0.29, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.Data.Server.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.DataManager, Version=1.6.0.2, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.DataManager.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.BaseLib, Version=1.6.0.50, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.BaseLib.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.CustomActivityPropertyUI, Version=1.6.0.4, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.CustomActivityPropertyUI.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.Engine, Version=1.6.0.7, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.GWFContainer, Version=1.6.0.40, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.GWFContainer.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.PropertyBox, Version=1.6.0.2, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.PropertyBox.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.Report, Version=1.6.0.10, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.Report.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.Common.GraphicalWorkflow.ToolBox, Version=1.6.0.4, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.Common.GraphicalWorkflow.ToolBox.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eDCP.FacadeCallWS">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.eDCP.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eFDC.FacadeCallWS">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.eFDC.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eMET.FacadeCallWS">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.eMET.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eR2R.FacadeCallWS">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.eR2R.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eSPC.FacadeCallWS">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.eSPC.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.ActiveMQ, Version=1.0.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.ActiveMQ.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.BaseUserCtrl, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.BaseUserCtrl.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.BISTelControl, Version=1.6.1.81, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.BISTelControl.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.CommonLibExt, Version=1.6.0.2, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonLibExt.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.CommonLibrary, Version=1.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.CommonUtil, Version=1.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonUtil.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.Customizing">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.Customizing.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.CustomizingDAO, Version=1.6.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CustomizingDAO.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.DAO, Version=1.6.0.9, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.DAO.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.DataAsyncHandler, Version=1.6.1.31, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.DataAsyncHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.DataHandler, Version=1.0.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.DataHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.DBHandler, Version=1.6.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.DBHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.EESInterface, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.EESInterface.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.EESSQLDataType">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.EESSQLDataType.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.FacadeCallWS, Version=1.5.0.24167, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.LicenseManager">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.LicenseManager.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.PlugIn, Version=1.6.0.17, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.PlugIn.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.SkinCustomizing, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.SkinCustomizing.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.SQLHandler, Version=1.6.0.13, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.SQLHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.TableExtension, Version=1.6.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.TableExtension.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.UserAuthorityHandler, Version=1.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.UserAuthorityHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.CSS, Version=2.1.1.0, Culture=neutral, PublicKeyToken=b7f2a2e799649103">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.CSS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2, Version=1.0.1.21, Culture=neutral, PublicKeyToken=8e0d83f57a5ed04d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Gauss">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Gauss.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.MSSQL">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.MSSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Oracle10g">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Oracle10g.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Oracle11g">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Oracle11g.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.OracleADO">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.OracleADO.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.SPC.Common, Version=1.0.0.0, Culture=neutral, PublicKeyToken=0318b67c9bd7ffa3">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.SPC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Statistics.Algorithm, Version=1.2.7.5, Culture=neutral, PublicKeyToken=c6fff673858b3bd8, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Statistics.Algorithm.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Statistics.Application, Version=1.2.7.5, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Statistics.Application.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Utility, Version=2.2.0.0, Culture=neutral, PublicKeyToken=1d6f35d15e92bd87, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="EESMainMDI, Version=3.0.0.10, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\EESMainMDI.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.CalcEngine, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.CalcEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Excel, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Localization, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.PDF, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.PDF.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.PluginCalendar.WinForms, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.PluginCalendar.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Ink, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.Win.Ink.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Spread, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.Win.Spread.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.TextRenderer, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\FarPoint.Win.TextRenderer.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.CalcEngine, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\GrapeCity.CalcEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.Spreadsheet, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\GrapeCity.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.Spreadsheet.Win, Version=11.45.20181.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\GrapeCity.Spreadsheet.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="MindFusion.Common">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\MindFusion.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="MindFusion.Diagramming">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\MindFusion.Diagramming.dll</HintPath>
+    </Reference>
+    <Reference Include="MindFusion.Diagramming.WinForms">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\MindFusion.Diagramming.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Office.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.121.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Overview">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\Overview.DLL</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="TeeChart, Version=4.0.2009.62332, Culture=neutral, PublicKeyToken=9c8126276c77bdb7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\TeeChart.dll</HintPath>
+    </Reference>
+    <Reference Include="TIBCO.Rendezvous">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\TIBCO.Rendezvous.dll</HintPath>
+    </Reference>
+    <Reference Include="WeifenLuo.WinFormsUI.Docking">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\CommonAssemblyInfo.cs">
+      <Link>CommonAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\CommonAssemblyVersion.cs">
+      <Link>CommonAssemblyVersion.cs</Link>
+    </Compile>
+    <Compile Include="Configuration\MainDefinition.cs" />
+    <Compile Include="Definition.cs" />
+    <Compile Include="DCBar\DynamicConditionBar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DCBar\DynamicConditionBar.Designer.cs">
+      <DependentUpon>DynamicConditionBar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Util\AlphaFormTransformer.cs" />
+    <Compile Include="LogIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LogIn.Designer.cs">
+      <DependentUpon>LogIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoginBiz.cs" />
+    <Compile Include="MyMenu\MyMenuSettingUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyMenu\MyMenuSettingUC.Designer.cs">
+      <DependentUpon>MyMenuSettingUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyMenu\AppIcons.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyMenu\AppIcons.Designer.cs">
+      <DependentUpon>AppIcons.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EESMainContainerMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EESMainContainerMain.Designer.cs">
+      <DependentUpon>EESMainContainerMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyMenu\MenuImages.cs" />
+    <Compile Include="MenuToolBar\MenuList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MenuToolBar\MenuList.Designer.cs">
+      <DependentUpon>MenuList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MenuToolBar\MenuToolbar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MenuToolBar\MenuToolbar.Designer.cs">
+      <DependentUpon>MenuToolbar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configuration\MenuXML.cs" />
+    <Compile Include="MyMenu\MyMenuSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyMenu\MyMenuSetting.Designer.cs">
+      <DependentUpon>MyMenuSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MyMenu\MyMenuToolBar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MyMenu\MyMenuToolBar.Designer.cs">
+      <DependentUpon>MyMenuToolBar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PageForm.Designer.cs">
+      <DependentUpon>PageForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PopupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PopupForm.Designer.cs">
+      <DependentUpon>PopupForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="VersionAlertPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VersionAlertPopup.Designer.cs">
+      <DependentUpon>VersionAlertPopup.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="DCBar\DynamicConditionBar.resx">
+      <DependentUpon>DynamicConditionBar.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogIn.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LogIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyMenu\MyMenuSettingUC.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MyMenuSettingUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyMenu\AppIcons.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>AppIcons.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EESMainContainerMain.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>EESMainContainerMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuToolBar\MenuList.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MenuList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuToolBar\MenuToolbar.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MenuToolbar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyMenu\MyMenuSetting.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MyMenuSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyMenu\MyMenuToolBar.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MyMenuToolBar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PageForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PageForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PopupForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PopupForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="SpeedLoader.resx">
+      <DependentUpon>SpeedLoader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VersionAlertPopup.resx">
+      <DependentUpon>VersionAlertPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="SpeedLoader.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SpeedLoader.Designer.cs">
+      <DependentUpon>SpeedLoader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TopMenu\RollPictureBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TopMenu\RollPictureBox.Designer.cs">
+      <DependentUpon>RollPictureBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TopMenu\RollPictureBoxAlignPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TopMenu\RollPictureBoxAlignPanel.Designer.cs">
+      <DependentUpon>RollPictureBoxAlignPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Configuration\SkinHandler.cs" />
+    <Compile Include="MenuToolBar\TextPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MenuToolBar\TextPanel.Designer.cs">
+      <DependentUpon>TextPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MenuToolBar\UserActivityHook.cs" />
+    <Compile Include="Forms\WindowFormUtil.cs" />
+    <Compile Include="Util\Util.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Sign\bistelcert.pfx" />
+    <BaseApplicationManifest Include="Properties\app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.6.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.6.2 %28x86 和 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="EES_Sys.ico" />
+    <Content Include="Logo_PCS.ico" />
+    <Content Include="Sign\License\TR180\EESLicense.dll" />
+    <Content Include="Sign\License\TR90\EESLicense.dll" />
+    <Content Include="Sign\License\ULMT\EESLicense.dll" />
+    <None Include="Sign\bistelcert2009.pfx" />
+    <None Include="Sign\bistelcert2011to2013.pfx" />
+    <None Include="Sign\bistelcert2014-2017.pfx" />
+    <None Include="Sign\bistelcert2017to2020.pfx" />
+    <None Include="Sign\bistelcert_20200306-20230423.pfx" />
+    <None Include="Sign\EESMainContainer_TemporaryKey.pfx" />
+    <None Include="Sign\www.bistel.co.kr.pfx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EESDataManager\EESDataManager.csproj">
+      <Project>{EA08EB9E-B869-494B-941A-A6A01410DE1D}</Project>
+      <Name>EESDataManager</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="Arction.DirectX">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.DirectXFiles">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.DirectXInit">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.Licensing">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.RenderingDefinitions">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.RenderingEngine">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.RenderingEngine11">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Arction.RenderingEngine9">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.Ink">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.Office.Interop.Excel">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="Microsoft.Vbe.Interop">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="office">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="stdole">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="TeeChart">
+      <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="vjscor">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="vjslib">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="vjslibcw">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="vjsvwaux">
+      <Visible>False</Visible>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>xcopy "$(ProjectDir)..\..\..\..\..\..\lib\eescommon\2.x\*.*" "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eCommon\" /y /c 
+del /f /s /q "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eCommon\*.pdb"
+xcopy "$(TargetDir)*.*" "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eMain\" /y /c</PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PreBuildEvent>mkdir "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eCommon\"
+del /f /s /q "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eCommon\"
+mkdir "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eMain\"
+del /f /s /q "$(ProjectDir)..\..\..\Web\src\EESWeb\DLLS\eMain\"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

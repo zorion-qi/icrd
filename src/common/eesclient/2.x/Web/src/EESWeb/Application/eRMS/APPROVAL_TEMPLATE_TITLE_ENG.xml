@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<approvaltitle>
+  <!-- PARAMETER -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %RMMODEL, %USERID, %USERNAME -->
+  <!-- Not : %RCPID, %CHAMBERID, %EQPID, %EQPMODEL, %EQPTYPE -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_COPY"><![CDATA[ Copy Parameter : %RMMODEL ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_DELETE"><![CDATA[ Delete Parameter : %RMMODEL ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_CREATE"><![CDATA[ Create Parameter : %RMMODEL ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_MODIFY"><![CDATA[ Modify Parameter : %RMMODEL ]]></code>
+
+  
+  <!-- TOOL -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %EQPID, %EQPMODEL, %EQPTYPE, %RMMODEL, %USERID, %USERNAME -->
+  <!-- Not : %RCPID, %CHAMBERID -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_TOOL_DELETE"><![CDATA[ Delete Tool : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_TOOL_CREATE"><![CDATA[ Save Tool : %EQPID ]]></code>
+
+  
+  <!-- RECIPE -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %RCPID, %CHAMBERID, %EQPID, %EQPMODEL, %EQPTYPE, %RMMODEL, %USERID, %USERNAME -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_ACITVATE_AND_DEACTIVATE"><![CDATA[ Recipe Activate/Deactivate : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_COPY_RECIPE"><![CDATA[ Copy Recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_CREATE_RECIPE"><![CDATA[ Create Recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DELETE_RECIPE"><![CDATA[ Delete Recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DELETE_REVISION_RECIPE"><![CDATA[ Delete Revision Recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_MODIFY_PROPERTIES_RECIPE"><![CDATA[ Modify Properties : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_MODIFY_RECIPE_EDITOR"><![CDATA[ Modify Recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DELETE_EQUIPMENT_RECIPES"><![CDATA[ Real-time equipment recipes Delete : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DOWNLOAD_RECIPE"><![CDATA[ Download Recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_IDLE_TIME_INITIALIZATION"><![CDATA[ Recipe idle time initialization : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_CREATE"><![CDATA[ Auto Save Reservation ]]></code>
+  <code name="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_DELETE"><![CDATA[ Delete Auto Save Reservation ]]></code>
+  <code name="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_MODIFY"><![CDATA[ Modify Auto Save Reservation ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PROMOTE_EQUIPMENT_RECIPE"><![CDATA[ Promotion to Golden recipe : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DEMOTE_GOLDEN_RECIPE"><![CDATA[ Demotion to Equipment recipe : %RCPID ]]></code>
+
+  <!-- ECID / EC SPEC  -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %EQPID, %EQPMODEL, %EQPTYPE, %USERID, %USERNAME -->
+  <!-- Not : %RCPID, %CHAMBERID, %RMMODEL -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_ECID_COPY"><![CDATA[ Copy ECID : Copy ECID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECID_DELETE"><![CDATA[ Delete ECID : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECID_CREATE"><![CDATA[ Create ECID : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECID_MODIFY"><![CDATA[ Modify ECID : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_COPY"><![CDATA[ Copy EC SPEC : Copy EC SPEC ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_DELETE"><![CDATA[ Delete Equipment Constants SPEC : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_MODIFY"><![CDATA[ Modify Equipment Constants SPEC : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_CREATE"><![CDATA[ Create Equipment Constants SPEC : %EQPID ]]></code>
+</approvaltitle>

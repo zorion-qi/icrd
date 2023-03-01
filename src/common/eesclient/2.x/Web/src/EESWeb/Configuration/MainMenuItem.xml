@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <solution name="EDCP" visible="Y" default="N" condition_position="left" displayname="EDCP" tootip="eDCP" multilanguagedisplayname="">
+  </solution>
+  <solution name="EFDC" visible="Y" default="N" condition_position="left" displayname="EFDC" multilanguagedisplayname="">
+  </solution>
+  <solution name="ESPC" visible="Y" default="N" condition_position="left" displayname="ESPC" multilanguagedisplayname="">
+  </solution>
+  <solution name="ER2R" visible="Y" default="N" condition_position="left" displayname="ER2R" multilanguagedisplayname="">
+  </solution>
+  <solution name="ERMS" visible="N" default="N" condition_position="left" displayname="ERMS" multilanguagedisplayname="">
+  </solution>
+  <solution name="EMPA" visible="N" default="N" condition_position="left" multilanguagedisplayname="">
+  </solution>
+  <solution name="EVMS" visible="N" default="N" condition_position="left" multilanguagedisplayname="">
+  </solution>
+  <solution name="EPPM" visible="N" default="N" condition_position="left" multilanguagedisplayname="">
+  </solution>
+  <solution name="ECOM" visible="N" default="N" condition_position="left" tooltip="ECOM" multilanguagedisplayname=""> 
+  </solution>
+  <!--
+  <solution name="INFORMNOTE" visible="Y" default="N" condition_position="left">
+  </solution>
+  -->
+  <solution name="ADMIN" visible="Y" default="N" condition_position="left" diaplsyname="ADMIN" tooltip="Administrator" multilanguagedisplayname="">
+  </solution>
+  <solution name="HOME" visible="Y" default="N" condition_position="left" tooltip="Home" multilanguagedisplayname="">
+  </solution>
+</service>

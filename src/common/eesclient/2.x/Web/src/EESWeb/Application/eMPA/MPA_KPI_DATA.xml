@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<KPIReportItems>
+	<HeaderTitles Count="2">
+		<HeaderTitle Title="Category" ColSpan="true" RowSpan="true" Align="left"/>
+		<HeaderTitle Title="Capabilities" ColSpan="true" RowSpan="true" Align="left" />
+		<HeaderTitle Title="Type" ColSpan="true" RowSpan="true" Align="left" />
+	</HeaderTitles>
+	<ReportItems>		
+	  <ReportItem Category="Production status" 	    LossItem="  " LossCode="  " ColumnName="MOVEMENT"		Text="Movement(Lot/Glass)" 			Type="Actual" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="OEE_TARGET"		Text="OEE(%)" 			Type="Target" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="OEE_ACTUAL"		Text="OEE(%)" 			Type="Actual" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="OEE_EFF"		Text="OEE(%)" 			Type="EFF" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="AE_TARGET"		Text="AE(%)" 			Type="Target" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="AE_ACTUAL"		Text="AE(%)" 			Type="Actual" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="AE_EFF"		    Text="AE(%)" 			    Type="EFF" Calc="ROUND(OEE,2)" 	Convert="" />		
+	  <ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="OE_TARGET"		Text="OE(%)" 			Type="Target" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="OE_ACTUAL"		Text="OE(%)" 			Type="Actual" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="OE_EFF"		  Text="OE(%)" 			Type="EFF" Calc="ROUND(OEE,2)" 	Convert="" />		
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="RE_TARGET"		Text="RE(%)" 			Type="Target" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="RE_ACTUAL"		Text="RE(%)" 			Type="Actual" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="RE_EFF"		Text="ORE(%)" 			Type="EFF" Calc="ROUND(OEE,2)" 	Convert="" />		
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="QE_TARGET"		Text="QE(%)" 			Type="Target" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="QE_ACTUAL"		Text="QE(%)" 			Type="Actual" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQP Operation Status" 	LossItem="  " LossCode="  " ColumnName="QE_EFF"		Text="QE(%)" 			Type="EFF" Calc="ROUND(OEE,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	      LossItem="  " LossCode="  " ColumnName="ALARMCOUNT"   	Text="Alarm(count)"  	Type="Actual" Calc="ROUND(EFCYAV,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBA_TARGET"   	Text="MTBA(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBA_ACTUAL"   	Text="MTBA(Hour)" 		Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBF_TARGET"   	Text="MTBFtotaltime(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBF_ACTUAL"   	Text="MTBFtotaltime(Hour)" 		Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBFP_TARGET"   	Text="MTBFpr(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBFP_ACTUAL"   	Text="MTBFpr(Hour)" 		Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBO_TARGET"   	Text="MTBO(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTBO_ACTUAL"   	Text="MTBO(Hour)" 		Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTR_TARGET"   	Text="MTTR(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTR_ACTUAL"   	Text="MTTR(Hour)" 		Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTQ_TARGET"   	Text="MTTQ(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTQ_ACTUAL"   	Text="MTTQ(Hour)" 		Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTS_TARGET"   	Text="MTTS(Hour)" 	  Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTS_ACTUAL"   	Text="MTTS(Hour)" 	Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />		
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTP_TARGET"   	Text="MTTP(Hour)"   Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTP_ACTUAL"   	Text="MTTP(Hour)"   Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />	
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTO_TARGET"   	Text="MTTO(Hour)" 	Type="Target" Calc="ROUND(EFCYOP,2)" 	Convert="" />
+		<ReportItem Category="EQ RAM Analysis" 	LossItem="  " LossCode="  " ColumnName="MTTO_ACTUAL"   Text="MTTO(Hour)" 	Type="Actual" Calc="ROUND(EFCYRT,2)" 	Convert="" />
+	</ReportItems>
+</KPIReportItems>
+

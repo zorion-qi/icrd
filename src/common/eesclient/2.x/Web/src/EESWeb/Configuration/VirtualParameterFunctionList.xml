@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<virtualparameterfunctionlist>
+  <functiontable>
+    <function>SIN</function>
+    <role>Sine with a radian argument</role>
+    <formular>sin()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>COS</function>
+    <role>Cosine with a radian argument</role>
+    <formular>cos()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>TAN</function>
+    <role>Tangent with a radian argument</role>
+    <formular>tan()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>ASIN</function>
+    <role>Arc sine with a radian argument</role>
+    <formular>asin()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>ACOS</function>
+    <role>Arc cosine with a radian argument</role>
+    <formular>acos()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>ATAN</function>
+    <role>Arc tan with a radian argument</role>
+    <formular>atan()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>LOG</function>
+    <role>Natural logarithm in e base</role>
+    <formular>log()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>LOGN</function>
+    <role>Natural logarithm in n base </role>
+    <formular>logn( , )</formular>
+    <example>LOGN( BASE, VAL)</example>
+  </functiontable>
+  <functiontable>
+    <function>LOG10</function>
+    <role>Natural logarithm in 10 base</role>
+    <formular>log10()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>EXP</function>
+    <role>Compute the euler's number e raised to the power of the argument</role>
+    <formular>exp()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>MIN</function>
+    <role>The minimal value of the arguments</role>
+    <formular>min()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>MAX</function>
+    <role>The maximal value of the arguments</role>
+    <formular>max()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>SUM</function>
+    <role>Sum the arguments</role>
+    <formular>sum()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>AVG</function>
+    <role>The average of the arguments</role>
+    <formular>avg()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>ROUND</function>
+    <role>int ROUND(12.34)  : 12  int ROUND(12.54)  : 13</role>
+    <formular>ROUND()</formular>
+    <example>int ROUND(12.54)</example>
+  </functiontable>
+  <functiontable>
+    <function>TRUNC</function>
+    <role>int TRUNC(12.34)  : 12   int TRUNC(12.54)  : 12</role>
+    <formular>TRUNC()</formular>
+    <example>int TRUNC(12.54)</example>
+  </functiontable>
+  <functiontable>
+    <function>MOD</function>
+    <role>int MOD(10,3 )  : 1</role>
+    <formular>MOD( , )</formular>
+    <example>int MOD(10,3 )</example>
+  </functiontable>
+  <functiontable>
+    <function>INT</function>
+    <role>Convert the double argument to integer</role>
+    <formular>int()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>SQRT</function>
+    <role>Square root </role>
+    <formular>sqrt()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>POW</function>
+    <role>The first argument power the second one</role>
+    <formular>pow()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>PROD</function>
+    <role>The product of the arguments</role>
+    <formular>prod()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>RADTODEG</function>
+    <role>Convert angle from radians to degrees</role>
+    <formular>radTodeg()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>DEGTORAD</function>
+    <role>Convert angle from degrees to radians</role>
+    <formular>degTorad()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>RANDOM</function>
+    <role>A random value from 0 to 1</role>
+    <formular>random()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>STARTSTR</function>
+    <role>String STARTSTR(“LOTID_01”, 3) : LOT</role>
+    <formular>STARTSTR( , )</formular>
+    <example>STARTSTR(“LOTID_01”, 3)</example>
+  </functiontable>
+  <functiontable>
+    <function>ENDSTR</function>
+    <role>String ENDSTR(“LOTID_01”, 2) : 01</role>
+    <formular>ENDSTR( , )</formular>
+    <example>ENDSTR(“LOTID_01”, 2)</example>
+  </functiontable>
+  <functiontable>
+    <function>STRCONTAINS</function>
+    <role>return true if the second string is includes in the first one</role>
+    <formular>strcontains( , )</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>STRGET</function>
+    <role>extract the string starting from 1 to a position starting from 1</role>
+    <formular>strget( , , )</formular>
+    <example>strget( "abc", 1, 2 ) == "ab"</example>
+  </functiontable>
+  <functiontable>
+    <function>INDEXOF</function>
+    <role>int INDEXOF(“LOTID_01” , “_”)  : 6</role>
+    <formular>INDEXOF( , )</formular>
+    <example>INDEXOF(“LOTID_01” , “_”)</example>
+  </functiontable>
+  <functiontable>
+    <function>STRLEN</function>
+    <role>Compute the length of a string</role>
+    <formular>strlen()</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>LTRIM</function>
+    <role>String LTRIM(“LOTID”, “LOT”) : ID</role>
+    <formular>LTRIM( , )</formular>
+    <example>LTRIM(“LOTID”, “LOT”)</example>
+  </functiontable>
+  <functiontable>
+    <function>RTRIM</function>
+    <role>String RTRIM(“LOTID”, “ID”) : LOT</role>
+    <formular>RTRIM( , )</formular>
+    <example>RTRIM(“LOTID”, “ID”)</example>
+  </functiontable>
+  <functiontable>
+    <function>REPLACE</function>
+    <role>String REPLACE(“***01” , “*”, “”) : 01 </role>
+    <formular>REPLACE( , , )</formular>
+    <example>REPLACE(“***01” , “*”, “”)</example>
+  </functiontable>
+  <functiontable>
+    <function>CONCAT</function>
+    <role>String CONCAT(“a”, “b”)  : ab</role>
+    <formular>CONCAT( , )</formular>
+    <example>CONCAT(“a”, “b”)</example>
+  </functiontable>
+  <functiontable>
+    <function>+</function>
+    <role>Basic operators : PLUS</role>
+    <formular>+</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>-</function>
+    <role>Basic operators : MINUS</role>
+    <formular>-</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>*</function>
+    <role>Basic operators : MULTIPLE</role>
+    <formular>*</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>/</function>
+    <role>Basic operators : DIVIDE</role>
+    <formular>/</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>^</function>
+    <role>The first argument power the second one</role>
+    <formular>^</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>XOR</function>
+    <role>XOR</role>
+    <formular>~</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>AND</function>
+    <role>AND operators</role>
+    <formular>&#38;&#38;</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>OR</function>
+    <role>Or operators</role>
+    <formular>||</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>NOT</function>
+    <role>Not operators</role>
+    <formular>!</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>&#60;</function>
+    <role>less operator</role>
+    <formular>&#60;</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>&#62;</function>
+    <role>great operator</role>
+    <formular>&#62;</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>&#60;=</function>
+    <role>less or equal operator</role>
+    <formular>&#60;=</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>&#62;=</function>
+    <role>great or equal operator</role>
+    <formular>&#62;=</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>==</function>
+    <role>equals : equal operators</role>
+    <formular>==</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>&#60;&#62;</function>
+    <role>not equal operators </role>
+    <formular>&#60;&#62;</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>=</function>
+    <role>set a variable operator</role>
+    <formular>=</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>[]</function>
+    <role>absolute value</role>
+    <formular>[]</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>IF THEN</function>
+    <role>if then</role>
+    <formular>if ( ) then ( )</formular>
+    <example></example>
+  </functiontable>
+  <functiontable>
+    <function>IF THEN ELSE</function>
+    <role>if then else</role>
+    <formular>if ( ) then ( ) else ( )</formular>
+    <example></example>
+  </functiontable>
+  
+</virtualparameterfunctionlist>  
+
+
+  

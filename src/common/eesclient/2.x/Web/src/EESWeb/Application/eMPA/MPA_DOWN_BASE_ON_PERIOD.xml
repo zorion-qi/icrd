@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <Spread index="0" rowwidth="110" description="Down Base on Period">
+    <RowHeader index="0" key="A" caption="MPA_COLUMN_DAILY_DATE" visible="false" />
+    <RowHeader index="1" key="B" caption="MPA_COLUMN_ALARM_COUNT"      visible="true" />
+    <RowHeader index="2" key="C" caption="MPA_COLUMN_MTBA"       visible="true" />
+    <RowHeader index="3" key="D" caption="MPA_COLUMN_MTBI"       visible="false" />
+    <RowHeader index="4" key="E" caption="MPA_COLUMN_MTTR"       visible="true" />
+    <RowHeader index="5" key="F" caption="MPA_COLUMN_TTM"        visible="false" />
+  </Spread>
+</Settings>

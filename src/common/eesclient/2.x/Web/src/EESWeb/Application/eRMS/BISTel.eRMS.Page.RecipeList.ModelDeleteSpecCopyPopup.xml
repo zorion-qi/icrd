@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_MODELSPEC_COPYPOPUP_MODELINFO" sourcename="ModelDeleteSpecCopyPopup" format="2.0">
+    <Buttons>
+      <button ButtonKey="REFRESH" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="RMS_EXECUTE" ButtonVisible="true" UserContextMenu="true" />      
+    </Buttons>
+    <Header>      
+      <Column	HeaderKey="RMS_COLUMN_GOLDEN_RCP_YN" HeadName="" Field="GOLDEN_RCP_YN" width="10" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_MODEL_SPEC_YN" HeadName="" Field="MODEL_SPEC_YN" width="10" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_RMMODEL" HeadName="" Field="RM_MODEL" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CREATE_EQP_ID" HeadName="" Field="CREATE_EQP_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID" HeadName="" Field="CHAMBER_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID" HeadName="" Field="RCP_ID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_RCP_TYPE" HeadName="" Field="RCP_TYPE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+    </Header>
+  </page>
+  <page key="RMS_MODELSPEC_COPYPOPUP_EQPRECIPES" sourcename="ModelDeleteSpecCopyPopup" format="2.0">    
+    <Header>
+      <Column	HeaderKey="COPY" HeadName="" Field="COPY" Width="50" ColumnType="CHECKBOX" ColumnVisible="True" ColumnContextName = "" />       
+      <Column	HeaderKey="RMS_COLUMN_RMMODEL" HeadName="" Field="RM_MODEL" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_EQPID" HeadName="" Field="EQP_ID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID" HeadName="" Field="CHAMBER_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID" HeadName="" Field="RCP_ID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_STATUS" HeadName="" Field="STATUS" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_FAILURE_CAUSE" HeadName="" Field="CAUSE" width="150" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_RAWID" HeadName="" Field="RCP_RAWID" width="10" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="MODEL_RCP_KEY" HeadName="" Field="MODEL_RCP_KEY" width="10" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />      
+    </Header>
+  </page>
+</Settings>

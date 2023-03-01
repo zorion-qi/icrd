@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+<Chart index="0" description="">
+  <Axis>
+    <attribute location="LEFT" text="[Minute]" fontsize="7" fontname="Tahoma" visible="true" />
+    <attribute location="BOTTOM" text="[Count]" fontsize="7" fontname="Tahoma" visible="true" />
+  </Axis>
+</Chart>
+</Settings>

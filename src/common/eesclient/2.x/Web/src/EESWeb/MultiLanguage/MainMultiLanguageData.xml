@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <solution name="ADMIN">  </solution>
+  <solution name="EDCP" >  </solution>
+  <solution name="EFDC" >  </solution>
+  <solution name="EMPA" >  </solution>
+  <solution name="ER2R" >  </solution>
+  <solution name="ERMS" >  </solution>
+  <solution name="EPPM" >  </solution>
+  <solution name="ESPC" >  </solution>
+  <solution name="EVMS" >  </solution>
+  <solution name="ECOM" >  </solution>
+  <solution name="GENERAL">  </solution>
+  <languages>
+    <language name="ENG"></language>
+    <language name="KOR"></language>
+  </languages>
+</service>

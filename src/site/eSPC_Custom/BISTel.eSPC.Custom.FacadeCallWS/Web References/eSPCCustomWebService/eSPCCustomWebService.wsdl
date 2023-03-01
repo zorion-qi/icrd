@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPreConnection">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetPreConnectionResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetModelMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelConfigMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelConfigMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelConfigMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelConfigOptMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelConfigOptMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelConfigOptMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelContextMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelContextMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelContextMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelRuleMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelRuleMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelRuleMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelRuleOptMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelRuleOptMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelRuleOptMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelSuspensionMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelSuspensionMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelSuspensionMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelAutoCalcMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelAutoCalcMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelAutoCalcMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelChartUdcMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetModelChartUdcMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetModelChartUdcMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConfigPmRecalcMstSpc_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConfigPmRecalcMstSpc_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetConfigPmRecalcMstSpc_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPreConnectionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPreConnection" />
+  </wsdl:message>
+  <wsdl:message name="GetPreConnectionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPreConnectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelConfigMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelConfigMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelConfigMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelConfigMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelConfigOptMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelConfigOptMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelConfigOptMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelConfigOptMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelContextMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelContextMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelContextMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelContextMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelRuleMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelRuleMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelRuleMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelRuleMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelRuleOptMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelRuleOptMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelRuleOptMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelRuleOptMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelSuspensionMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelSuspensionMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelSuspensionMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelSuspensionMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelAutoCalcMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelAutoCalcMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelAutoCalcMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelAutoCalcMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetModelChartUdcMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetModelChartUdcMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetModelChartUdcMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetModelChartUdcMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetConfigPmRecalcMstSpc_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetConfigPmRecalcMstSpc_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetConfigPmRecalcMstSpc_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetConfigPmRecalcMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:portType name="eSPCCustomWebServiceSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPreConnection">
+      <wsdl:input message="tns:GetPreConnectionSoapIn" />
+      <wsdl:output message="tns:GetPreConnectionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelMstSpc_Multi">
+      <wsdl:input message="tns:GetModelMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelConfigMstSpc_Multi">
+      <wsdl:input message="tns:GetModelConfigMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelConfigMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelConfigOptMstSpc_Multi">
+      <wsdl:input message="tns:GetModelConfigOptMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelConfigOptMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelContextMstSpc_Multi">
+      <wsdl:input message="tns:GetModelContextMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelContextMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelRuleMstSpc_Multi">
+      <wsdl:input message="tns:GetModelRuleMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelRuleMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelRuleOptMstSpc_Multi">
+      <wsdl:input message="tns:GetModelRuleOptMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelRuleOptMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelSuspensionMstSpc_Multi">
+      <wsdl:input message="tns:GetModelSuspensionMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelSuspensionMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelAutoCalcMstSpc_Multi">
+      <wsdl:input message="tns:GetModelAutoCalcMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelAutoCalcMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetModelChartUdcMstSpc_Multi">
+      <wsdl:input message="tns:GetModelChartUdcMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetModelChartUdcMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigPmRecalcMstSpc_Multi">
+      <wsdl:input message="tns:GetConfigPmRecalcMstSpc_MultiSoapIn" />
+      <wsdl:output message="tns:GetConfigPmRecalcMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="eSPCCustomWebServiceSoap" type="tns:eSPCCustomWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPreConnection">
+      <soap:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelConfigMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelConfigMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelConfigOptMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelConfigOptMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelContextMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelContextMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelRuleMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelRuleMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelRuleOptMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelRuleOptMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelSuspensionMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelSuspensionMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelAutoCalcMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelAutoCalcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelChartUdcMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetModelChartUdcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigPmRecalcMstSpc_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetConfigPmRecalcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="eSPCCustomWebServiceSoap12" type="tns:eSPCCustomWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPreConnection">
+      <soap12:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelConfigMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelConfigMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelConfigOptMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelConfigOptMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelContextMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelContextMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelRuleMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelRuleMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelRuleOptMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelRuleOptMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelSuspensionMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelSuspensionMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelAutoCalcMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelAutoCalcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetModelChartUdcMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetModelChartUdcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConfigPmRecalcMstSpc_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetConfigPmRecalcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="eSPCCustomWebService">
+    <wsdl:port name="eSPCCustomWebServiceSoap" binding="tns:eSPCCustomWebServiceSoap">
+      <soap:address location="http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="eSPCCustomWebServiceSoap12" binding="tns:eSPCCustomWebServiceSoap12">
+      <soap12:address location="http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

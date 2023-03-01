@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="SPC_MODEL_HISTORY">
+    <Buttons key="SPC_MODEL_HISTORY_MODEL_LIST">
+      <button index="0">
+        <ButtonKey>SPC_VERSION_HISTORY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="SPC_MODEL_HISTORY_VERSION_LIST">
+      <button index="0">
+        <ButtonKey>SPC_VERSION_COMPARE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_VERSION_DELETE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="SPC_MODEL_HISTORY_COMPRARE_RESULT">
+      <button index="0">
+        <ButtonKey>SPC_CONFIGURATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+  </page>
+</Settings>

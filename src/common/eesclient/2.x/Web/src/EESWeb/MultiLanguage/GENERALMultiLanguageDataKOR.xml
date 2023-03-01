@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<multilanguage>
+  <message>
+    <!-- Exception Message & Operator Information -->
+    <code name="EXCEPTION_GLOBAL_MESSAGE">예외가 발생했습니다. 운영자에게 문의 바랍니다.</code>
+    <code name="EXCEPTION_OPERATOR_INFO_NAME">BISTel</code>
+    <code name="EXCEPTION_OPERATOR_INFO_TEL">+82-2-597-0911</code>
+    <code name="EXCEPTION_OPERATOR_INFO_EMAIL">bistel@bistel.co.kr</code>
+    <!-- GENERAL MESSAGE-->
+    <code name="GENERAL_NO_MODIFIED_DATA">수정[INSERT,MODIFY,DELETE]된 DATA가 존재 하지 않습니다.</code>
+    <code name="GENERAL_MODIFIED_DATA">수정된 DATA가 존재 합니다.@@n수정된 DATA를 저장 후 사용하세요.</code>
+    <code name="GENERAL_ASK_REMOVE">선택한 항목을 삭제 하시겠습니까?</code>
+    <code name="GENERAL_ASK_SAVE">저장 하시겠습니까?</code>
+    <code name="GENERAL_NO_CHANGE">변경 한 것이 없습니다.</code>
+    <code name="GENERAL_NO_ITEM">{0}가 없습니다</code>
+    <code name="GENERAL_SAVE_SUCCESS">성공적으로 저장 되었습니다.</code>
+    <code name="GENERAL_SAVE_FAIL">저장을 실패하였습니다.</code>
+    <code name="GENERAL_NO_SAVE_DATA">저장할 데이터가 없습니다.</code>
+    <code name="GENERAL_SUCCESS">{0}이(가) 성공하였습니다.</code>
+    <code name="GENERAL_DELETE_SUCCESS">성공적으로 삭제 되었습니다.</code>
+    <code name="GENERAL_DATA_SEARCH_FIRST">먼저 데이터를 조회해야 합니다.</code>
+    <code name="GENERAL_NO_GET_CONDITION">검색 조건을 가져 올 수 없습니다.</code>
+    <code name="GENERAL_INPUT_FIELD">{0}을(를) 입력해 주시기 바랍니다</code>
+    <code name="GENERAL_INPUT_FIELD_LINE">{0}을(를) 입력해 주시기 바랍니다.(Line : {1})</code>
+    <code name="GENERAL_SEECT_EQUIPMENT">장비를 선택해 주시기 바랍니다</code>
+    <code name="GENERAL_NO_EQUIPMENT_DATA">Equipment 데이터가 존재하지 않습니다.</code>
+    <code name="GENERAL_EXIST_DATA">이미 존재하는 데이타 입니다.(Line : {0}).</code>
+    <code name="GENERAL_EXIST_DATA_DETAIL">{0}이(가) 이미 존재 합니다.</code>
+    <code name="GENERAL_NO_GET_SEARCH_CONDITION">검색조건({0})을(를) 가져 올 수 없습니다.</code>
+    <code name="GENERAL_NUMBER_ONLY">숫자만 입력 가능합니다.</code>
+    <code name="GENERAL_INTEGER_ONLY">정수형 숫자만 입력 가능합니다.</code>
+    <code name="GENERAL_IS_RECOVERY">복원 하시겠습니까?</code>
+    <code name="GENERAL_NO_DATA">검색된 데이타가 없습니다.</code>
+    <code name="GENERAL_NOT_USE_6MONTH">6개월간 사용 하지 않아 계정이 잠겼습니다.@@n관리자에게 연락 하세요.</code>
+    <code name="GENERAL_USERID_LOCKED">계정이 잠겼 있습니다.@@n관리자에게 연락 하세요.</code>
+    <code name="GENERAL_FILE_NOT_EXIST">파일이 존재 하지 않습니다.@@n[{0}]</code>
+    <code name="GENERAL_ASK_ACTION">{0}을(를) 하시겠습니까?</code>
+    <code name="GENERAL_NO_WORKFLOWDATA">저장된 Workfllow Data가 없습니다.</code>
+    <code name="GENERAL_INVALID_SPECIAL_CHARACTOR">'{0}'는 허용되지 않는 문자이므로 저장 할 수 없습니다.(숫자,알파벳대소문자,특수기호 '_' 만 허용)</code>
+    <code name="GLOBAL_INFO_AUTHENTICATION_FAIL">UserID나 Password가 틀립니다. 다시 입력하세요.</code>
+    <code name="GLOBAL_INFO_AUTHENTICATION_PASSWORD_FAIL_COUNT">Password가 틀립니다. 다시 입력하세요.@@nFail Count : {0}</code>
+    <code name="GLOBAL_INFO_AUTHENTICATION_PASSWORD_FAIL_LOCKED">Password입력이 {0}번 이상 오류로 인해 계정이 잠겼습니다.@@n관리자에게 연락 하세요.</code>
+    <code name="GLOBAL_SAVE_DUPLICATION">데이타가 중복되어있습니다. 확인바랍니다.</code>
+    <code name="GENERAL_OVER_FILE_LENGTH">Over {0}M for upload file's length.</code>
+    <code name="GENERAL_INPUT_DESCRIPTION">description을 입력해 주세요.</code>
+    <code name="GENERAL_SELECT_OBJECT">{0}을(를) 선택해 주시기 바랍니다</code>
+    <code name="GENERAL_INPUT_PHONE_TYPE">숫자와 '-'만 입력하세요</code>
+    <code name="GENERAL_NOT_USE_CHECKDAY">{0}일간 사용 하지 않아 계정이 잠겼습니다.@@n관리자에게 연락 하세요.</code>
+    <code name="GENERAL_DUPLICATED_DATA">"{0}"이(가) 중복되었습니다.</code>
+    <code name="PROCESS_QUERY">Data Query 중입니다.</code>
+    <code name="PROCESS_INITIAL_CONTROL">Control을 초기화 중입니다.</code>
+    <code name="PROCESS_LOADING_PAGE">페이지를 로딩중 입니다. 잠시만 기다리세요...</code>
+    <code name="PROCESS_OPENING_PAGE">페이지 여는중 입니다. 잠시만 기다리세요...</code>
+    <code name="PROCESS_LOADING_PAGE_DATA">페이지 초기 데이타를 로딩중 입니다. 잠시만 기다리세요...</code>
+    <code name="NO_DATA">Data가 없습니다.</code>
+    <code name="CATEGORY_NO_DATA">Category가 존재하지 않습니다.</code>
+    <code name="PROCESS_SAVEDATA">Data를 저장 중입니다.</code>
+    <code name="GENERAL_ORACLE_EXIST_DATA">Data를 사용 하고 있어 삭제 할 수 없습니다.</code>
+    <code name="GENERAL_ORACLE_FIELD_LENTH">Data가 정해진 Size를 넘었습니다.</code>
+    <code name="GENERAL_ORACLE_DATA_NULL">Data에 Null 값이 포함되어 있습니다. Null값은 삽입될 수 없습니다. 데이터를 확인해주세요.</code>
+    <code name="GENERAL_NOT_ENOUGHT_SUFFICIENT">사용 권한이 없습니다.</code>
+    <code name="NO_CHECKED_FAULT_PRIVILEGE">적어도 하나 이상의 FAULT PRIVILEGE가 선택되어야 합니다.</code>
+    <code name="GENERAL_ERROR_UPPER_INPUT_CALCULATION_DATA">{0} 는 {1}을 넘을 수 없습니다.</code>
+    <code name="NOT_FOUND_CLASS_IN_BINARAY">{0}파일에서 class를 찾을 수 없습니다.</code>
+    <code name="NOT_BLANK_VARIABLELIST">[Condition Name : {0}] VariableList가 공백입니다.</code>
+    <code name="NF_CS_AND_NS_IN_BINARAY">{0}파일에서 class와 네임스페이스를 찾을 수 없습니다.</code>
+    <code name="CS_NS_NOT_SAME_CHECK">선택된 파일명과 유사한 네임스페이스가 존재하지 않습니다. 그래도 저장 하시겠습니까?</code>
+
+    <!-- APPROVAL -->
+    <code name="INFORMATION_NODATA">조회된 데이터가 없습니다.</code>
+    <code name="INFORMATION_ALREADY">이미 선택된 데이타입니다.</code>
+    <code name="INFORMATION_SAVE_COMPLETE">저장 되었습니다.</code>
+    <code name="INFORMATION_INPUT_SPACE">공백은 사용하실 수 없습니다.</code>
+    <code name="INFORMATION_APPROVAL_WASAPPROVAL">이미 해당 결재 건은 완료 되었습니다.</code>
+    <code name="INFORMATION_APPROVAL_WASREVIEW">이미 해당 결재건은 재 검토되어 재 상신해야 합니다.</code>
+    <code name="INFORMATION_APPROVAL_REJECT">해당 결재건은 이미 부결되었습니다.</code>
+    <code name="INFORMATION_APPROVAL_REJECT_IL">부결을 하시겠습니까? Reject을 하시려면 Yes, 재 검토를 원하시면 No를 선택해 주세요.</code>
+    <code name="INFORMATION_INFO_APPROVAL_REJECT">해당 결재건에 대해 부결되었습니다.</code>
+    <code name="APPROVAL_REJECT_MAINT_IL">장비를 다시 Down 시켜 장비에 대해 재점검을 요청하시겠습니까?  장비 재점검을 요청하시면 해당 장비가 Down이 됩니다.</code>
+    <code name="APPROVAL_REJECT_PROCESS_IL">공정에 대한 재점검을 요청하시겠습니까?  공정 재점검을 요청하시면 해당 Recipe(Reticle,장비)에 대하여 예약이 금지 됩니다. </code>
+    <code name="APPROVAL_INFO_APPROVAL_REVIEW">해당 결재건에 대해 재검토 바랍니다.</code>
+    <code name="APPROVAL_INFO_APPROVAL_REREPORT"> 결재건에 대해 다시 재상신 하시기 바랍니다.</code>
+    <code name="APPROVAL_INFO_FILL_ALL_SHEET_DATA"> 최종 결재시에는 Sheet 내용이 모두 채워져 있어야합니다. Sheet 내용을 채워 주십시오.</code>
+    <code name="APPROVAL_INFO_APPROVAL_APPROVED">기안했던 결재건이 완료되었습니다.</code>
+    <code name="TITLS_APPROVAL_INFO">결재 정보</code>
+    <code name="TITLS_APPROVAL_COMMENT">결재 Comment</code>
+
+    <!-- Approval -->
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_00">에 대한 상신 반려 건</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_01">안녕하세요.</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_02">EES300 Approval System에서 보내드리는 Mail입니다.</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_03">다음과 같은 내용으로 본 기안이 반려 되었음을 알려드립니다.</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_04">반려내용</code>
+
+
+    <!-- eECM -->
+    <code name="ECM_ERROR_MULTI_CHECKEDROW">Please, select only one single row.</code>
+    <code name="ECM_ERROR_NO_CHECKEDROW">Please, select a row.</code>
+    <code name="ECM_ERROR_NO_SEARCH_DATA">Data does not exist.</code>
+    <code name="ECM_INFO_CONDITION_SELECTEQP">Select the equipment.</code>
+    <code name="ECM_INFO_CONDITION_SELECTEC">Select the equipment constant.</code>
+    <code name="ECM_INFO_NO_EDIT">Modified Data does not exist.</code>
+    <code name="ECM_INFO_LOADING_DATA">Search for the data.</code>
+    <code name="ECM_INFO_SAVE_PROGRESS">Saving the data.</code>
+    <code name="ECM_INFO_SAVE_CANCEL">저장을 취소하였습니다.</code>
+    <code name="ECM_INFO_SAVE_SUCCESS">You successfully save modified data.</code>
+    <code name="ECM_INFO_SAVE_FAIL">You have failed to save modified data.</code>
+    <code name="ECM_INFO_DELETE_PROGRESS">Saving the data.</code>
+    <code name="ECM_INFO_DELETE_CANCEL">You canceled the delete job.</code>
+    <code name="ECM_INFO_DELETE_SUCCESS">You Successfully delete the data.</code>
+    <code name="ECM_INFO_DELETE_FAIL">You have failed to delete the data.</code>
+    <code name="ECM_INFO_COPY_CANCEL">복사가 취소하였습니다.</code>
+    <code name="ECM_INFO_COPY_SUCCESS">복사에 성공하였습니다.</code>
+    <code name="ECM_INFO_COPY_FAIL">복사에 실패하였습니다.</code>
+    <code name="ECM_ERROR_SEARCH">{0} 조회 조건을 선택하여 주시기 바랍니다.</code>
+    <code name="ECM_ERROR_NO_DATA">DATA가 존재하지 않습니다."</code>
+    <code name="ECM_ERROR_SEARCH_NO_CONDITION">조회 조건을 선택하여 주시기 바랍니다."</code>
+    <code name="ECM_ERROR_SEARCH_MULTI">한 가지 조회 조건에 대한 MULTI 선택만이 가능합니다. @@n조회 조건을 다시 선택하여 주시기 바랍니다."</code>
+    <code name="ECM_ERROR_SEARCH_NO_DATA">조회된 DATA가 존재하지 않습니다. 조회 버튼을 먼저 선택하여 주시기 바랍니다."</code>
+    <code name="ECM_ERROR_BUTTON">버튼은 DATA 조회 후에 사용하실 수 있습니다."</code>
+    <code name="ECM_ERROR_SELECT_SINGLE_ROW">하나의 ROW만 선택하여 주시기 바랍니다."</code>
+    <code name="ECM_ERROR_NO_IMPORT_DATA">IMPORT할 DATA가 존재하지 않습니다."</code>
+    <code name="ECM_ERROR_NO_EXPORT_DATA">EXPORT할 DATA가 존재하지 않습니다."</code>
+    <code name="ECM_ERROR_NO_EXPORT_OVER_COL_COUNT">EXPORT할 수 있는 Column Count를 넘어섰습니다."</code>
+    <code name="ECM_ERROR_NO_EXPORT_OVER_ROW_COUNT">EXPORT할 수 있는 Row Count를 넘어섰습니다."</code>
+    <code name="ECM_ERROR_NO_MATCH_COL_COUNT">IMPORT한 EXCEL의 COLUMN과 화면의 COLUMN의 COUNT 또는 COLUMN NAME이 맞지 않습니다."</code>
+    <code name="ECM_ERROR_NO_PERMIT_BUTTON">해당 BUTTON을 사용할 수 없습니다."</code>
+    <code name="ECM_ERROR_COPY">이미 ECID INFORMATION이 존재하므로 복사가 불가능합니다."</code>
+    <code name="ECM_INFO_NO_ECID_DATA_ECM">ECM에 ECID DATA가 존재하지 않습니다. @@n설비 또는 EXCEL 로부터 UPLOAD 받으시겠습니까?@@n  YES : 설비로부터 UPLOAD @@n  NO : EXCEL로부터 UPLOAD @@n  CANCEL : 취소"</code>
+    <code name="ECM_INFO_NO_ECV_DATA">ECM에 ECV DATA가 존재하지 않습니다. @@n설비 로부터 UPLOAD 받으시겠습니까?"</code>
+    <code name="ECM_INFO_NO_CHANGE_DATA">변경된 DATA가 존재하지 않습니다."</code>
+    <code name="ECM_INFO_IMPORT_SUCCESS">IMPORT에 성공하였습니다.</code>
+    <code name="ECM_INFO_EXPORT_SUCCESS">EXPORT에 성공하였습니다.</code>
+    <code name="ECM_INFO_IMPORT_FAIL">IMPORT에 실패하였습니다.</code>
+    <code name="ECM_INFO_EXPORT_FAIL">EXPORT에 실패하였습니다.</code>
+    <code name="ECM_INFO_IMPORT_CANCEL">IMPORT가 취소하였습니다.</code>
+    <code name="ECM_INFO_EXPORT_CANCEL">EXPORT가 취소하였습니다.</code>
+    <code name="ECM_INFO_SELECT_ROW">ROW를 선택하여 주시기 바랍니다.</code>
+    <code name="ECM_INFO_ECID_DELETE">다음과 같은 ECID(들)를(을) 삭제하시겠습니까?</code>
+    <code name="ECM_INFO_SAVE_IMPORT_DATA">IMPORT DATA를 저장 한 후에 사용하실 수 있습니다.</code>
+    <code name="ECM_ERROR_VAL_NO_UNITTYPE">해당 PARAMETER의 정보 중 입력 VALIDATION을 위해 필요한 UNIT TYPE이 존재하지 않습니다."</code>
+    <code name="ECM_ERROR_VAL_TARGET_LSL">TARGET 값이 LSL 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_TARGET_USL">TARGET 값이 USL 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_TARGET_INPUTMIN">TARGET 값이 INPUT MIN 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_TARGET_INPUTMAX">TARGET 값이 INPUT MAX 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_LSL_USL">LSL 값이 USL 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_LSL_INPUTMIN">LSL 값이 INPUT MIN 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_LSL_INPUTMAX">LSL 값이 INPUT MAX 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_USL_INPUTMIN">USL 값이 INPUT MIN 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_USL_INPUTMAX">USL 값이 INPUT MAX 값의 범위를 벗어납니다."</code>
+    <code name="ECM_ERROR_VAL_NO_TARGET">TARGET이 존재하지 않을 경우에는 LSL, USL, INTERLOCK을 설정할 수 없습니다.</code>
+    <!-- ILS -->
+    <code name="ILS_INFO_DATETIME_LESSTHEN">날짜가 현재보다 작습니다.</code>
+    <code name="ILS_INFO_DATETIME_MAXSEARCH">최대 7일까지만 검색할 수 있습니다.</code>
+    <code name="ILS_WARNNIG_CELL_NOTNULL">공백을 가질 수 없습니다.</code>
+    <code name="ILS_WARNNIG_CELL_NOTMINUS">해당 셀에서는 음수 값을 가질 수 없습니다.</code>
+    <code name="ILS_WARNNIG_CELL_NOTPLUS">해당 셀에서는 양수 값을 가질 수 없습니다.</code>
+    <!--GWF 띄어쓰기 및 줄바꿈 정상 적용-->
+    <code name="GWF_VALIDATION_TIP">
+      PARTIAL-VALIDATION: 선택 된 메서드(Tab) 에서만 수행
+      FULL-VALIDATION: 전체 프로세스 및 액티비티 체크
+      NOT-VALIDATION: VALIDATION 로직을 수행하지 않음
+    </code>
+  </message>
+  <variable>
+    <!-- by Yumi-->
+    <code name="ADD">ADD</code>
+    <code name="ASSIGN TASK">ASSIGN TASK</code>
+    <code name="ATTACH">ATTACH</code>
+    <code name="BM ADD">BM ADD</code>
+    <code name="CONFORM">CONFORM</code>
+    <code name="CP ADD">CP ADD</code>
+    <code name="CREATE">CREATE</code>
+    <code name="EXPECT PARTS">EXPECT PARTS</code>
+    <code name="IMPORT">IMPORT</code>
+    <code name="MODIFY">MODIFY</code>
+    <code name="NEW">NEW</code>
+    <code name="PREVIEW PM CARD">PREVIEW PM CARD</code>
+    <code name="REJECT">REJECT</code>
+    <code name="REMOVE">REMOVE</code>
+    <code name="REPORT">REPORT</code>
+    <code name="SAVE AS">SAVE AS</code>
+    <code name="SEARCH">SEARCH</code>
+    <!-- ################################# ECM ##################################### -->
+    <!-- Columns Define -->
+    <code name="ECM_COLUMN_INSERT">INSERT</code>
+    <code name="ECM_COLUMN_MODIFY">MODIFY</code>
+    <code name="ECM_COLUMN_UPDATE">UPDATE</code>
+    <code name="ECM_COLUMN_DELETE">DELETE</code>
+    <code name="ECM_COLUMN_SELECT">SELECT</code>
+    <code name="ECM_COLUMN_NEW">NEW</code>
+    <code name="ECM_COLUMN_EQP_OID">EQPOID</code>
+    <code name="ECM_COLUMN_EQP_OID_SOURCE">EQPOID_SOURCE</code>
+    <code name="ECM_COLUMN_EQP_OID_TARGET">EQPOID_TARGET</code>
+    <code name="ECM_COLUMN_EQP_ID">EQPID</code>
+    <code name="ECM_COLUMN_EQ_ID">EQ ID</code>
+    <code name="ECM_COLUMN_EC_ID">EC ID</code>
+    <code name="ECM_COLUMN_EC_ID_MIN">EC ID MIN </code>
+    <code name="ECM_COLUMN_EC_ID_MAX">EC ID MAX </code>
+    <code name="ECM_COLUMN_EQP_ID_SOURCE">EQPID_SOURCE</code>
+    <code name="ECM_COLUMN_EQP_ID_TARGET">EQPID_TARGET</code>
+    <code name="ECM_COLUMN_EC_NAME">EC NAME</code>
+    <code name="ECM_COLUMN_EC_NAME_SOURCE">SOURCE EC NAME</code>
+    <code name="ECM_COLUMN_EC_NAME_TARGET">TARGET EC NAME</code>
+    <code name="ECM_COLUMN_EC_VALUE">VALUE</code>
+    <code name="ECM_COLUMN_INTERLOCK">INTERLOCK</code>
+    <code name="ECM_COLUMN_EC_SPEC">OPTION VLAUE</code>
+    <code name="ECM_COLUMN_EC_OPTION">OPTION</code>
+    <code name="ECM_COLUMN_EC_USEFLAG">USEFLAG</code>
+    <code name="ECM_COLUMN_EC_LSL">LSL</code>
+    <code name="ECM_COLUMN_EC_USL">USL</code>
+    <code name="ECM_COLUMN_EC_MIN">MIN</code>
+    <code name="ECM_COLUMN_EC_MAX">MAX</code>
+    <code name="ECM_COLUMN_EC_DEFAULT">DEFAULT</code>
+    <code name="ECM_COLUMN_EC_UNITS">UNITS</code>
+    <code name="ECM_COLUMN_EC_FORMAT">FORMAT</code>
+    <code name="ECM_COLUMN_SETUP_TIME">SETUP TIME</code>
+    <code name="ECM_COLUMN_USEFLAG">FLAG</code>
+    <code name="ECM_COLUMN_DATE">DATE</code>
+    <code name="ECM_COLUMN_EVENT">EVENT</code>
+    <code name="ECM_COLUMN_INTERLOCKCODE">IL CODE</code>
+    <code name="ECM_COLUMN_RESULT">RESULT</code>
+    <code name="ECM_COLUMN_LOT_ID">LOT ID</code>
+    <code name="ECM_COLUMN_AREA">AREA</code>
+    <code name="ECM_COLUMN_EQ_MODEL">MODEL</code>
+    <code name="ECM_COLUMN_DIFF_COUNT">변경된 갯수</code>
+    <!-- ECM Page Title-->
+    <code name="ECM_DAILY_REPORT">EC Summary</code>
+    <!-- LogSheet 관련 -->
+    <!-- Header Title -->
+    <code name="LOGSHEET_HEADER_FAB">FAB</code>
+    <code name="LOGSHEET_HEADER_AREA">AREA</code>;
+    <code name="LOGSHEET_HEADER_EQPMODEL">EQP MODEL</code>;
+    <code name="LOGSHEET_HEADER_SDPT">SDPT</code>;
+    <code name="LOGSHEET_HEADER_EQPID">EQP ID</code>;
+    <code name="LOGSHEET_HEADER_BAY">BAY</code>;
+    <code name="LOGSHEET_HEADER_EQPNAME">장비 이름</code>;
+    <code name="LOGSHEET_HEADER_EQPGROUP">장비 그룹</code>;
+    <code name="LOGSHEET_HEADER_EQPMODE">Mode</code>;
+    <code name="LOGSHEET_HEADER_LOTID">LOT ID</code>;
+    <code name="LOGSHEET_HEADER_RECIPE">RECIPE</code>;
+    <code name="LOGSHEET_HEADER_STATE">장비 상태</code>;
+    <code name="LOGSHEET_HEADER_EQPSTATE">장비 상세 상태</code>;
+    <code name="LOGSHEET_HEADER_SHEET_NAME">LOG SHEET NAME</code><code name="LOGSHEET_HEADER_SHEET_DESC">LOG SHEET DESCRIPTION</code>;
+
+    <!-- Message Box에 나타날 내용--><code name="LOGSHEET_LOADING_DATA">Please Wait. Now Loading...</code><code name="LINK_EXPOLRER_NAME">http://fab301vfs01/sb300-1/index.php?action=entry|show@@@id=</code>
+
+    <!-- APPROVAL -->
+    <code name="APPROVAL_APPROVAL_ID">결재ID</code>
+    <code name="APPROVAL_APPROVAL_CONTENT">결재내용</code>
+    <code name="APPROVAL_APPROVAL_REPORTER">기안자</code>
+    <code name="APPROVAL_APPROVAL_LINE">결재 LINE</code>
+    <code name="APPROVAL_APPROVAL_STATE">결재 State</code>
+    <code name="APPROVAL_APPROVAL_REPORT_DATE">기안 일자</code>
+    <code name="APPROVAL_CURRENT_APPROVAL_NAME">현재결재자</code>
+    <code name="APPROVAL_DRAFT_NAME">기안자</code>
+    <code name="APPROVAL_COMPLETE_APPROVAL_DATE">결재 완료일</code>
+    <code name="APPROVAL_COMPLETE_APPROVER">결재 완료자</code>
+    <code name="APPROVAL_WAIT_APPROVER">결재대기자</code>
+    <code name="APPROVAL_DRAFT_DATE">기안일자</code>
+    <code name="APPROVAL_REJECTED">부 결</code>
+    <code name="APPROVAL_APPROVAL">승 인</code>
+    <code name="APPROVAL_FILLED_DESC">기안 작성 중</code>
+    <code name="APPROVAL_RE_APPROVAL">재기안</code>
+    <code name="APPROVAL_SEARCH">조회</code>
+    <code name="APPROVAL_CONDITION">조건</code>
+    <code name="APPROVAL_APPROVER">결재 자</code>
+    <code name="APPROVAL_APPROVAL_INFO">결재 정보</code>
+    <code name="APPROVAL_APPROVAL_CANCEL">취소</code>
+    <code name="APPROVAL_APPROVAL_REPORT">기안</code>
+
+  </variable>
+</multilanguage>

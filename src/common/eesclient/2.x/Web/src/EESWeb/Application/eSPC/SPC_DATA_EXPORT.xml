@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page>
+    <Buttons key="BTNLIST_SPC_EXPORT_RESULT">
+      <button index="0">
+        <ButtonKey>Open</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+  </page>
+</Settings>

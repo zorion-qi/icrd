@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="MPA_ST_SPEC_MODELING_POPUP" sourcename="MPA_ST_SPEC_MODELING_POPUP">  
+    <Header>      
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_ST_CATEGORY</HeaderKey>
+        <HeadName></HeadName>
+        <Field>ST_CATEGORY</Field>
+        <Width>70</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue>true</DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>    
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_LSL</HeaderKey>
+        <HeadName></HeadName>
+        <Field>LSL</Field>
+        <Width>70</Width>
+        <MaxLength>70</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_TARGET</HeaderKey>
+        <HeadName></HeadName>
+        <Field>TARGET</Field>
+        <Width>90</Width>
+        <MaxLength>90</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_USL</HeaderKey>
+        <HeadName></HeadName>
+        <Field>USL</Field>
+        <Width>70</Width>
+        <MaxLength>70</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_OCAP_ACTION</HeaderKey>
+        <HeadName></HeadName>
+        <Field>OCAP_CODE</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_SIMULATION</HeaderKey>
+        <HeadName></HeadName>
+        <Field>AUTO</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>BUTTON</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

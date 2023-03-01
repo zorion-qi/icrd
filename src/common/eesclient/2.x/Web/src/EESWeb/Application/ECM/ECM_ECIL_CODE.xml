@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<interlockcode>
+  <eccode>
+    <code name='EM' description='EC modeling error'>
+      <item name='EM-01' description='EC modeling not found' />
+      <item name='EM-02' description='EC has no interlock option' />
+      <item name='EM-03' description='EC ID has not interlock range' />
+    </code>
+    <code name='EE' description='Equipment problem'>
+      <item name='EE-01' description='Equipment EC data has problem (time out or message is null)' />
+      <item name='EE-02' description='Equipment uploaded EC data has problem (upload body is null)' />
+      <item name='EE-03' description='Spec list is different from value list' />
+    </code>
+    <code name='ES' description='Internal exception or error'>
+      <item name='EE-01' description='Exception error has occurred' />
+    </code>
+    <code name='EC' description='Validation fail'>
+      <item name='EE-01' description='Equipment EC data is different to compare with spec range,Equipment EC data is not converted to the double type,Equipment EC data is out of spec range' />
+    </code>
+  </eccode>
+
+  <usercode>
+    <ilcode name='991' description='991' />
+    <ilcode name='992' description='992' />
+  </usercode>
+</interlockcode>

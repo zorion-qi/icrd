@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="CASTING_LIST" sourcename="CASTING_LIST" pagename="CASTING_LIST">
+    <Buttons key="CASTING_LIST">
+      <button index="0">
+        <ButtonKey>IMPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>SAVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Header key="CASTING_LIST">
+      <Column index="0">
+        <HeaderKey>DCP_V_SELECT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>SELECT</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>DCP_CASTING_EQUIP_NAME</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_EQUIP_NAME</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>DCP_CASTING_PROGRESS</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_PROGRESS</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>DCP_CASTING_ELAPSED</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_ELAPSED</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>DCP_CASTING_SOURCE_EQP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_SOURCE_EQP_ID</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>DCP_CASTING_TARGET_EQP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_TARGET_EQP_ID</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>DCP_CASTING_SOURCE_MAIN_MODULE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_SOURCE_MAIN_MODULE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>DCP_CASTING_TARGET_MAIN_MODULE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_TARGET_MAIN_MODULE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>DCP_CASTING_DETAILS</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_DETAILS</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+    <Header key="CASTING_LIST_ELAPSED">
+      <Column index="0">
+        <HeaderKey>DCP_CASTING_ELAPSED</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CASTING_ELAPSED</Field>
+        <Width>100</Width>
+        <MaxLength>0</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

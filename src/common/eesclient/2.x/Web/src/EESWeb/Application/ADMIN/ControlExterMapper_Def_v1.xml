@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE Settings [
+	<!ELEMENT Settings 					(page)*>
+
+	<!ELEMENT page 		(Buttons, Header, ChartButtons, ContextMenu, ToolTips, Additionals)*>
+	<!ATTLIST page		key								CDATA #REQUIRED>
+	<!ATTLIST page		sourcename				CDATA #REQUIRED>
+	
+		<!ELEMENT Buttons		(button)*>
+		<!ATTLIST buttons		key 		CDATA #REQUIRED>
+		
+			<!ELEMENT button 		(ButtonKey, ButtonVisible, UserContextMenu)>
+			<!ATTLIST button		index							CDATA #REQUIRED>
+			
+				<!ELEMENT ButtonKey					(#PCDATA)>
+				<!ELEMENT ButtonVisible			(#PCDATA)>
+				<!ELEMENT UserContextMenu		(#PCDATA)>
+		
+		<!ELEMENT Header		(Column)*>
+		<!ATTLIST Header		key 							CDATA #REQUIRED>
+		
+			<!ELEMENT Column						(HeaderKey, HeadName, Field, Width, MaxLength, SaveTble, Field, 
+							SequenceTable, ColumnAttribute, ColumnType, ColumnData, CodeGroupText, DefaultValue, 
+							CombVisible, ColumnVisible, DefaultVisible, ContextMenuName)>
+			<!ATTLIST Column		index 							CDATA #REQUIRED>
+			
+				<!ELEMENT HeaderKey					(#PCDATA)>
+				<!ELEMENT HeadName					(#PCDATA)>
+				<!ELEMENT Field							(#PCDATA)>
+				<!ELEMENT Width							(#PCDATA)>
+				<!ELEMENT MaxLength					(#PCDATA)>
+				<!ELEMENT SaveTable					(#PCDATA)>
+				<!ELEMENT SaveField					(#PCDATA)>
+				<!ELEMENT SequenceTable			(#PCDATA)>
+				<!ELEMENT ColumnAttribute		(#PCDATA)>	<!-- (Key, ReadOnly, Optional, Unique, Mandatory, Null) 'Null'-->
+				<!ELEMENT ColumnType				(#PCDATA)>	<!-- (Int, Double, DateTime, Date, Time, String, CheckBox, ComboBox, ComboBoxCode, ComboBoxCodeList, ComboBoxList, Button, Insert, Modify, Delete, Sequence, 'Null' -->
+				<!ELEMENT ColumnData				(#PCDATA)>
+				<!ELEMENT CodeGroupText			(#PCDATA)>
+				<!ELEMENT DefaultValue			(#PCDATA)>
+				<!ELEMENT ComboVisible			(#PCDATA)>
+				<!ELEMENT ColumnVisible			(#PCDATA)>
+				<!ELEMENT DefaultVisible		(#PCDATA)>
+				<!ELEMENT ContextMenuName		(#PCDATA)>
+			
+		<!ELEMENT ChartButtons 		(ChartButton)*>
+		<!ATTLIST ChartButtons		key								CDATA #REQUIRED>
+		
+			<!ELEMENT ChartButton		(ButtonKey, ButtonVisible, UserContextMenu)*>
+			<!ATTLIST ChartButton		index							CDATA #REQUIRED>
+		
+				<!ELEMENT ButtonKey					(#PCDATA)>
+				<!ELEMENT ButtonVisible			(#PCDATA)>
+				<!ELEMENT UserContextMenu		(#PCDATA)>
+		
+		<!ELEMENT ContextMenus		(ContextMenu)*>
+		<!ATTLIST	ContextMenus		key								CDATA #REQUIRED>
+		
+			<!ELEMENT ContextMenu		(ContextKey, ContextVisible)>
+			<!ATTLIST ContextMenu		index							CDATA #REQUIRED>
+			
+				<!ELEMENT ContextKey				(#PCDATA)>
+				<!ELEMENT ContextVisible		(#PCDATA)>
+		
+		<!ELEMENT ToolTips		(ToolTip)*>
+		<!ATTLIST ToolTips		key 							CDATA #REQUIRED>
+		
+			<!ELEMENT ToolTip 	(ToolTipLabel, ToolTipKey, ToolTipVisible)>
+			<!ATTLIST ToolTip		index							CDATA #REQUIRED>
+			
+				<!ELEMENT ToolTipLabel			(#PCDATA)>
+				<!ELEMENT ToolTipKey				(#PCDATA)>
+				<!ELEMENT ToolTipVisible		(#PCDATA)>
+		
+		<!ELEMENT Addtionals				(Addtional)*>
+		<!ATTLIST Addtionals		key 							CDATA #REQUIRED>
+		
+			<!ELEMENT Additional				(SeriesColor, XColumn, YColumn, SeriesType, LabelColumn, 
+							ExtractDataMethod, DisplayPosition, IsSameContentSameLine, IsVisible, Style, 
+							ConstantVlaue, ContentName, AddColorValueString, AddColorValueColor)>
+			<!ATTLIST Additional		index 							CDATA #REQUIRED>
+			
+				<!ELEMENT SeriesColor							(#PCDATA)>
+				<!ELEMENT XColumn									(#PCDATA)>
+				<!ELEMENT YColumn									(#PCDATA)>
+				<!ELEMENT SeriesType							(#PCDATA)>
+				<!ELEMENT LabelColumn							(#PCDATA)>
+				<!ELEMENT ExtractDataMethod				(#PCDATA)>	<!-- (BeforeDistinct, Constant, Custom, IsExist, NullRestart, ALL) 'ALL' -->
+				<!ELEMENT DisplayPosition					(#PCDATA)>	<!-- (Top, Bottom, Content) -->
+				<!ELEMENT IsSameContentSameLine		(#PCDATA)>
+				<!ELEMENT IsVisible								(#PCDATA)>
+				<!ELEMENT Style										(#PCDATA)>	<!-- (ColorLine, ColorBar, CrossSymbol, DiamondSymbol, DownTriangle, RectangleFrame, RectangleSymbol, RotateFrame90, RoundRectangleFrame, None) 'None' -->
+				<!ELEMENT ConstantVlaue						(#PCDATA)>
+				<!ELEMENT ContentName							(#PCDATA)>
+				<!ELEMENT AddColorValueString			(#PCDATA)>
+				<!ELEMENT AddColorValueColor			(#PCDATA)>
+]>		

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="MPA_MCC_ANALYSIS" sourcename="MPA_MCC_ANALYSIS">  
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_SELECT</HeaderKey>
+        <HeadName />
+        <Field>_SELECT</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>SELECT</ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_EQP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>EQP_ID</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_MODULE_NAME</HeaderKey>
+        <HeadName></HeadName>
+        <Field>MODULE_NAME</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_LOT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>LOT_ID</Field>
+        <Width>110</Width>
+        <MaxLength>110</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_FROMDATE</HeaderKey>
+        <HeadName></HeadName>
+        <Field>START_DTTS</Field>
+        <Width>120</Width>
+        <MaxLength>120</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_TODATE</HeaderKey>
+        <HeadName></HeadName>
+        <Field>END_DTTS</Field>
+        <Width>120</Width>
+        <MaxLength>120</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_PRODUCT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>PRODUCT_ID</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_RECIPE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>RECIPE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_ST_VALUE</HeaderKey>
+        <HeadName></HeadName>
+        <Field>ST_STEP_VALUE</Field>
+        <Width>110</Width>
+        <MaxLength>110</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_OOC_YN</HeaderKey>
+        <HeadName></HeadName>
+        <Field>OOC_YN</Field>
+        <Width>60</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

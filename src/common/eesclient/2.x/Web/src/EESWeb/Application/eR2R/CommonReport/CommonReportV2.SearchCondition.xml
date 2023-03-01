@@ -1,0 +1,121 @@
+<SearchCondition>
+  <Id>HKCPIL_CD_SEARCH_CONDITION</Id>
+  <!--
+        Attribute
+            id : unique name. It may be COLUMN NAME of search condition for the main query.
+ 
+        Node
+            DisplayName : It will be shown on the UI screen.
+            ConditionType :
+                available option : PERIOD | TEXT | COMBO | EDITCOMBO | CHECKBOX | MULTICHECK
+                if PERIOD, it would be shown with 2 DateTime picker to select both FROM and TO
+                if MULTICHECK, search condition would be 'IN' condition ( RECIPE_ID IN ( :rcp1, :rcp2, ... )
+                others would be equal condition ( EQP_ID = :eqpid )
+                if MULTICHECK, 'All' checkbox must be shown.
+            ViewName : It is DB table/view name to get the data to be selected.
+            RelatedCondition : Parent condition. If needed, use multiple items separated by comma(,)
+            DisplayColumn :
+            ValueColumn :
+            Mandatory : whether null condition allow or not
+            InitialValue :
+                if ConditionType is PERIOD, it could be defined how much days ago as initial value for the FROM/TO.
+            MinValue : It is validation item. The condition value can't lower then MinValue
+            MaxValue : It is validation item. The condition value can't greater then MaxValue (it is useful option to restrict search period)
+        -->
+  <Item id="TRACK_OUT_DTTS">
+    <DisplayName>TRACK_OUT_DTTS</DisplayName>
+    <ConditionType>PERIOD</ConditionType>
+    <ViewName/>
+    <RelatedCondition/>
+    <DisplayColumn/>
+    <ValueColumn/>
+    <Mandatory>Y</Mandatory>
+    <InitialValue unit ="M" count ="6"/>
+    <MaxPeriod unit="Y" count="1"/>
+  </Item>
+  <Item id="PIL_TYPE">
+    <DisplayName>CD/THK</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS</RelatedCondition>
+    <DisplayColumn>PIL_TYPE</DisplayColumn>
+    <ValueColumn>PIL_TYPE</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+  </Item>
+  <Item id="EQP_ID">
+    <DisplayName>Line别</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE</RelatedCondition>
+    <DisplayColumn>EQP_ID</DisplayColumn>
+    <ValueColumn>EQP_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+  </Item>
+  <Item id="UNIT_ID">
+    <DisplayName>UNIT_ID</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE,EQP_ID</RelatedCondition>
+    <DisplayColumn>UNIT_ID</DisplayColumn>
+    <ValueColumn>UNIT_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+  </Item>
+  <Item id="OPERATION_ID">
+    <DisplayName>OPERATION_ID</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE,EQP_ID,UNIT_ID</RelatedCondition>
+    <DisplayColumn>OPERATION_ID</DisplayColumn>
+    <ValueColumn>OPERATION_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+    <MaxCount>-1</MaxCount>
+  </Item>
+  <Item id="PRODUCT_ID">
+    <DisplayName>PRODUCT_ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE,EQP_ID,UNIT_ID,OPERATION_ID</RelatedCondition>
+    <DisplayColumn>PRODUCT_ID</DisplayColumn>
+    <ValueColumn>PRODUCT_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+    <MaxCount>-1</MaxCount>
+  </Item>
+  <Item id="RECIPE_ID">
+    <DisplayName>RECIPE_ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE,EQP_ID,UNIT_ID,OPERATION_ID,PRODUCT_ID</RelatedCondition>
+    <DisplayColumn>RECIPE_ID</DisplayColumn>
+    <ValueColumn>RECIPE_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+    <MaxCount>-1</MaxCount>
+  </Item>
+  <Item id="LOT_ID">
+    <DisplayName>LOT_ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE,EQP_ID,UNIT_ID,OPERATION_ID,PRODUCT_ID,RECIPE_ID</RelatedCondition>
+    <DisplayColumn>LOT_ID</DisplayColumn>
+    <ValueColumn>LOT_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+    <MaxCount>-1</MaxCount>    
+  </Item>
+  <Item id="GLASS_ID">
+    <DisplayName>GLASS_ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <ViewName>VW_CONDITION_HKC_PIL_CD</ViewName>
+    <RelatedCondition>TRACK_OUT_DTTS,PIL_TYPE,EQP_ID,UNIT_ID,OPERATION_ID,PRODUCT_ID,RECIPE_ID,LOT_ID</RelatedCondition>
+    <DisplayColumn>GLASS_ID</DisplayColumn>
+    <ValueColumn>GLASS_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+    <MaxCount>-1</MaxCount>
+  </Item>
+</SearchCondition>

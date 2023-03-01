@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_ERROR_DESCRIPTION_POPUP_PRO" sourcename="ErrorDescriptionPopup" format="2.0">
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_PARAM_NAME" HeadName="" Field="ALIAS" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_STEP_NAME" HeadName="" Field="STEP" width="90" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALUE" HeadName="" Field="VALUE" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_TARGET" HeadName="" Field="TARGET" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_LSL" HeadName="" Field="LSL" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_USL" HeadName="" Field="USL" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />  
+    </Header>
+  </page>
+  <page key="RMS_ERROR_DISCRIPTION_POPUP_SEQ" sourcename="ErrorDiscriptionPopup" format="2.0">
+    <Header>      
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID" HeadName="" Field="CHAMBER_ID" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID" HeadName="" Field="RCP_ID" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID_EQP" HeadName="" Field="EQP_CHAMBER_ID" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID_EQP" HeadName="" Field="EQP_RCP_ID" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+
+  <page key="RMS_RECIPE_INFO" sourcename="ErrorDiscriptionPopup" format="2.0">
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_NAME1" HeadName="" Field="NAME1" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALUE1" HeadName="" Field="VALUE1" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_NAME2" HeadName="" Field="NAME2" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALUE2" HeadName="" Field="VALUE2" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_NAME3" HeadName="" Field="NAME3" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALUE3" HeadName="" Field="VALUE3" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="RMS_ERROR_DESCRIPTION_POPUP" sourcename="ErrorDescriptionPopup" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_RECIPE_EDITOR" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+  </page> 
+</Settings>

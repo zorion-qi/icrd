@@ -1,0 +1,470 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="SPC_OCAP_DETAILS_POPUP" sourcename="SPC_OCAP_DETAILS_POPUP" pagename="OCAP Details">
+    <Buttons key="BTNLIST_OCAP_DETAILS">
+      <button index="0">
+        <ButtonKey>OCAP_VIEW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>OCAP_MODIFY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Header key="HEADER_SPC_OCAP_DETAILS">
+      <Column index="0">
+        <HeaderKey>SPC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_SELECT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>SPC_V_MODIFY</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_MODIFY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>SPC_OCAP_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OCAP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>SPC_STATUS</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>STATUS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>SPC_RULE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RULE_NO</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>SPC_RULE_DESC</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>RULE_DESC</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>SPC_OOC_VALUE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OOC_VALUE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>SPC_OOC_PROBLEM</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OOC_PROBLEM</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>SPC_OOC_CAUSE</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OOC_CAUSE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>SPC_OOC_SOLUTION</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OOC_SOLUTION</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>CONTEXT_LIST</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>CONTEXT_LIST</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>SPC_OOC_COMMENT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OOC_COMMENT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>SPC_FALSE_ALARM_YN</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>FALSE_ALARM_YN</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+    </Header>
+    <Header key="HEADER_SPC_SELECTED_OCAP_LIST">
+      <Column index="0">
+        <HeaderKey>SPC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>_SELECT</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>SPC_MODEL_CONFIG_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>MODEL_CONFIG_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>SPC_OOC_TRX_SPC_RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OCAP_RAWID</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>SPC_MODEL_NAME</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SPC_MODEL_NAME</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>SPC_PARAM_ALIAS</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>SPC_PARAM_TYPE_CD</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>PARAM_TYPE_CD</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>SPC_DEFAULT_CHART_LIST</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>DEFAULT_CHART_LIST</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>SPC_OCAP_RAWID_LIST</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>OCAP_RAWID_LIST</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>60</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+  <Config>
+    <OCAPDetailsProblem Enable ="true"></OCAPDetailsProblem>
+    <OCAPDetailsCause Enable ="true"></OCAPDetailsCause>
+    <OCAPDetailsSolution Enable ="true"></OCAPDetailsSolution>
+    <OCAPDetailsComment Enable ="true"></OCAPDetailsComment>
+  </Config>
+</Settings>

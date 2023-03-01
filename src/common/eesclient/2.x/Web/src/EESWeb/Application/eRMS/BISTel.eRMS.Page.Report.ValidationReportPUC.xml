@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_VALIDATION_REPORT" sourcename="ValidationReportPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_RECIPE_VALIDATION_HISTORY" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT" HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_ITEM" HeadName="" Field="NAME" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>  
+  <page key="RMS_VALIDATION_FAIL_DETAIL" sourcename="ValidationReportPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_RECIPE_VALIDATION_HISTORY" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT" HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_FAIL" HeadName="" Field="FAIL" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_COUNT" HeadName="" Field="COUNT" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Right" />
+      <Column	HeaderKey="RMS_COLUMN_ERROR_CODE" HeadName="" Field="ERROR_CODE" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="RMS_VALIDATION_REPORT_DAILY" sourcename="ValidationReportPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_RECIPE_VALIDATION_HISTORY" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT" HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_ITEM" HeadName="" Field="NAME" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_DATE" HeadName="" Field="DATETIME" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="RMS_VALIDATION_CHART" sourcename="ValidationReportPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_COPY_CHART" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+  </page>
+</Settings>
+

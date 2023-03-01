@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menus>
+  <menu name="Analysis" func="VMS_ANALYSIS" visible="T">
+    <item name="Data Library"     func="VMS_DATA_LIBRARY"    property="ADD_PROP_VMS,DELETE_VMS,SAVE_VMS,COPYNEW_VMS,HISTORY_VMS,PROPERTY_VMS,KEYVALUE_VMS,EXPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.DataLibraryPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Data Preprocessing"     func="VMS_DATA_PREPROCESSING"    property="ADD_PROP_VMS,DELETE_VMS,SAVE_VMS,COPYNEW_VMS,HISTORY_VMS,PROPERTY_VMS,KEYVALUE_VMS,EXPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.DataPreprocessingPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Variable Selection"     func="VMS_VARIABLE_SELECTION"    property="ADD_PROP_VMS,DELETE_VMS,SAVE_VMS,COPYNEW_VMS,HISTORY_VMS,PROPERTY_VMS,KEYVALUE_VMS,EXPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.VariableSelectionPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Analysis Workspace"     func="VMS_ANALYSIS_WORKSPACE"    property="ADD_PROP_VMS,DELETE_VMS,SAVE_VMS,COPYNEW_VMS,HISTORY_VMS,PROPERTY_VMS,KEYVALUE_VMS,EXPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.AnalysisWorkspacePUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Analysis Flow"          func="VMS_ANALYSIS_FLOW"  property="ADD,REMOVE,SAVE,CHECK_IN,CHECK_OUT,UNDO_CHECK_OUT,WORKFLOW_EDIT,WORKFLOW_VIEW,TRACE_WORKFLOW,SHOW_HISTORY,MODELMANAGER_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.AnalysisModelPUC" visible="N" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Prediction Model Properties"  func="VMS_PREDICTION_MODEL_PROPERTIES"   property=""     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.PredictorManagerPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+  </menu>
+  <menu name="CustomSpec"  func="VMS_CUSTOM_SPEC" visible="T">
+    <item name="Schema Design"     func="VMS_CUSTOM_SPEC_SCHEMA"    property="ADD_PROP_VMS,DELETECHECK_VMS,SAVE_VMS,COPYNEW_VMS,HISTORY_VMS,PROPERTY_VMS,SETUPDATA_VMS,EXPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.SetupSchemaPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Spec Management"  func="VMS_CUSTOM_SPEC_DATA"      property="ADD_VMS,DELETECHECK_VMS,SAVE_VMS,COPYNEW_VMS,REFRESH_VMS,HISTORY_VMS,EXPORT_VMS,IMPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.SetupDataPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+  </menu>  
+  <menu name="Modeling" func="VMS_MODELING" visible="T">
+    <item name="Model Design"  func="VMS_MODEL_DESIGN"   property="ADD,REMOVE,SAVE,CHECK_IN,CHECK_OUT,UNDO_CHECK_OUT,WORKFLOW_EDIT,WORKFLOW_VIEW,TRACE_WORKFLOW,SHOW_HISTORY,MODELMANAGER_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.ExecutionModelPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+    <item name="Model Execution Mapping"  func="VMS_MODEL_EXECUTION_MAPPING"   property="ADD_VMS,DELETECHECK_VMS,SAVE_VMS,REFRESH_VMS,EXPORT_VMS,IMPORT_VMS"     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.ExecutionMappingPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+  </menu>    
+  <menu name="Report" func="VMS_REPORT" visible="T">
+    <item name="Model Assessment"     func="VMS_MODEL_ASSESSMENT"            property=""     dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.ModelAssessmentPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>
+  </menu>
+</menus>

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <Spread index="0" rowwidth="150" description="Down Worst 10 Graph">
+    <RowHeader index="0" key="A" caption="MPA_COLUMN_COUNT"             visible="true" />
+    <RowHeader index="1" key="B" caption="MPA_COLUMN_RATE"             visible="true" />
+    <RowHeader index="2" key="C" caption="MPA_COLUMN_AC_RATE"         visible="true" />
+  </Spread>
+</Settings>

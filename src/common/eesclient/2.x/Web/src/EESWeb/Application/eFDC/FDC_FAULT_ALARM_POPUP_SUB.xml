@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="FAULT_TYPE_POPUP" sourcename="FDC_FAULT_ALARM_POPUP_SUB" pagename="Fault Type Popup">
+    <Buttons>
+      <button index="0">
+        <!--Fault Type Chart: 팝업창에 Chart Copy 버튼 추가-->
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+  </page>
+</Settings>

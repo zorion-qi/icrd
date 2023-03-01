@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<style>
+  <base>
+    <gradient id="Style1"> <!-- Base Frame -->
+		<option position="0.0" color="200,225,255"/>
+		<option position="1.0" color="135,183,234"/>
+	</gradient>
+    <gradient id="Style2"> <!-- Header -->
+		<option position="0.0" color="170,211,252"/>
+		<option position="0.63" color="112,173,240"/>
+		<option position="0.93" color="156,203,254"/>
+		<option position="0.94" color="112,173,240"/>
+		<option position="1.0" color="112,173,240"/>
+	</gradient>
+    <gradient id="Style3"> <!-- Footer -->
+		<option position="0.0" color="115,168,223"/>
+		<option position="0.03" color="115,168,223"/>
+		<option position="0.04" color="190,221,255"/>
+		<option position="0.26" color="112,173,240"/>
+		<option position="1.0" color="170,211,252"/>
+	</gradient>
+    <gradient id="Style4"> <!-- Header - Button Mouser On -->
+		<option position="0.0" color="211,233,255"/>
+		<option position="0.76" color="137,180,228"/>
+		<option position="1.0" color="220,235,251"/>
+	</gradient>
+    <gradient id="Style5"> <!-- Header - Button Mouser Over -->
+		<option position="0.0" color="220,235,251"/>
+		<option position="0.21" color="137,180,225"/>
+		<option position="1.0" color="211,233,255"/>
+	</gradient>
+    <gradient id="Style6"> <!-- Action Button 1 - Mouse On -->
+		<option position="0.0" color="224,237,255"/>
+		<option position="0.41" color="196,221,255"/>
+		<option position="0.42" color="173,209,255"/>
+		<option position="1.0" color="191,218,255"/>
+	</gradient>
+    <gradient id="Style7"> <!-- Action Button 1 - Mouse Over -->
+		<option position="0.0" color="255,230,195"/>
+		<option position="0.41" color="255,212,145"/>
+		<option position="0.42" color="255,202,92"/>
+		<option position="1.0" color="255,233,151"/>
+	</gradient>
+	<gradient id="Style8"> <!-- My Menu Backgound -->
+		<option position="0.0" color="227,239,255"/>
+		<option position="1.0" color="177,211,255"/>
+	</gradient>
+	<border id = "button_full_option_sample">
+		<outer outer_color="0,0,0" visible_outer_side="ALL|TOP|LEFT|BOTTOM|RIGHT" />
+		<inner inner_color="255,255,255" visible_inner_side="ALL" />
+	</border>
+	<border id = "Style1">
+		<outer outer_color="59,90,130" visible_outer_side="ALL" />
+	</border>
+	<border id = "Style4">
+		<outer outer_color="111,157,217" visible_outer_side="ALL" />
+		<inner inner_color="232,241,249" visible_inner_side="ALL" />
+	</border>
+	<border id = "Style5">
+		<outer outer_color="111,157,217" visible_outer_side="ALL" />
+		<inner inner_color="232,241,249" visible_inner_side="ALL" />
+	</border>
+	<border id = "Style6">
+		<outer outer_color="173,209,255" visible_outer_side="ALL" />
+	</border>
+	<border id = "Style7">
+		<outer outer_color="173,209,255" visible_outer_side="ALL" />
+	</border>
+	<border id = "Style8">
+		<outer outer_color="111,157,217" visible_outer_side="BOTTOM" />
+	</border>
+	<border id = "Style9">
+		<outer outer_color="101,147,207" visible_outer_side="ALL" />
+	</border>
+	<border id = "Style10">
+		<outer outer_color="173,209,255" visible_outer_side="BOTTOM" />
+	</border>
+	<Font id = "default" FontFamily="Tahoma" Size="11"></Font>
+  </base>
+  <style_control>
+	<Control id="default" gradient_id="button" border_id="button"></Control>
+	<Control id="application" gradient_id="Style4" gradient_over_id="Style5" border_id="Style4"/>
+  <Control id="wincommand" gradient_id="Style4" gradient_over_id="Style5" border_id="Style4">
+    <Property>
+      <Visible property_value="true" />
+    </Property>
+  </Control>
+	<Control id="container_titlebar" gradient_id="Style2" >
+		<Property>
+			<FontTitle  FontFamily="Tahoma" Size="14" />
+		</Property>
+	</Control>
+	<Control id="container_back" gradient_id="Style1" border_id="Style1" font_id="default">
+		<Property>
+		<!--
+			<AdditionalLogo ImagePath="0_Container/Logo/SEC_secret.gif"
+							IsRightStart="true" LocationX="100" LocationY="31" Width="90" Height="25"/>
+		-->
+		</Property>
+	</Control>
+	<Control id="my_menu" gradient_id="Style8" border_id="Style8" font_id="default" >
+		<Property>
+			<ForeColor property_value="82,128,185" /> <!--   -->
+		</Property>
+	</Control>
+	<Control id="my_menu_back" font_id="default" >
+		<Property>
+			<BackColor property_value="200, 225, 255" /> <!--   -->
+		</Property>
+	</Control>
+	<Control id="application_menu" font_id="default" >
+		<Property>
+			<BackColor property_value="200,225,255" />
+			<ForeColor property_value=" 0,79,181" />
+			<BackColorOfActiveApplication property_value="221,237,255" />
+			<ForeColorOfActiveApplication property_value="82,128,185" />
+			<FontOfActiveApplication FontFamily="Tahoma" Size="11"  />
+		</Property>
+  </Control>
+  <Control id="action_panel_select" BeginColor="200,225,225" EndColor ="135,183,234" ActiveTextColor="255,255,255" InActiveTextColor="0,0,0" />
+	<Control id="action_panel" border_id="Style9" font_id="default">
+	<!--
+		<Property>
+			<Font font_id="default" /> 
+			<BackColor property_value="255,255,0" /> 
+		</Property>
+	-->
+	</Control>
+	<Control id="action_panel_tab" border_id="Style9" >
+		<Property>
+			<BackColor property_value="190,218,255" /> 
+			<TabBackgroundColor property_value="213,228,242" /> 
+			<TabBorderColor property_value="101,147,207" /> 
+			<TabFont font_id="default" />
+		</Property>
+	</Control>
+	<Control id="action_panel_header" border_id="Style10">
+		<Property>
+			<BackColor property_value="214,232,255" /> <!--   -->
+			<CustomTextColor property_value="82,128,185" /> <!--   -->
+		</Property>
+	</Control>
+	<Control id="action_panel_button" gradient_id="Style6" gradient_over_id="Style7" border_id="Style6" >
+		<Property>
+			<TextColor property_value="200,99,67" /> <!--   -->
+			<TextRollColor property_value="0,79,181" /> <!--   -->
+		</Property>
+	</Control>
+	<Control id="statusbar" gradient_id="Style3" >
+		<Property>
+			<ForeColor property_value="255,255,255" /> <!--   -->
+		</Property>
+	</Control>
+	<Control id="DefaultSpreadSkin">
+		<Property>
+			<CustomSkin 
+				BackColor="255,255,255" 
+				CellBackColor="" 
+				CellForeColor = ""
+				GridLineColor = "205, 211, 225"
+				HeaderBackColor = ""
+				HeaderForeColor = "90, 145, 30"  
+				SelectionBackColor = ""
+				SelectionForeColor = ""
+				EvenRowBackColor = "255,255,255"
+				OddRowBackColor = "237, 241, 245" 
+				FlatColumnHeader = "false"
+				FlatRowHeader = "false"
+				HeaderFontBold = "false"
+				ShowColumnHeader = "true"
+				ShowRowHeader = "true"
+				
+				HeaderGridLineColor = "104, 151, 193"
+				HeaderRowHeight = "18"
+				RowHeight = "17"
+				font_id = "default"
+			>
+				<HeaderFont font_id="default"/>
+			</CustomSkin>
+			<ColumnHeaderRowColors
+				ColumnHeaderRowBackColorFirst = "195, 216, 237"
+				ColumnHeaderRowBackColorSecond = "187, 203, 218"
+				ColumnHeaderRowBackColorThird = "173, 190, 208"
+				ColumnHeaderRowForeColorFirst = "71, 123, 168"
+				ColumnHeaderRowForeColorSecond = "3, 85, 159"
+				ColumnHeaderRowForeColorThird = "2, 64, 123"
+			/>
+		</Property>
+	</Control>
+	<Control id="DefaultSpread">
+		<Property>
+			<ActiveSheet>
+				
+			</ActiveSheet>
+		</Property>
+	</Control>
+  </style_control>
+  <page_style>
+  <!--
+	<container>
+		<titlebar id="titlebar" gradient_id="title" border_id="title">
+			<app_button id="app" gradient_id="button" gradient_over_id="button_over" border_id="button" />
+			<win_button id="win" gradient_id="button" border_id="button">
+				<gradient id="button">
+					<option position="0.0" color="228,239,253"/>
+					<option position="0.74" color="202,222,247"/>
+					<option position="0.75" color="213,229,250"/>
+					<option position="1.0" color="228,235,246"/>
+				</gradient>
+				<border id="">
+					<outer outer_color="0,255,0" visible_outer_side="BOTTOM|RIGHT" />
+					<inner inner_color="255,255,255" visible_inner_side="ALL" />
+				</border>
+			</win_button>
+		</titlebar>
+	</container>
+	-->
+  </page_style>
+</style>
+	

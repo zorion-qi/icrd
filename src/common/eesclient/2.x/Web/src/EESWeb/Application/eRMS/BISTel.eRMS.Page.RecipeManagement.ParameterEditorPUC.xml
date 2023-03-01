@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_PARAMETRER_EDITOR" sourcename="ParameterEditorPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_VALIDATION_SIMULATION" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="SAVE" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="RMS_UPLOAD_RECIPE" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="RMS_RECIPE_EDITOR" ButtonVisible="true" UserContextMenu="true" />            
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <ContextMenu>
+      <Context index="0" ContextKey="EXCEL_EXPORT" ContextVisible="true" />
+    </ContextMenu>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_RAWID"         HeadName="" Field="RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CATEGORY"      HeadName="" Field="CATEGORY" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_PARAM_NAME"    HeadName="" Field="ALIAS" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALUE_TYPE"    HeadName="" Field="VALUE_TYPE" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UNIT_TYPE"     HeadName="" Field="UNIT_TYPE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RMS_UNIT"      HeadName="" Field="RMS_UNIT" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MIN_VALUE"     HeadName="" Field="MIN_VALUE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MAX_VALUE"     HeadName="" Field="MAX_VALUE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SPEC_OPTION"   HeadName="" Field="SPEC_OPTION" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SPEC_UNIT"     HeadName="" Field="SPEC_UNIT" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CORRECT_VALUE" HeadName="" Field="CORRECT_VALUE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ENUM"          HeadName="" Field="ENUM" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ENUM_VALUE"    HeadName="" Field="ENUM_VALUE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SEQUENCE"      HeadName="" Field="SEQUENCE" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_PROCESS_TYPE"  HeadName="" Field="PROCESS_TYPE" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UNIT"          HeadName="" Field="UNIT" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ITEM_NAME"     HeadName="" Field="PARA_NAME" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_01"        HeadName="" Field="UDC_01" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_02"        HeadName="" Field="UDC_02" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_03"        HeadName="" Field="UDC_03" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_YN_01"     HeadName="" Field="UDC_YN_01" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_YN_02"     HeadName="" Field="UDC_YN_02" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_YN_03"     HeadName="" Field="UDC_YN_03" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_STEP_NAME"     HeadName="" Field="STEP_NAME" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="RMS_PARAMETRER_EDITOR_PARAMINFO" sourcename="ParameterEditorPUC" format="2.0">
+    <Buttons>      
+      <button ButtonKey="SORT" ButtonVisible="true" UserContextMenu="true" />      
+    </Buttons>
+    <ContextMenu>
+      <Context index="0" ContextKey="SORT" ContextVisible="true" />      
+    </ContextMenu>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT"         HeadName="" Field="V_SELECT" Width="80" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" Alignment="Right" />      
+      <Column	HeaderKey="RMS_COLUMN_PARAM_NAME"     HeadName="" Field="ALIAS" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CCODE"          HeadName="" Field="CCODE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CATEGORY"       HeadName="" Field="CATEGORY" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_VALUE_TYPE"     HeadName="" Field="VALUE_TYPE" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UNIT_TYPE"      HeadName="" Field="UNIT_TYPE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RMS_UNIT"       HeadName="" Field="RMS_UNIT" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MIN_VALUE"      HeadName="" Field="MIN_VALUE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MAX_VALUE"      HeadName="" Field="MAX_VALUE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SPEC_OPTION"    HeadName="" Field="SPEC_OPTION" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SPEC_UNIT"      HeadName="" Field="SPEC_UNIT" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CORRECT_VALUE"  HeadName="" Field="CORRECT_VALUE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ENUM"           HeadName="" Field="ENUM" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ENUM_VALUE"     HeadName="" Field="ENUM_VALUE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SEQUENCE"       HeadName="" Field="SEQUENCE" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_PROCESS_TYPE"   HeadName="" Field="PROCESS_TYPE" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UNIT"           HeadName="" Field="UNIT" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Readonly" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MANAGE_YN"      HeadName="" Field="MANAGE_YN" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_DISPLAY_YN"     HeadName="" Field="DISPLAY_YN" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_FINE_TUNING_YN" HeadName="" Field="FINE_TUNING_YN" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_IMPORTANT_YN"   HeadName="" Field="IMPORTANT_YN" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_RAWID"          HeadName="" Field="PARAM_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="false" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ITEM_NAME"      HeadName="" Field="PARA_NAME" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_01"         HeadName="" Field="UDC_01" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_02"         HeadName="" Field="UDC_02" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_03"         HeadName="" Field="UDC_03" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_YN_01"      HeadName="" Field="UDC_YN_01" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_YN_02"      HeadName="" Field="UDC_YN_02" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_UDC_YN_03"      HeadName="" Field="UDC_YN_03" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+    </Header>
+  </page>
+  <page key="RMS_PARAMETRER_EDITOR_RECIPEINFO" sourcename="ParameterEditorPUC" format="2.0">   
+    <ContextMenu>
+      <Context index="0" ContextKey="SORT" ContextVisible="true" />      
+    </ContextMenu>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT"       HeadName="" Field="V_SELECT" Width="80" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" Alignment="Right" />
+      <Column	HeaderKey="RMS_COLUMN_EQPID"        HeadName="" Field="EQP_ID" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID"   HeadName="" Field="CHAMBER_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID"       HeadName="" Field="RCP_ID" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_GOLDEN_RCP_YN" HeadName="" Field="GOLDEN_RCP_YN" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_MODEL_SPEC_YN" HeadName="" Field="MODEL_SPEC_YN" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_HYBRID_YN"    HeadName="" Field="HYBRID_YN" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_RMMODEL"      HeadName="" Field="RM_MODEL" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RAWID"        HeadName="" Field="RCP_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="false" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_LOCATION_RAWID" HeadName="" Field="LOCATION_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="false" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_AREA_RAWID"   HeadName="" Field="AREA_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="false" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ISINEXECUTION" HeadName="" Field="ISINEXECUTION" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="false" Alignment="Left" />      
+    </Header>
+  </page>
+  <page key="RMS_PARAMETRER_EDITOR_STEPINFO" sourcename="ParameterEditorPUC" format="2.0">
+    <ContextMenu>
+      <Context index="0" ContextKey="SORT" ContextVisible="true" />
+    </ContextMenu>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT" HeadName="" Field="V_SELECT" Width="80" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" Alignment="Right" />
+      <Column	HeaderKey="RMS_COLUMN_STEP_NAME" HeadName="" Field="STEP_NAME" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+    </Header>
+  </page>
+</Settings>
+

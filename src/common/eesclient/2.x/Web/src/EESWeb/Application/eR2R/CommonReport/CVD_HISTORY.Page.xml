@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommonReportConfiguration id="Common Report">
+  <!--
+    Node
+        Title : It will be shown at the Title bar
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            Confirm dialog box always will be shown.
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = Y
+    -->
+  <Title>CVD_HISTORY Report</Title>
+  <SearchCondition file="CVD_HISTORY.SearchCondition.xml"></SearchCondition>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+  
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+    <DataConfig id="ds01" useSQL="Y" useDLL="N" useWebService="N">
+      <!--
+              Need to thinking... How to implement for dynamic SQL in the configuration.
+              The content in QueryParam > refer must be mapping with search condition item.
+          -->
+      <!---->
+      <SQL>
+        <SqlScript>
+          <![CDATA[
+   SELECT MODEL_NAME        
+		  ,EQP_ID            
+		  ,RECIPE_ID         
+		  ,MODULE_ID         
+		  ,LOT_ID            
+		  ,SUBSTRATE_ID      
+		  ,UNIT_ID           
+		  ,CALC_TIME         
+		  ,DEPO_TIME         
+		  ,THK               
+		  ,REQUEST_DTTS      
+		  ,PROCESS_DTTS      
+		  ,MEASURE_DTTS      
+		  ,CALC_LOGIC        
+		  ,OFFSET            
+		  ,OFFSET_LOGIC      
+		  ,EWMA_OFFSET       
+		  ,EWMA_OFFSET_LOGIC 
+		  ,CREATE_DTTS       
+		  ,LAST_UPDATE_DTTS 
+   FROM CVD_HST_R2R_SITE
+   WHERE 1=1 $1 $2 $3 $4
+   ]]>
+        </SqlScript>
+        <QueryParam>
+  			  <item id="$1" refer="CREATE_DTTS">PERIOD</item>
+          <item id="$2" refer="EQP_ID">AND EQP_ID = :EQP_ID</item>
+          <item id="$3" refer="RECIPE_ID">AND RECIPE_ID = :RECIPE_ID</item>          
+          <item id="$4" refer="MODULE_ID">AND MODULE_ID = :MODULE_ID</item>
+        </QueryParam>
+      </SQL>
+      <WebService/>
+      <DLL/>
+    </DataConfig>    
+  </DataSources>
+  <ReportTabs>
+    <ReportTab title="Data History">
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart visible="F" />
+    </ReportTab>
+    <ReportTab title="Data Chart">
+      <Spread visible="F" />
+      <Chart visible="T" useDataSource="ds01" >
+          <Title>CVD Trend Chart</Title>
+          <GroupType>ALL_IN_ONE</GroupType>
+          <Legend visible="T" location="TOP"/>          
+          <Standard source="SQL_DEFINE" visible="F" vertAxis="LEFT" />
+          <Axes>
+            <Axis location="Top" visible ="F"/>
+            <Axis location="Bottom" visible ="T" automatic="T" />
+            <Axis location="Left" visible ="T" automatic="T" />
+            <Axis location="Right" visible ="F"/>
+          </Axes>
+          <Serieses>
+            <Series visible ="T" name="COL1">
+              <VertAxis>Left</VertAxis>
+              <HorizAxis>Bottom</HorizAxis>
+              <SeriesType>LINE</SeriesType>
+              <XMember>CREATE_DTTS</XMember>
+              <YMember>THK</YMember>
+              <LabelMember></LabelMember>
+              <Group></Group>
+              <ToolTip>SUBSTRATE_ID={SUBSTRATE_ID}</ToolTip>
+              <Pointer visible="T">
+                <Style>CIRCLE</Style>
+                <Hollow>T</Hollow>
+                <PanColor>#FF00CC</PanColor>
+                <Size>5</Size>
+              </Pointer>
+            </Series>          
+          </Serieses>
+        </Chart>
+    </ReportTab>	
+  </ReportTabs>
+</CommonReportConfiguration>

@@ -1,0 +1,10 @@
+﻿using System.Reflection;
+using System.Runtime.InteropServices;
+
+// 어셈블리의 일반 정보는 다음 특성 집합을 통해 제어됩니다.
+// 어셈블리와 관련된 정보를 수정하려면
+// 이 특성 값을 변경하십시오.
+[assembly: AssemblyCompany("BISTel, Inc")]
+[assembly: AssemblyCopyright("Copyright © Bistel 2012")]
+[assembly: AssemblyTrademark("PeakPerformance(tm)")]
+[assembly: AssemblyCulture("")]

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_AUTOSAVE_MODELING" sourcename="AutoSaveModelingPopup" format="2.0">
+    <Buttons>
+      <button ButtonKey="SORT" ButtonVisible="true" UserContextMenu="true" />      
+      <button ButtonKey="SAVE" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="DELETE" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <ContextMenu>
+      <Context index="0" ContextKey="EXCEL_EXPORT" ContextVisible="true" />
+    </ContextMenu>
+    <Header>      
+      <Column	HeaderKey="DELETE"        HeadName="Delete" Field="_DELETE" Width="50" ColumnType="DELETE" ColumnVisible="true" ColumnContextName = "DELETE" />
+      <Column	HeaderKey="RMS_COLUMN_RMMODEL" HeadName="" Field="RM_MODEL" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_EQPID" HeadName="" Field="EQP_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID" HeadName="" Field="CHAMBER_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_ID" HeadName="" Field="RCP_ID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RCP_TYPE" HeadName="" Field="RCP_TYPE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_GOLDEN_RCP_YN" HeadName="" Field="GOLDEN_RCP_YN" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_MODEL_SPEC_YN" HeadName="" Field="MODEL_SPEC_YN" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_HYBRID_YN" HeadName="" Field="HYBRID_YN" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Center" />
+      <Column	HeaderKey="RMS_COLUMN_STEP_INFO" HeadName="" Field="STEP_INFO" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_STATUS" HeadName="" Field="STATUS" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />            
+      <Column	HeaderKey="RMS_COLUMN_DESCRIPTION" HeadName="" Field="DESCRIPTION" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="AUTOSAVE_RAWID" HeadName="" Field="AUTOSAVE_RAWID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="CODE" HeadName="" Field="CODE" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />      
+    </Header>
+  </page>
+</Settings>

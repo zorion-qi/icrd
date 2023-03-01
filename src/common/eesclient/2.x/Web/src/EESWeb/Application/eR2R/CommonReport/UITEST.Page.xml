@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommonReportConfiguration id="PIL Chart Report">
+  <!--
+    Node
+        Title : It will be shown at the Title bar
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            Confirm dialog box always will be shown.
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = Y
+    -->
+  <Title>PIL Chart Report</Title>
+  <SearchCondition file="UITEST.SearchCondition.xml"></SearchCondition>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+  
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+    <DataConfig id="ds01" useSQL="Y" useDLL="N" useWebService="N">
+      <!--
+              Need to thinking... How to implement for dynamic SQL in the configuration.
+              The content in QueryParam > refer must be mapping with search condition item.
+          -->
+      <!---->
+      <SQL>
+        <SqlScript>
+          <![CDATA[
+select TO_DATE('2021/01/01','yyyy/MM/dd') AS IDX, 'G001' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 177 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/02','yyyy/MM/dd') AS IDX,'G002' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 395 AS VALUE FROM dual
+union
+select TO_DATE('2021/01/03','yyyy/MM/dd') AS IDX, 'G003' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 417 AS VALUE FROM dual
+union
+select TO_DATE('2021/01/04','yyyy/MM/dd') AS IDX, 'G004' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 221 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/05','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/06','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/07','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/08','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/09','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/10','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/11','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/12','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+union 
+select TO_DATE('2021/01/13','yyyy/MM/dd') AS IDX, 'G005' as SUBSTRATE_ID, 100 as LSL, 500 AS USL, 300 AS TARGET, 60 AS VALUE FROM dual
+   ]]>
+        </SqlScript>
+        <QueryParam>
+        </QueryParam>
+      </SQL>
+      <WebService/>
+      <DLL/>
+    </DataConfig>
+  </DataSources>
+  <ReportTabs>
+    <ReportTab title="Value History">
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart visible="F" />
+      <Buttons>
+        <button ButtonKey="REFRESH_R2R" ToolTip="Refresh" ButtonVisible="T" UserContextMenu="T"></button>
+        <button ButtonKey="CHART_R2R" ToolTip="Chart" ButtonVisible="T" UserContextMenu="T"></button>
+        <button ButtonKey="COPYTO_R2R" ToolTip="CopyTo" ButtonVisible="T" UserContextMenu="T"></button>
+        <button ButtonKey="EXPORT_R2R" ToolTip="Export" ButtonVisible="T" UserContextMenu="T"></button>
+      </Buttons>
+    </ReportTab>
+    <ReportTab title="Value History 11">
+      <Spread visible="T" useDataSource="ds01" autoColumn="N" isCellCopy="Y">
+        <ColumnList>
+          <Column HeadName="SUBSTRATE_ID" Field="SUBSTRATE_ID" Width="220" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+          <Column HeadName="LSL" Field="LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+          <Column HeadName="USL" Field="USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+          <Column HeadName="TARGET" Field="TARGET" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+        </ColumnList>
+        <DLL>
+          <Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+          <Namespace>BISTel.eR2R.Ext.Page</Namespace>
+          <ClassName>Class1</ClassName>
+          <FunctionName>insertData</FunctionName>
+        </DLL>
+      </Spread>
+      <Chart visible="F" />
+      <Buttons>
+        <button ButtonKey="EXPORT_R2R" ToolTip="Export" ButtonVisible="T" UserContextMenu="T"></button>
+      </Buttons>
+    </ReportTab>
+    <ReportTab title="Data Chart">
+      <Spread visible="T" useDataSource="ds01" autoColumn="N">
+        <ColumnList>
+          <Column HeadName="SUBSTRATE_ID" Field="SUBSTRATE_ID" Width="220" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+          <Column HeadName="LSL" Field="LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+          <Column HeadName="USL" Field="USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+          <Column HeadName="TARGET" Field="TARGET" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True" Alignment="Left" />
+        </ColumnList>
+        <DLL>
+          <Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+          <Namespace>BISTel.eR2R.Ext.Page</Namespace>
+          <ClassName>Class1</ClassName>
+          <FunctionName>insertData</FunctionName>
+        </DLL>
+      </Spread>
+      <Chart visible="T" useDataSource="ds01" >
+        <!--It can define multi chart.-->
+        <Title>PIL Chart</Title>
+        <!--<GroupType>ALL_IN_ONE|EACH_CHART</GroupType>-->
+        <GroupType>ALL_IN_ONE</GroupType>
+        <Legend visible="T" location="TOP"/>
+        <!-- if source is SQL_DEFINE, the content would be column name , otherwise would be standard value -->
+        <Standard source="SQL_DEFINE" visible="Y" vertAxis="LEFT" >
+        </Standard>
+        <Axes modifyAxis="Left" modifyMode="Y" useMouseLine="F">
+          <Axis gridVisible="F" location="Top" visible ="F"/>
+          <Axis angle="90" gridVisible="F" location="Bottom" visible ="T" automatic="N" isDate="Y" >
+            <Minimum>2021/01/01</Minimum>
+            <Maximum>2021/01/05</Maximum>
+            <Increment>0.1</Increment>
+            <LabelFormat>yyyyMMddHH</LabelFormat>
+          </Axis>
+          <Axis gridVisible="F" location="Left" visible ="T" automatic="N">
+            <Title></Title>
+            <Maximum useBase="Y" baseColumn="TARGET" operator="+">858</Maximum>
+            <Minimum useBase="Y" baseColumn="TARGET" operator="-">58</Minimum>
+          </Axis>
+          <Axis gridVisible="F" location="Right" visible ="F"/>
+        </Axes>
+          <Serieses>
+            <Series visible ="T" name="COL1">
+              <VertAxis>Left</VertAxis>
+              <HorizAxis>Bottom</HorizAxis>
+              <SeriesType>LINE</SeriesType>
+              <XMember>IDX</XMember>
+              <YMember>VALUE</YMember>
+              <LabelMember></LabelMember>
+              <Group></Group>
+              <ToolTip>SUBSTRATE_ID={SUBSTRATE_ID} \n VALUE NAME={VALUE} </ToolTip>
+              <Pointer visible="Y">
+                <Style>CIRCLE</Style>
+                <PanColor>#DDA0DD</PanColor>
+                <Size>3</Size>
+                <Hollow>N</Hollow>
+              </Pointer>
+            </Series>
+          </Serieses>
+
+      </Chart>
+      <Buttons>
+        <button ButtonKey="REFRESH_R2R" ToolTip="Refresh" ButtonVisible="T" UserContextMenu="T"></button>
+        <button ButtonKey="CHART_R2R" ToolTip="Chart" ButtonVisible="T" UserContextMenu="T"></button>
+        <button ButtonKey="COPYTO_R2R" ToolTip="CopyTo" ButtonVisible="T" UserContextMenu="T"></button>
+        <button ButtonKey="EXPORT_R2R" ToolTip="Export" ButtonVisible="T" UserContextMenu="T"></button>
+      </Buttons>
+    </ReportTab>
+  </ReportTabs>
+</CommonReportConfiguration>

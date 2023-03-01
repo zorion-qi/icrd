@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menus>
+  <menu name="ADMIN" func="ADMIN" visible="Y" >
+    <item name="User Authority Register" func="USER_AUTHORITY_INFO" property="ADD,MODIFY,DELETE,SELECT,IMPORT,EXPORT,USER_UNLOCK" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.UserAuhtority.UserAuthorityInfoMulti" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Group Authority Register" func="GROUP_AUTHORITY_INFO" property="ADD,MODIFY,DELETE"   dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.AuthorityGroupPUC_V2" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Group Authority Multi Register" func="GROUP_AUTHORITY_MULTI_INFO" property="ADD,MODIFY,DELETE"   dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.AuthorityGroupPUC_Multi" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Condition SQL Generator" func="DYNAMIC_CONDITION_SQL" property=""   dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.DynamicCondition.DynamicScriptGenerator" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Dynamic Condition" func="DYNAMIC_CONDITION" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.DynamicCondition.DynamicConditionModelingPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Custom Context" func="CUSTOM_CONTEXT" property="Context_Add,Context_Save,Context_Refresh,Property_Add,Property_Save,Import_Add,Import_Save,Import_Import,Import_Export,QueryKey_Add,QueryKey_Refresh,QueryKey_QueryTest,QueryKey_Save,QueryKey_Delete,QueryKey_Cancel" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.CustomContext.ContextMainPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="History View" func="HISTORY_VIEW" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.HistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <!--<item name="Encryption" func="ENCRYPTION" property="SECURITY_ADMIN" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.EncryptionUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>-->
+    <!--<item name="DB Log Viewer" func="DB_LOG_VIEWER" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.Utility.DBLogViewer" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/> -->
+    <!--<item name="Page Hit" func="PAGE_HIT_VIEW" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.PageHit.PageHitViewPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>-->
+    <!--<item name="XDemo" func="XX" property="" dll="DLLS/eCOMMON/MakePageDemo.dll" classname="MakePageDemo.XDemoPageUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>-->
+    <!--<item name="Page Hit Function" func="PAGE_HIT_VIEW_FUNCTION" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.PageHit.PageHitViewFunctionPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>-->
+    <!--<item name="Page Hit USER" func="PAGE_HIT_VIEW_USER" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.PageHit.PageHitViewUserPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>-->
+
+  </menu>
+  <menu name="WORKFLOW" func="WORKFLOW" visible="Y" >
+    <item name="WF Activity" func="WF_ACTIVITY" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.WorkflowActivityPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <!--<item name="WF Method Register" func="WF_METHOD_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.WorkflowMethodRegisterPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>-->
+    <!--<item name="WF Activity Register" func="WF_ACTIVITY_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.WorkflowActivityRegisterListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>-->
+    <!--<item name="WF Activity Category Register" func="WF_ACTIVITY_CATEGORY_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.WorkflowActivityCategoryRegisterListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>-->
+    <!--<item name="WF Model Type Register" func="WF_MODEL_TYPE_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.WorkflowModelTypeRegisterListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>-->
+    <!--<item name="WF Model Register" func="WF_MODEL_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.WorkflowModelRegisterPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>-->
+    <!--<item name="SUB WF Model Register" func="WF_SUB_MODEL_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.SubWorkflowModelRegisterPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>-->
+    <item name="WF Method and SUB WF Model Register" func="WF_METHOD_AND_WF_SUB_MODEL_REGISTER" property=""   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.MethodRegisterMainPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+  </menu>
+  <menu name="R2R" func="R2R" visible="Y">
+    <item name="General Workflow" func="GENERAL_WORKFLOW" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.GeneralWorkflowPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Execution Key" func="EXECUTION_KEY" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.ExecutionKeyPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Execution Category" func="EXECUTION_CATEGORY" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.ExecutionCategoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Message Parameter" func="MESSAGE_PARAMETER" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.MessageParameterPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <!--item name="Step Mapping" func="STEP_MAPPING" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.StepMapPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/-->
+    <item name="Custom Table Manager"       func="CUSTOM_TABLE_MANAGER"      property="ADD_PROP_R2R,MODIFY_R2R,SAVE_R2R,REFRESH_R2R"     dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.CustomTableManagerPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" />
+    <item name="API Function Manager" func="API_FUNCTION" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.APIFunction" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="API Hint Manager" func="API_HINT_MANAGER" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.APIHint" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="File Library Manager" func="FILE_LIBRARY_MANAGER" property=""   dll="DLLS/eR2R/BISTel.eR2R.Page.dll" classname="BISTel.eR2R.Page.AdminFileLibraryManagerPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+  </menu>
+  <menu name="VMS" func="VMS" visible="N">
+    <item name="VMS General Workflow" func="VMS_GENERAL_WORKFLOW" property=""   dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.GeneralWorkflowPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+    <item name="Message Structure" func="MESSAGE_STRUCTURE" property=""   dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.MessageStructurePUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+    <item name="Execution Target Category" func="EXECUTION_TARGET_CATEGORY" property="ADD_PROP_VMS,DELETECHECK_VMS,SAVE_VMS,PROPERTY_VMS,MODIFY_VMS,REFRESH_VMS"   dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.ExecutionCategoryPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+    <!--<item name="Execution Key Value" func="EXECUTION_KEY_VALUE" property=""   dll="DLLS/eVMS/BISTel.eVMS.Page.dll" classname="BISTel.eVMS.Page.ExecutionKeyValuePUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>-->
+  </menu>
+  <menu name="PPM" func="CONFIG" visible="N">
+    <item name="Process" func="PROCESS" property="ADD,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.ProcessModeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Work Order Type" func="WOTYPE" property="ADD,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.WOTypeModeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Shift" func="SHIFT" property="ADD,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.ShiftModeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Approval Status" func="APPROVALSTATUS" property="ADD,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.ApprovalStatusModeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="CBM Alias" func="CBMALIAS" property="ADD,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.CBMAliasModeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Inform Note Counter Plan" func="IFCP" property="ADD,SAVE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.IFCPModeling_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Modeling Module" func="MODELING_MODULE" property="ADD,SAVE,DELETE,EXPORT"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Modeling_Module_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Tolerance Management" func="TOLERANCEMANAGEMENT" property="ADD,SAVE,DELETE"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.ToleranceManagement" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="DownType Mapping" func="DOWNTYPE_MAPPING" property="SAVE,EXPORT,IMPORT,EXCELFORMAT_PPM"   dll="DLLS/ePPM/BISTel.ePPM.Page.dll" classname="BISTel.ePPM.Page.Loss_Mgmt_DownType_Mapping" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+  </menu>
+  <menu name="COM" func="COM" visible="N">
+    <item name="COM General Workflow" func="GENERAL_WORKFLOW" property="" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.GeneralWorkflowPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="COM Message Parameter" func="MESSAGE_PARAMETER" property="" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.MessageParameterPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="N"/>
+  </menu>
+
+  <menu name="REPORT" func="REPORT" visible="N">
+    <item name="Custom Report Template" func="REPORT_GENERAL_TEMPLATE" property=""   dll="DLLS/eREPORT/BISTel.eReport.Page.dll" classname="BISTel.eReport.Page.ReportTemplate.ReportTemplateListPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+    <item name="Custom Report Design" func="REPORT_GENERAL_DESIGN" property=""   dll="DLLS/eREPORT/BISTel.eReport.Page.dll" classname="BISTel.eReport.Page.ReportDesign.ReportDesignListPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+    <item name="Custom Report View" func="REPORT_GENERAL_VIEW" property=""   dll="DLLS/eREPORT/BISTel.eReport.Page.dll" classname="BISTel.eReport.Page.ReportView.ReportViewListPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+    <item name="Custom Report Schedule" func="REPORT_GENERAL_SCHEDULE" property=""   dll="DLLS/eREPORT/BISTel.eReport.Page.dll" classname="BISTel.eReport.Page.ReportSchedule.ReportScheduleListPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif"/>
+  </menu>
+
+  <menu name="FDC" func="FDC" visible="Y">
+    <item name="Data Restriction" func="DATA_RESTRICTION" property="" dll="DLLS/eFDC/BISTel.eFDC.Page.dll" classname="BISTel.eFDC.Page.Admin.DataRestriction.DataRestrictionManagementPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" />
+  </menu>
+
+  <!--<menu name="ADMIN_TEST" func="ADMIN_TEST" visible="Y" >
+    <item name="Component Condition Test 1" func="COMPONENT_CONDITION01" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.ComponentCondition_Test.ComponentConditionTestPUC_01" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Component Condition Test 2" func="COMPONENT_CONDITION02" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.ComponentCondition_Test.ComponentConditionTestPUC_02" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Component Condition Test 3" func="COMPONENT_CONDITION03" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.ComponentCondition_Test.ComponentConditionTestPUC_03" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Component Condition DC Test 1" func="CCDCTEST01" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.ComponentCondition_Test.CCDCTEST01" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Component Condition DC Test 2" func="CCDCTEST02" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.ComponentCondition_Test.CCDCTEST02" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+    <item name="Component Condition DC Test 3" func="CCDCTEST03" property="" dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.ComponentCondition_Test.CCDCTEST03" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"/>
+  </menu>
+  -->
+</menus>

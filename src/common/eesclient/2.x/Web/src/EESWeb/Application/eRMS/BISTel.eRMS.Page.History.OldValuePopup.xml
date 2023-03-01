@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_OLD_VALUE" sourcename="OldValuePopup" format="2.0">
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_NAME" HeadName="" Field="NAME" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_NEW_VALUE" HeadName="" Field="NEW_VALUE" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_OLD_VALUE" HeadName="" Field="OLD_VALUE" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+    </Header>
+  </page>
+  <page key="RMS_OLD_KEY_VALUE" sourcename="OldValuePopup" format="2.0">
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_NAME" HeadName="" Field="NAME" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALUE" HeadName="" Field="VALUE" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+    </Header>
+  </page>
+</Settings>

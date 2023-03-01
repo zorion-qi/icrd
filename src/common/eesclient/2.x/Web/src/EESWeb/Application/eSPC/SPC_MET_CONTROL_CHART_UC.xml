@@ -1,0 +1,513 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="SPC_MET_CONTROL_CHART_UC" sourcename="SPC_MET_CONTROL_CHART_UC" pagename="SPC Control Chart">
+    <searchconfig>
+      <Type>day</Type>
+      <Value>1</Value>
+      <ExponentialAxis>true</ExponentialAxis>
+      <ChartModeGrouping>false</ChartModeGrouping>
+    </searchconfig>
+    <Buttons key="BTNLIST_SPC_MET_CHART">
+      <button index="0">
+        <ButtonKey>SPC_SELECT_CHART_TO_VIEW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_CALC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>SPC_CONFIGURATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>SPC_DEFAULT_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>SPC_CHART_DATA</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>OCAP_MODIFY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>SPC_ANALYSIS_CHART</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>SPC_CUSTOM_CONTEXT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>SPC_FIND_ANNOTATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>SAVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>SPC_SHOW_EXCLUDED</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>FILTER</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTNLIST_SPC_CONTROL_CHART">
+      <button index="0">
+        <ButtonKey>SPC_VIEW_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>SORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <ChartButtons key="CHART_ANALYSIS_RUN">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="CHART_ANALYSIS">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="CHART_DEFAULT">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="14">
+        <ButtonKey>SPC_ZONE_DISPLAY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="15">
+        <ButtonKey>SPC_NORMALDIST</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="CHART_TRACE">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_REALTIME</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="14">
+        <ButtonKey>BTN_SERIES_DETAIL_ANALYSIS</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="15">
+        <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="16">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="17">
+        <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="18">
+        <ButtonKey>BTN_ADDITIONAL_TOOL</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="19">
+        <ButtonKey>BTN_EVENT_DISPLAY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="20">
+        <ButtonKey>BTN_X_AXIS_ALIGN</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="21">
+        <ButtonKey>BTN_NORMALIZATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="BTN_ROUND_RIGHT">
+      <button index="0">
+        <ButtonKey>SPC_RIGHT_ARROW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="BTN_ROUND_LEFT">
+      <button index="0">
+        <ButtonKey>SPC_LEFT_ARROW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartSeries key="CHART_SERIES">
+      <button index="0">
+        <ButtonKey>SPC_SERIES_AVG</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>true</DefaultValue>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_SERIES_CONTROL_LIMIT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+      <button index="2">
+        <ButtonKey>SPC_SERIES_MIN_MAX</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+      <button index="3">
+        <ButtonKey>SPC_SERIES_POINT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+      <button index="4">
+        <ButtonKey>SPC_SERIES_SPEC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+    </ChartSeries>
+    <Header key="HEADER_CHART_INFOMATION">
+      <Column index="0">
+        <HeaderKey>INFO_KEY</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>INFO_KEY</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>INFO_VALUE</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>INFO_VALUE</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

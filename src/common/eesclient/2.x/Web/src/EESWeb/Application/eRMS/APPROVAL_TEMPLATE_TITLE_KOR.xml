@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<approvaltitle>
+  <!-- PARAMETER -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %RMMODEL, %USERID, %USERNAME -->
+  <!-- Not : %RCPID, %CHAMBERID, %EQPID, %EQPMODEL, %EQPTYPE -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_COPY"><![CDATA[ 파라메터 복사 : %RMMODEL ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_DELETE"><![CDATA[ 파라메터 삭제 : %RMMODEL ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_CREATE"><![CDATA[ 파라메터 등록 : %RMMODEL ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PARAMETER_MODIFY"><![CDATA[ 파라메터 수정 : %RMMODEL ]]></code>
+
+  
+  <!-- TOOL -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %EQPID, %EQPMODEL, %EQPTYPE, %RMMODEL, %USERID, %USERNAME -->
+  <!-- Not : %RCPID, %CHAMBERID -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_TOOL_DELETE"><![CDATA[ 설비삭제 : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_TOOL_CREATE"><![CDATA[ 설비등록 : %EQPID ]]></code>
+
+  
+  <!-- RECIPE -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %RCPID, %CHAMBERID, %EQPID, %EQPMODEL, %EQPTYPE, %RMMODEL, %USERID, %USERNAME -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_ACITVATE_AND_DEACTIVATE"><![CDATA[ 레시피 활성화/비활성화 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_COPY_RECIPE"><![CDATA[ 레시피 복사 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_CREATE_RECIPE"><![CDATA[ 레시피 생성 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DELETE_RECIPE"><![CDATA[ 레시피 삭제 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DELETE_REVISION_RECIPE"><![CDATA[ 레시피 수정된 버젼이력 삭제 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_IDLE_TIME_INITIALIZATION"><![CDATA[ 레시피 유휴 시간 초기화 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_MODIFY_PROPERTIES_RECIPE"><![CDATA[ 속성 변경 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_MODIFY_RECIPE_EDITOR"><![CDATA[ 레시피 변경 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DELETE_EQUIPMENT_RECIPES"><![CDATA[ 실시간 설비 레시피 삭제 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DOWNLOAD_RECIPE"><![CDATA[ 레시피 다운로드 : %RCPID  ]]></code>
+  <code name="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_CREATE"><![CDATA[ Auto Save Reservation ]]></code>
+  <code name="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_DELETE"><![CDATA[ Delete Auto Save Reservation ]]></code>
+  <code name="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_MODIFY"><![CDATA[ Modify Auto Save Reservation ]]></code>
+  <code name="RMS_APPROVAL_TITLE_PROMOTE_EQUIPMENT_RECIPE"><![CDATA[ 골든 레시피로 승급 : %RCPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_DEMOTE_GOLDEN_RECIPE"><![CDATA[ 장비 레시피로 강등 : %RCPID ]]></code>
+
+  <!-- ECID / EC SPEC  -->
+  <!-- Define Approval Titles-->
+  <!-- 1. It can be defined as follows. -->
+  <!-- 2. Check the name of the 'code' tag you want to change. -->
+  <!-- 3. Should enter the title in the 'CDATA[ ]' brackets. -->
+  <!-- 4. The available variables for displaying data are : -->
+  <!-- Available : %SITE, %FAB, %LINE, %AREA, %EQPID, %EQPMODEL, %EQPTYPE, %USERID, %USERNAME -->
+  <!-- Not : %RCPID, %CHAMBERID, %RMMODEL -->
+  <!-- 5. If there is no value, it will be displayed as "null". -->
+  <code name="RMS_APPROVAL_TITLE_ECID_COPY"><![CDATA[ ECID 복사 : ECID 복사 ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECID_DELETE"><![CDATA[ ECID 삭제 : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECID_CREATE"><![CDATA[ ECID 등록 : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECID_MODIFY"><![CDATA[ ECID 수정 : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_COPY"><![CDATA[ EC SPEC 복사 : EC SPEC 복사 ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_DELETE"><![CDATA[ EC SPEC 삭제 : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_CREATE"><![CDATA[ EC SPEC 등록 : %EQPID ]]></code>
+  <code name="RMS_APPROVAL_TITLE_ECSPEC_MODIFY"><![CDATA[ EC SPEC 수정 : %EQPID]]></code>
+</approvaltitle>

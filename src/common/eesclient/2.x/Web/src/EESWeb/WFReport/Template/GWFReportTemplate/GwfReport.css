@@ -1,0 +1,164 @@
+﻿@charset "utf-8";
+
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+
+
+/* -------------------- */
+/* Title Custom Setting */
+/* -------------------- */
+.TitleTable {
+	border: 1px solid #3479a4;
+}
+.ImagesTable {
+	text-align: center;
+	border: 3px solid #CCCCCC;
+}
+.ActivityTable {
+	border: 1px solid #9dbed4;
+}
+.ActivityTableTitle  {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #1265ac;
+	background-image: url(Activity_BG.gif);
+	background-repeat: repeat-x;
+}
+.TitleSystem {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	font-style: italic;
+	font-weight: bold;
+	color: #0457a1;
+}
+.TitleDocument {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: bold;
+	color: #000000;
+}
+.TitleLogo {
+	margin-top: 3px;
+	margin-left: 5px;
+}
+/* Title Custom Setting*/
+
+
+/* ----------------------------- */
+/* Activity Table Custom Setting */
+/* ----------------------------- */
+.ActivityTablePName {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #000000;
+	text-align: right;
+	width: 140px;
+	vertical-align: top;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+
+.SubTitle {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #003664;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+
+.ActivityTablePValue {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #000000;
+	text-align: left;
+	vertical-align: top;
+	padding-left: 10px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	padding-right: 10px;
+}
+
+.ActivityTableSHeader {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #666666;
+	background-color: #ddf1fe;
+	padding-top: 4px;
+	padding-right: 10px;
+	padding-bottom: 4px;
+	padding-left: 10px;
+	border-bottom-width: 1px;
+	border-bottom-style: dotted;
+	border-bottom-color: #6699CC;
+}
+
+.ActivityTableSData {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #000000;
+	padding-top: 4px;
+	padding-right: 10px;
+	padding-bottom: 4px;
+	padding-left: 10px;
+	border-bottom-width: 1px;
+	border-bottom-style: dotted;
+	border-bottom-color: #6699CC;
+}
+/* Activity Table Custom Setting*/
+
+
+/* ------------------------ */
+/* Table Size Custom Setting*/
+/* ------------------------ */
+.WidthTableCol01 {
+width: 100px;
+}
+.WidthTableCol02 {
+width: 70px;
+}
+.WidthTableCol03 {
+width: 80px;
+}
+/* Table Size Custom Setting */
+
+
+/* ------------------- */
+/* Font Custom Setting */
+/* ------------------- */
+.caption1 {
+	color: #000000;
+	font-family : Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size : 10pt;
+	font-weight : bold;
+	text-align : center;
+	border-bottom : 1pt solid #333333;
+	margin-top : 14px;
+	padding-bottom : 1px;
+	padding-top : 1px;
+	line-height : 20px;
+	visibility : visible;
+}
+.caption2 {
+	color: #000000;
+	font-family : Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size : 10pt;
+	font-weight : bold;
+	margin-bottom : 5px;
+	margin-left : 0px;
+	margin-right : 0px;
+	margin-top : 15px;
+	padding-bottom : 5px;
+	padding-left : 25px;
+	padding-right : 0px;
+	padding-top : 5px;
+	visibility : visible;
+}
+/* Font Custom Setting */

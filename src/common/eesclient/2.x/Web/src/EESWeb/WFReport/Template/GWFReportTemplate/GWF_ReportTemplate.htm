@@ -1,0 +1,1345 @@
+﻿<HTML>
+<HEAD>
+<TITLE> GWFReportTemplate :: <rpt:singlevalue src='/FlowMap' attr='name' /> </TITLE>
+<link rel="stylesheet" href="GwfReport.css" type="text/css">
+<script LANGUAGE="JavaScript">
+function AutoResize(MaxWidth) {
+	for(var i=0;i<document.images.length;i++) {
+		if(document.images[i].width > MaxWidth) {
+			document.images[i].width=MaxWidth;
+			document.images[i].height-=document.images[i].height*(document.images[i].width-MaxWidth)/document.images[i].width;
+		}
+	}
+}
+var win1Open = null
+
+function displayImage(picName, windowName, windowWidth, windowHeight){
+return window.open(picName,windowName,
+                    "toolbar=no,scrollbars=yes,resizable=yes,width=" + 
+                    (parseInt(windowWidth)+20) + ",height=" + (parseInt(windowHeight) + 15))
+}
+
+function winClose(){
+if(win1Open != null) win1Open.close() 
+}
+
+function doNothing(){}
+</script>
+</HEAD>
+<BODY onload="AutoResize(640)">
+
+<!-- Title Start -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="TitleTable">
+    <tr>
+        <td width="2" background="Top_BG1.gif"></td>
+        <td height="68" background="Top_BG2.gif">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td height="35" class="TitleSystem" style="padding-left:15px"> 
+                        Graphic Workflow Design - 
+                        <rpt:singlevalue src='/FlowMap' attr='application' />
+                    </td>
+                </tr>
+                <tr>
+                    <td height="30" style="padding-left:30px">
+                        <img src="Icon1.gif" alt="Icon1" width="19" height="19" align="absmiddle" />
+                        <span class="TitleDocument">
+                            <rpt:singlevalue src='/FlowMap' attr='name' /> v.<rpt:singlevalue src='/FlowMap' attr='wfversion' />
+                        </span> 
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<!-- Title End -->
+
+<!-- Model_Type, Method_Name Start -->
+<br />
+<table width="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+        <td class="SubTitle">
+            <img src="Icon3.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            Model_Type : 
+            <rpt:singlevalue src='/FlowMap' attr='model' />
+        </td>
+    </tr>
+    <tr>
+        <td class="SubTitle">
+            <img src="Icon3.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            Method_Name : 
+            <rpt:singlevalue src='/FlowMap' attr='method' />
+        </td>
+    </tr>
+    <tr>
+        <td class="SubTitle">
+            <img src="Icon3.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            Create_User : 
+            <rpt:environment key='user' />
+        </td>
+    </tr>
+    <tr>
+        <td class="SubTitle">
+            <img src="Icon3.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            Create_Date : 
+            <rpt:environment key='createtime' />
+        </td>
+    </tr>
+</table>
+<!-- Model_Type, Method_Name End -->
+
+<!-- GWF Image Start -->
+<br />
+<table width="98%" border="0" align="center" cellpadding="0" cellspacing="0" class="ImagesTable">
+    <tr>
+        <td>
+            <a href="javascript:doNothing()" 
+                onClick="win1Open=displayImage('wfImage.png', 'popWin1', '', '')" 
+                onMouseOver="window.status='Click to display picture'; return true;" 
+                onMouseOut="window.status=''">
+                <img src="wfImage.png" border="0">
+            </a>
+        </td>
+    </tr>
+</table>
+<!-- GWF Image End -->
+
+<!-- Nodes activity repeater Start -->
+<rpt:repeater id='activity' rptid='' src='/FlowMap/Nodes'>
+</br>
+<table width="98%" border="0" align="center" cellpadding="0" cellspacing="0" class="ActivityTable">
+    <tr>
+        <td height="30" class="ActivityTableTitle" style="padding-left:10px">
+            <img src="Icon2.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            &nbsp;
+            <rpt:value rptid='activity' src='' attr='name'/>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td class="ActivityTablePName">Type : </td>
+                    <td class="ActivityTablePValue">
+                        <rpt:value rptid='activity' src='' attr='type'/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="ActivityTablePName">Version : </td>
+                    <td class="ActivityTablePValue">
+                        <rpt:value rptid='activity' src='' attr='version'/>
+                    </td>
+                </tr>
+<rpt:repeater id='property' rptid='activity' src='.'>
+    <rpt:switch rptid='activity' src='.' attr='type' compare='value'>
+        <!-- R2RStart Start -->
+        <rpt:caseequal value='R2RStart'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Function'>
+                    <tr>
+                        <td class="ActivityTablePName">Function : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Function'>
+                    <tr>
+                        <td class="ActivityTablePName">Function : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- R2RStart End -->
+        <!-- R2REnd Start -->
+        <rpt:caseequal value='R2REnd'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Function'>
+                    <tr>
+                        <td class="ActivityTablePName">Function : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>                
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Function'>
+                    <tr>
+                        <td class="ActivityTablePName">Function : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:singlevalue rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- R2REnd End -->
+        <!-- Variable Start -->
+        <rpt:caseequal value='Variable'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Parameters'>        
+                    <tr>
+                        <td class="ActivityTablePName">Parameter : </td>
+                        <td class="ActivityTablePValue">
+                            <table border=0 width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">DataType</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Type</td>
+                                    <td class="ActivityTableSHeader">Value</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Scope</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Action</td>
+                                </tr>
+                                <rpt:repeater id='parameter' rptid='activity' src='Parameters'>
+                                    <tr>
+                                        <td class="ActivityTableSData">
+                                            <rpt:value rptid='parameter' src='.' attr='name' />
+                                        </td>
+                                        <td class="ActivityTableSData">
+                                            <rpt:value rptid='parameter' src='.' attr='datatype' />
+                                        </td>
+                                        <td class="ActivityTableSData">
+                                            <rpt:value rptid='parameter' src='.' attr='type' encoded='false' />
+                                        </td>
+                                        <td class="ActivityTableSData">
+                                            <rpt:value rptid='parameter' src='.' attr='value' />
+                                        </td>
+                                        <td class="ActivityTableSData">
+                                            <rpt:value rptid='parameter' src='.' attr='scope' />
+                                        </td>
+                                        <td class="ActivityTableSData">
+                                            <rpt:value rptid='parameter' src='.' attr='action'/>
+                                        </td>
+                                    </tr>
+                                </rpt:repeater>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- Variable End -->        
+        <!-- DateTime Start -->
+        <rpt:caseequal value='DateTime'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Property'>        
+                    <tr>
+                        <td class="ActivityTablePName">Property : </td>
+                        <td class="ActivityTablePValue">
+                            <table border=0 width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td colspan=1 class="ActivityTablePValue">
+                                    DateTimeType : 
+                                </td>
+                                <td colspan=2 class="ActivityTablePValue">
+                                    <Li><rpt:value rptid='property' src='./DateTimeInfo' attr='DateTimeType' /></Li>
+                                </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Type</td>
+                                    <td class="ActivityTableSHeader">Value</td>
+                                </tr>
+                    		    
+                                <tr>
+                                    <td class="ActivityTableSHeader">Source</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/Source/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/Source/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">Target</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/Target/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/Target/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">SourceFormat</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/SourceFormat/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/SourceFormat/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">TargetFormat</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/TargetFormat/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/TargetFormat/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">Unit</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/Unit/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/Unit/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">AllowNegative</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/AllowNegative/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./DateTimeInfo/AllowNegative/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='OutParameters'>
+                    <tr>
+                        <td class="ActivityTablePName">OutParameters : </td>
+                        <td class="ActivityTablePValue">        
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Scope</td>
+                                    <td class="ActivityTableSHeader">Type</td>
+                                </tr>
+                                <rpt:repeater id='outparameter' rptid='property' src='.'>
+                                <tr>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='name' />
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='scope'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='datatype'/>
+                                    </td>
+                                </tr>	            
+                                </rpt:repeater>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- DateTime End -->
+        <!-- String Start -->
+        <rpt:caseequal value='String'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Property'>        
+                    <tr>
+                        <td class="ActivityTablePName">Property : </td>
+                        <td class="ActivityTablePValue">
+                            <table border=0 width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                <td colspan=1 class="ActivityTablePValue">
+                                    StringType : 
+                                </td>
+                                <td colspan=2 class="ActivityTablePValue">
+                                    <li><rpt:value rptid='property' src='./StringInfo' attr='StringType' /></li>
+                                </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Type</td>
+                                    <td class="ActivityTableSHeader">Value</td>
+                                </tr>
+                    		    
+                                <tr>
+                                    <td class="ActivityTableSHeader">Source</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Source/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Source/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">Target</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Target/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Target/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">Format</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Format/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Format/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">Index</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Index/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Index/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">Start</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Start/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/Start/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">End</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/End/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./StringInfo/End/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='OutParameters'>
+                    <tr>
+                        <td class="ActivityTablePName">OutParameters : </td>
+                        <td class="ActivityTablePValue">        
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Scope</td>
+                                    <td class="ActivityTableSHeader">Type</td>
+                                </tr>
+                                <rpt:repeater id='outparameter' rptid='property' src='.'>
+                                <tr>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='name' />
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='scope'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='datatype'/>
+                                    </td>
+                                </tr>	            
+                                </rpt:repeater>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- String End -->
+        <!-- Mail Start -->
+        <rpt:caseequal value='Mail'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Property'>
+                    <tr>
+                        <td class="ActivityTablePName">Property : </td>
+                        <td class="ActivityTablePValue">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Type</td>
+                                    <td class="ActivityTableSHeader">Value</td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">From</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/From/NameTypeValue' attr='Type' />
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/From/NameTypeValue' attr='Value' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">To</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/To/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/To/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">CC</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/CC/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/CC/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">BCC</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/BCC/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/BCC/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">Subject</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/Subject/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/Subject/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>								                
+                                    <td class="ActivityTableSHeader">Body</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/Body/NameTypeValue' attr='Type' />
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./MailInfo/Body/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- Mail End -->
+        <!-- FootPrint Start -->
+        <rpt:caseequal value='FootPrint'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Property'>
+                    <tr>
+                        <td class="ActivityTablePName">Property : </td>
+                        <td class="ActivityTablePValue">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Type</td>
+                                    <td class="ActivityTableSHeader">Value</td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">Type</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./FootPrintInfo/Type/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./FootPrintInfo/Type/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">Mode</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./FootPrintInfo/Mode/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./FootPrintInfo/Mode/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ActivityTableSHeader">Message</td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./FootPrintInfo/Message/NameTypeValue' attr='Type'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='property' src='./FootPrintInfo/Message/NameTypeValue' attr='Value' encoded='false' />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- FootPrint End -->
+        <!-- SubWorkflow Start -->
+        <rpt:caseequal value='SubWorkflow'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Property'>
+                    <tr>
+                        <td class="ActivityTablePName">Property : </td>
+                        <td class="ActivityTablePValue">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Version</td>
+                                    <td class="ActivityTableSHeader">subrawid</td>
+                                    <td class="ActivityTableSHeader">subverrawid</td>
+                                </tr>
+                                <rpt:repeater id='parameter' rptid='property' src='SubInfo' attr=''>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='parameter' src='.' attr='name'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='parameter' src='.' attr='version'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='parameter' src='.' attr='subrawid'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='parameter' src='.' attr='subverrawid'/>
+                                    </td>
+                                </rpt:repeater>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- SubWorkflow End -->
+        <!-- If-else Start -->
+        <rpt:caseequal value='If-else'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Align : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='activity' src='.' attr='align' encoded='false' />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Align : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='activity' src='.' attr='align' encoded='false' />
+                        </td>
+                    </tr>                    
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal> 
+        <!-- If-else End -->
+        <!-- If-elseCond Start -->
+        <rpt:caseequal value='If-elseCond'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Condition'>
+                    <tr>
+                        <td class="ActivityTablePName">Condition : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Condition'>
+                    <tr>
+                        <td class="ActivityTablePName">Condition : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal> 
+        <!-- If-elseCond End -->
+        <!-- Break Start -->
+        <rpt:caseequal value='Break'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- Break End -->
+        <!-- For Start -->
+        <rpt:caseequal value='For'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='CountName'>
+                    <tr>
+                        <td class="ActivityTablePName">CountName : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                            <rpt:caseequal value='StartCountNameValue'>
+                    <tr>
+                        <td class="ActivityTablePName">StartCounter : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>        
+                    <rpt:caseequal value='FinalCountNameValue'>
+                    <tr>
+                        <td class="ActivityTablePName">FinalCounter : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='IncrementCountNameValue'>
+                    <tr>
+                        <td class="ActivityTablePName">IncrementCounter : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='CountName'>
+                    <tr>
+                        <td class="ActivityTablePName">CountName : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                            <rpt:caseequal value='StartCountNameValue'>
+                    <tr>
+                        <td class="ActivityTablePName">StartCounter : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>        
+                    <rpt:caseequal value='FinalCountNameValue'>
+                    <tr>
+                        <td class="ActivityTablePName">FinalCounter : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='IncrementCountNameValue'>
+                    <tr>
+                        <td class="ActivityTablePName">IncrementCounter : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- For End -->
+        <!-- While Start -->
+        <rpt:caseequal value='While'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Condition'>
+                    <tr>
+                        <td class="ActivityTablePName">Align : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='activity' src='.' attr='align' encoded='false' />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ActivityTablePName">Condition : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Condition'>
+                    <tr>
+                        <td class="ActivityTablePName">Align : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='activity' src='.' attr='align' encoded='false' />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ActivityTablePName">Condition : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- While End -->
+        <!-- Switch Start -->
+        <rpt:caseequal value='Switch'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='VariableName'>
+                    <tr>
+                        <td class="ActivityTablePName">Align : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='activity' src='.' attr='align' encoded='false' />
+                        </td>
+                    </tr>        
+                    <tr>
+                        <td class="ActivityTablePName">VariableName : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='VariableName'>
+                    <tr>
+                        <td class="ActivityTablePName">Align : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='activity' src='.' attr='align' encoded='false' />
+                        </td>
+                    </tr>        
+                    <tr>
+                        <td class="ActivityTablePName">VariableName : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- Switch End -->
+        <!-- SwitchCase Start -->
+        <rpt:caseequal value='SwitchCase'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Case'>
+                    <tr>
+                        <td class="ActivityTablePName">Case : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false'  />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Case'>
+                    <tr>
+                        <td class="ActivityTablePName">Case : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- SwitchCase End -->
+        <!-- End Start -->
+        <rpt:caseequal value='End'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                </rpt:caseequal> 
+            </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:singlevalue rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- End End -->
+        <!-- Terminate Start -->
+        <rpt:caseequal value='Terminate'>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                </rpt:caseequal> 
+            </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:singlevalue rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:caseequal>
+        <!-- Terminate End -->
+        <!-- Other Activities...Start -->
+        <rpt:casedefault>
+            <rpt:hasnochild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Function'>
+                    <tr>
+                        <td class="ActivityTablePName">Function : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                </rpt:switch>
+            </rpt:hasnochild>
+            <rpt:haschild rptid='property' src='.'>
+                <rpt:switch rptid='property' src='.' compare='name' attr=''>
+                    <rpt:caseequal value='Function'>
+                    <tr>
+                        <td class="ActivityTablePName">Function : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                    <rpt:caseequal value='Comment'>
+                    <tr>
+                        <td class="ActivityTablePName">Comment : </td>
+                        <td class="ActivityTablePValue">
+                            <rpt:value rptid='property' src='.' attr='' encoded='false' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                    <rpt:caseequal value='OutParameters'>
+                    <tr>
+                        <td class="ActivityTablePName">OutParameters : </td>
+                        <td class="ActivityTablePValue">        
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+                                <tr>
+                                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                                    <td class="ActivityTableSHeader WidthTableCol02">Scope</td>
+                                    <td class="ActivityTableSHeader">Type</td>
+                                </tr>
+                                <rpt:repeater id='outparameter' rptid='property' src='.'>
+                                <tr>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='name' />
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='scope'/>
+                                    </td>
+                                    <td class="ActivityTableSData">
+                                        <rpt:value rptid='outparameter' src='.' attr='datatype'/>
+                                    </td>
+                                </tr>	            
+                                </rpt:repeater>
+                            </table>
+                        </td>
+                    </tr>
+                    </rpt:caseequal> 
+                    <rpt:caseequal value='Property'>
+                    <tr>
+                        <td class="ActivityTablePName">Property : </td>
+                        <td class="ActivityTablePValue">
+                                <rpt:value rptid='property' src='.' arrange='true' tagid='AAA' />
+                        </td>
+                    </tr>
+                    </rpt:caseequal>
+                </rpt:switch>
+            </rpt:haschild>
+        </rpt:casedefault>
+        <!-- Other Activities...End -->
+    </rpt:switch>    
+</rpt:repeater> 
+            </table>
+        </td>
+    </tr>
+</table>
+</rpt:repeater>
+<!-- Nodes activity repeater End -->
+
+<!-- Relevants activity repeater Start -->
+</br>
+<table width="98%" border="0" align="center" cellpadding="0" cellspacing="0" class="ActivityTable">
+    <tr>
+        <td colspan='3' height="30" class="ActivityTableTitle" style="padding-left:10px">
+            <img src="Icon2.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            &nbsp; GlobalVariable
+        </td>
+    </tr>
+    <tr>
+        <td class="ActivityTablePValue">   
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+                <tr>
+                    <td class="ActivityTableSHeader WidthTableCol01">Name</td>
+                    <td class="ActivityTableSHeader">Value</td>
+                </tr>                 
+                <rpt:repeater id='relevant' rptid='' src='/FlowMap/Relevants'>
+                    <rpt:hasnochild rptid='relevant' src='.'>
+                        <tr>
+                            <td class="ActivityTableSHeader WidthTableCol01">
+                                <rpt:value rptid='relevant' src='.' attr='name'/>
+                            </td>
+                            <td class="ActivityTableSData">
+                                <rpt:value rptid='relevant' src='.' attr=''/>
+                            </td>
+                        </tr>
+                    </rpt:hasnochild>
+                    <rpt:haschild rptid='relevant' src='.'>
+                        <tr>
+                            <td class="ActivityTableSHeader WidthTableCol01">
+                                <rpt:value rptid='relevant' src='.' attr='name'/>
+                            </td>
+                            <td class="ActivityTableSData">
+                                <rpt:value rptid='relevant' src='.' attr=''/>
+                            </td>
+                        </tr>
+                    </rpt:haschild>
+                </rpt:repeater>
+            </table>
+        </td>
+    </tr>
+</table>
+<!-- Relevants activity repeater End -->
+
+<!-- Model Property repeater Start -->
+</br>
+<table width="98%" border="0" align="center" cellpadding="0" cellspacing="0" class="ActivityTable">
+    <tr>
+        <td colspan='3' height="30" class="ActivityTableTitle" style="padding-left:10px">
+            <img src="Icon2.gif" alt="Icon" width="15" height="15" align="absmiddle" />
+            &nbsp; Model Property
+        </td>
+    </tr>
+    <tr>
+        <td class="ActivityTablePValue">   
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+                <tr>
+                    <td class="ActivityTableSData"><rpt:singlevalue src='/FlowMap/SharedData' encoded='false' arrange='true' /></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<!-- Model Property repeater End -->
+</BODY>
+</HTML>

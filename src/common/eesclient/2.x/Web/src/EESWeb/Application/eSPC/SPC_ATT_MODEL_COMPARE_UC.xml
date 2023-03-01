@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="SPC_MODELING_COMPARE_UC" sourcename="SPC_MODELING_COMPARE_UC" pagename="SPC MODELING COMPARE">
+      <Buttons key="SPC_BTNLIST_SPC_MODELING_LIST">
+        <button index="0">
+          <ButtonKey>FILTER</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+        <button index="1">
+          <ButtonKey>SPC_SHOW_EXCLUDED</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+        <button index="2">
+          <ButtonKey>SPC_MODEL_COMPARE</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+      </Buttons>
+      <Buttons key="SPC_BTNLIST_SPC_COMPARE_RESUT">
+        <button index="0">
+          <ButtonKey>SPC_VIEW_CHART</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+        <button index="1">
+          <ButtonKey>SPC_MODIFY_MODEL</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+        <button index="2">
+          <ButtonKey>Copy</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+        <button index="3">
+          <ButtonKey>Paste</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+        <button index="4">
+          <ButtonKey>Export</ButtonKey>
+          <ButtonVisible>true</ButtonVisible>
+          <UserContextMenu>true</UserContextMenu>
+        </button>
+      </Buttons>
+  </page>
+</Settings>

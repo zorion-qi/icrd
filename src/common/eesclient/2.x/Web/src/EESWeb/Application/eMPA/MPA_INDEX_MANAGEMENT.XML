@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_INDEX_MANAGEMENT" sourcename="MPA_INDEX_MANAGEMENT">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_INSERT</HeaderKey>
+        <HeadName />
+        <Field>_INSERT</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>A</Key>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_MODIFY</HeaderKey>
+        <HeadName />
+        <Field>_MODIFY</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>B</Key>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_DELETE</HeaderKey>
+        <HeadName />
+        <Field>_DELETE</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>C</Key>
+      </Column>
+	  <Column index="3">
+        <HeaderKey>RAW_ID</HeaderKey>
+        <HeadName />
+        <Field>RAWID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+        <Key>D</Key>
+      </Column>
+      <Column index="4">
+        <HeaderKey>CATEGORY</HeaderKey>
+        <HeadName />
+        <Field>CATEGORY</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>E</Key>
+      </Column>
+      <Column index="5">
+        <HeaderKey>CODE</HeaderKey>
+        <HeadName />
+        <Field>CODE</Field>
+        <Width>70</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>F</Key>
+      </Column>
+      <Column index="6">
+        <HeaderKey>NAME</HeaderKey>
+        <HeadName />
+        <Field>NAME</Field>
+        <Width>100</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>G</Key>
+      </Column>
+      <Column index="7">
+        <HeaderKey>ALIAS</HeaderKey>
+        <HeadName />
+        <Field>ALIAS</Field>
+        <Width>100</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>H</Key>
+      </Column>
+      <Column index="8">
+        <HeaderKey>DESCRIPTION</HeaderKey>
+        <HeadName />
+        <Field>DESCRIPTION</Field>
+        <Width>300</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>I</Key>
+      </Column>
+      <Column index="9">
+        <HeaderKey>USED_YN</HeaderKey>
+        <HeadName />
+        <Field>USE_YN</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>J</Key>
+      </Column>
+      <Column index="10">
+        <HeaderKey>CODE</HeaderKey>
+        <HeadName />
+        <Field>CODE_ORDER</Field>
+        <Width>60</Width>
+        <MaxLength>10</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>K</Key>
+      </Column>
+	  <Column index="11">
+        <HeaderKey>DB_CALC</HeaderKey>
+        <HeadName />
+        <Field>DB_CALC</Field>
+        <Width>170</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>L</Key>
+      </Column>
+	  <Column index="12">
+        <HeaderKey>SUMMARY</HeaderKey>
+        <HeadName />
+        <Field>SUMMARY_TYPE</Field>
+        <Width>60</Width>
+        <MaxLength>10</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>M</Key>
+      </Column>
+      <Column index="13">
+        <HeaderKey>MPA_COLUMN_CREATE_BY</HeaderKey>
+        <HeadName />
+        <Field>CREATE_BY</Field>
+        <Width>100</Width>
+        <MaxLength>10</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>READONRY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>N</Key>
+      </Column>
+      <Column index="14">
+        <HeaderKey>MPA_COLUMN_UPDATED_BY</HeaderKey>
+        <HeadName />
+        <Field>LAST_UPDATE_BY</Field>
+        <Width>100</Width>
+        <MaxLength>10</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>O</Key>
+      </Column>
+    </Header>
+  </page>
+</Settings>

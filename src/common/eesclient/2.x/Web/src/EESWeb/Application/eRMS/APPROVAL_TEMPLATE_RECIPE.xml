@@ -1,0 +1,438 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <body type="RECIPE">
+    <class>
+      <style type='text/css'>
+        table
+        {
+        border-collapse:collapse; border: 1px solid #58ACFA;
+        }
+
+        tr, th
+        {
+        height:28;border-collapse:collapse; border: 1px solid #58ACFA;
+        }
+
+        td {font:12px arial,sans-serif;color:#000000; text-align: left; width:120; border: 1px solid #58ACFA;padding-left: 3px;}
+        td.field_center {font:12px arial,sans-serif;color:#000000; text-align: center; width:120; border: 1px solid #58ACFA;padding-right: 3px;}
+        td.field_right {font:12px arial,sans-serif;color:#000000; text-align: right; width:120; border: 1px solid #58ACFA;}
+
+        td.title {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+        td.title_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+        td.title_center {border-width:1px;border-style:solid;border-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+        td.title_center_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-right-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+      </style>
+    </class>
+    <insert title="RMS_APPROVAL_TITLE_CREATE_RECIPE">
+      <table type="label">
+        <tr>
+          <td	name="RMS_COLUMN_SITE" type="label" width="100" class="title"/>
+          <td	name="SITE" type="field"  width="120"/>      
+          <td	name="RMS_COLUMN_FAB" type="label" width="100"  class="title"/>
+          <td	name="FAB" type="field"  width="120"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_LINE" type="label" class="title"/>
+          <td	name="LINE" type="field" />        
+          <td	name="RMS_COLUMN_AREA" type="label" class="title"/>
+          <td	name="AREA" type="field" />
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_EQPMODEL" type="label" class="title"/>
+          <td	name="EQP_MODEL" type="field" />       
+          <td	name="RMS_COLUMN_EQPTYPE" type="label" class="title"/>
+          <td	name="EQP_TYPE" type="field" />
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_RMMODEL" type="label" class="title"/>
+          <td	name="RM_MODEL" type="field" />
+          <td	name="RMS_COLUMN_EQPID" type="label" class="title"/>
+          <td	name="EQP_ID" type="field" />
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_CHAMBER_ID" type="label" class="title"/>
+          <td	name="CHAMBER_ID" type="field"/>
+          <td	name="RMS_COLUMN_RCP_ID" type="label"  class="title"/>
+          <td	name="RCP_ID" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_RCP_TYPE" type="label" class="title"/>
+          <td	name="RCP_TYPE" type="field"/>
+          <td	name="RMS_COLUMN_RCP_CLASS" type="label" class="title"/>
+          <td	name="MAIN_CLASS" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN" type="label" class="title"/>
+          <td	name="GOLDEN_RCP_YN" type="field"/>
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN" type="label" class="title"/>
+          <td	name="MODEL_SPEC_YN" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_HYBRID_YN" type="label" class="title"/>
+          <td	name="HYBRID_YN" type="field"/>
+          <td	name="RMS_COLUMN_SPEC_YN" type="label" class="title"/>
+          <td	name="SPEC_YN" type="field"/>
+        </tr>        
+       <tr>
+          <td	name="RMS_COLUMN_STEP_COUNT" type="label" class="title"/>
+          <td	name="STEP_COUNT" type="field"/>
+          <td	name="" type="label" class="title"/>
+          <td	name="" type="field"/>
+        </tr>        
+      </table>
+    </insert>
+    <process_recipe_editor  title="RMS_APPROVAL_TITLE_MODIFY_RECIPE_EDITOR">
+      <table type="label">
+       <tr>
+          <td	name="RMS_COLUMN_SITE" type="label" class="title" />
+          <td	name="SITE" type="field"/>
+          <td	name="RMS_COLUMN_FAB" type="label" class="title" />
+          <td	name="FAB" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_LINE" type="label" class="title" />
+          <td	name="LINE" type="field"/>
+          <td	name="RMS_COLUMN_AREA" type="label" class="title" />
+          <td	name="AREA" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_EQPMODEL" type="label" class="title" />
+          <td	name="EQP_MODEL" type="field"/>
+          <td	name="RMS_COLUMN_EQPTYPE" type="label" class="title" />
+          <td	name="EQP_TYPE" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_RMMODEL" type="label" class="title" />
+          <td	name="RM_MODEL" type="field"/>
+          <td	name="RMS_COLUMN_EQPID" type="label" class="title" />
+          <td	name="EQP_ID" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_CHAMBER_ID" type="label" class="title"/>
+          <td	name="CHAMBER_ID" type="field"/>
+          <td	name="RMS_COLUMN_RCP_ID" type="label"  class="title"/>
+          <td	name="RCP_ID" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_RCP_TYPE" type="label" class="title"/>
+          <td	name="RCP_TYPE" type="field"/>
+          <td	name="RMS_COLUMN_RCP_CLASS" type="label" class="title"/>
+          <td	name="MAIN_CLASS" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN" type="label" class="title" />
+          <td	name="GOLDEN_RCP_YN" type="field"/>
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN" type="label" class="title" />
+          <td	name="MODEL_SPEC_YN" type="field"/>
+        </tr>
+       <tr>
+          <td	name="RMS_COLUMN_HYBRID_YN" type="label" class="title_r" />
+          <td	name="HYBRID_YN" type="field"/>
+          <td	name="RMS_COLUMN_SPEC_YN" type="label"  class="title" />
+          <td	name="SPEC_YN" type="field"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_STEP_COUNT" type="label"  class="title" />
+          <td	name="STEP_COUNT" type="field"/>
+          <td	name="" type="label" class="title_r"/>
+          <td	name="" type="field"/>
+        </tr>
+      </table>
+      <table type="rawdata">
+       <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_CCODE"       field="CCODE"        class="title_center_r" />
+          <td	name="RMS_COLUMN_CATEGORY"    field="CATEGORY"     class="title_center_r" />
+          <td	name="RMS_COLUMN_PARAM_NAME"  field="PARA_NAME"    class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_NAME"   field="STEP_NAME"    class="title_center_r" />
+          <td	name="RMS_COLUMN_TARGET"      field="TARGET"       class="title_center_r" />
+          <td	name="RMS_COLUMN_LSL"         field="LSL"          class="title_center_r" />
+          <td	name="RMS_COLUMN_USL"         field="USL"          class="title_center_r" />
+          <td	name="RMS_COLUMN_INTERLOCK"   field="INTERLOCK_YN"    class="title_center_r" />   
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />             
+        </tr>       
+      </table>
+    </process_recipe_editor>
+    <copy_recipe  title="RMS_APPROVAL_TITLE_COPY_RECIPE">      
+      <table type="rawdata">
+       <tr>
+         <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    class="title_center_r" />         
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    class="title_center_r" />                 
+        </tr>
+      </table>
+    </copy_recipe>
+    <modify_recipe title="RMS_APPROVAL_TITLE_MODIFY_PROPERTIES_RECIPE">
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    class="title_center" />
+          <td	name="RMS_COLUMN_LOCKED_YN"   field="LOCKED_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_LOCKED_REASON"   field="LOCKED_REASON"    class="title_center_r" />
+          <td	name="RMS_COLUMN_DESCRIPTION"   field="DESCRIPTION"    class="title_center_r" />
+        </tr>
+      </table>
+    </modify_recipe>
+    <delete  title="RMS_APPROVAL_TITLE_DELETE_RECIPE">
+      <h3>● Delete Recipe List</h3>
+      <table type="rawdata">        
+        <tr>          
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_VERSION"         field="VERSION"          class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    class="title_center_r" />
+          <td	name="RMS_COLUMN_DESCRIPTION"   field="DESCRIPTION"    class="title_center_r" />
+        </tr>
+      </table>
+    </delete>   
+    <modify_parameter_editor title="RMS_APPROVAL_TITLE_MODIFY_RECIPE_EDITOR">
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"          field="TYPE"          class="title_center_r" />
+          <td	name="RMS_COLUMN_SITE"          field="SITE"          class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"           field="FAB"           class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"          field="LINE"          class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"      field="EQP_MODEL"     class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"       field="EQP_TYPE"      class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"       field="RM_MODEL"      class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"        class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"    field="CHAMBER_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"        field="RCP_ID"        class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"      field="RCP_TYPE"      class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"     field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN" field="GOLDEN_RCP_YN" class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN" field="MODEL_SPEC_YN" class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"     field="ISHYBRIDSPEC"  class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"       field="SPEC_YN"       class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"    field="STEP_COUNT"    class="title_center_r" />
+          <td	name="RMS_COLUMN_PARAM_NAME"    field="PARA_NAME"     class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_NAME"     field="STEP_NAME"     class="title_center_r" />
+          <td	name="RMS_COLUMN_TARGET"        field="TARGET"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LSL"           field="LSL"           class="title_center_r" />
+          <td	name="RMS_COLUMN_USL"           field="USL"           class="title_center_r" />
+          <td	name="RMS_COLUMN_INTERLOCK"     field="INTERLOCK_YN"  class="title_center_r" />
+        </tr>
+      </table>
+    </modify_parameter_editor>
+
+    <activate_deactivate  title="RMS_APPROVAL_TITLE_ACITVATE_AND_DEACTIVATE">
+      <h3>● Acitvate/Deactivate</h3>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_VERSION"         field="VERSION"          class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    class="title_center_r" />
+        </tr>
+      </table>
+    </activate_deactivate>
+
+    <delete_revision  title="RMS_APPROVAL_TITLE_DELETE_REVISION_RECIPE">
+      <h3>● Delete Revision Recipe List</h3>
+      <table type="rawdata">
+        <tr>          
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_VERSION"         field="VERSION"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    width="100" class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    width="100" class="title_center_r" />
+        </tr>
+      </table>
+    </delete_revision>
+
+    <idle_time_initialization  title="RMS_APPROVAL_TITLE_IDLE_TIME_INITIALIZATION">
+      <h3>● Recipe idle time initialization</h3>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_VERSION"         field="VERSION"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    width="100" class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    width="100" class="title_center_r" />          
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    width="100" class="title_center_r" />
+        </tr>
+      </table>
+    </idle_time_initialization>
+
+    <auto_save  title="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_CREATE">
+      <h3>● Auto Save Reservation</h3>
+      <table type="rawdata">
+        <tr>          
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          width="100" class="title_center_r" />          
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    width="120" class="title_center_r" />          
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_INFO"   field="STEP_INFO"    width="100" class="title_center" />
+        </tr>
+      </table>
+    </auto_save>
+    
+    <auto_save_delete  title="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_DELETE">
+      <h3>● Delete Auto Save Reservation</h3>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_INFO"   field="STEP_INFO"    width="100" class="title_center" />
+        </tr>
+      </table>
+    </auto_save_delete>
+
+    <auto_save_modify  title="RMS_APPROVAL_TITLE_AUTO_SAVE_RESERVATION_MODIFY">
+      <h3>● Modify Auto Save Reservation</h3>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    width="120" class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_INFO"   field="STEP_INFO"    width="100" class="title_center" />
+        </tr>
+      </table>
+    </auto_save_modify>
+    <promote_eqprecipe title="RMS_APPROVAL_TITLE_PROMOTE_EQUIPMENT_RECIPE">
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    class="title_center" />
+          <td	name="RMS_COLUMN_LOCKED_YN"   field="LOCKED_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_LOCKED_REASON"   field="LOCKED_REASON"    class="title_center_r" />
+          <td	name="RMS_COLUMN_DESCRIPTION"   field="DESCRIPTION"    class="title_center_r" />
+        </tr>
+      </table>
+    </promote_eqprecipe>
+    <demote_goldenrecipe title="RMS_APPROVAL_TITLE_DEMOTE_GOLDEN_RECIPE">
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"        field="TYPE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_SITE"        field="SITE"         class="title_center_r" />
+          <td	name="RMS_COLUMN_FAB"       field="FAB"        class="title_center_r" />
+          <td	name="RMS_COLUMN_LINE"    field="LINE"   width="100" class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPMODEL"  field="EQP_MODEL"        class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPTYPE"   field="EQP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"       class="title_center_r" />
+          <td	name="RMS_COLUMN_EQPID"         field="EQP_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_CHAMBER_ID"         field="CHAMBER_ID"          class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_ID"   field="RCP_ID"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_TYPE"   field="RCP_TYPE"    class="title_center_r" />
+          <td	name="RMS_COLUMN_RCP_CLASS"   field="MAIN_CLASS"    class="title_center_r" />
+          <td	name="RMS_COLUMN_GOLDEN_RCP_YN"   field="GOLDEN_RCP_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_MODEL_SPEC_YN"   field="MODEL_SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_HYBRID_YN"   field="HYBRID_YN"    class="title_center" />
+          <td	name="RMS_COLUMN_SPEC_YN"   field="SPEC_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_STEP_COUNT"   field="STEP_COUNT"    class="title_center" />
+          <td	name="RMS_COLUMN_LOCKED_YN"   field="LOCKED_YN"    class="title_center_r" />
+          <td	name="RMS_COLUMN_LOCKED_REASON"   field="LOCKED_REASON"    class="title_center_r" />
+          <td	name="RMS_COLUMN_DESCRIPTION"   field="DESCRIPTION"    class="title_center_r" />
+        </tr>
+      </table>
+    </demote_goldenrecipe>
+  </body>
+</Settings>

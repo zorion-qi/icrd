@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <body type="TOOL">
+    <class>
+      <style type='text/css'>
+        table
+        {
+        border-collapse:collapse; border: 1px solid #58ACFA;
+        }
+
+        tr, th
+        {
+        height:28;border-collapse:collapse; border: 1px solid #58ACFA;
+        }
+
+        td {font:12px arial,sans-serif;color:#000000; text-align: left; width:120; border: 1px solid #58ACFA;padding-left: 3px;}
+        td.field_center {font:12px arial,sans-serif;color:#000000; text-align: center; width:120; border: 1px solid #58ACFA;padding-right: 3px;}
+        td.field_right {font:12px arial,sans-serif;color:#000000; text-align: right; width:120; border: 1px solid #58ACFA;}
+
+        td.title {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+        td.title_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+        td.title_center {border-width:1px;border-style:solid;border-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+        td.title_center_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-right-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+      </style>
+    </class>   
+    <modify title="RMS_APPROVAL_TITLE_TOOL_CREATE">
+      <h3>● Save Tool List</h3>
+      <table type="rawdata">
+        <tr>
+          <column	name="RMS_COLUMN_TYPE"              field="TYPE"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_SITE"              field="SITE"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_FAB"               field="FAB"                class="title_center_r"/>
+          <column	name="RMS_COLUMN_LINE"              field="LINE"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_AREA"              field="AREA"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_EQPMODEL"          field="EQP_MODEL"          class="title_center_r"/>
+          <column	name="RMS_COLUMN_EQPTYPE"           field="EQP_TYPE"           class="title_center_r"/>
+          <column	name="RMS_COLUMN_RMMODEL"           field="RM_MODEL"           class="title_center_r"/>
+          <column	name="RMS_COLUMN_EQPID"             field="EQP_ID"             class="title_center_r"/>
+          <column	name="RMS_COLUMN_CHAMBER_ID"        field="CHAMBER_ID"         class="title_center_r"/>          
+          <column	name="RMS_COLUMN_USED"              field="USED_YN"            class="title_center_r"/>
+          <column	name="RMS_COLUMN_INTERLOCK_SEND_YN" field="INTERLOCK_SEND_YN"  class="title_center_r"/>
+          <column	name="RMS_COLUMN_DOWNLOAD_YN"       field="DOWNLOAD_YN"        class="title_center_r"/>
+          <column	name="RMS_COLUMN_RECIPE_DELETE_YN" field="RECIPE_DELETE_YN"  class="title_center_r"/>
+          <column	name="RMS_COLUMN_VALIDATION_YN"     field="VALIDATION_YN"      class="title_center_r"/>
+          <column	name="RMS_COLUMN_IDLE_TIME"         field="IDLE_TIME"      class="title_center_r"/>
+          <column	name="RMS_COLUMN_INLINE_EQP"        field="INLINE_EQP_RAWID"   class="title_center"/>
+        </tr>
+      </table>
+    </modify>
+    <delete title="RMS_APPROVAL_TITLE_TOOL_DELETE">
+      <h3>● Delete Tool List</h3>
+      <table type="rawdata">
+        <tr>          
+          <column	name="RMS_COLUMN_SITE"              field="SITE"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_FAB"               field="FAB"                class="title_center_r"/>
+          <column	name="RMS_COLUMN_LINE"              field="LINE"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_AREA"              field="AREA"               class="title_center_r"/>
+          <column	name="RMS_COLUMN_EQPMODEL"          field="EQP_MODEL"          class="title_center_r"/>
+          <column	name="RMS_COLUMN_EQPTYPE"           field="EQP_TYPE"           class="title_center_r"/>
+          <column	name="RMS_COLUMN_RMMODEL"           field="RM_MODEL"           class="title_center_r"/>
+          <column	name="RMS_COLUMN_EQPID"             field="EQP_ID"             class="title_center_r"/>          
+          <column	name="RMS_COLUMN_CHAMBER_ID"        field="CHAMBER_ID"         class="title_center_r"/>                    
+          <column	name="RMS_COLUMN_USED"              field="USED_YN"            class="title_center_r"/>
+          <column	name="RMS_COLUMN_INTERLOCK_SEND_YN" field="INTERLOCK_SEND_YN"  class="title_center_r"/>          
+          <column	name="RMS_COLUMN_DOWNLOAD_YN"       field="DOWNLOAD_YN"        class="title_center_r"/>
+          <column	name="RMS_COLUMN_RECIPE_DELETE_YN" field="RECIPE_DELETE_YN"  class="title_center_r"/>
+          <column	name="RMS_COLUMN_VALIDATION_YN"     field="VALIDATION_YN"      class="title_center_r"/>
+          <column	name="RMS_COLUMN_IDLE_TIME"         field="IDLE_TIME"      class="title_center_r"/>
+          <column	name="RMS_COLUMN_INLINE_EQP"        field="INLINE_EQP_RAWID"   class="title_center_r"/>
+          <column	name="RMS_COLUMN_DESCRIPTION"       field="DESCRIPTION"   class="title_center"/>
+        </tr>
+      </table>
+    </delete>
+  </body>
+</Settings>

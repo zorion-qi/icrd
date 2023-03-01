@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_MODELING_POPUPRULE" sourcename="POPUPRUNDOWNRULE">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_MODULENAME</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>MODULE_NAME</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>400</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_CONDITION0</HeaderKey>
+        <HeadName></HeadName>
+        <!-- defined on MPAColumnDefinition -->
+        <Field>CONDITION</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>360</Width>
+        <MaxLength>
+        </MaxLength>
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>
+
+
+
+

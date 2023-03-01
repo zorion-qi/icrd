@@ -1,0 +1,22 @@
+<Config>
+  <TileNode nodename="app" attributename="name" />
+  <MainNode nodename="menu" attributename="name" />
+  <SubNode nodename="item" attributename="name" />
+  <Property.IsM12 value="true" />
+  <OpenFileComponents>
+    <OpenFile name="q2" path="C:\Users\jwhong.BISTEL\AppData\LocalLow" />
+    <OpenFile name="55" path="D:\Bistel\svnSource\branches\personal\FWD\jwhong\MenuEditer\MenuEditer\bin\Debug\MenuEditer.vshost.exe" />
+    <OpenFile name="00" path="D:\Bistel\svnSource\branches\personal\FWD\jwhong\MenuEditer\MenuEditer\bin\Debug\MenuEditer.vshost.exe" />
+    <OpenFile name="99910" path="" />
+    <OpenFile name="888" path="" />
+    <OpenFile name="888" path="" />
+    <OpenFile name="test" path="" />
+    <OpenFile name="test" path="" />
+    <OpenFile name="2222" path="" />
+    <OpenFile name="444" path="" />
+    <OpenFile name="111" path="" />
+    <OpenFile name="3333" path="" />
+    <OpenFile name="test" path="" />
+    <OpenFile name="11111&#xD;&#xA;11111" path="" />
+  </OpenFileComponents>
+</Config>

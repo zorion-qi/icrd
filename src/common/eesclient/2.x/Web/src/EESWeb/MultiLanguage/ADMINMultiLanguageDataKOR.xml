@@ -1,0 +1,562 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<multilanguage>
+  <message>
+    <!-- COMMON -->
+    <code name="COMMON_LOGIN_IE_SET_WARNING">WARNING : 잠재된 Cache 이슈
+
+잠재적인 Cache 이슈를 방지하기 위해 Internet Explorer 의 설정을 변경하시기 바랍니다.
+
+아래 방법을 따르세요 :
+
+인터넷 익스플로러의 - 도구 - 인터넷 옵션 을 선택합니다.
+일반 탭에서 검색 기록부분의 설정을 선택 합니다.
+임시 인터넷파일 탭에서 "저장된 페이지의 새 버전 확인" 중 "웹 페이지를 열 때마다" 로 선택합니다.
+확인 버튼을 눌러 해당 설정을 적용합니다.
+    </code>
+    <code name="COMMON_EES_CLOSE">종료하시겠습니까?</code>
+    <code name="COMMON_CONTAINER_LOGOUT">정말 로그아웃 하시겠습니까?</code>
+    <code name="COMMON_CONTAINER_CLOSE">저장되지 않은 페이지가 있습니다.@@n그래도 종료하시겠습니까?</code>
+    <code name="COMMON_CONTAINER_LOGO_NULL">로고 이미지가 없습니다.</code>
+    <code name="COMMON_WORKFLOW_CATEGORY_CONSTRAINT">Flow와 Common은 System에서 사용 하는 Category입니다.@@n다시 입력해 주세요.</code>
+    <code name="COMMON_WORKFLOW_MODEL_EMPTYDIRECTORY">Debug를 사용 할 때 Debug Path는 반드시 입력 해야 합니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NOT_EXIST_DIRECTORY">Debug Path가 존재 하지 않습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_ACTIVITY_MODEL_VER">Active인 Model Version이 존재 하지 않습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_METHOD">Method가 존재 하지 않습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_WORKFLOWRAWID">Workflow Model이 존재 하지 않습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_CHECKOUT">Workflow Model이 CheckOut상태가 아닙니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_DIFF_CHECKOUT_USER">다른 User[{0}]가 CheckOut을 했습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_CHANGE_STATUS">Data가 변경되었습니다.@@n다시 조회 후 이용 하십시오.</code>
+    <code name="COMMON_WORKFLOW_MODEL_DIFF_CHECKOUT_USER_CONFIRM">다른 User[{0}]가 CheckOut을 했습니다.@@n읽기전용으로 보시겠습니까?</code>
+    <code name="COMMON_WORKFLOW_MODEL_DEBUG_NEED_DIRECTORY">Debugging을 하려면 Acitivty Path가 필요 합니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_DEBUG_NOT_EXIST_DIRECTORY">Acitivty Path가 존재 하지 않습니다. - {0}</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_SAVED_DATA">저장하지 않은 Data가 있습니다. 종료 하시겠습니까?</code>
+    <code name="COMMON_WORKFLOW_MODEL_ACTIVITY_VERSION_CHANGE">Activity의 Version이 수정 되었습니다.@@n저장 하시겠습니까?@@n{0}</code>
+    <code name="COMMON_WORKFLOW_MODEL_ACTIVITY_NOT_LOADED">Activity[{0}]가 Load 되지 않았습니다.@@nActivity가 등록 되지 않았거나 Release가 되지 않았습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_ACTIVITYCATEGORY_NOT_INCLUDE_ACTIVITY">Activity[{0}]가 Load 되지 않았습니다.@@nActivity가 Release되었지만 activity category에 등록되지 않았습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_METHOD_ONE_SELECT">하나 이상의 METHOD를 선택 해야 합니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_SELECTED_METHOD">선택된 METHOD가 없습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NOT_EXIST_ACTIVITY">액티비티[{0}]는 존재하지 않습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_CHECKEDOUT">Workflow Model이 체크아웃 되었습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_CHECKEDIN">Workflow Model이 체크인 되었습니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_UNDO_CHECKEDOUT">Workflow Model이 체크아웃 취소 되었습니다.</code>
+    <code name="COMMON_WORKFLOW_ACTIVITY_NO_FILE_PATH">File이 선택되지 않았습니다.</code>
+    <code name="COMMON_WORKFLOW_ACTIVITY_NO_FILE_MATCHING">File 형식이 지정된 Activity 형식과 일치하지 않습니다.</code>
+    <code name="COMMON_WORKFLOW_ACTIVITY_NO_APPLICATION">Application을 선택 해야 합니다.</code>
+    <code name="COMMON_WORKFLOW_MODEL_DIFF_USER_NOSAVE">다른 User[{0}]가 저장하지 않은 Workflow Model은 보실 수 없습니다.</code>
+
+    <code name="COMMON_FAVORITE_REGISTER_OTHRER_USER_NO_DELETE">다른 사용자가 등록한 Public Favorite Condition은 삭제할 수 없습니다.</code>
+
+    <code name="COMMON_AUTHORITY_FAIL">사용자의 권한(그룹)이 정의되어 있지 않습니다.</code>
+
+	
+	<code name="PROCESS_INITIAL_CONTROL">Control을 초기화 합니다.</code>
+	<code name="NO_DATA">데이터를 찾을 수 없습니다.</code>
+	<code name="CATEGORY_NO_DATA">카테고리가 존제하지 않습니다.</code>
+	<code name="PROCESS_SAVEDATA">데이터 저장 중.</code>
+    <code name="MESSAGE_SEARCH_FIRST">우선 검색 버튼을 눌러 검색을 해주십시오.</code>
+    <code name="MESSAGE_CHOOSEONE">체크박스를 하나만 선택하여 주시기 바랍니다.</code>
+    <code name="MESSAGE_CHOOSEATLEASTONE">체크박스를 하나 이상 선택하여 주시기 바랍니다.</code>
+    <code name="COMMON_CHART_COLORVALUE">Value에 해당하는 Color을 선택하세요.</code>
+
+    <code name="NOT_FOUND_LINK_INFO">링크정보를 찾을 수 없습니다.</code>
+    
+    <code name="COMMON_SORTCONDITION_FAIL">정렬 참조가 잘못 되었습니다.</code>
+    <code name="COMMON_SORTCONDITION_FAIL_INFO">정렬 기준이 모두 비어 있거나 같은 정렬 기준이 있는지 확인하십시오.</code>
+    
+    <code name="COMMON_WORKFLOW_MODEL_TRACE_CHECK_VALIDATION">Validaion을 확인 하세요.</code>
+    <code name="COMMON_WORKFLOW_MODEL_IMPORT_CHECK_MODELTYPE">모델 타입을 확인하세요.</code>
+
+    <!-- REPORT -->
+    <code name="REPORT_QUERY_VALIDATION">Binding Variable[{0}]에 대한 Condition이 존재 하지 않습니다.</code>
+    <code name="REPORT_DATA_PROCESSING">DATA를 처리 중입니다.</code>
+
+    <!-- BASEPAGE -->
+    <code name="COMMON_BASEPAGE_MESSAGE_TABINDEX_WARNING">Tabindex 를  정의 하세요</code>
+    <code name="COMMON_BASEPAGE_MESSAGE_CONDITION_REGISTER">조건명을 입력하세요</code>
+    <code name="COMMON_BASEPAGE_MESSAGE_BASEQUERY_QEURYACTION">string type Column 만 {0}에 입력 가능합니다.</code>
+    
+    <!-- DYNAMIC -->
+    <code name="DYNAMIC_DESCRIPTION">Page의 Description을 작성 바랍니다.</code>
+    <code name="DYNAMIC_CONDITIONWIDTH">Condition의 너비에 숫자를 작성 바랍니다.</code>
+    <code name="DYNAMIC_SIZE">Size 컬럼을 설정해주십시오</code>
+    <code name="DYNAMIC_UILABEL">UI_LABEL를 설정해주십시오</code>
+    <code name="DYNAMIC_CHILDMENU">Application에서 하위 메뉴를 선택해주십시오</code>
+    <code name="DYNAMIC_RAWIDFIRST">저장을 완료 후 RAWID를 생성해야 합니다.</code>
+
+    <code name="DC_DELETE_BUTTON">삭제가 완료되었습니다.</code>
+    <code name="DC_CHOICE_CHECK">선택된 것이 없습니다.</code>
+    <code name="DC_NAME_CHECK">저장 할 이름이 없습니다.</code>
+    <code name="DC_NAME_CHECK_TWO">이름 길이를 확인하시기 바랍니다. (최대 256 바이트)</code>
+    <code name="DC_SAVE_CHECK">저장이 완료 되었습니다.</code>
+    <code name="DC_DUPLICATE_CHECK">종복되는 이름이 있습니다. 확인을 하시면 덮어쓰기가 됩니다.</code>
+    <code name="DC_AUTO_CHECK">기본 조회조건으로 선택 할 때 사용하세요.</code>
+    <code name="DC_RELATION_CONTEXT_CHECK">Context Name을 선택 하세요.({0}줄)</code>
+
+    <!-- CUSTOM CONTEXT -->
+    <code name="CUSTOM_CONTEXT_DELETE_ERROR">해당 Context({0})가 사용중입니다.@@nContext Query Key를 참조하세요.</code>
+    <code name="CUSTOM_CONTEXT_DELETE_WARNING">해당 Context({0})로 저장된 데이타가 {1} 건 존재합니다.@@n그래도 삭제하시겠습니까?</code>
+    <code name="CUSTOM_CONTEXT_DELETE_NOT_AUTH">그러나, 권한이 없어 다음 DDL문은 실행하지 못 했습니다. DBA에게 요청하세요.</code>
+    <code name="CUSTOM_CONTEXT_NOT_FOUND_FK_CONTEXT_ID">FK로 정의된 Context({0})을 찾을 수 없습니다.</code>
+    <code name="CUSTOM_CONTEXT_NOT_FOUND_FK_PROPERTY_ID">FK로 정의된 Property({0})을 찾을 수 없습니다.</code>
+    <code name="CUSTOM_CONTEXT_DUPLICATE_PROPERTY">Property({0})가 중복되었습니다.</code>
+    <code name="CUSTOM_CONTEXT_DUPLICATE_ORDER">Order({0}) 가 중복되었습니다.</code>
+    <code name="CUSTOM_CONTEXT_NOT_FOUND_PK">PK property는 1개 이상이여야 합니다.</code>
+    <code name="CUSTOM_CONTEXT_NOT_FOUND_TABLE">CONTEXT({0}) 관련 Table이 생성되지 않았습니다.</code>
+    <code name="CUSTOM_CONTEXT_DUP_SELECTED">Property({0})가 2번 이상 선택되었습니다.</code>
+    <code name="CUSTOM_CONTEXT_NOT_SELECTED_CONTEXT">CONTEXT을 먼저 선택하세요.</code>
+    <code name="CUSTOM_CONTEXT_INSERT_WARNING_PK">{0} Property는 PK로 정의되었으므로 값이 Null일 수 없습니다.</code>
+    <code name="CUSTOM_CONTEXT_INVALID_CHARACTOR">'{0}'는 허용되지 않는 문자이므로 저장 할 수 없습니다.(ID 첫자리 알파벳 및 숫자,알파벳대소문자,특수기호 '#', '$', '_' 만 허용)</code>
+
+    <!-- PAGE HIT -->
+    <code name="PAGE_HIT_LOADING_DATA">데이터 검색중입니다.</code>
+    <code name="PAGE_HIT_INFO_NO_SEARCH_DATA">검색된 데이터가 없습니다.</code>
+
+    <!-- BOARD -->
+    <code name="BOARD_INPUT_TITLE">제목을 입력하세요.</code>
+    <code name="BOARD_INPUT_CONTENT">내용을 입력하세요.</code>
+    <code name="BOARD_INPUT_CONDITION">검색 조건을 선택하세요.</code>
+    <code name="BOARD_CHECK_ALARM_DATE">알림기간을 확인하세요.</code>
+    <code name="BOARD_DELETE_REPLY">삭제하실 경우 답글까지 모두 삭제됩니다.삭제하시겠습니까?</code>
+    <code name="BOARD_DELETE">삭제하시겠습니까?</code>
+    <code name="BOARD_DELETE_SUCCESS">삭제되었습니다.</code>
+    <code name="BOARD_SAVE_SUCCESS">저장되었습니다.</code>
+
+    <!-- User Authority -->
+    <code name="AUTHORITY_DELETE">삭제하시겠습니까?</code>
+    <code name="USERCREATE">CREATE</code>
+    <code name="USERDELETE">DELETE</code>
+    <code name="USEREXPORT">EXPORT</code>
+    <code name="USERIMPORT">IMPORT</code>
+    <code name="USERMODIFY">MODIFY</code>
+    <code name="AUTHORITY_GROUP_NAME_EMPTY">그룹명을 입력하십시오.</code>
+    <code name="AUTHORITY_GROUP_REMOVE">삭제하실 경우 유저에 등록된 그룹 정보들도 함께 삭제 됩니다. 삭제하시겠습니까?</code>
+    <code name="AUTHORITY_GROUP_REMOVE_CHECK">그룹에 속한 유저가 있습니다. 그룹을 삭제하기 전에 해당 그룹에 속한 유저들을 삭제하십시오.</code>
+    <code name="AUTHORITY_GROUP_AUTHORITY_EMPTY">권한을 설정하여 주시기 바랍니다.</code>
+    <code name="AUTHORITY_USER_CHECK">사용자 아이디를 확인하세요.</code>
+    <code name="AUTHORITY_USER_INPUT_PHONE_TYPE">{0} : 숫자와 '-'만 입력하세요.</code>
+	  <code name="AUTHORITY_USER_INPUT_PAGER_TYPE">Pager No : 숫자와 '-'만 입력하세요.</code>
+    <code name="AUTHORITY_USER_LENGTH_CHECK">{0} : {1}Byte 이내로 입력 하셔야 합니다.</code>
+    <code name="AUTHORITY_EXPIRATION_DATE_CHECK">그룹의 만료 날짜가 올바르지 않습니다.</code>
+    
+    <!-- Spread Edit -->
+    <code name="BSPREAD_SAVE_BUTTON">저장이 완료되었습니다.</code>
+    <code name="BSPREAD_USERID_CHECK">사용자 ID가 정확하지 않습니다.</code>
+    <code name="BSPREAD_PAGEKEY_CHECK">Page Key가 정확하지 않습니다.</code>
+    <code name="BSPREAD_CONTROLKEY_CHECK">Control Key가 정확하지 않습니다.</code>
+    <code name="BSPREAD_NO_COLUMN_WIDTH">컬럼 너비는 0 ~ 999999 사이의 숫자만 허용됩니다.</code>
+
+    <!-- BTeeChart -->
+    <code name="BTEECHART_HIGHLIGHT_TRANSPARENCY_ERROR">투명도 설정은 0 ~ 100 사이의 숫자만 허용됩니다.</code>
+    <code name="BTEECHART_BSTATCHART_STD_ERROR">Std 값이 0이라 계산 할 수 없습니다.</code>
+    <code name="BTEECHART_SAVE_EXCEL_EXPORT">저장이 완료 되었습니다. 파일을 열어 보시겠습니까?</code>
+    <code name="BTEECHART_SAVE_EXCEL_OUT_OF_MEMORY">대용량 데이터를 내보내기 위해서는 CSV 파일 형식을 사용하시기 바랍니다.</code>
+    <code name="BTEECHART_EXCEL_SELECT_CATEGORY">모든 카테고리 정보를 엑셀로 저장 하시겠습니까? 현재 카테고리만 저장 하시겠습니까?@@nYes: 모든 카테고리  No: 현재 카테고리</code>
+    <code name="BTEECHART_EXCEL_OPEN_ERROR">엑셀 파일을 실행하는 중 오류가 발생 했습니다.</code>
+    <code name="BTEECHART_CHECK_EXCEL_TYPE">XLSX 형식의 엑셀로 생성하려면 '예', XLS 형식으로 생성하려면 '아니오'를 클릭하시길 바랍니다.@@n최신 엑셀 파일의 형식은 XLSX 입니다.</code>
+    
+    <!-- CodeRegister, Line, Fab-->
+    <code name="COMMON_DELETE_WARNING">삭제시 다른 어플리케이션에 문제가 발생 할 수 있습니다.</code>
+    <code name="COMMON_CODEREGISTER_CATEGORYWARNING">카테고리 "ALL" 상태에서는 지원하지 않습니다.</code>
+    
+    <!-- My Menu -->
+    <code name="COMMON_MYMENU_CHANGE_ICON">메뉴의 Icon을 변경 하겠습니까?</code>
+    <code name="COMMON_MYMENU_SELECT_MENU_EMPTY">변경하려는 메뉴 이름을 선택하세요</code>
+    
+    <!-- Main Container -->
+    <code name="COMMON_LOGOUT_POPUP_MESSAGE">자동 로그 아웃 됩니다.</code>
+
+    <!-- History VIEW -->
+    <code name="HISTORY_VIEW_NO_SEARCH_DATA">검색된 데이터가 없습니다.</code>
+
+    <!-- SEARCH CONDITION -->
+    <code name="NO_COMBOTREE_DATA">먼저, Combo Tree를 설정해주세요.</code>
+  </message>
+  <variable>
+    <!-- Framework-->
+    <!-- BOARD -->
+    <!-- BOARD CONDITION -->
+    <code name="BOARD_CONDITION_BOARD_CONDITION">조건</code>
+    <code name="BOARD_CONDITION_BOARD_DATE">날짜</code>
+    <code name="BOARD_CONDITION_BOARD_SEARCH">검색</code>
+    <!-- BOARD POPUP -->
+    <code name="BOARD_POPUP_TITLE_INFORM">공지사항</code>
+    <code name="BOARD_POPUP_TITLE_QA">질문과 답변</code>
+    <code name="BOARD_POPUP_TITLE_DATA">자료실</code>
+    <code name="BOARD_POPUP_TITLE">제목</code>
+	<code name="BOARD_POPUP_USER_NAME">사용자 이름</code>
+    <code name="BOARD_POPUP_USER_ID">사용자</code>
+    <code name="BOARD_POPUP_CATEGORY">분류</code>
+    <code name="BOARD_POPUP_ATTACHMENT">첨부파일</code>
+    <code name="BOARD_POPUP_DOWNLOAD">다운로드</code>
+    <code name="BOARD_POPUP_SETUP">설정</code>
+    <code name="BOARD_POPUP_NOTIFICATION">공지</code>
+    <code name="BOARD_POPUP_ALARM">알람</code>
+    <code name="BOARD_POPUP_DATE">날짜</code>
+    <code name="BOARD_POPUP_REPLY">답글</code>
+    <code name="BOARD_POPUP_DELETE">삭제</code>
+    <code name="BOARD_POPUP_SAVE">저장</code>
+    <code name="BOARD_POPUP_CLOSE">닫기</code>
+	<code name="BOARD_POPUP_CANCEL">취소</code>
+	<code name="BOARD_POPUP_COPY">복사</code>
+    <!-- BOARD SPREAD -->
+    <code name="BOARD_SPREAD_INFO_LIST_TITLE">공지사항</code>
+    <code name="BOARD_SPREAD_QA_LIST_TITLE">질문과 답변</code>
+    <code name="BOARD_SPREAD_DATA_LIST_TITLE">자료실</code>
+    <code name="BOARD_SPREAD_RAWID">RAWID</code>
+    <code name="BOARD_SPREAD_THREAD_NUM">글번호</code>
+    <code name="BOARD_SPREAD_DEPTH">DEPTH</code>
+    <code name="BOARD_SPREAD_TOP_THREAD_NUM">TOP_THREAD_NUM</code>
+    <code name="BOARD_SPREAD_PRIORITY">PRIORITY</code>
+    <code name="BOARD_SPREAD_TITLE">제목</code>
+    <code name="BOARD_SPREAD_NEW_YN">새글</code>
+    <code name="BOARD_SPREAD_FILE_PATH">첨부파일</code>
+    <code name="BOARD_SPREAD_USER_ID">USER ID</code>
+    <code name="BOARD_SPREAD_USER_NAME">등록자</code>
+    <code name="BOARD_SPREAD_UPDATE_DATE">등록일</code>
+    <code name="BOARD_SPREAD_READCOUNT">조회수</code>
+    <code name="BOARD_SPREAD_NO">NO</code>
+
+    <!-- PAGE HIT-->
+    <code name="PAGE_HIT_VIEW_TITLE">Page Hit View</code>
+    <code name="PAGE_HIT_VIEW_FUNCTION_TITLE">Page Hit Function View</code>
+    <code name="PAGE_HIT_VIEW_USER_TITLE">Page Hit User View</code>
+    <!-- PAGE HIT CONDITION -->
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_DATE">날짜</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_TYPE">종류</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_COUNT">최소 횟수</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_PIE_COUNT">파이 갯수</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_SEARCH">검색</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_FUNCTIONS">총 화면수</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_FUNCTIONS_USE">사용화면</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_FUNCTIONS_RATE">활용율</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_USERS">등록자수</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_USERS_USE">사용자수</code>
+    <code name="PAGE_HIT_VIEW_CONDITION_PAGE_USERS_RATE">활용율</code>
+    <!-- PAGE HIT CONDITION COMBOBOX -->
+    <code name="PAGE_HIT_VIEW_PAGE_RANKING">PAGE 순위</code>
+    <code name="PAGE_HIT_VIEW_DAILY_PAGE_VIEW">일별 PAGE VIEW</code>
+    <code name="PAGE_HIT_VIEW_AREA_PAGE_VIEW">AREA별 PAGE VIEW</code>
+    <code name="PAGE_HIT_VIEW_MONTHLY_VISIT">월별 방문자</code>
+    <code name="PAGE_HIT_VIEW_DAILY_VISIT">일별 방문자</code>
+    <code name="PAGE_HIT_TIME_BASE_VISIT">시간별 방문자</code>
+    <code name="PAGE_HIT_AREA_BASE_VISIT">AREA별 방문자</code>
+    <code name="PAGE_HIT_AREA_BASE_UNIQUE_VISIT">AREA별 순수 방문자</code>
+    <code name="PAGE_HIT_DEPARTMENT_BASE_VISIT">부서별 방문자</code>
+    <code name="PAGE_HIT_SITE_VISIT">SITE별 방문자</code>
+    <code name="PAGE_HIT_FAB_VISIT">FAB별 방문자</code>
+    <code name="PAGE_HIT_LINE_VISIT">LINE별 방문자</code>
+    <!-- PAGE HIT SPREAD -->
+    <code name="PAGE_HIT_SPREAD_PAGE">페이지</code>
+    <code name="PAGE_HIT_SPREAD_PAGE_HIT">접속수</code>
+    <code name="PAGE_HIT_SPREAD_PERCENTAGE">비율</code>
+    <code name="PAGE_HIT_SPREAD_DATE">날짜</code>
+    <code name="PAGE_HIT_SPREAD_PAGE_VIEW">페이지 뷰</code>
+    <code name="PAGE_HIT_SPREAD_AREA">AREA</code>
+    <code name="PAGE_HIT_SPREAD_VISIT">방문자</code>
+    <code name="PAGE_HIT_VIEW_DEPARTMENT">부서</code>
+    <code name="PAGE_HIT_VIEW_SITE">SITE</code>
+    <code name="PAGE_HIT_VIEW_FAB">FAB</code>
+    <code name="PAGE_HIT_VIEW_LINE">LINE</code>
+
+    <!-- MY FAVORITE MENU -->
+    <code name="MY_MENU_MANAGEMENT">MY MENU 관리</code>
+
+    <!-- Common FAB & AREA -->
+    <!-- Line Config-->
+    <code name="LINE_AREA_LINE_REGISTER_TITLE">제조과정 설정</code>
+    <code name="LINE_AREA_LINE_REGISTER_ADD">추가</code>
+    <code name="LINE_AREA_LINE_REGISTER_MODIFY">수정</code>
+    <code name="LINE_AREA_LINE_REGISTER_DELETE">삭제</code>
+    <code name="LINE_AREA_LINE_REGISTER_SITE">싸이트</code>
+    <code name="LINE_AREA_LINE_REGISTER_FAB">제조과정</code>
+    <code name="LINE_AREA_LINE_REGISTER_LINE">생산공정</code>
+    <code name="LINE_AREA_LINE_REGISTER_CREATED_BY">생성자</code>
+    <code name="LINE_AREA_LINE_REGISTER_CREATED_TIME">생성시간</code>
+    <code name="LINE_AREA_LINE_REGISTER_UPDATED_BY">수정자</code>
+    <code name="LINE_AREA_LINE_REGISTER_UPDATED_TIME">수정시간</code>
+    <code name="LINE_AREA_LINE_REGISTER_RAWID">행값</code>
+    <!-- Area Config-->
+    <code name="LINE_AREA_AREA_REGISTER_TITLE">공정 설정</code>
+    <code name="LINE_AREA_AREA_REGISTER_ADD">추가</code>
+    <code name="LINE_AREA_AREA_REGISTER_MODIFY">수정</code>
+    <code name="LINE_AREA_AREA_REGISTER_DELETE">삭제</code>
+    <code name="LINE_AREA_AREA_REGISTER_AREA">공정</code>
+    <code name="LINE_AREA_AREA_REGISTER_DESCRIPTION">설명</code>
+    <code name="LINE_AREA_AREA_REGISTER_CREATED_BY">생성자</code>
+    <code name="LINE_AREA_AREA_REGISTER_CREATED_TIME">생성시간</code>
+    <code name="LINE_AREA_AREA_REGISTER_UPDATED_BY">수정자</code>
+    <code name="LINE_AREA_AREA_REGISTER_UPDATED_TIME">수정시간</code>
+    <code name="LINE_AREA_AREA_REGISTER_RAWID">행값</code>
+
+    <!-- FW Control Extern Mapper -->
+    <!-- User Authority -->
+    <code name="USER_AUTHORITY_INFO_RAWID">RAWID</code>
+    <code name="USER_AUTHORITY_INFO_SELECT">SELECT</code>
+    <code name="USER_AUTHORITY_INFO_USERID">USER ID</code>
+    <code name="USER_AUTHORITY_INFO_USERNAME">USER NAME</code>
+    <code name="USER_AUTHORITY_INFO_SITE">SITE</code>
+    <code name="USER_AUTHORITY_INFO_FAB">FAB</code>
+    <code name="USER_AUTHORITY_INFO_LINE">LINE</code>
+    <code name="USER_AUTHORITY_INFO_AREA">AREA</code>
+    <code name="USER_AUTHORITY_INFO_EMAIL">E-MAIL</code>
+    <code name="USER_AUTHORITY_INFO_DEPARTMENT">DEPARTMENT</code>
+    <code name="USER_AUTHORITY_INFO_PHONE_NO">PHONE NO</code>
+    <code name="USER_AUTHORITY_INFO_PAGER_NO">PAGER NO</code>
+    <code name="USER_AUTHORITY_INFO_TITLE">TITLE</code>
+    <code name="USER_AUTHORITY_INFO_RESPONSIBILITIES">RESPONSIBILITIES</code>
+    <code name="USER_AUTHORITY_INFO_DESCRIPTION">DESCRIPTION</code>
+    <code name="USER_AUTHORITY_INFO_CONDITION">CONDITION</code>
+    <code name="USER_AUTHORITY_INFO_GROUP">GROUP</code>
+    <code name="USER_AUTHORITY_INFO_ISLOCK">ISLOCK</code>
+    <code name="USER_AUTHORITY_INFO_ORDERBY">ORDER BY</code>
+    <code name="USER_AUTHORITY_INFO_SEARCH">SEARCH</code>
+    <code name="USER_AUTHORITY_INFO_EXPIRATION_DATE">Expiration Date</code>
+    
+    <!--User Authority Popup +-->
+    <code name="USER_AUTHORITY_INFO_PASSWORD">PASSWORD</code>
+    <code name="USER_AUTHORITY_INFO_PASSWORD_CONFIRM">PASSWORD CONFIRM</code>
+    <code name="USER_AUTHORITY_INFO_USER_INFO">USER INFO</code>
+    <code name="USER_AUTHORITY_INFO_GROUP_INFO">GROUP INFO</code>
+    <code name="USER_AUTHORITY_INFO_GROUP_SET">GROUP SET</code>
+    <code name="USER_AUTHORITY_INFO_SELECTED_GROUPS">SELECTED GROUPS</code>
+    <code name="USER_AUTHORITY_INFO_AVAILABLE_GROUPS">AVAILABLE GROUPS</code>
+    <code name="USER_AUTHORITY_INFO_OK">OK</code>
+    <code name="USER_AUTHORITY_INFO_CANCEL">CANCEL</code>
+    
+    
+    <!-- Fab Area New-->
+    <code name="FAB_CONFIG_ADD">추가</code>
+    <code name="FAB_CONFIG_MODIFY">수정</code>
+    <code name="FAB_CONFIG_DELETE">삭제</code>
+    <code name="FAB_CONFIG_SITE">싸이트</code>
+    <code name="FAB_CONFIG_FAB">제조과정</code>
+    <code name="FAB_CONFIG_LINE">생산공정</code>
+    <code name="FAB_CONFIG_CREATE_BY">생성자</code>
+    <code name="FAB_CONFIG_CREATE_DTTS">생성시간</code>
+    <code name="FAB_CONFIG_LAST_UPDATE_BY">수정자</code>
+    <code name="FAB_CONFIG_LAST_UPDATE_DTTS">수정시간</code>
+    <code name="FAB_CONFIG_RAWID">행값</code>
+
+    <!-- AREA_CONFIG -->
+    <code name="AREA_CONFIG_ADD">추가</code>
+    <code name="AREA_CONFIG_MODIFY">수정</code>
+    <code name="AREA_CONFIG_DELETE">삭제</code>
+    <code name="AREA_CONFIG_AREA">공정</code>
+    <code name="AREA_CONFIG_DESCRIPTION">설명</code>
+    <code name="AREA_CONFIG_CREATE_BY">생성자</code>
+    <code name="AREA_CONFIG_CREATE_DTTS">생성시간</code>
+    <code name="AREA_CONFIG_LAST_UPDATE_BY">수정자</code>
+    <code name="AREA_CONFIG_LAST_UPDATE_DTTS">수정시간</code>
+    <code name="AREA_CONFIG_RAWID">행값</code>
+
+    <!-- CODE_CONFIG -->
+    <code name="CODE_CONFIG_ADD">ADD</code>
+    <code name="CODE_CONFIG_MODIFY">MODIFY</code>
+    <code name="CODE_CONFIG_DELETE">DELETE</code>
+    <code name="CODE_CONFIG_USE_YN">USE_YN</code>
+    <code name="CODE_CONFIG_CATEGORY">CATEGORY</code>
+    <code name="CODE_CONFIG_CODE">CODE</code>
+    <code name="CODE_CONFIG_NAME">NAME</code>
+    <code name="CODE_CONFIG_CODE_ORDER">CODE ORDER</code>
+    <code name="CODE_CONFIG_DEFAULT_COLUMN">DEFAULT COLUMN</code>
+    <code name="CODE_CONFIG_DESCRIPTION">DESCRIPTION</code>
+    <code name="CODE_CONFIG_RAWID">RAWID</code>
+    <code name="CODE_CONFIG_CREATE_BY">CREATED BY</code>
+    <code name="CODE_CONFIG_CREATE_DTTS">CREATED TIME</code>
+    <code name="CODE_CONFIG_LAST_UPDATE_BY">UPDATED BY</code>
+    <code name="CODE_CONFIG_LAST_UPDATE_DTTS">UPDATED TIME</code>
+
+    <!-- COMMON PAGEHIT SPREAD -->
+    <code name="PAGE_HIT_VIEW_PAGE">PAGE</code>
+    <code name="PAGE_HIT_VIEW_PAGE_HIT">PAGE HIT</code>
+    <code name="PAGE_HIT_VIEW_PERCENTAGE">PERCENTAGE</code>
+    <code name="PAGE_HIT_VIEW_DATE">DATE</code>
+    <code name="PAGE_HIT_VIEW_AREA">AREA</code>
+    <code name="PAGE_HIT_VIEW_VISIT">VISIT</code>
+    <code name="PAGE_HIT_VIEW_FUNCTION">FUNCTION</code>
+    <code name="PAGE_HIT_VIEW_PAGE_VIEW">PAGE VIEW</code>
+    <code name="PAGE_HIT_VIEW_USER">USER ID</code>
+    <code name="PAGE_HIT_VIEW_USER_NAME">USER NAME</code>
+
+    <code name="PAGE_HIT_VIEW_USER_INFO_DEPARTMENT">DEPARTMENT</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_EMAIL">EMAIL ADDRESS</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_PHONE_NO">PHONE NO</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_PAGER_NO">PAGER NO</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_TITLE">PAGER NO</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_RESPONSIBILITIES">RESPONSIBILITIES</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_DESCRIPTION">DESCRIPTION</code>
+    <code name="PAGE_HIT_VIEW_USER_INFO_ISLOCK">IS LOCK</code>
+
+    <!-- BASE PAGE -->
+    <code name="COMMON_BASEPAGE_VARIABLE_CONDITION_REGISTER">Condition Register</code>
+    
+    <!-- COMMON DYNAMIC CONDITION -->
+    <code name="DYNAMIC_CONDITION_ADD">ADD</code>
+    <code name="DYNAMIC_CONDITION_MODIFY">MODIFY</code>
+    <code name="DYNAMIC_CONDITION_DELETE">DELETE</code>
+    <code name="DYNAMIC_CONDITION_RAWID">RAWID</code>
+    <code name="DYNAMIC_CONDITION_CTX_LEVEL">CTX_LEVEL</code>
+    <code name="DYNAMIC_CONDITION_GROUP">GROUP</code>
+    <code name="DYNAMIC_CONDITION_GROUP_PROPERTY_BUTTON">GROUP_CONFIG</code>
+    <code name="DYNAMIC_CONDITION_GROUP_PROPERTY">CONTROL_GROUP_PROPERTY</code>
+    <code name="DYNAMIC_CONDITION_UI_LABEL">UI_LABEL</code>
+    <code name="DYNAMIC_CONDITION_CONTEXT_ID">CONTEXT</code>
+    <code name="DYNAMIC_CONDITION_CONTEXT_NAME">CONTEXT_NAME</code>
+    <code name="DYNAMIC_CONDITION_CONTROL_TYPE">CONTROL_TYPE</code>
+    <code name="DYNAMIC_CONDITION_CONTROL_WIDTH">SIZE</code>
+    <code name="DYNAMIC_CONDITION_CONTROL_PROPERTY_BUTTON">PROPERTY_BUTTON</code>
+    <code name="DYNAMIC_CONDITION_CONTROL_PROPERTY">PROPERTY</code>
+    <code name="DYNAMIC_CONDITION_INCLUDE_ALL">INCLUDE_ALL</code>
+    <code name="DYNAMIC_CONDITION_DEFAULT_VALUE">DEFAULT VALUE</code>
+    <code name="DYNAMIC_CONDITION_TABLE">TABLE</code>
+    <code name="DYNAMIC_CONDITION_VALUE">VALUE</code>
+    <code name="DYNAMIC_CONDITION_DISPLAY">DISP_FIELD</code>
+    <code name="DYNAMIC_CONDITION_WHERE">WHERE</code>
+    <code name="DYNAMIC_CONDITION_ORDER_BY">ORDER_BY</code>
+    <code name="DYNAMIC_CONDITION_CONTEXT_DLLS">CONTEXT_DLLS</code>
+    <code name="DYNAMIC_CONDITION_CONTEXT_CLASSNAME">CONTEXT_CLASS</code>
+    <code name="DYNAMIC_CONDITION_CHECKBOX_DESC">CHECKBOX_DESC</code>
+    <code name="DYNAMIC_CONDITION_CHECKBOX_SELECT">CHECKBOX_SELECT</code>
+    <code name="DYNAMIC_CONDITION_PARENT_SETTING">PARENT_SETTING</code>
+    <code name="DYNAMIC_CONDITION_PAGE_RAWID">PAGE_RAWID</code>
+
+    <!-- COMMON CUSTOM CONTEXT -->
+    <!-- CUSTOM CONTEXT CONTEXT REGISTER-->
+    <code name="CUSTOM_CONTEXT_ADD">ADD</code>
+    <code name="CUSTOM_CONTEXT_MODIFY">MODIFY</code>
+    <code name="CUSTOM_CONTEXT_DELETE">DELETE</code>
+    <code name="CUSTOM_CONTEXT_RAWID">RAWID</code>
+    <code name="CUSTOM_CONTEXT_CONTEXT_ID">CONTEXT ID</code>
+    <code name="CUSTOM_CONTEXT_CONTEXT_DISPLAY_NAME">DISPLAY NAME</code>
+    <code name="CUSTOM_CONTEXT_DESCRIPTION">DESCRIPTION</code>
+    <code name="CUSTOM_CONTEXT_CREATE_DTTS">CREATE DATE</code>
+    <code name="CUSTOM_CONTEXT_CREATE_BY">CREATE BY</code>
+    <code name="CUSTOM_CONTEXT_LAST_UPDATE_DTTS">LAST UPDATE DATE</code>
+    <code name="CUSTOM_CONTEXT_LAST_UPDATE_BY">LAST UPDATE BY</code>
+
+    <!-- CUSTOM CONTEXT PROPERTY REGISTER-->
+    <code name="CUSTOM_CONTEXT_PROPERTY_ID">PROPERTY ID</code>
+    <code name="CUSTOM_CONTEXT_DATA_TYPE">DATA TYPE</code>
+    <code name="CUSTOM_CONTEXT_DATA_LENGTH">DATA LENGTH</code>
+    <code name="CUSTOM_CONTEXT_IS_PK_CHK">IS PK</code>
+    <code name="CUSTOM_CONTEXT_FK_CONTEXT_ID">FK CONTEXT ID</code>
+    <code name="CUSTOM_CONTEXT_FK_CONTEXT_PROPERTY">FK CONTEXT PROPERTY</code>
+    <code name="CUSTOM_CONTEXT_ORDER">ORDER</code>
+
+    <!-- CUSTOM CONTEXT IMPORT CONTEXT DATA -->
+
+    <!-- CUSTOM CONTEXT QUERY KEY  -->
+    <code name="CUSTOM_CONTEXT_SELECT">SELECT</code>
+    <code name="CUSTOM_CONTEXT_QUERY_KEY">QUERY KEY</code>
+    <code name="CUSTOM_CONTEXT_CUSTOM_YN">CUSTOM_YN</code>
+    <code name="CUSTOM_CONTEXT_IS_CUSTOM">IS CUSTOM</code>
+    <code name="CUSTOM_CONTEXT_WHERE_COND">WHERE</code>
+    <code name="CUSTOM_CONTEXT_CUSTOM_QUERY">CUSTOM</code>
+
+
+    <!-- COMMON WORKFLOW WF METHOD REGISTER -->
+    <code name="WF_METHOD_REGISTER_ADD">ADD</code>
+    <code name="WF_METHOD_REGISTER_MODIFY">MODIFY</code>
+    <code name="WF_METHOD_REGISTER_DELETE">DELETE</code>
+    <code name="WF_METHOD_REGISTER_APPLICATION_NAME">APPLICATION_NAME</code>
+    <code name="WF_METHOD_REGISTER_METHOD_NAME">METHOD NAME</code>
+    <code name="WF_METHOD_REGISTER_CREATE_USER_NAME">CREATED BY</code>
+    <code name="WF_METHOD_REGISTER_CREATE_DTTS">CREATED TIME</code>
+    <code name="WF_METHOD_REGISTER_LAST_UPDATE_USER_NAME">UPDATED BY</code>
+    <code name="WF_METHOD_REGISTER_LAST_UPDATE_DTTS">UPDATED TIME</code>
+    <code name="WF_METHOD_REGISTER_RAWID">RAWID</code>
+
+    <!-- COMMON WORKFLOW WF ACTIVITY REGISTER -->
+    <code name="WF_ACTIVITY_REGISTER_ACTIVITY_NAME">ACTIVITY NAME</code>
+    <code name="WF_ACTIVITY_REGISTER_LASTEST_VERSION">VERSION</code>
+    <code name="WF_ACTIVITY_REGISTER_ACTIVITY_TYPE">ACTIVITY TYPE</code>
+    <code name="WF_ACTIVITY_REGISTER_IS_RELEASED">RELEASED</code>
+    <code name="WF_ACTIVITY_REGISTER_IS_VISIBLE">VISIBLE</code>
+    <code name="WF_ACTIVITY_REGISTER_RUNTIME_ACTIVITY_TYPE">RUNTIME TYPE</code>
+    <code name="WF_ACTIVITY_REGISTER_DESIGN_CLASS_NAME">DESIGN CLASS</code>
+    <code name="WF_ACTIVITY_REGISTER_IS_DESIGN_FILE_UPLOADED">DESIGN UPLOADED</code>
+    <code name="WF_ACTIVITY_REGISTER_RUNTIME_CLASS_NAME">RUNTIME CLASS</code>
+    <code name="WF_ACTIVITY_REGISTER_IS_RUNTIME_FILE_UPLOADED">RUNTIME UPLOADED</code>
+    <code name="WF_ACTIVITY_REGISTER_CREATE_BY">CREATED BY</code>
+    <code name="WF_ACTIVITY_REGISTER_CREATE_DTTS">CREATED TIME</code>
+    <code name="WF_ACTIVITY_REGISTER_LAST_UPDATE_USER_NAME">UPDATED BY</code>
+    <code name="WF_ACTIVITY_REGISTER_LAST_UPDATE_DTTS">UPDATED TIME</code>
+    <code name="WF_ACTIVITY_REGISTER_DESCRIPTION">DESCRIPTION</code>
+    <code name="WF_ACTIVITY_REGISTER_UPDATED_USER_ID">UPDATED USER</code>
+    <code name="WF_ACTIVITY_REGISTER_RAWID">RAWID</code>
+    <code name="WF_ACTIVITY_REGISTER_ACTIVITY_RAWID">ACTIVITY_RAWID</code>
+
+    <!-- COMMON WORKFLOW WF ACTIVITY CATEGORY REGISTER -->
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_CATEGORY_NAME">CATEGORY NAME</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_CATEGORY_ALIAS">CATEGORY ALIAS</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_ACTIVITY_LIST">ACTIVITY LIST</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_CREATE_BY">CREATED BY</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_CREATE_DTTS">CREATED TIME</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_UPDATED_USER_NAME">UPDATED BY</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_UPDATED_USER_ID">UPDATED USER</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_LAST_UPDATE_DTTS">UPDATED TIME</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_CONFIG_RAWID">CONFIG_RAWID</code>
+    <code name="WF_ACTIVITY_CATEGORY_REGISTER_RAWID">RAWID</code>
+
+    <!-- COMMON WORKFLOW WF ACTIVITY CATEGORY INFO -->
+    <code name="WF_MODEL_TYPE_REGISTER_MODEL_TYPE">MODEL TYPE</code>
+    <code name="WF_MODEL_TYPE_REGISTER_CATEGORIES">CATEGORY LIST</code>
+    <code name="WF_MODEL_TYPE_REGISTER_CREATE_BY">CREATED BY</code>
+    <code name="WF_MODEL_TYPE_REGISTER_CREATE_DTTS">CREATED TIME</code>
+    <code name="WF_MODEL_TYPE_REGISTER_UPDATED_USER_NAME">UPDATED BY</code>
+    <code name="WF_MODEL_TYPE_REGISTER_UPDATED_USER_ID">UPDATED USER</code>
+    <code name="WF_MODEL_TYPE_REGISTER_LAST_UPDATE_DTTS">UPDATED TIME</code>
+    <code name="WF_MODEL_TYPE_REGISTER_CONFIG_RAWID">CONFIG_RAWID</code>
+    <code name="WF_MODEL_TYPE_REGISTER_RAWID">RAWID</code>
+
+    <!-- COMMON WORKFLOW SUB WORKFLOW MODEL REGISTER -->
+    <!-- SUB WORKFLOW MODEL REGISTER -->
+    <code name="WF_SUB_MODEL_REGISTER_ADD">ADD</code>
+    <code name="WF_SUB_MODEL_REGISTER_MODIFY">MODIFY</code>
+    <code name="WF_SUB_MODEL_REGISTER_DELETE">DELETE</code>
+    <code name="WF_SUB_MODEL_REGISTER_CHECKEDOUT_VERSION_RAWID">RAWID</code>
+    <code name="WF_SUB_MODEL_REGISTER_ACTIVE_SUB_WORKFLOW_MODEL_VER_RAWID">RAWID</code>
+    <code name="WF_SUB_MODEL_REGISTER_RAWID">RAWID</code>
+    <code name="WF_SUB_MODEL_REGISTER_SUB_WORKFLOW_MODEL_NAME">SUB WORKFLOW NAME</code>
+    <code name="WF_SUB_MODEL_REGISTER_IS_CHECKEDOUT">CHECKEDOUT</code>
+    <code name="WF_SUB_MODEL_REGISTER_CHECKEDOUT_USER">CHECKEDOUT USER</code>
+    <code name="WF_SUB_MODEL_REGISTER_CREATE_BY">CREATED BY</code>
+    <code name="WF_SUB_MODEL_REGISTER_CREATE_DTTS">CREATED TIME</code>
+    <code name="WF_SUB_MODEL_REGISTER_LAST_UPDATE_BY">UPDATED BY</code>
+    <code name="WF_SUB_MODEL_REGISTER_LAST_UPDATE_DTTS">UPDATED TIME</code>
+
+    <!-- SUB WORKFLOW VERSION INFO -->
+    <code name="WF_SUB_MODEL_REGISTER_VERSION">VERSION</code>
+    <code name="WF_SUB_MODEL_REGISTER_CHECKEDOUT">CHECKEDOUT</code>
+    <code name="WF_SUB_MODEL_REGISTER_VALIDATED">VALIDATED</code>
+    <code name="WF_SUB_MODEL_REGISTER_RELEASED">RELEASED</code>
+    <code name="WF_SUB_MODEL_REGISTER_ACTIVATED">ACTIVATED</code>
+    <code name="WF_SUB_MODEL_REGISTER_DESCRIPTION">DESCRIPTION</code>
+
+
+    <!-- Control Extern Mapper -->
+    <code name="CONTROL_EXTERN_MAPPER_INSERT">INSERT</code>
+    <code name="CONTROL_EXTERN_MAPPER_SELECT">SELECT</code>
+    <code name="CONTROL_EXTERN_MAPPER_MODIFY">MODIFY</code>
+    <code name="CONTROL_EXTERN_MAPPER_DELETE">DELETE</code>
+
+    <!-- Control Extern Mapper Chart -->
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_LOT_ID ">Lot ID </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_SLOT_ID">Slot ID  </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_SUBSTRATE_ID">Substrate ID </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_RECIPE_ID">Recipe ID </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_STEP_ID">Step ID </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_TIME">Time </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_PARAM_NAME">Param Name</code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_VALUE">Value </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_LHL">LHL </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_LSL">LSL </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_LCL">LCL  </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_TARGET">TARGET  </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_UCL">UCL  </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_USL">USL </code>
+    <code name="CONTROL_EXTERN_MAPPER_CHART_TOOL_TIP_UHL">UHL  </code>
+
+    <!-- FW _ end-->
+  </variable>
+</multilanguage>

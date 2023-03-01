@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Functions>
+  <Function>
+    <Name>(FDC) EQP_TRACE_SPEC_MST_LAST_UPDATE</Name>
+    <Query><![CDATA[select * from eqp_trace_spec_mst_fdc where 1 = 1]]></Query>
+    <Conditions>
+      <TimeColumn>LAST_UPDATE_DTTS</TimeColumn>
+      <PreConditions>        
+      </PreConditions>
+      <PostConditions>
+        <Item ColumnName ="EQP_MODULE_ID"  Link="EQP_RECIPE_ID" />
+        <Item ColumnName ="EQP_RECIPE_ID" Link="EQP_STEP_ID" />
+        <Item ColumnName ="EQP_STEP_ID" Link="EQP_PARAM_ALIAS" />
+        <Item ColumnName ="EQP_PARAM_ALIAS" />
+      </PostConditions>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(FDC) TRACE MODEL VIEW</Name>
+    <Query>
+      <![CDATA[
+			SELECT 
+			    LINE, AREA, EQPMODEL, EQP_ALIAS, MODULE_ALIAS, PRODUCT_ID,  RECIPE_ID, USE, MODEL_GROUP, PARAM_ALIAS, STEP_ID, 
+			    SPEC_TYPE, SPEC_ORDER, SPEC_UNIT, PATTERN_TYPE, ACTIVATE, FD_TYPE,
+			    LHL, LSL, LCL, TARGET, UCL, USL, UHL, 
+			    START_SETTLING,
+			    ACTIVATION,
+			    DURING_IDLE,
+			    INTERLOCK,
+			    LS_FAULT_LEVEL_CD, LC_FAULT_LEVEL_CD, UC_FAULT_LEVEL_CD, US_FAULT_LEVEL_CD,
+			    FAULT_RULE_X,
+			    FAULT_RULE_Y,
+			    COMPOSITE,
+			    DESCRIPTION,
+			    CREATE_BY, CREATE_DTTS, NVL(LAST_UPDATE_BY, CREATE_BY) AS "LAST_UPDATE_BY",  NVL(LAST_UPDATE_DTTS, CREATE_DTTS) AS "LAST_UPDATE_DTTS"
+			 FROM 
+			 (       
+			  SELECT A.*, 
+			       RANK ()
+			         OVER (
+			            ORDER BY
+			               LINE, AREA, EQPMODEL, EQP_ALIAS, MODULE_ALIAS,
+			               CASE PRODUCT_ID WHEN 'DEFAULT_ALL' THEN '-1' ELSE PRODUCT_ID END,
+			               CASE RECIPE_ID WHEN 'DEFAULT_ALL' THEN '-1' ELSE RECIPE_ID END,
+			               CASE MODEL_GROUP WHEN 'DEFAULT_ALL' THEN '-1' ELSE MODEL_GROUP END,
+			               PARAM_ALIAS,
+			               CASE STEP_ID WHEN 'DEFAULT_ALL' THEN '-1' ELSE STEP_ID END,
+			               SPEC_UNIT,
+			               SPEC_TYPE,
+			               SPEC_ORDER) - 1  AS  view_order
+			  FROM (
+			      SELECT A.LINE, A.AREA, A.EQPMODEL, A.EQP_ALIAS, A.MODULE_ALIAS,
+			                  NVL(B.PRODUCT_ID, 'DEFAULT_ALL') AS "PRODUCT_ID", B.EQP_RECIPE_ID AS "RECIPE_ID", 
+			                  NVL(C.ACTIVATE_YN, 'N') AS USE, C.SPEC_MODEL_GROUP_NAME AS "MODEL_GROUP", 
+			                  B.EQP_PARAM_ALIAS AS "PARAM_ALIAS", B.EQP_STEP_ID AS "STEP_ID", 
+			                  CST.NAME AS "SPEC_TYPE", 
+			                   D.BAND_ORDER AS "SPEC_ORDER",
+			                  CSU.NAME AS "SPEC_UNIT",
+			                  NULL AS "PATTERN_TYPE",
+			                  B.ACTIVATE_YN AS "ACTIVATE",
+			                  CFT.NAME AS "FD_TYPE",
+			                  D.LHL, D.LSL, D.LCL, D.TARGET, D.UCL, D.USL, D.UHL, 
+			                  D.START_SETTLING_TIME AS "START_SETTLING",
+			                  D.ACTIVATION_TIME AS "ACTIVATION",
+			                  B.IDLE_CHECK_YN AS "DURING_IDLE",
+			                  D.INTERLOCK_YN AS "INTERLOCK",
+			                  D.LS_FAULT_LEVEL_CD, D.LC_FAULT_LEVEL_CD, D.UC_FAULT_LEVEL_CD, D.US_FAULT_LEVEL_CD,
+			                  D.FAULT_RULE_X,
+			                  D.FAULT_RULE_Y,
+			                  D.COMPOSITE,
+			                  D.DESCRIPTION,
+			                  NVL(UMC.USER_ID, D.CREATE_BY) AS "CREATE_BY" , D.CREATE_DTTS, NVL(UML.USER_ID, D.LAST_UPDATE_BY) AS "LAST_UPDATE_BY", D.LAST_UPDATE_DTTS
+			        FROM EQP_VW_FDC A 
+			                  INNER JOIN EQP_TRACE_SPEC_MST_FDC B ON A.MODULE_ID = B.EQP_MODULE_ID 
+			                  INNER JOIN SPEC_MODEL_GROUP_MST_FDC C ON B.SPEC_MODEL_GROUP_RAWID = C.RAWID
+			                  INNER JOIN EQP_TRACE_MTSPEC_MST_FDC D ON B.RAWID = D.EQP_TRACE_SPEC_RAWID          
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_SPEC_TYPE') CST ON CST.CODE = B.SPEC_TYPE_CD
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_SPEC_UNIT') CSU ON  CSU.CODE = B.SPEC_UNIT_CD
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_FD_TYPE') CFT ON  CFT.CODE = B.FD_TYPE_CD
+			                  LEFT OUTER JOIN USER_MST_PP UMC ON UMC.RAWID = D.CREATE_BY            
+			                  LEFT OUTER JOIN USER_MST_PP UML ON UML.RAWID = D.LAST_UPDATE_BY
+			      UNION ALL
+			      SELECT A.LINE, A.AREA, A.EQPMODEL, A.EQP_ALIAS, A.MODULE_ALIAS,
+			                 NVL(B.PRODUCT_ID, 'DEFAULT_ALL') AS "PRODUCT_ID", B.EQP_RECIPE_ID AS "RECIPE_ID", 
+			                  NVL(C.ACTIVATE_YN, 'N') AS USE, C.SPEC_MODEL_GROUP_NAME AS "MODEL_GROUP", 
+			                  B.EQP_PARAM_ALIAS AS "PARAM_ALIAS", B.EQP_STEP_ID AS "STEP_ID", 
+			                  CST.NAME AS "SPEC_TYPE", 
+			                  1 AS "SPEC_ORDER",
+			                  CSU.NAME AS "SPEC_UNIT",
+			                  CPT.NAME AS "PATTERN_TYPE",
+			                  B.ACTIVATE_YN AS "ACTIVATE",
+			                  CFT.NAME AS "FD_TYPE",
+			                  D.LHL, D.LSL, D.LCL, NULL AS "TARGET", D.UCL, D.USL, D.UHL, 
+			                  D.START_SETTLING_TIME AS "START_SETTLING",
+			                  D.ACTIVATION_TIME AS "ACTIVATION",
+			                  B.IDLE_CHECK_YN AS "DURING_IDLE",
+			                  D.INTERLOCK_YN AS "INTERLOCK",
+			                  D.LS_FAULT_LEVEL_CD, D.LC_FAULT_LEVEL_CD, D.UC_FAULT_LEVEL_CD, D.US_FAULT_LEVEL_CD,
+			                  D.FAULT_RULE_X,
+			                  D.FAULT_RULE_Y,
+			                  D.COMPOSITE,
+			                  D.DESCRIPTION,
+			                  NVL(UMC.USER_ID, D.CREATE_BY) AS "CREATE_BY" , D.CREATE_DTTS, NVL(UML.USER_ID, D.LAST_UPDATE_BY) AS "LAST_UPDATE_BY", D.LAST_UPDATE_DTTS
+			        FROM EQP_VW_FDC A 
+			                  INNER JOIN EQP_TRACE_SPEC_MST_FDC B ON A.MODULE_ID = B.EQP_MODULE_ID 
+			                  INNER JOIN SPEC_MODEL_GROUP_MST_FDC C ON B.SPEC_MODEL_GROUP_RAWID = C.RAWID
+			                  INNER JOIN TRACE_PATTERN_MST_FDC D ON B.RAWID = D.EQP_TRACE_SPEC_RAWID          
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_SPEC_TYPE') CST ON CST.CODE = B.SPEC_TYPE_CD
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_SPEC_UNIT') CSU ON  CSU.CODE = B.SPEC_UNIT_CD
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_FD_TYPE') CFT ON  CFT.CODE = B.FD_TYPE_CD            
+			                  LEFT OUTER JOIN (SELECT CODE, NAME FROM CODE_MST_PP WHERE CATEGORY = 'FDC_PATTERN_TYPE') CPT ON  CPT.CODE = D.PATTERN_TYPE_CD
+			                  LEFT OUTER JOIN USER_MST_PP UMC ON UMC.RAWID = D.CREATE_BY            
+			                  LEFT OUTER JOIN USER_MST_PP UML ON UML.RAWID = D.LAST_UPDATE_BY
+			  ) A           
+			) WHERE 1 = 1 
+		]]>
+    </Query>
+    <Conditions>
+      <TimeColumn></TimeColumn>
+      <PreConditions>
+        <Item ColumnName ="LINE" ALL_YN ="N"/>
+        <Item ColumnName ="AREA" ALL_YN ="N" />
+        <Item ColumnName ="EQPMODEL" />
+        <Item ColumnName ="RECIPE_ID" />
+        <Item ColumnName ="EQP_ALIAS" />
+        <Item ColumnName ="MODULE_ALIAS" />
+      </PreConditions>
+      <PostConditions>
+      </PostConditions>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Auto Calculation History</Name>
+    <Query>Select * from MODEL_AUTOCALC_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Model History</Name>
+    <Query>Select * from MODEL_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Model Config History</Name>
+    <Query>Select * from MODEL_CONFIG_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+      <PreConditions>
+        <Item ColumnName = "param_type_cd" Link ="param_alias, main_yn" />
+        <Item ColumnName = "param_alias" />
+        <Item ColumnName = "main_yn" />
+      </PreConditions>
+      <PostConditions>
+        <Item ColumnName = "Param_alias" Link ="Main_YN" />
+        <Item ColumnName = "Main_YN" Link="param_type_cd"/>
+        <Item ColumnName = "param_type_cd" />
+      </PostConditions>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Model Context History</Name>
+    <Query>Select * from MODEL_CONTEXT_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Model Rule History</Name>
+    <Query>Select * from MODEL_RULE_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Model Config OPT History</Name>
+    <Query>Select * from MODEL_CONFIG_OPT_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(SPC) Model Rule OPT History</Name>
+    <Query>Select * from MODEL_RULE_OPT_MSTH_SPC WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+    <Name>(DCP) DC Plan History</Name>
+    <Query>Select * from EQP_DCP_MSTH_PP WHERE 1 = 1</Query>
+    <Conditions>
+      <TimeColumn>INPUT_DTTS</TimeColumn>
+    </Conditions>
+  </Function>
+  <Function>
+   <Name>(DCP) FORCE_REFRESH_HST_PP</Name> 
+   <Query>SELECT * FROM FORCE_REFRESH_HST_PP WHERE 1 = 1</Query> 
+   <Conditions>
+    <TimeColumn>FORCE_REFRESH_DTTS</TimeColumn> 
+     <PreConditions>
+     <Item ColumnName="EQP_ID" /> 
+     </PreConditions>
+     <PostConditions /> 
+   </Conditions>
+  </Function>
+</Functions>

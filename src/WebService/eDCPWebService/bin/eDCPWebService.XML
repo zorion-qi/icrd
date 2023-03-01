@@ -1,0 +1,454 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>eDCPWebService</name>
+    </assembly>
+    <members>
+        <member name="T:eDCPWebService.eDCPWebService">
+            <summary>
+            Service1�ǿ�༳���Դϴ.
+            </summary>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetLine(System.Byte[])">
+            <summary>
+            Gets line information
+            </summary>
+            <param name="baData">Site</param>
+            <returns>Line information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetAreaByLine(System.Byte[])">
+            <summary>
+            Gets area information that meets the conditions. 
+            </summary>
+            
+            <param name="baData">Line</param>
+            <returns>Area information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetEqpModel(System.Byte[])">
+            <summary>
+            Gets equipment model information that meets the conditions. 
+            </summary>
+            <param name="baData">Line, Area</param>
+            <returns>Equipment model information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetEqpModelVersion(System.Byte[])">
+            <summary>
+            Gets equipment model information that meets the conditions. 
+            </summary>
+            <param name="baData">Line, Area</param>
+            <returns>Equipment model information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetEQP(System.Byte[])">
+            <summary>
+            Gets equipment information that meets the conditions. 
+            </summary>
+            <param name="baData">Line, Area, EQP Model</param>
+            <returns>Equipment information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetDCP(System.Byte[])">
+            <summary>
+            Gets DCP information that meets the conditions. 
+            </summary>
+            <param name="baData">Line, Area, EQP Model, EQP ID</param>
+            <returns>DCP information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetModuleByEQP(System.Byte[])">
+            <summary>
+            Gets module information that meets the conditions. 
+            </summary>
+            <param name="baData">Line, Area, EQP Model, EQP ID, DCP ID</param>
+            <returns>Module information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetSubModuleByEQP(System.Byte[])">
+            <summary>
+            Gets sub module information that meets the conditions. 
+            </summary>
+            <param name="baData">Module</param>
+            <returns>Sub module information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetModule(System.Byte[])">
+            <summary>
+            Gets module information that meets the conditions. 
+            </summary>
+            <param name="baData">Line, Area, EQP Model, EQP ID, DCP ID</param>
+            <returns>Module information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetModuleIDFromMainEQP(System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetModuleIDFromEQPInfo(System.String,System.String,System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetProduct(System.Byte[])">
+            <summary>
+            Gets product information that meets the conditions. 
+            </summary>
+            <param name="baData">EQP ID, Module ID</param>
+            <returns>Product information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetRecipe(System.Byte[])">
+            <summary>
+            Gets recipe information that meets the conditions. 
+            </summary>
+            <param name="baData">Module ID, Product ID</param>
+            <returns>Recipe information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetParamGroup(System.Byte[])">
+            [eDCPC] SQL Migration to ANSISQL
+            May 2021.03.30
+            Don't exist EQP_PG_MST_PP Table
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetParamByGroup(System.Byte[])">
+            <summary>
+            Gets the parameter from the group information.
+            </summary>
+            <param name="baData">Parameter</param>
+            <returns>Parameter list that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetParameter(System.Byte[])">
+            <summary>
+            Gets specification information that meets the conditions. 
+            </summary>
+            <param name="baData">Module ID, DCP ID, Recipe ID, Spec Exist</param>
+            <returns>Parameter information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetRecipeStep(System.Byte[])">
+            <summary>
+            Gets step information that meets the conditions. 
+            </summary>
+            <param name="baData">Recipe ID, Spec Exist</param>
+            <returns>Step information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetRecipeStepGroup(System.Byte[])">
+            <summary>
+            Gets step information that meets the conditions. 
+            </summary>
+            <param name="baData">Recipe ID, Spec Exist</param>
+            <returns>Step information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetStepGroup(System.Byte[])">
+            <summary>
+            Gets step information that meets the conditions. 
+            </summary>
+            <param name="baData">Recipe ID, Spec Exist</param>
+            <returns>Step information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetRecipeStepByEQP(System.Byte[])">
+            <summary>
+            Gets information about the step of equipment that you select. 
+            </summary>
+            <param name="baData">Module Rawid, Recipe Rawid</param>
+            <returns>Step information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetRecipeStepInfos(System.Byte[])">
+            <summary>
+            Gets information about the step of equipment that meets the conditions. 
+            </summary>
+            <param name="btdata">Line, EQP ID</param>
+            <returns>Step information that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.QuerySumModelData(System.Byte[])">
+            <summary>
+            EQP_SUM_PARAM_MST_PPٿ EQP_SUM_LINK_MST_PP
+            </summary>
+            <param name="p_baData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveSumModelData(System.Byte[])">
+            <summary>
+            Save Summary Parameter Plan Model Data
+            </summary>
+            <param name="p_baData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SendSetSummaryModel(System.Byte[])">
+            <summary>
+            Send SetSummaryModel message to SDM Service.
+            </summary>
+            <param name="baData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SendSetTimeSummaryModel(System.Byte[])">
+            <summary>
+            Send SetTimeSummaryModel message to SDM Service.
+            </summary>
+            <param name="baData"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:eDCPWebService.eDCPWebService.GetTraceLotHistoryByLot(System.Byte[])" -->
+        <member name="M:eDCPWebService.eDCPWebService.GetTraceSubstrateHistoryByLot(System.Byte[])">
+            <summary>
+            Of the compressed trace data, gets trace data that meets the conditions and specified lot ID, and gets also information about the trace data.
+            </summary>
+            <param name="btdata">Line, Area, EQP Model, Module ID, Recipe ID</param>
+            <returns>Trace data that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetTraceLotHistory(System.Byte[])">
+            <summary>
+            Of the compressed trace data, gets trace data that meets the conditions, and gets also information about the trace data.
+            </summary>
+            <param name="btdata">Module ID, Recipe ID, Start Date, End Date</param>
+            <returns>Trace data that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetTraceSubstrateHistory(System.Byte[])">
+            <summary>
+            Of the compressed trace data, gets trace data that meets the conditions, and gets also information about the trace data.
+            </summary>
+            <param name="btdata">Module ID, Recipe ID, Start Date, End Date</param>
+            <returns>Trace data that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.ReturnEQPList(System.Byte[])">
+            <summary>
+            Return Equipment List
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.ReturnStandardRevisionList">
+            <summary>
+            Return Standard Revision List
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.DeleteEquipment(System.Byte[])">
+            <summary>
+            Delete Equipment
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.ModifyEquipment(System.Byte[])">
+            <summary>
+            Modify Equipment
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.InsertEquipment(System.Byte[])">
+            <summary>
+            Insert Equipment
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEquipment(System.Byte[])">
+            <summary>
+            Save Equipment(Insert, Update, Delete)
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.ReturnModelModuleList(System.Byte[])">
+            <summary>
+            Return Model Module List
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetParentEquipmentInfomation(System.Byte[])">
+            <summary>
+            Get parent Equipment infomation
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetEquipmentRawid(System.Byte[])">
+            <summary>
+            Return Equipment Rawid
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetDataCollectorRawid(System.Byte[])">
+            <summary>
+            Return DCP Rawid
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.ParameterOrdering(System.String,System.String,System.String,System.String,System.Data.DataSet)">
+            <summary>
+            dsPlanData Byte �변�시 �류발생���변�하지 �고 그��보냄.
+            </summary>
+            <param name="dcplanRawID"></param>
+            <param name="eqpID"></param>
+            <param name="moduleID"></param>
+            <param name="dcpID"></param>
+            <param name="dsPlanData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEDAMetadataRevisionHST(System.Byte[])">
+            <summary>
+            Save EDA Metadata Revision History
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEDAEquipmentStructure(System.Byte[])">
+            <summary>
+            Save EDA Equipment Structure
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEDASEMIObjectType(System.Byte[])">
+            <summary>
+            Save EDA SEMI Object Type
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEDAStateMachineType(System.Byte[])">
+            <summary>
+            Save EDA State Machine Type
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEDAException(System.Byte[])">
+            <summary>
+            Save EDA Exception
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveEDAESEMIE39ObjectType(System.Byte[])">
+            <summary>
+            Save EDA SEMI E39 Object Type
+            </summary>
+            <param name="p_Data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetCodeData_LimitEndSettling">
+            <summary>
+            Gets the value of code that belongs to the category.
+            </summary>
+            <returns>Code data that category is DCP_LIMIT_ENDSETTLING</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetProcessInterval(System.Byte[])">
+            <summary>
+            Gets the value of code that belongs to the category.
+            </summary>
+            <returns>Code data that category is DCP_LIMIT_ENDSETTLING</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetProcessInterval_V2(System.Byte[])">
+            <summary>
+            Gets the value of code that belongs to the category.
+            </summary>
+            <returns>Code data that category is DCP_LIMIT_ENDSETTLING</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetCodeData(System.Byte[])">
+            <summary>
+            Gets the value of code that belongs to the category.
+            </summary>
+            <param name="baData">Category, Code List, USE_YN, DEFAULT_COL</param>
+            <returns>Code data that data type is DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.SaveCodeData(System.Byte[])">
+            <summary>
+            Deletes or modifies the value of pre-defined code.
+            </summary>
+            <param name="baData">Code Data, User Rawid</param>
+            <returns>Save result</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetTraceTrxFileData(System.Byte[])">
+            <summary>
+            Get Compressed Trace Data
+            </summary>
+            <param name="btdata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetSimulationTraceTrxFileData(System.Byte[])">
+            <summary>
+            Get Compressed Vitual Simulation Trace Data
+            </summary>
+            <param name="btdata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetTraceSumParameter(System.Byte[])">
+            <summary>
+            Get Compressed Trace Data
+            </summary>
+            <param name="btdata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetSummaryParamPlan(System.Byte[])">
+            <summary>
+            EQP_SUM_PARAM_PLAN_MST_PP 조회
+            : 조건 = "Module ID"
+            </summary>
+            <param name="baData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetSummaryParamMST(System.Byte[])">
+            <summary>
+            EQP_SUM_PARAM_MST_PP 조회
+            : 조건 = "Module ID"
+            </summary>
+            <param name="baData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetTargetData">
+            <summary>
+            Gets Target Data from Target_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetTargetConfigData(System.Byte[])">
+            <summary>
+            Gets Target Config Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.InsertTargetConfigData(System.Byte[])">
+            <summary>
+            Insert Target Config Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.DeleteTargetConfigData(System.Byte[])">
+            <summary>
+            Delete Target Config Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.UpdateTargetConfigData(System.Byte[])">
+            <summary>
+            Update Target Config Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.UpdateTargetData(System.Byte[])">
+            <summary>
+            Update Target Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.DeleteTargetData(System.Byte[])">
+            <summary>
+            Delete Target Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.InsertTargetData(System.Byte[])">
+            <summary>
+            Insert Target Data from Target_Config_MST_PP
+            </summary>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:eDCPWebService.eDCPWebService.GetNormalizationTreeData">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

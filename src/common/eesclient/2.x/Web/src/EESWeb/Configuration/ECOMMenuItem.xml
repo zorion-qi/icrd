@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menus>
+  <menu name="OCAP" func="OCAP" visible="T">
+    <!--VISIBLE FALSE-->
+    <item name="OCAP Configuration"   func="OCAP_CONFIGURATION"         property="ADD,MODIFY,REMOVE_COM,SAVE_COM,COPYNEW_COM,REFRESH_COM,HISTORY_COM,IMPORT_COM,EXPORT_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ConfigurationUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="Multi OCAP Configuration"   func="MULTI_OCAP_CONFIGURATION"         property="ADD,MODIFY,SAVE_COM,COPYNEW_COM,REFRESH_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.MultiConfigurationUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="OCAP Exclusion"       func="OCAP Exclusion"         property="ADD_COM,DELETE_COM,SAVE_COM,REFRESH_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ConfigurationDataPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="OCAP Blocking"        func="SERVER_BLOCK_CONTROL"   property="ON_COM,OFF_COM,SAVE_COM,REFRESH_COM,ADD_EQP_COM,DELETE_EQP_COM,SAVE_EQP_COM,REFRESH_EQP_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ServerBlockControlPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="Repeated OCAP"        func="RepeatedOCAP"           property="ADD_COM,DELETE_COM,SAVE_COM,REFRESH_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.RepeatedOCAPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="Multi OCAP History"   func="MULTI_OCAP_HISTORY"         property="EXPORT_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.MultiConfigurationHistoryUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="OCAP Module Mapping"        func="OCAP_MODULE_MAPPNG"           property="ADD_COM,DELETE_COM,SAVE_COM,REFRESH_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.OCAPModuleMappingUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+  </menu>
+  
+  <menu name="Data Design" func="Data Design" visible="T">
+    <item name="Configuration"        func="CONFIGURATION1"         property="ACTIVE_COM,ADD_COM,MODIFY_COM,DELETE_COM,RELEASE_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ConfigurationPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="Configuration Data"   func="CONFIGURATION_DATA"     property="ADD_COM,DELETE_COM,SAVE_COM,REFRESH_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ConfigurationDataPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="State Manager"        func="COM_STATE_MANAGER"      property="ADD_COM,MODIFY_COM,DELETE_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.StateManagerPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+  </menu>
+  
+  <menu name="Flow Design" func="Flow Design" visible="T">
+    <item name="Model Designer"       func="COM_MODEL_DESIGNER"     property="ADD,DELETE_CHECK,SAVE,REFRESH,CHECK_IN,CHECK_OUT,UNDO_CHECK_OUT,WORKFLOW_EDIT,WORKFLOW_VIEW,TRACE_WORKFLOW,SHOW_HISTORY,GWF_IMPORT,GWF_EXPORT" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ModelDesignerPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+    <item name="Execution Mapping"    func="EXECUTIONMAPPING"      property="ADD_COM,DELETE_COM,SAVE_COM,REFRESH_COM" dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ConfigurationDataPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eCOM/Help/COM_UG_Eng.pdf"></item>
+  </menu>
+ 
+  <!--<menu name="View" func="View" visible="T"> -->
+    <!--<item name="View"       func="VIEW"         property=""   dll="DLLS/eCOM/BISTel.eCOM.Page.dll" classname="BISTel.eCOM.Page.ConfigurationPUC" visible="N" mymenu="N" icon="sample_icon_01.gif" onlyone="N"></item>-->
+  <!-- </menu> -->
+</menus>

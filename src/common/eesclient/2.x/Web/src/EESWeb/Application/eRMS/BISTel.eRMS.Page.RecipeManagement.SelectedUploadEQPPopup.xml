@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_SELECTEDUPLOADEQPPOPUP" sourcename="SelectedUploadEQPPopup" format="2.0">  
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT" HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" />     
+      <Column	HeaderKey="RMS_COLUMN_EQPID" HeadName="" Field="EQP_ID" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CHAMBER_ID" HeadName="" Field="CHAMBER_ID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_DESCRIPTION" HeadName="" Field="DESCRIPTION" width="150" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_RAWID" HeadName="" Field="RAWID" width="50" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />      
+    </Header>
+  </page>
+</Settings>
+
+

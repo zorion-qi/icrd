@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<RMSConfiguration>
+  <Approval>
+    <IsChangeTarget isusing="false"/>
+    <MultiApprover isusing="false"/>
+    <MaximumApprovers value="1"/>
+    <SiteDefinitionFlag isusing="false" label="Stop Auto-Download"/>
+    <SkipApprovalForTarget value=""/>
+    <SkipApprovalForSpec value=""/>
+    <!-- AttachmentMaxSize : AttachmentMaxSize cannot be set to a value greater than 10 MB. -->
+    <AttachmentMaxSize value="5"/>
+    <AttachmentMaxCount value="5"/>
+  </Approval>
+  <Message>
+    <SendTargetChangedMessage isusing="false"/>
+  </Message>
+</RMSConfiguration>

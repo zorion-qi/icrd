@@ -1,0 +1,81 @@
+/*
+Common Style Setting
+*/
+body{margin-left:0;margin-top:0;margin-right:0;margin-bottom:0}
+
+
+/*==========================================================
+Top Menu (Add By Folken 2004-07-09)
+===========================================================*/
+.Header
+{
+	font-size: 9px; 
+	color: #333333; 
+	font-family: Verdana;
+}
+TD 
+{
+	font-size: 11px; 
+	font-family: Verdana;
+}
+.TopMenutitle
+{
+	font-family:Verdana;
+	font-size:17px;
+	font-weight:bold;
+	font-style:italic;
+}
+.TopMenu
+{
+	font-family:Verdana;
+	font-size:12px;
+	font-weight:bold;
+}
+.TopMenuClick
+{
+	font-family:Verdana;
+	font-size:12px;
+	color: #FFFFFF;
+	font-weight:bold;
+}
+/*==========================================================
+Left Menu (Add By Folken 2004-07-09)
+===========================================================*/
+.MenuTitle
+{
+
+	font-family:Verdana;
+	font-size:13px;
+	font-weight:bold;
+	color: #FFFFFF;
+}
+
+.MenuItemClick
+{
+
+	font-family:Verdana;
+	font-size:11px;
+	font-weight:bold;
+}
+
+.MenuItemOver
+{
+	font-family:Verdana;
+	font-size:11px;
+	border-color:#a9a9a9;
+	background-color:#FFFFFF;
+	border-style:solid;
+	border-width:1px;
+	cursor:hand
+}
+.MenuItem
+{
+	font-family:Verdana;
+	font-size:11px;
+}
+.DropDown
+{
+	font-family:Verdana;
+	font-size:11px;
+	background-color :D6CFBA;
+}

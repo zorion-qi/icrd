@@ -1,0 +1,131 @@
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Custom.Condition.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Custom.Condition.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Common.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Condition.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.FacadeCallWS.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.BaseUserCtrl.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.BISTelControl.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.CommonLibrary.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DataHandler.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.CalcEngine.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Excel.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Spread.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Spreadsheet.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Spreadsheet.Win.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Win.PluginInputMan.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\TeeChart.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DataAsyncHandler.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DBHandler.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.UserAuthorityHandler.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.PlugIn.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.FacadeCallWS.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.Charting.LightningChartUltimate.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.SignalProcessing.SignalTools.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Localization.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.CalcEngine.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PDF.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Chart.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PluginCalendar.WinForms.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.EESSQLDataType.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DAO.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingEngine.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingDefinitions.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.DirectX.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.Licensing.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingEngine11.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingEngine9.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.DirectXInit.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.DirectXFiles.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Common.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Condition.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Condition.dll.config
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.FacadeCallWS.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.FacadeCallWS.dll.config
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.BaseUserCtrl.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.CalcEngine.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Excel.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Spread.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Spreadsheet.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Win.PluginInputMan.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\TeeChart.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.Charting.LightningChartUltimate.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.SignalProcessing.SignalTools.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.CalcEngine.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PDF.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Chart.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PluginCalendar.WinForms.xml
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.FacadeCallWS.XmlSerializers.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.FacadeCallWS.XmlSerializers.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.csproj.AssemblyReference.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.csproj.CoreCompileInputs.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.csproj.CopyComplete
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\product\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.csproj.AssemblyReference.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.csproj.CoreCompileInputs.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Custom.Condition.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Custom.Condition.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Common.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Condition.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.FacadeCallWS.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.BaseUserCtrl.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.BISTelControl.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.CommonLibrary.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DataHandler.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.CalcEngine.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Excel.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Spread.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Spreadsheet.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Spreadsheet.Win.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Win.PluginInputMan.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\TeeChart.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.SQLHandler.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DataAsyncHandler.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DBHandler.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.UserAuthorityHandler.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.PlugIn.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.FacadeCallWS.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.Charting.LightningChartUltimate.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.SignalProcessing.SignalTools.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Localization.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.CalcEngine.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PDF.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Chart.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PluginCalendar.WinForms.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.DAS2.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.EESSQLDataType.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.DAO.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingEngine.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingDefinitions.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.DirectX.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.Licensing.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingEngine11.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.RenderingEngine9.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.DirectXInit.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Utility.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.DirectXFiles.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Common.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Condition.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.Condition.dll.config
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.BaseUserCtrl.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.CalcEngine.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Excel.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Spread.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Spreadsheet.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.Win.PluginInputMan.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\TeeChart.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.Charting.LightningChartUltimate.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\Arction.WinForms.SignalProcessing.SignalTools.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\GrapeCity.CalcEngine.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PDF.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.Win.Chart.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\FarPoint.PluginCalendar.WinForms.xml
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.eSPC.FacadeCallWS.XmlSerializers.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\bin\Debug\BISTel.PeakPerformance.Client.FacadeCallWS.XmlSerializers.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Condition\obj\Debug\BISTel.eSPC.Custom.Condition.csproj.CopyComplete

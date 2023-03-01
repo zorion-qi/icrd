@@ -1,0 +1,144 @@
+/*Common Style Setting*/
+body{margin-left:0;margin-top:0;margin-right:0;margin-bottom:0}
+
+
+
+TD 
+{
+	font-size: 11px;
+	font-family: "Verdana";
+	color: #666666;
+
+}
+
+a:link {
+	color: #FFFFFF;
+	text-decoration: none;
+}
+a:visited {
+	color: #FFFFFF;
+	text-decoration: none;
+}
+a:hover {
+	color: #FFFF99;
+	text-decoration: none;
+}
+
+
+/*==========================================================
+Top FRAME (Add By Folken 2004-07-09)
+===========================================================*/
+
+.Header
+{
+	font-family: "Verdana";
+	font-size: 9px;
+	color: #4D6185;
+	text-align: right;
+}
+
+.ComboStyle1 {
+	height: 12px;
+	font-size: 11px;
+	color: #4D6185;
+	width: 80px;
+	background-color: #E6EEFC;
+	border: 1px solid #0000FF;
+
+} 	
+
+.TopMenu
+{
+	font-family: Arial;
+	font-size:12px;
+	color: #DBF2F0;
+	font-weight:bold;
+	text-align: center;
+}
+
+.TopMenuOver {
+	font-family: Arial;
+	font-size: 12px;
+	color: #13515C;
+	text-decoration: none;
+	text-align: center;
+	font-weight: bold;
+}
+
+.TSubMenu {
+	font-family: Arial;
+	font-size: 12px;
+	color: #FFFFFF;
+	height: 22px;
+	padding-right: 8px;
+	padding-left: 8px;
+}
+
+.TSubMenuover {
+	font-family: Arial;
+	font-size: 12px;
+	color: #C0FEC4;
+	height: 22px;
+	font-weight: bold;
+	padding-right: 8px;
+	padding-left: 8px;
+}
+	
+.TSubMenuTable {
+	background-color: #267280;
+}
+
+
+.TSubMenuTableTop {
+	background-color: #267280;
+	padding-left: 4px;
+}
+
+.TSubMenuTablebtm {
+	background-color: #13515C;
+}
+
+.TSubMenuLine {
+	background-image: url(top_sub_line.gif);
+}
+
+
+
+/*==========================================================
+Left FRAME (Add By Folken 2006-09-25)
+===========================================================*/
+.LImageTd {
+	background-image: url(left_img_bg.jpg);
+	text-align: right;
+}
+
+.LMenuTitle
+{
+	font-family:Arial;
+	font-size:13px;
+	font-weight:bold;
+	color: #FFFFFF;
+	align: center;
+	padding-right: 5px;
+	text-align: left;
+}
+.LSubMenuLine {
+	background-image: url(left_sub_line.gif);
+}
+
+.LSubMenu
+{
+	font-family:Arial;
+	font-size:12px;
+	height: 26px;
+	text-decoration: none;
+	color: #FFFFFF;
+}
+.LSubMenuOver {
+	font-family: Arial;
+	font-size: 12px;
+	color: #C0FEC4;
+	text-decoration: none;
+	height: 26px;
+	font-weight: bold;
+}

@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_MODELING_REALIP" sourcename="MPA_MODELING_REALIP">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_INSERT</HeaderKey>
+        <HeadName />
+        <Field>_INSERT</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_MODIFY</HeaderKey>
+        <HeadName />
+        <Field>_MODIFY</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_DELETE</HeaderKey>
+        <HeadName />
+        <Field>_DELETE</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+      </Column>      
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_EQPID</HeaderKey>
+        <HeadName />
+        <Field>EQP_ID</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_IPADDRESS</HeaderKey>
+        <HeadName />
+        <Field>IP_ADDRESS</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_PORT</HeaderKey>
+        <HeadName />
+        <Field>PORT</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_PASSWORD</HeaderKey>
+        <HeadName />
+        <Field>PASSWORD</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_AUTOPORT</HeaderKey>
+        <HeadName />
+        <Field>AUTO_PORT</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue>false</DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>MPA_COLUMN_AUTOLOGON</HeaderKey>
+        <HeadName />
+        <Field>AUTO_LOGON</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue>false</DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>MPA_COLUMN_VIEWONLY</HeaderKey>
+        <HeadName />
+        <Field>VIEW_ONLY</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue>false</DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>MPA_COLUMN_AUTOSCALE</HeaderKey>
+        <HeadName />
+        <Field>AUTO_SCALE</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue>false</DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>MPA_COLUMN_MODULE_ID</HeaderKey>
+        <HeadName />
+        <Field>MODULE_ID</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>KEY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

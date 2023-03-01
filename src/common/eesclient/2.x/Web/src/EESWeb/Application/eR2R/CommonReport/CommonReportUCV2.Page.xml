@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommonReportConfiguration id="PIL Chart Report">
+  <!--
+    Node
+        Title : It will be shown at the Title bar
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            Confirm dialog box always will be shown.
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = Y
+    -->
+  <Title>CommonReportV2</Title>
+  <SearchCondition file="CommonReportV2.SearchCondition.xml"></SearchCondition>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+  
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+    <DataConfig id="ds01" useSQL="Y" useDLL="N" useWebService="N">
+      <!--
+              Need to thinking... How to implement for dynamic SQL in the configuration.
+              The content in QueryParam > refer must be mapping with search condition item.
+          -->
+      <!---->
+      <SQL>
+        <SqlScript>
+            <![CDATA[
+WITH DATARESULT AS
+  (  SELECT OP.RAWID AS ID, LH.LOT_ID,
+         SUBSTR (OP.SUBSTRATE_ID, 0, LENGTH (OP.SUBSTRATE_ID) - 3) AS GLASS_ID,
+         OP.OUTPUT_NAME AS PARAMETER_NAME,
+         OP.SITE_VALUE AS VALUE,
+         600 AS LCL,
+         2400 AS UCL,
+         1500 AS TARGET,
+         OP.OUTPUT_DTTS AS LAST_UPDATE_DTTS
+       FROM LOT_HST_R2R LH
+ INNER JOIN OUTPUT_HST_R2R OP
+        ON OP.LOT_HST_RAWID = LH.RAWID
+     WHERE LH.AREA = 'PHOTO_ARRAY'
+        $1 $2 $3 $4 
+        $5 $6 $7 $8
+         AND LH.TRACK_OUT_DTTS IS NOT NULL
+		 AND REGEXP_LIKE (op.output_name,  CASE WHEN OP.MODEL_NAME LIKE '%PIL_CD%'  THEN 'CD_[0-9]_Value' ELSE 'T_1_Value' END)     
+		 ),
+LEVELDATA AS (
+   SELECT LEVEL as point_no, 
+          REGEXP_SUBSTR(value,'[^;]+',1,LEVEL) as point_value , 
+          lot_id, glass_id, parameter_name, 
+          lcl, ucl, target, 
+          last_update_dtts
+     FROM DATARESULT 
+  CONNECT BY id = PRIOR id 
+      AND prior sys_guid() is not null 
+      AND LEVEL <= REGEXP_COUNT(value,'[;]')+1 )
+SELECT point_no, cast(point_value as decimal) as point_value, lot_id, glass_id, 
+       parameter_name, lcl AS LSL, ucl AS USL, target, last_update_dtts
+FROM LEVELDATA
+ORDER BY LAST_UPDATE_DTTS DESC,
+         LOT_ID DESC,
+         GLASS_ID ASC,
+         PARAMETER_NAME,
+         POINT_NO         
+   ]]></SqlScript>
+        <QueryParam>
+          <item id="$1" refer="TRACK_OUT_DTTS" alias="LH">PERIOD</item>
+          <item id="$2" refer="PIL_TYPE" fuzzy="Y">AND OP.MODEL_NAME LIKE '%PIL_:PIL_TYPE%'</item>
+          <item id="$3" refer="EQP_ID" fuzzy="N">AND LH.EQP_ID = :EQP_ID</item>
+          <item id="$4" refer="OPERATION_ID" fuzzy="N">AND LH.OPERATION_ID = :OPERATION_ID</item>
+          <item id="$5" refer="PRODUCT_ID" fuzzy="N">AND LH.PRODUCT_ID = :PRODUCT_ID</item>
+          <item id="$6" refer="RECIPE_ID" fuzzy="N">AND LH.RECIPE_ID = :RECIPE_ID</item>
+          <item id="$7" refer="LOT_ID" fuzzy="N">AND LH.LOT_ID = :LOT_ID</item>
+          <item id="$8" refer="GLASS_ID" fuzzy="N">AND SUBSTR (OP.SUBSTRATE_ID, 0, LENGTH (OP.SUBSTRATE_ID) - 3) = :GLASS_ID</item>
+        </QueryParam>
+      </SQL>
+      <WebService />
+      <DLL />
+    </DataConfig>
+  </DataSources>
+  <ReportTabs>
+    <ReportTab title="Data Chart1" xlsSheetName="9980">
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart visible="F" useDataSource="ds01" />
+    </ReportTab>
+    <ReportTab title="Data Chart29999999999999" xlsSheetName="9980">
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart id="TEST01" visible="T" useDataSource="ds01">
+        <!--It can define multi chart.-->
+        <Title>PIL Chart</Title>
+        <!--<GroupType>ALL_IN_ONE|EACH_CHART</GroupType>-->
+        <GroupType>ALL_IN_ONE</GroupType>
+        <Legend visible="F" location="left" />
+        <!-- if source is SQL_DEFINE, the content would be column name , otherwise would be standard value -->
+        <Standard source="SQL_DEFINE" visible="T" vertAxis="LEFT">
+          <USL>35</USL>
+          <LSL>15</LSL>
+          <Target>20</Target>
+        </Standard>
+        <Axes>
+          <Axis location="Top" visible="F" angle="0"/>
+          <Axis location="Bottom" visible="T" automatic="T" />
+          <Axis location="Left" visible="T" automatic="T" angle="0"/>
+          <Axis location="Right" visible="F" automatic="T" angle="0"></Axis>
+        </Axes>
+        <Serieses>
+          <Series visible="Y">
+            <VertAxis>LEFT</VertAxis>
+            <HorizAxis>Bottom</HorizAxis>
+            <SeriesType>LINE</SeriesType>
+            <XMember>POINT_NO</XMember>
+            <YMember>POINT_VALUE</YMember>
+            <Group>GLASS_ID,PARAMETER_NAME</Group>
+            <ToolTip>GLASS ID={GLASS_ID} \n PARAMETER NAME={PARAMETER_NAME} \n POINT NO={POINT_NO} \n POINT VALUE={POINT_VALUE} \n Time={LAST_UPDATE_DTTS}, \n USL={USL}, \n LSL={LSL}, \n TARGET={TARGET}</ToolTip>
+            <Pointer visible="Y">
+              <Style>CIRCLE</Style>
+              <Hollow>Y</Hollow>
+              <PanColor>#FF00CC</PanColor>
+              <Size>5</Size>
+            </Pointer>
+          </Series>
+        </Serieses>
+      </Chart>
+    </ReportTab>
+  </ReportTabs>
+</CommonReportConfiguration>

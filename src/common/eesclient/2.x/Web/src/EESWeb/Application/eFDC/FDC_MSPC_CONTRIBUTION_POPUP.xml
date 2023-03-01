@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="FDC_CONTRIBUTION_POPUP" sourcename="FDC_CONTRIBUTION_POPUP" pagename="Contribution Popup">
+    <Buttons>
+      <button index="0">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+  </page>
+</Settings>

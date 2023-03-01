@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommonReportConfiguration id="Common Report">
+  <!--
+    Node
+        Title : It will be shown at the Title bar
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            Confirm dialog box always will be shown.
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = Y
+    -->
+  <Title>B11 UI5 Report</Title>
+  <SearchCondition file="B11UI5.SearchCondition.xml"></SearchCondition>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+  
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+    <DataConfig id="ds01" useSQL="Y" useDLL="N" useWebService="N">
+      <!--
+              Need to thinking... How to implement for dynamic SQL in the configuration.
+              The content in QueryParam > refer must be mapping with search condition item.
+          -->
+      <!---->
+      <SQL>
+        <SqlScript>
+          <![CDATA[
+   SELECT SUBSTRATE_ID AS GLASS_ID, 
+               BY_AVG,
+               GX_AVG, 
+               RX_AVG,
+               BY_TARGET,
+               GX_TARGET,
+               RX_TARGET, 
+               EV1_ADJUST,
+               EV3_ADJUST 
+   FROM TOOLING_CIE_HST_R2R
+   WHERE 1=1 $1 $2 $3 $4
+   ]]>
+        </SqlScript>
+        <QueryParam>
+  			  <item id="$1" refer="CREATE_DTTS">PERIOD</item>
+          <item id="$2" refer="EQP_ID">AND EQP_ID = :EQP_ID</item>
+          <item id="$3" refer="PRODUCT_ID">AND PRODUCT_ID = :PRODUCT_ID</item>          
+          <item id="$4" refer="GLASS_ID">AND SUBSTRATE_ID = :GLASS_ID</item>
+        </QueryParam>
+      </SQL>
+      <WebService/>
+      <DLL/>
+    </DataConfig>    
+  </DataSources>
+  <ReportTabs>
+    <ReportTab title="UI2">
+      <Spread visible="T" useDataSource="ds01" autoColumn="N">
+        <ColumnList>
+          <Column HeadName="GLASS_ID" Field="GLASS_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="BY_AVG" Field="BY_AVG" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="GX_AVG" Field="GX_AVG" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="RX_AVG" Field="RX_AVG" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="BY_TARGET" Field="BY_TARGET" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="GX_TARGET" Field="GX_TARGET" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="RX_TARGET" Field="RX_TARGET" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="EV1_ADJUST" Field="EV1_ADJUST" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+          <Column HeadName="EV3_ADJUST" Field="EV3_ADJUST" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" RegexPattern="" Alignment="Left" />
+        </ColumnList>        
+      </Spread>
+      <Chart visible="F"  />
+    </ReportTab>
+  </ReportTabs>
+</CommonReportConfiguration>

@@ -1,0 +1,493 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_LOSS_HISTORY" sourcename="MPA_LOSS_HISTORY" pagename="LOSS_HISTORY">
+    <Header key="HEADER_LOSS_HISTORY">
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_MODULE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>EQP_MODULE_ID</Field>
+        <Width>230</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_LOT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>LOT_ID</Field>
+        <Width>120</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_PRODUCT_ID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PRODUCT_ID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_RECIPE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>RECIPE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_STEP_ID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>STEP_ID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+       <Column index="5">
+        <HeaderKey>LOT PROCESS ST</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PROCESS_ST_DTTS</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+       <Column index="6">
+        <HeaderKey>LOT PROCESS ET</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PROCESS_ET_DTTS</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>     
+      <Column index="7">
+        <HeaderKey>PREV FT SUBSTRATE ST</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_FT_SUBSTRATE_ST_DTTS</Field>
+        <Width>130</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>PREV FT SUBSTRATE ET</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_FT_SUBSTRATE_ET_DTTS</Field>
+        <Width>130</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>PREV LT SUBSTRATE ST</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_LT_SUBSTRATE_ST_DTTS</Field>
+        <Width>130</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>PREV LT SUBSTRATE ET</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_LT_SUBSTRATE_ET_DTTS</Field>
+        <Width>130</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>FIRST SUBSTRATE ST</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>FIRST_SUBSTRATE_ST_DTTS</Field>
+        <Width>120</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>FIRST SUBSTRATE ET</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>FIRST_SUBSTRATE_ET_DTTS</Field>
+        <Width>120</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="13">
+        <HeaderKey>LAST SUBSTRATE ST</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>LAST_SUBSTRATE_ST_DTTS</Field>
+        <Width>120</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="14">
+        <HeaderKey>LAST SUBSTRATE ET</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>LAST_SUBSTRATE_ET_DTTS</Field>
+        <Width>120</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="15">
+        <HeaderKey>ET LSL</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PROCESS_ETT</Field>
+        <Width>80</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+       <Column index="16">
+        <HeaderKey>ET TARGET</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PROCESS_PT</Field>
+        <Width>80</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column> 
+      <Column index="17">
+        <HeaderKey>ET USL</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PROCESS_STT</Field>
+        <Width>80</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="18">
+        <HeaderKey>SUBSTRATE CNT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>SUBSTRATE_CNT</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="19">
+        <HeaderKey>WIP QTY</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>WIP_QTY</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="20">
+        <HeaderKey>PREV LOT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_LOT_ID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+        <Column index="21">
+        <HeaderKey>PREV PRODUCT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_PRODUCT_ID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+        <Column index="22">
+        <HeaderKey>PREV RECIPE</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_RECIPE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+        <Column index="23">
+        <HeaderKey>PREV LOT START</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_PROCESS_ST_DTTS</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+        <Column index="24">
+        <HeaderKey>PREV LOT END</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>PREV_PROCESS_ET_DTTS</Field>
+        <Width>100</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="25">
+        <HeaderKey>MPA_COLUMN_CREATE_DTTS</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>CREATE_DTTS</Field>
+        <Width>110</Width>
+        <MaxLength>10</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DATETIME</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="26">
+        <HeaderKey>RAWID</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>false</DefaultVisible>
+        <Field>RAWID</Field>
+        <Width>70</Width>
+        <MaxLength>60</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>KEY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

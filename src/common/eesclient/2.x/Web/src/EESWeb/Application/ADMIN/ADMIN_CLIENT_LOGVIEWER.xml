@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <Page key="ADMIN_CLIENT_LOGVIEWER" sourcename="ClientLogViewerPUC">
+    <Buttons key="CLIENT_LOGVIEWER_BTN">
+      <Button index="0">
+        <ButtonKey>REFRESH</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </Button>
+    </Buttons>
+    <Header key="CLIENT_LOGVIEWER_SPREAD">
+      <Column index="0">
+        <HeaderKey>DATE_TIME</HeaderKey>
+        <HeadName></HeadName>
+        <Field>DATE_TIME</Field>
+        <Width>140</Width>
+        <MaxLength>150</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MESSAGE_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>MESSAGE_ID</Field>
+        <Width>60</Width>
+        <MaxLength>150</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="2">
+        <HeaderKey>LOG_LEVEL</HeaderKey>
+        <HeadName></HeadName>
+        <Field>LOG_LEVEL</Field>
+        <Width>80</Width>
+        <MaxLength>140</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="3">
+        <HeaderKey>CATEGORY</HeaderKey>
+        <HeadName></HeadName>
+        <Field>CATEGORY</Field>
+        <Width>80</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MESSAGE</HeaderKey>
+        <HeadName></HeadName>
+        <Field>MESSAGE</Field>
+        <Width>60</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>NULL</ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="5">
+        <HeaderKey>DETAIL</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>DETAIL</Field>
+        <Width>60</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>NULL</ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+    </Header>
+  </Page>
+</Settings>

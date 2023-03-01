@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<pages>
+  <page name="CodeRegister">
+    <codeallowchars></codeallowchars>
+    <nameallowchars>:, ,.</nameallowchars>
+  </page>
+  <page name="WorkflowModelRegisterPUC" defaulthistoryview="true" debugactivity="false" popupstyle="modal" viewsubinfo="false">
+    <debugactivitypath>c:\Program Files\BISTel\EES\DLLS</debugactivitypath>
+    <workflowdesigner devmode="false" runningstatecolor="dodgerblue" demomodelproperty="false">
+      <ppserver>
+        <downlodpath>c:\ppserver</downlodpath>
+        <debugpath>c:\debug</debugpath>
+      </ppserver>
+    </workflowdesigner>
+  </page>
+  <page name="WorkflowActivityRegisterListPUC" overwrite="false">
+  </page>
+</pages>

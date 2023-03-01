@@ -1,0 +1,29 @@
+﻿<Settings>
+  <page key="RMS_APPROVAL_USER_AUTHORITY_CONFIG" sourcename="ApprovalAuthorityConfigPUC" format="2.0">
+    <Buttons>      
+      <button ButtonKey="SORT" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="SAVE" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="DELETE" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="ADD"                 HeadName="Add" Field="_INSERT" Width="50" ColumnType="INSERT" ColumnVisible="True" ColumnContextName = "ADD" />
+      <Column	HeaderKey="MODIFY"              HeadName="Modify" Field="_MODIFY" Width="50" ColumnType="MODIFY" ColumnVisible="True" ColumnContextName = "MODIFY" />
+      <Column	HeaderKey="DELETE"              HeadName="Delete" Field="_DELETE" Width="50" ColumnType="DELETE" ColumnVisible="True" ColumnContextName = "DELETE_CHECK" />
+      <Column	HeaderKey="RMS_COLUMN_USER_ID" HeadName="" Field="USER_ID" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_USER_NAME" HeadName="" Field="USER_NAME" width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_APPROVER_YN" HeadName="" Field="APPROVER_YN" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RMS_NOTIFY_YN" HeadName="" Field="RMS_NOTIFY_YN" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_ECM_NOTIFY_YN" HeadName="" Field="ECM_NOTIFY_YN" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_SMS_YN" HeadName="" Field="SMS_YN" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_MAIL_YN" HeadName="" Field="MAIL_YN" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="CHECKBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />      
+      <Column	HeaderKey="RMS_COLUMN_EMAILADDRESS" HeadName="" Field="EMAILADDRESS" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_PHONE_NO" HeadName="" Field="PHONE_NO" width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CREATE_DTTS" HeadName="" Field="CREATE_DTTS" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_CREATE_BY" HeadName="" Field="CREATE_BY" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_LAST_UPDATE_DTTS" HeadName="" Field="LAST_UPDATE_DTTS" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_LAST_UPDATE_BY" HeadName="" Field="LAST_UPDATE_BY" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_USER_RAWID" HeadName="" Field="USER_RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_USER_CONFIG_RAWID" HeadName="" Field="RAWID" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />           
+    </Header>
+  </page>
+</Settings>  

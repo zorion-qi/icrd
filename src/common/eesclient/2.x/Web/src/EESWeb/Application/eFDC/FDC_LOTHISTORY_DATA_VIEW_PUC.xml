@@ -1,0 +1,1022 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="LOT_HISTORY" sourcename="LOT_HISTORY_VIEW_PUC" pagename="Lot History View">
+    <Buttons key="TRACKING_HISTORY_FDC">
+      <button index="0">
+        <ButtonKey>EXPORT_FDC</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>TRACKING_HISTORY_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>HISTORY_PARAM_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>VIEW_VALUE_HISTORY_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>TEMP_HISTORY_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>REFRESH</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>FILTER</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>SORT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>VIEW_TIME_SUMMARY_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="VIEW_VALUE_HISTORY_FDC">
+      <button index="0">
+        <ButtonKey>EXPORT_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SORT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="DRAW_CHART_FDC">
+      <button index="0">
+        <ButtonKey>DRAW_CHART_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_FDC_METROLOGY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>LOT_INFO_FDC</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>LINK_TRACE_DATA_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="DRAW_CHART_POPUP_FDC">
+      <button index="0">
+        <ButtonKey>DRAW_CHART_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_FDC_METROLOGY</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>LOT_INFO_FDC</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_VIEW_FDC</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <ChartButtons key="CHART">
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_REALTIME</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="14">
+        <ButtonKey>BTN_SERIES_DETAIL_ANALYSIS</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="15">
+        <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="16">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="17">
+        <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="18">
+        <ButtonKey>BTN_ADDITIONAL_TOOL</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="19">
+        <ButtonKey>BTN_USER_COMMENT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="20">
+        <ButtonKey>BTN_X_AXIS_ALIGN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="21">
+        <ButtonKey>BTN_NORMALIZATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="22">
+        <ButtonKey>BTN_RAW_DATA</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="23">
+        <ButtonKey>BTN_INITIALIZE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <ChartButtons key="PARAM_CHART">     
+      <button index="0">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>BTN_CHANGE_X_AXIS</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>BTN_TOOL_TIP_COMMAND</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>BTN_SNAP_SHOT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="6">
+        <ButtonKey>BTN_SERIES_SHIFT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="7">
+        <ButtonKey>BTN_EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="8">
+        <ButtonKey>BTN_DELETE_BLANK</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="9">
+        <ButtonKey>BTN_POINT_MARKING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="10">
+        <ButtonKey>BTN_VARIATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="11">
+        <ButtonKey>BTN_REALTIME</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="12">
+        <ButtonKey>BTN_MULTI_TOOL_TIP</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="13">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="14">
+        <ButtonKey>BTN_SERIES_DETAIL_ANALYSIS</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="15">
+        <ButtonKey>BTN_CHANGE_SERIES_STYLE</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="16">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="17">
+        <ButtonKey>BTN_SERIES_GROUPING</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="18">
+        <ButtonKey>BTN_ADDITIONAL_TOOL</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="19">
+        <ButtonKey>BTN_USER_COMMENT</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="20">
+        <ButtonKey>BTN_X_AXIS_ALIGN</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="21">
+        <ButtonKey>BTN_NORMALIZATION</ButtonKey>
+        <ButtonVisible>false</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+      <button index="22">
+        <ButtonKey>BTN_RAW_DATA</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </ChartButtons>
+    <Additionals key ="Additional">
+      <Additional index ="0">
+        <SeriesColor>Transparent</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType></SeriesType>
+        <LabelColumn>step</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index ="1">
+        <SeriesColor>Yellow</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType>Points</SeriesType>
+        <LabelColumn>slot</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index ="2">
+        <SeriesColor>Linen</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType>Points</SeriesType>
+        <LabelColumn>substrateid</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct</ExtractDataMethod>
+        <DisplayPosition>Bottom</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>false</IsVisible>
+        <Style></Style>
+        <ConstantValue></ConstantValue>
+        <ContentName></ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>
+      <Additional index ="3">
+        <SeriesColor>Transparent</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType>ErrorBar</SeriesType>
+        <LabelColumn>FAULT_STATUS</LabelColumn>
+        <ExtractDataMethod>All</ExtractDataMethod>
+        <DisplayPosition>Top</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible>true</IsVisible>
+        <Style>ColorBar</Style>
+        <ConstantValue></ConstantValue>
+        <ContentName>Fault_Level</ContentName>
+        <AddColorValueString>F;W;R;C;S</AddColorValueString>
+        <AddColorValueColor>Red;Yellow;Orange;Orange;Green</AddColorValueColor>
+      </Additional>
+      <Additional index ="4">
+        <SeriesColor>Red</SeriesColor>
+        <XColumn></XColumn>
+        <YColumn></YColumn>
+        <SeriesType></SeriesType>
+        <LabelColumn>FAULT_STATUS</LabelColumn>
+        <ExtractDataMethod>BeforeDistinct | Constant</ExtractDataMethod>
+        <DisplayPosition>Top</DisplayPosition>
+        <IsSameContentSameLine>true</IsSameContentSameLine>
+        <IsVisible></IsVisible>
+        <Style>DownTriangle</Style>
+        <ConstantValue>F</ConstantValue>
+        <ContentName>Fault_Symbol</ContentName>
+        <AddColorValueString></AddColorValueString>
+        <AddColorValueColor></AddColorValueColor>
+      </Additional>     
+    </Additionals>
+    <ToolTips key="CHART">
+      <ToolTip index="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_EQP_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_EQP_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_MODULE_ALIAS</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_MODULE_ALIAS_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LOT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_SLOT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_SUBSTRATE_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_RECIPE_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_STEP_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_NAME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_STEPNAME_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="8">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PRODUCT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_PRODUCT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="9">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TIME_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="10">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PARAM_NAME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_PARAM_ALIAS_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="11">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_VALUE</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_VALUE_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="12">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LHL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LHL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="13">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LSL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LSL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="14">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LCL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="15">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TARGET</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TARGET_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="16">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UCL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UCL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="17">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_USL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_USL_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="18">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_UHL</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_UHL_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+    </ToolTips>
+    <ToolTips key="PARAM_CHART">
+      <ToolTip index="0">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_EQP_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_EQP_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index="1">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_MODULE_ALIAS</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_MODULE_ALIAS_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="2">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_LOT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_LOT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="3">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SLOT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_SLOT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="4">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_SUBSTRATE_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_SUBSTRATE_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="5">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_RECIPE_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_RECIPE_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="6">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_STEP_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="7">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_STEP_NAME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_STEPNAME_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="8">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_PRODUCT_ID</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_PRODUCT_ID_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="9">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_TIME</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_TIME_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="10">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_X_PARAM</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_X_PARAM_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="11">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_Y_PARAM</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_Y_PARAM_COL</ToolTipKey>
+        <ToolTipVisible>false</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="12">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_X</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_X_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>
+      <ToolTip index ="13">
+        <ToolTipLabel>FDC_CHART_TOOL_TIP_Y</ToolTipLabel>
+        <ToolTipKey>FDC_CHART_TOOL_TIP_Y_COL</ToolTipKey>
+        <ToolTipVisible>true</ToolTipVisible>
+      </ToolTip>      
+    </ToolTips>
+    <Header key="TRACE_PARAMETER">
+      <Column index="0">
+        <HeaderKey>FDC_V_SELECT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>V_SELECT</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_PARAM_RAWID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>PARAM_RAWID</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_PARAM_KEY</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>PARAM_KEY</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>FDC_PARAMETER_NAME</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>PARAM_NAME</Field>
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>FDC_PARAM_ALIAS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>PARAM_ALIAS</Field>
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>FDC_UNIT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>UNIT</Field>
+        <Width>60</Width>
+        <MaxLength>10</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>FDC_SPEC</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>SPEC</Field>
+        <Width>50</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>FDC_RIGHT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>RIGHT</Field>
+        <Width>50</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+    <Header key="TRACKING_HISTORY">
+      <Column index="0">
+        <HeaderKey>FDC_EQP_ALIAS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>EQP_ALIAS</Field>
+        <Width>150</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>FDC_MODULE_ALIAS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>MODULE_ALIAS</Field>
+        <Width>150</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>FDC_LOT_ID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>LOT_ID</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>FDC_SUBSTRATE_ID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>SUBSTRATE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>FDC_CASSETTE_SLOT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>SLOT_ID</Field>
+        <Width>80</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>FDC_RECIPE_ID</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>RECIPE_ID</Field>
+        <Width>100</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="6">
+        <HeaderKey>FDC_START_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>START_DTTS</Field>
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>FDC_END_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>END_DTTS</Field>
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+    <ChartMenus key="CHART">
+      <ChartMenu title = "Additional Info">
+        <MenuItem index="0" key="FDC_CHART_MENU_ALARM_LIST"          name="Alarm List"                     visible="true" icon="" />
+        <MenuItem index="1" key="FDC_CHART_MENU_LOT_INFO"            name="Lot And Substrate Information"  visible="true" icon="" />
+        <MenuItem index="2" key="FDC_CHART_MENU_METROLOGY_DATA"      name="Metrology Data"                 visible="true" icon="" />
+        <MenuItem index="3" key="FDC_CHART_MENU_NORMAL_DISTRIBUTION" name="Normal Distribution Chart"      visible="true" icon="" />
+        <MenuItem index="4" key="FDC_CHART_MENU_BOXPLOT"             name="Box-Plot Chart"                 visible="true" icon="" />
+        <MenuItem index="5" key="FDC_CHART_MENU_EXTERNAL_EVENT"      name="External Event"                 visible="true" icon="" />
+        <MenuItem index="6" key="FDC_CHART_MENU_FAIL_RATE"           name="OOC/OOS Rate"                   visible="true" icon="" />
+        <MenuItem index="7" key="FDC_CHART_MENU_EXTERNAL_LINK"       name="External System Link"           visible="false" icon="" >
+          <SubMenuItem index="0" key="DAVIS_LINK_CMD"     name="DaVis"      visible="true"  icon="" />
+          <SubMenuItem index="1" key="DAVIS_WAFER_CMD"    name="DaVis-Wafer" visible="true"  icon="" />
+          <SubMenuItem index="2" key="ANSUR_LINK_CMD"     name="Ansur"      visible="true"  icon="" />
+          <SubMenuItem index="3" key="SHIFTLOG_LINK_URL"  name="Shift Log"  visible="false" icon="" />
+        </MenuItem>        
+      </ChartMenu>
+    </ChartMenus>
+    <PageConfig>
+      <Item key="CHART_TYPE_KEEP" value="N" />
+    </PageConfig>
+  </page>
+</Settings>

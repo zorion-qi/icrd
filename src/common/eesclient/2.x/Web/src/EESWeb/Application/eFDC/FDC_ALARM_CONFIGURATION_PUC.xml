@@ -1,0 +1,1274 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+	<page key="ALARM_CONFIGURATION" sourcename="FDC_ALARM_CONFIGURATION_PUC" pagename="ALARM CONFIGURATION">
+		<Buttons key="BTN_EQP_CONFIGURATION">
+			<button index="0">
+				<ButtonKey>SAVE_FDC</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>false</UserContextMenu>
+			</button>
+			<button index="1">
+				<ButtonKey>EXPORT_FDC</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>false</UserContextMenu>
+			</button>
+			<button index="2">
+				<ButtonKey>IMPORT_FDC</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>false</UserContextMenu>
+			</button>
+			<button index="3">
+				<ButtonKey>USER_CONFIGURABLE</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>true</UserContextMenu>
+			</button>
+			<button index="4">
+				<ButtonKey>SYSTEM_CONFIGURABLE</ButtonKey>
+				<ButtonVisible>false</ButtonVisible>
+				<UserContextMenu>false</UserContextMenu>
+			</button>
+		</Buttons>
+		<Buttons key="BTN_MAIL_SYSTEM_CONFIGURATION">
+			<Button index="0">
+				<ButtonKey>ADD</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>true</UserContextMenu>
+			</Button>
+      <button index="1">
+        <ButtonKey>SAVE_FDC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+			<button index="2">
+				<ButtonKey>EXPORT_FDC</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>true</UserContextMenu>
+			</button>
+		</Buttons>
+		<Header key="FDC_EQP_CONFIGURATION">
+			<Column index="0">
+				<HeaderKey>FDC_V_INSERT</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>_INSERT</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>INSERT</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+				<DefaultVisible>true</DefaultVisible>
+			</Column>
+			<Column index="1">
+				<HeaderKey>FDC_V_MODIFY</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>_MODIFY</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>MODIFY</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+				<DefaultVisible>true</DefaultVisible>
+			</Column>
+			<Column index="2">
+				<HeaderKey>FDC_V_DELETE</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>_DELETE</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>DELETE</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+				<DefaultVisible>true</DefaultVisible>
+				<ContextMenuName>REMOVE</ContextMenuName>
+			</Column>
+			<Column index="3">
+				<HeaderKey>FDC_LINE</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>LINE</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>50</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="4">
+				<HeaderKey>FDC_AREA</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>AREA</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="5">
+				<HeaderKey>FDC_EQP_MODEL</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>EQP_MODEL</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="6">
+				<HeaderKey>FDC_EQP_ID</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>EQP_ID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>false</ColumnVisible>
+			</Column>
+      <Column index="7">
+        <HeaderKey>FDC_EQP_ALIAS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>EQP_ALIAS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+			<Column index="8">
+				<HeaderKey>FDC_MODULE_ID</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>MODULE_ID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>KEY</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="9">
+				<HeaderKey>FDC_MODULE_ALIAS</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>MODULE_ALIAS</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="10">
+				<HeaderKey>FDC_ALARM_USER_GROUP</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>ALARM_USER_GROUP</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>100</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="11">
+				<HeaderKey>FDC_ALARM_MAX_COUNT</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>ALARM_MAX_COUNT</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="12">
+				<HeaderKey>FDC_ALARM_MAX_TIME</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>ALARM_MAX_TIME</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="13">
+				<HeaderKey>FDC_SMS_YN</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>SMS_YN</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>80</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="14">
+				<HeaderKey>FDC_EMAIL_YN</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>MAIL_YN</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>80</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="15">
+				<HeaderKey>FDC_INHIBIT_YN</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>INHIBIT_YN</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>80</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="16">
+				<HeaderKey>FDC_MISSING_DATA_YN</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>MISSING_DATA_YN</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>120</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="17">
+				<HeaderKey>FDC_EQP_CONTROL_YN</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>EQP_CONTROL_YN</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>110</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="18">
+				<HeaderKey>FDC_UGRAWID</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>UGRAWID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>false</ColumnVisible>
+			</Column>
+			<Column index="19">
+				<HeaderKey>FDC_UNIKEY</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>UNIKEY</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>false</ColumnVisible>
+			</Column>
+			<Column index="20">
+				<HeaderKey>FDC_USER_GROUP_RAWID</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>USER_GROUP_RAWID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>100</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>false</ColumnVisible>
+			</Column>
+      <Column index="21">
+        <HeaderKey>FDC_RSD_01</HeaderKey>
+        <HeadName></HeadName>
+        <Field>RSD_01</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="22">
+        <HeaderKey>FDC_RSD_02</HeaderKey>
+        <HeadName></HeadName>
+        <Field>RSD_02</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="23">
+        <HeaderKey>FDC_RSD_03</HeaderKey>
+        <HeadName></HeadName>
+        <Field>RSD_03</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+		</Header>
+		<Header key="FDC_MODEL_CONFIGURATION">
+			<Column index="0">
+				<HeaderKey>FDC_PARAMETER</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>PARAMETER</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="1">
+				<HeaderKey>FDC_RECIPE_ID</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>RECIPE_ID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="2">
+				<HeaderKey>FDC_STEP_NUMBER</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>STEP_NUMBER</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>50</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="3">
+				<HeaderKey>FDC_SPEC_TYPE</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>SPEC_TYPE</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="4">
+				<HeaderKey>FDC_BAND_ORDER</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>BAND_ORDER</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="5">
+				<HeaderKey>FDC_FAULT_LEVEL</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>FAULT_LEVEL</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="6">
+				<HeaderKey>FDC_DOUBLE_ALARM</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>DOUBLE_ALARM</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="7">
+				<HeaderKey>FDC_ALARM_USER_GROUP</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>ALARM_USER_GROUP</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+		</Header>
+		<Header key="FDC_USER_GROUP_LIST">
+			<Column index="0">
+				<HeaderKey>FDC_V_SELECT</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>V_SELECT</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="1">
+				<HeaderKey>FDC_ALARM_USER_GROUP</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>GROUP_ID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="2">
+				<HeaderKey>FDC_DESCRIPTION</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>DESCRIPTION</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>350</Width>
+				<MaxLength>50</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="3">
+				<HeaderKey>FDC_USER_GROUP_RAWID</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>USER_GROUP_RAWID</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>150</Width>
+				<MaxLength>20</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>false</ColumnVisible>
+			</Column>
+		</Header>
+		<Header key="FDC_MAIL_SYSTEM_CONFIGURATION">
+			<Column index="0">
+				<HeaderKey>FDC_V_INSERT</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>_INSERT</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>INSERT</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+				<DefaultVisible>true</DefaultVisible>
+			</Column>
+			<Column index="1">
+				<HeaderKey>FDC_V_MODIFY</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>_MODIFY</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>MODIFY</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+				<DefaultVisible>true</DefaultVisible>
+			</Column>
+			<Column index="2">
+				<HeaderKey>FDC_V_DELETE</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<!-- defined on RMSColumnDefinition -->
+				<Field>_DELETE</Field>
+				<!--defined on RMSColumnDefinition -->
+				<Width>60</Width>
+				<MaxLength>5</MaxLength>
+				<!--defined on RMSColumnDefinition -->
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>NULL</ColumnAttribute>
+				<ColumnType>DELETE</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+				<DefaultVisible>true</DefaultVisible>
+				<ContextMenuName>REMOVE</ContextMenuName>
+			</Column>
+			<Column index="3">
+				<HeaderKey>FDC_CONFIGURATION_TYPE</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<Field>CONFIGURATION_TYPE</Field>
+				<Width>140</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>KEY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="4">
+				<HeaderKey>FDC_USE_YN</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<Field>USE_YN</Field>
+				<Width>80</Width>
+				<MaxLength>20</MaxLength>
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>OPTIONAL</ColumnAttribute>
+				<ColumnType>CHECKBOX</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="5">
+				<HeaderKey>FDC_CREATE_BY</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<Field>CREATE_BY</Field>
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="6">
+				<HeaderKey>FDC_CREATE_DTTS</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<Field>CREATE_DTTS</Field>
+				<Width>140</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="7">
+				<HeaderKey>FDC_LAST_UPDATE_BY</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<Field>LAST_UPDATE_BY</Field>
+				<Width>100</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="8">
+				<HeaderKey>FDC_LAST_UPDATE_DTTS</HeaderKey>
+				<HeadName>
+				</HeadName>
+				<Field>LAST_UPDATE_DTTS</Field>
+				<Width>140</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable>
+				</SaveTable>
+				<SaveField>
+				</SaveField>
+				<SequenceTable>
+				</SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData>
+				</ColumnData>
+				<CodeGroupText>
+				</CodeGroupText>
+				<DefaultValue>
+				</DefaultValue>
+				<ComboVisible>
+				</ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+		</Header>
+	</page>
+</Settings>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="DCP_SECS_STRATEGY_ALARM" sourcename="DCP_SECS_STRATEGY_ALARM" pagename="DCP_SECS_STRATEGY_ALARM">
+    <Header key="DCP_VP_SIMULATION_ARGUMENT">
+      <Column index="0">
+        <HeaderKey>ARGUMENT</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>ARGUMENT</Field>
+        <Width>170</Width>
+        <MaxLength>512</MaxLength>
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>OPTIONAL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <ContextMenuName>
+        </ContextMenuName>
+      </Column>
+    </Header>
+  </page>
+</Settings>

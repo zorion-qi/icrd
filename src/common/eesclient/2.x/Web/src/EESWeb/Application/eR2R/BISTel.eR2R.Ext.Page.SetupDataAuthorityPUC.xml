@@ -1,0 +1,50 @@
+﻿<Settings>
+  <page key="AREA_MODEL_TYPE" sourcename="SetupDataAuthorityPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="ADD_R2R" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="SAVE_R2R" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="REFRESH_R2R" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="INSERT" HeadName="INSERT" Field="_INSERT" Width="50" ColumnType="Insert" ColumnVisible="true" ColumnContextName = "ADD" />
+      <Column	HeaderKey="MODIFY" HeadName="MODIFY" Field="_MODIFY" Width="60" ColumnType="Modify" ColumnVisible="true" ColumnContextName = "Modify"/>
+      <Column	HeaderKey="DELETE" HeadName="DELETE" Field="_DELETE" Width="60" ColumnType="Delete" ColumnVisible="true" ColumnContextName = "Delete"/>
+	    <Column	HeaderKey="RAWID" HeadName="" Field="RAWID" Width="0" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_AREA" HeadName="" Field="AREA" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="COMBOBOX" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="true" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_MODEL_TYPE" HeadName="" Field="MODEL_TYPE" Width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="AREA_MODEL_TYPE_SCHEMA_LIST" sourcename="SetupDataAuthorityPUC" format="2.0">   
+    <Buttons>
+      <button ButtonKey="ADD_R2R" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="SAVE_R2R" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="REFRESH_R2R" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>  
+    <Header>
+      <Column	HeaderKey="INSERT" HeadName="INSERT" Field="_INSERT" Width="50" ColumnType="Insert" ColumnVisible="true" ColumnContextName = "ADD" />
+      <Column	HeaderKey="DELETE" HeadName="DELETE" Field="_DELETE" Width="60" ColumnType="Delete" ColumnVisible="true" ColumnContextName = "Delete"/>
+	  <Column	HeaderKey="RAWID" HeadName="" Field="RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />	  
+	  <Column	HeaderKey="AREA_MODEL_TYPE_RAWID" HeadName="" Field="AREA_MODEL_TYPE_RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+	  <Column	HeaderKey="R2R_HEADER_MODEL_TYPE" HeadName="" Field="MODEL_TYPE" Width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_SETUP_SCHEMA_RAWID" HeadName="" Field="SETUP_SCHEMA_RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Null" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />	  
+	  <Column	HeaderKey="R2R_HEADER_SETUP_SCHEMA" HeadName="" Field="SETUP_SCHEMA_NAME" Width="200" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="true" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="AREA_MODEL_TYPE_USER_LIST" sourcename="SetupDataAuthorityPUC" format="2.0">   
+    <Buttons>
+      <button ButtonKey="ADD_R2R" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="SAVE_R2R" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="REFRESH_R2R" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>  
+    <Header>
+      <Column	HeaderKey="INSERT" HeadName="INSERT" Field="_INSERT" Width="50" ColumnType="Insert" ColumnVisible="true" ColumnContextName = "ADD" />
+      <Column	HeaderKey="DELETE" HeadName="DELETE" Field="_DELETE" Width="60" ColumnType="Delete" ColumnVisible="true" ColumnContextName = "Delete"/>
+	  <Column	HeaderKey="RAWID" HeadName="" Field="RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+	  <Column	HeaderKey="AREA_MODEL_TYPE_RAWID" HeadName="" Field="AREA_MODEL_TYPE_RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_MODEL_TYPE" HeadName="" Field="MODEL_TYPE" Width="120" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />	  
+	  <Column	HeaderKey="" HeadName="USER_RAWID" Field="USER_RAWID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+      <Column	HeaderKey="R2R_HEADER_USER_ID" HeadName="" Field="USER_ID" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />	       
+	  <Column	HeaderKey="R2R_HEADER_USER_NAME" HeadName="" Field="USER_NAME" Width="100" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+</Settings>

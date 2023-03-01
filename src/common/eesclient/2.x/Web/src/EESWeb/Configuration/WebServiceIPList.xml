@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<wslist>
+  <!-- info -->
+  <!--
+    Need a change to webservice url for application's multiconnection
+    Need to set the first value setting to Local Webservice IP
+  -->
+  <!-- COMMONWEBSERVICE - DCWEBSERVICE for Dynamic Condition Select-->
+  <!-- WebService list -->
+  <webservice name="COMMONWEBSERVICE" application="ADMIN" >
+    <wsitem name ="DCWEBSERVICE"> 
+      <item name="T0" url="http://127.0.0.1/commonwebservice/dcwebservice.asmx" />
+      <item name="T1" url="http://127.0.0.1/commonwebservice/dcwebservice.asmx" />
+      <item name="T2" url="http://127.0.0.1:9999/commonwebservice/dcwebservice.asmx" />
+    </wsitem>
+    <wsitem name ="COMMONWEBSERVICE">
+      <item name="T0" url="http://127.0.0.1/commonwebservice/commonwebservice.asmx" />
+      <item name="T1" url="http://127.0.0.1/commonwebservice/commonwebservice.asmx" />
+      <item name="T2" url="http://127.0.0.1:9999/commonwebservice/commonwebservice.asmx" />
+    </wsitem>
+  </webservice>
+  <webservice name="ERMSWEBSERVICE" application="ERMS" >
+    <wsitem name="ERMSWEBSERVICE">
+      <item name="T0" url="http://127.0.0.1/ermswebservice/ermswebservice.asmx" />
+      <item name="T1" url="http://127.0.0.1/ermswebservice/ermswebservice.asmx" />
+      <item name="T2" url="http://127.0.0.1:9999/ermswebservice/ermswebservice.asmx" />
+    </wsitem>
+  </webservice>
+
+</wslist>

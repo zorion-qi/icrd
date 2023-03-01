@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="" sourcename="">
+    <Buttons key="">
+      <button index="0">
+        <ButtonKey>ADD</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+    <Header key="">
+      <Column index="0">
+        <Headerkey></Headerkey>
+        <HeadName></HeadName>
+        <Field></Field>
+        <Width></Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute></ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

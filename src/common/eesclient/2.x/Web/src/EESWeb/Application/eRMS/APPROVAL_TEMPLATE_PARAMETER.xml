@@ -1,0 +1,248 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <body type="PARAMETER">
+    <class>
+      <class>
+        <style type='text/css'>
+          table
+          {
+          border-collapse:collapse; border: 1px solid #58ACFA;
+          }
+
+          tr, th
+          {
+          height:28;border-collapse:collapse; border: 1px solid #58ACFA;
+          }
+
+          td {font:12px arial,sans-serif;color:#000000; text-align: left; width:120; border: 1px solid #58ACFA;padding-left: 3px;}
+          td.field_center {font:12px arial,sans-serif;color:#000000; text-align: center; width:120; border: 1px solid #58ACFA;padding-right: 3px;}
+          td.field_right {font:12px arial,sans-serif;color:#000000; text-align: right; width:120; border: 1px solid #58ACFA;}
+
+          td.title {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+          td.title_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-bottom-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+          td.title_center {border-width:1px;border-style:solid;border-color:#58ACFA;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+          td.title_center_r {border-width:1px;border-style:solid;border-color:#58ACFA;border-right-color:#ffffff;text-align: center;background-color:#58ACFA;font:12px arial,sans-serif;color:#ffffff;}
+
+        </style>
+      </class>
+    </class>
+    <insert title="RMS_APPROVAL_TITLE_PARAMETER_CREATE">
+      <table type="label">
+        <tr>
+          <td	name="RMS_COLUMN_SITE" type="label" width="100" class="title"/>
+          <td	name="SITE" type="field"  width="120"/>
+          <td	name="RMS_COLUMN_FAB" type="label" width="100"  class="title"/>
+          <td	name="FAB" type="field"  width="120"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_LINE" type="label" class="title"/>
+          <td	name="LINE" type="field" />
+          <td	name="RMS_COLUMN_AREA" type="label" class="title"/>
+          <td	name="AREA" type="field" />
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_RMMODEL" type="label" class="title"/>
+          <td	name="RM_MODEL" type="field" />
+          <td	name="" type="label" class="title"/>
+          <td	name="" type="field" />
+        </tr>       
+      </table>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_ITEM_NAME"      field="PARA_NAME"      class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_PARAM_NAME"     field="ALIAS"          class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_MANAGE_YN"      field="MANAGE_YN"      class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_DISPLAY_YN"     field="DISPLAY_YN"     class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_FINE_TUNING_YN" field="FINE_TUNING_YN" class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_IMPORTANT_YN"   field="IMPORTANT_YN"   class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_VALUE_TYPE"     field="VALUE_TYPE"     class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_UNIT_TYPE"      field="UNIT_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_DATA_TYPE"      field="DATA_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_RMS_UNIT"       field="RMS_UNIT"       class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MIN_VALUE"      field="MIN_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MAX_VALUE"      field="MAX_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_OPTION"    field="SPEC_OPTION"    class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_UNIT"      field="SPEC_UNIT"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CONTROL_WINDOW" field="CONTROL_WINDOW" class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CORRECT_VALUE"  field="CORRECT_VALUE"  class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_ENUM"           field="ENUM"           class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_ENUM_VALUE"     field="ENUM_VALUE"     class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_RCP_TYPE"       field="SEQUENCE"       class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_PROCESS_TYPE"   field="PROCESS_TYPE"   class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_CCODE"          field="CCODE"          class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_CATEGORY"       field="CATEGORY"       class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_LENGTH"         field="LENGTH"         class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_UNIT"           field="UNIT"           class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_01"         field="UDC_01"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_02"         field="UDC_02"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_03"         field="UDC_03"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_01"      field="UDC_YN_01"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_02"      field="UDC_YN_02"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_03"      field="UDC_YN_03"      class="title_center"    width="100"  />
+        </tr>
+      </table>
+    </insert>
+    <copy title="RMS_APPROVAL_TITLE_PARAMETER_COPY">
+      <h3>● Target RM Model List</h3>   
+      <table type="label_rawdata">     
+        <tr>
+          <td	name="RMS_COLUMN_SITE"        field="SITE"           class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_FAB"         field="FAB"              class="title_center_r" width="80" />
+          <td	name="RMS_COLUMN_LINE"        field="LINE"     class="title_center_r" width="80" />          
+          <td	name="RMS_COLUMN_RMMODEL"      field="RM_MODEL"      class="title_center" width="80" />
+        </tr>
+      </table>
+      <p></p>
+      <h3>●Copy Parameter List</h3>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_ITEM_NAME"      field="PARA_NAME"      class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_PARAM_NAME"     field="ALIAS"          class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_MANAGE_YN"      field="MANAGE_YN"      class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_DISPLAY_YN"     field="DISPLAY_YN"     class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_FINE_TUNING_YN" field="FINE_TUNING_YN" class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_IMPORTANT_YN"   field="IMPORTANT_YN"   class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_VALUE_TYPE"     field="VALUE_TYPE"     class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_UNIT_TYPE"      field="UNIT_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_DATA_TYPE"      field="DATA_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_RMS_UNIT"       field="RMS_UNIT"       class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MIN_VALUE"      field="MIN_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MAX_VALUE"      field="MAX_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_OPTION"    field="SPEC_OPTION"    class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_UNIT"      field="SPEC_UNIT"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CONTROL_WINDOW" field="CONTROL_WINDOW" class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CORRECT_VALUE"  field="CORRECT_VALUE"  class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_ENUM"           field="ENUM"           class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_ENUM_VALUE"     field="ENUM_VALUE"     class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_RCP_TYPE"       field="SEQUENCE"       class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_PROCESS_TYPE"   field="PROCESS_TYPE"   class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_CCODE"          field="CCODE"          class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_CATEGORY"       field="CATEGORY"       class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_LENGTH"         field="LENGTH"         class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_UNIT"           field="UNIT"           class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_01"         field="UDC_01"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_02"         field="UDC_02"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_03"         field="UDC_03"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_01"      field="UDC_YN_01"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_02"      field="UDC_YN_02"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_03"      field="UDC_YN_03"      class="title_center"    width="100"  />
+        </tr>
+      </table>     
+    </copy>
+    
+    <modify title="RMS_APPROVAL_TITLE_PARAMETER_MODIFY">
+      <table type="label">
+        <tr>
+          <td	name="RMS_COLUMN_SITE" type="label" width="100" class="title"/>
+          <td	name="SITE" type="field"  width="120"/>
+          <td	name="RMS_COLUMN_FAB" type="label" width="100"  class="title"/>
+          <td	name="FAB" type="field"  width="120"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_LINE" type="label" class="title"/>
+          <td	name="LINE" type="field" />
+          <td	name="RMS_COLUMN_AREA" type="label" class="title"/>
+          <td	name="AREA" type="field" />
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_RMMODEL" type="label" class="title"/>
+          <td	name="RM_MODEL" type="field" />
+          <td	name="" type="label" class="title"/>
+          <td	name="" type="field" />
+        </tr>
+      </table>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_TYPE"           field="TYPE"           class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_ITEM_NAME"      field="PARA_NAME"      class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_PARAM_NAME"     field="ALIAS"          class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_MANAGE_YN"      field="MANAGE_YN"      class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_DISPLAY_YN"     field="DISPLAY_YN"     class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_FINE_TUNING_YN" field="FINE_TUNING_YN" class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_IMPORTANT_YN"   field="IMPORTANT_YN"   class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_VALUE_TYPE"     field="VALUE_TYPE"     class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_UNIT_TYPE"      field="UNIT_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_DATA_TYPE"      field="DATA_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_RMS_UNIT"       field="RMS_UNIT"       class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MIN_VALUE"      field="MIN_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MAX_VALUE"      field="MAX_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_OPTION"    field="SPEC_OPTION"    class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_UNIT"      field="SPEC_UNIT"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CONTROL_WINDOW" field="CONTROL_WINDOW" class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CORRECT_VALUE"  field="CORRECT_VALUE"  class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_ENUM"           field="ENUM"           class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_ENUM_VALUE"     field="ENUM_VALUE"     class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_RCP_TYPE"       field="SEQUENCE"       class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_PROCESS_TYPE"   field="PROCESS_TYPE"   class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_CCODE"          field="CCODE"          class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_CATEGORY"       field="CATEGORY"       class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_LENGTH"         field="LENGTH"         class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_UNIT"           field="UNIT"           class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_01"         field="UDC_01"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_02"         field="UDC_02"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_03"         field="UDC_03"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_01"      field="UDC_YN_01"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_02"      field="UDC_YN_02"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_03"      field="UDC_YN_03"      class="title_center"    width="100"  />
+        </tr>       
+      </table>
+    </modify>
+    <delete title="RMS_APPROVAL_TITLE_PARAMETER_DELETE">
+      <table type="label">
+        <tr>
+          <td	name="RMS_COLUMN_SITE" type="label" width="100" class="title"/>
+          <td	name="SITE" type="field"  width="120"/>
+          <td	name="RMS_COLUMN_FAB" type="label" width="100"  class="title"/>
+          <td	name="FAB" type="field"  width="120"/>
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_LINE" type="label" class="title"/>
+          <td	name="LINE" type="field" />
+          <td	name="RMS_COLUMN_AREA" type="label" class="title"/>
+          <td	name="AREA" type="field" />
+        </tr>
+        <tr>
+          <td	name="RMS_COLUMN_RMMODEL" type="label" class="title"/>
+          <td	name="RM_MODEL" type="field" />
+          <td	name="" type="label" class="title"/>
+          <td	name="" type="field" />
+        </tr>
+      </table>
+      <table type="rawdata">
+        <tr>
+          <td	name="RMS_COLUMN_ITEM_NAME"      field="PARA_NAME"      class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_PARAM_NAME"     field="ALIAS"          class="title_center_r"  width="120"  />
+          <td	name="RMS_COLUMN_MANAGE_YN"      field="MANAGE_YN"      class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_DISPLAY_YN"     field="DISPLAY_YN"     class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_FINE_TUNING_YN" field="FINE_TUNING_YN" class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_IMPORTANT_YN"   field="IMPORTANT_YN"   class="title_center_r"  width="60"  />
+          <td	name="RMS_COLUMN_VALUE_TYPE"     field="VALUE_TYPE"     class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_UNIT_TYPE"      field="UNIT_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_DATA_TYPE"      field="DATA_TYPE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_RMS_UNIT"       field="RMS_UNIT"       class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MIN_VALUE"      field="MIN_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_MAX_VALUE"      field="MAX_VALUE"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_OPTION"    field="SPEC_OPTION"    class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_SPEC_UNIT"      field="SPEC_UNIT"      class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CONTROL_WINDOW" field="CONTROL_WINDOW" class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_CORRECT_VALUE"  field="CORRECT_VALUE"  class="title_center_r"  width="80"  />
+          <td	name="RMS_COLUMN_ENUM"           field="ENUM"           class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_ENUM_VALUE"     field="ENUM_VALUE"     class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_RCP_TYPE"       field="SEQUENCE"       class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_PROCESS_TYPE"   field="PROCESS_TYPE"   class="title_center_r"  width="80" />
+          <td	name="RMS_COLUMN_CCODE"          field="CCODE"          class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_CATEGORY"       field="CATEGORY"       class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_LENGTH"         field="LENGTH"         class="title_center_r"  width="100"  />
+          <td	name="RMS_COLUMN_UNIT"           field="UNIT"           class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_01"         field="UDC_01"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_02"         field="UDC_02"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_03"         field="UDC_03"         class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_01"      field="UDC_YN_01"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_02"      field="UDC_YN_02"      class="title_center"    width="100"  />
+          <td	name="RMS_COLUMN_UDC_YN_03"      field="UDC_YN_03"      class="title_center"    width="100"  />
+        </tr>
+      </table>
+    </delete>
+  </body>
+</Settings>

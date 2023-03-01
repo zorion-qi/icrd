@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="MPA_INDEXTABLE" sourcename="INDEXTABLE">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_CATEGORY</HeaderKey>
+        <HeadName />
+        <Field>CATEGORY</Field>
+        <Width>80</Width>
+        <MaxLength />
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>A</Key>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_CODE</HeaderKey>
+        <HeadName />
+        <!-- defined on MPAColumnDefinition -->
+        <Field>CODE</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength />
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>B</Key>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN__NAME</HeaderKey>
+        <HeadName />
+        <!-- defined on MPAColumnDefinition -->
+        <Field>NAME</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength />
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>C</Key>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_ALIAS</HeaderKey>
+        <HeadName />
+        <!-- defined on MPAColumnDefinition -->
+        <Field>ALIAS</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>80</Width>
+        <MaxLength />
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>D</Key>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_DESCRIPTION</HeaderKey>
+        <HeadName />
+        <!-- defined on MPAColumnDefinition -->
+        <Field>DESCRIPTION</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength />
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>E</Key>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_DB_CALC</HeaderKey>
+        <HeadName />
+        <!-- defined on MPAColumnDefinition -->
+        <Field>DB_CALC</Field>
+        <!--defined on MPAColumnDefinition -->
+        <Width>120</Width>
+        <MaxLength />
+        <!--defined on MPAColumnDefinition -->
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>F</Key>
+      </Column>
+    </Header>
+  </page>
+</Settings>

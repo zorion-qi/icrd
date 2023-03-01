@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="ECM_EC_SPEC_COPY" sourcename="ECSpecListCopyPUC">
+    <Header>
+      <Column index="0">
+        <HeaderKey>ECM_COLUMN_INSERT</HeaderKey>
+        <HeadName></HeadName>
+        <Field></Field>
+        <Width>60</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField>""</SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="1">
+        <HeaderKey>ECM_COLUMN_MODIFY</HeaderKey>
+        <HeadName></HeadName>
+        <Field></Field>
+        <Width>60</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField>""</SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="2">
+        <HeaderKey>ECM_COLUMN_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <Field>V_SELECT</Field>
+        <Width>50</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="3">
+        <HeaderKey>ECM_COLUMN_EQP_OID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>EQPOID</Field>
+        <Width>75</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+      </Column>
+      <Column index="4">
+        <HeaderKey>ECM_COLUMN_EQ_ID</HeaderKey>
+        <HeadName></HeadName>
+        <Field>EQPID</Field>
+        <Width>100</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="5">
+        <HeaderKey>ECM_COLUMN_SETUP_TIME</HeaderKey>
+        <HeadName></HeadName>
+        <Field>SETUPTIME</Field>
+        <Width>130</Width>
+        <MaxLength></MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+  </page>
+</Settings>

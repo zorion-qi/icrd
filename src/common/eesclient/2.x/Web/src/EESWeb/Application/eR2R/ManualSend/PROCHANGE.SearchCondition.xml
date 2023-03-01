@@ -1,0 +1,46 @@
+<SearchCondition>
+  <Id>COMMON_REPORT_SEARCH_CONDITION</Id>
+  <!--
+        Attribute
+            id : unique name. It may be COLUMN NAME of search condition for the main query.
+ 
+        Node
+            DisplayName : It will be shown on the UI screen.
+            ConditionType :
+                available option : PERIOD | TEXT | COMBO | EDITCOMBO | CHECKBOX | MULTICHECK
+                if PERIOD, it would be shown with 2 DateTime picker to select both FROM and TO
+                if MULTICHECK, search condition would be 'IN' condition ( RECIPE_ID IN ( :rcp1, :rcp2, ... )
+                others would be equal condition ( EQP_ID = :eqpid )
+                if MULTICHECK, 'All' checkbox must be shown.
+            ViewName : It is DB table/view name to get the data to be selected.
+            RelatedCondition : Parent condition. If needed, use multiple items separated by comma(,)
+            DisplayColumn :
+            ValueColumn :
+            Mandatory : whether null condition allow or not
+            InitialValue :
+                if ConditionType is PERIOD, it could be defined how much days ago as initial value for the FROM/TO.
+            MinValue : It is validation item. The condition value can't lower then MinValue
+            MaxValue : It is validation item. The condition value can't greater then MaxValue (it is useful option to restrict search period)
+        -->
+  <Item id="CREATE_DTTS">
+    <DisplayName>CREATE_DTTS</DisplayName>
+    <ConditionType>PERIOD</ConditionType>
+    <ViewName/>
+    <RelatedCondition/>
+    <DisplayColumn/>
+    <ValueColumn/>
+    <Mandatory>Y</Mandatory>
+    <InitialValue unit ="H" count ="2" />
+    <MaxPeriod unit="Y" count="1"/>
+  </Item>
+  <Item id="EQP_ID">
+    <DisplayName>EQP ID</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <ViewName>VW_R2R_CONDITION_PROCHANGE_T4</ViewName>
+    <RelatedCondition>CREATE_DTTS</RelatedCondition>
+    <DisplayColumn>EQP_ID</DisplayColumn>
+    <ValueColumn>EQP_ID</ValueColumn>
+    <Mandatory>Y</Mandatory>
+    <IncludeAll>N</IncludeAll>
+  </Item>
+</SearchCondition>

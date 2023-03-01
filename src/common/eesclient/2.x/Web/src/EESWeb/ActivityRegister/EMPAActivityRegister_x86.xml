@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>
+	<!-- eMPA Activities -->
+	<Activity name = "LossStartActivity">			
+		<ActivityType>S</ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.LossStartActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.LossStartActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\LossStartActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>False</IsVisible>
+		<Description>Start Entity Point</Description>		
+	</Activity>	
+	<Activity name = "LossEndActivity">			
+		<ActivityType>E</ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.LossEndActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.LossEndActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\LossEndActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>False</IsVisible>
+		<Description>End Entity Point</Description>		
+	</Activity>	
+	<Activity name = "DefineLossVariablesActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.DefineLossVariablesActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.DefineLossVariablesActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\DefineLossVariablesActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Define Loss Variables</Description>		
+	</Activity>	
+	<Activity name = "AssignValueToVariableActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.AssignValueToVariableActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.AssignValueToVariableActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\AssignValueToVariableActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Assign Loss time to variables</Description>		
+	</Activity>	
+	<Activity name = "ExtractLossAtAlarmDataActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.ExtractLossAtAlarmDataActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.ExtractLossAtAlarmDataActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\ExtractLossAtAlarmDataActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Extract Loss from Alarm Data</Description>		
+	</Activity>	
+	<Activity name = "ExtractLossAtEventDataActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.ExtractLossAtEventDataActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.ExtractLossAtEventDataActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\ExtractLossAtEventDataActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Extract Loss from Event data</Description>		
+	</Activity>	
+	<Activity name = "ExtractLossAtStatusDataActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.ExtractLossAtStatusDataActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.ExtractLossAtStatusDataActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\ExtractLossAtStatusDataActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Extract Loss from Status Data</Description>		
+	</Activity>	
+	<Activity name = "GetContextDataActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.GetContextDataActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.GetContextDataActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\GetContextDataActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Get Context</Description>		
+	</Activity>	
+	<Activity name = "IsChangedContextDataActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.IsChangedContextDataActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.IsChangedContextDataActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\IsChangedContextDataActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>To determine whether context is changed.</Description>		
+	</Activity>	
+	<Activity name = "IsReportCutOffActivity">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eMPA.Activity.IsReportCutOffActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\BISTel.eMPA.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.LOSS.Activity.IsReportCutOffActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files (x86)\BISTel\EES\ActivityRegister\eMPA\IsReportCutOffActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description></Description>		
+	</Activity>	
+</Activities>

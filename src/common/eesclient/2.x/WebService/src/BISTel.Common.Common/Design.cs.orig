@@ -1,0 +1,53 @@
+﻿using System.Runtime.CompilerServices;
+<<<<<<< HEAD
+using BISTel.PeakPerformance.Client.CommonLibrary;
+
+=======
+
+using BISTel.PeakPerformance.Client.CommonLibrary;
+>>>>>>> 6d0bff7... COMMON-1995 'using widowsapp' 제거
+
+namespace BISTel.Common.Common
+{
+    public static class Design
+    {
+        static Design()
+        {
+            _titlepaneltoppadding = 5;
+            _buttonlistrightmargin = 25;
+        }
+
+        private static int _titlepaneltoppadding;
+        public static int TitlePanelTopPadding
+        {
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            get
+            {
+                SharedDataAccessHelper.GetData();
+                return _titlepaneltoppadding;
+            }
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            set
+            {
+                SharedDataAccessHelper.SetData(value);
+            }
+        }
+
+        private static int _buttonlistrightmargin;
+        public static int ButtonListRightMargin
+        {
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            get
+            {
+                SharedDataAccessHelper.GetData();
+                return _buttonlistrightmargin;
+            }
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            set
+            {
+                SharedDataAccessHelper.SetData(value);
+            }
+        }
+
+    }
+}

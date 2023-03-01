@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menus>
+
+  <!--Custom Page-->
+  <!-- MS-SQL-->
+  <!--<menu name="Common Config" func="COMMON_ADMIN" visible="Y" >
+    <item name="Fab Config" func="FAB_CONFIG" property="ADD,DELETE_CHECK,SAVE,REFRESH"   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.LineRegisterPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+    <item name="Area Config" func="AREA_CONFIG" property="ADD,DELETE_CHECK,SAVE,REFRESH"   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.AreaRegisterPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"  helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+    <item name="Code Config" func="CODE_CONFIG" property="ADD,DELETE_CHECK,Import,Export,SAVE,REFRESH"   dll="DLLS/eCOMMON/BISTel.COMMON.Page.dll" classname="BISTel.Common.Page.CodeRegister" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"  helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+    <item name="Model Config" func="MODEL_CONFIG" property="ADD,IMPORT,EXPORT,SAVE,REFRESH,MODEL_VERION_DCP"   dll="DLLS/eRMS/BISTel.eRMS.Custom.Page.dll" classname="BISTel.eRMS.Custom.Page.CommonConfig.ModelConfigPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"  helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+    <item name="Module Model Config" func="MODULE_MODEL_CONFIG" property="Search,SORT,ADD,SAVE,EXPORT,REFRESH"   dll="DLLS/eRMS/BISTel.eRMS.Custom.Page.dll" classname="BISTel.eRMS.Custom.Page.CommonConfig.ModuleModelConfigPUC" visible="N" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"  helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+    <item name="EQP Config" func="EQP_CONFIG" property="ADD,IMPORT,EXPORT,SAVE,REFRESH"   dll="DLLS/eRMS/BISTel.eRMS.Custom.Page.dll" classname="BISTel.eRMS.Custom.Page.CommonConfig.EQPConfigPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"  helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+    <item name="Client Interface Config" func="CLIENT_INTERFACE_CONFIG" property="ADD,SAVE,REFRESH"   dll="DLLS/eRMS/BISTel.eRMS.Custom.Page.dll" classname="BISTel.eRMS.Custom.Page.CommonConfig.TargetConfigPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N"  helpurl="Application/eRMS/Help/eRMS_UG.pdf"/>
+  </menu>-->
+  
+  <menu name="RMS Modeling" func="MODELING" visible="T">
+    <item name="Create RM Model" func="RM_MODEL"  property="VIEW,SORT,RMS_ADD_MULTI,DELETE,SAVE,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Modeling.RMModelPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Tool Registration"  func="EQP_INFO"   property="VIEW,RMS_VIEW_DETAIL_EQP_INFO,SAVE,DELETE,RMS_EQP_ASSIGN" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Modeling.RMSEQPInfoPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Parameter Modeling" func="PARAMETER_INFO" property="VIEW,RMS_ADD_MULTI,DELETE,SAVE,RMS_PARAM_COPY,EXCEL_IMPORT,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Parameter.RMSParamInfoPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <!-- Default Setting of this menu item is hidden. This Feature is for Customer Sg. in case of Sg Site, Remove this Comments caracter and reveal this menu please.    
+    <item name="User Parameter Modeling" func="USER_PARAMETER" property="VIEW,ADD,DELETE,SAVE,EXCEL_IMPORT,EXCEL_EXPORT,RMS_ADD_FORMULA,RMS_MODIFY_FORMULA,RMS_DELETE_FORMULA,RMS_APPLY_FORMULA,RMS_ADD_RELATION,RMS_DELETE_RELATION" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Parameter.UserParamInfoPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    -->
+    <item name="RDL-WorkFlow Mapper"  func="RDL_WF_MAPPER"   property="VIEW,SAVE,DELETE" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Modeling.RDLMapperPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="Recipe List" func="RECIPE LIST" visible="T">    
+    <item name="Real-time Recipes" func="REAL_EQP_RECIPES" property="VIEW,SORT,RMS_UPLOAD_RECIPE,RMS_RECIPE_COMPARE,RMS_MULTIAPPROVAL,RMS_AUTOSAVE,RMS_AUTOSAVE_MODIFY,RMS_EQUIPMENT_RECIPES_DELETE,RMS_VALIDATION_SIMULATION,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeList.RealEQPRecipeListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="RMS Recipes" func="EQ_RECIPES" property="VIEW,SORT,RMS_RECIPE_EDITOR,RMS_UPLOAD_RECIPE,RMS_RECIPE_COMPARE,RMS_DELETE_RECIPE,RMS_IDLE_TIME_INITIALIZATION,RMS_RECIPE_COPY,RMS_RECIPE_COPY_OVERWRITE,RMS_RECIPE_PROPERTY,RMS_LAST_VALIDATION_INFORMATION,RMS_RECIPE_RELATION_MAP,RMS_VALIDATION_SIMULATION,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeList.EQPRecipeListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Recipe Relation Map" func="RECIPE_RELATION_MAP" property="VIEW,RMS_RECIPE_EDITOR,RMS_RECIPE_COMPARE,RMS_UPLOAD_RECIPE,RMS_AUTOSAVE,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeList.RecipeRelationMapPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="RMS Model Recipes" func="MODEL_RECIPES" property="VIEW,SORT,RMS_RECIPE_EDITOR,RMS_RECIPE_COMPARE,RMS_DELETE_RECIPE,RMS_RECIPE_PROPERTY,RMS_RECIPE_RELATION_MAP,EXCEL_EXPORT,RMS_MODELSPEC_COPY" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeList.ModelRecipeListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Recipe Activate/DeActivate" func="ACTIVATE_DEACTIVATE" property="VIEW,SORT,ACTIVE,RMS_RECIPE_EDITOR,RMS_RECIPE_COMPARE,RMS_DELETE_RECIPE,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeList.ActivateDeActivatePUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>    
+  </menu>
+
+  <menu name="Recipe Management" func="RECIPE EDIT" visible="T" >
+    <item name="Process Recipe Editor" func="PROCESS_RECIPE_EDITOR" property="VIEW,RMS_VALIDATION_SIMULATION,SAVE,RMS_RECIPE_COPY,RMS_RECIPE_COPY_OVERWRITE,RMS_UPLOAD_RECIPE,RMS_DOWNLOAD_RECIPE,EXCEL_IMPORT,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeManagement.ProcessRecipeEditorPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Sequence Recipe Editor" func="SEQUENCE_RECIPE_EDITOR" property="VIEW,SAVE,RMS_VALIDATION_SIMULATION,RMS_RECIPE_COPY,RMS_UPLOAD_SEQUENCE_RECIPE,RMS_RECIPE_UPLOAD_SUBRECIPE,RMS_AUTOSAVE,RMS_DOWNLOAD_RECIPE,RMS_RECIPE_COMPARE,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeManagement.SequenceRecipeEditorPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Parameter Editor" func="PARAMETER_EDITOR" property="VIEW,SAVE,RMS_UPLOAD_RECIPE,EXCEL_EXPORT,RMS_RECIPE_EDITOR,RMS_VALIDATION_SIMULATION" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeManagement.ParameterEditorPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <!-- This feature has not been developed yet.    
+    <item name="Update Recipe Structure" func="UPDATE_RECIPE_STRUCTURE" property="VIEW,SORT,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeManagement.RecipeStructureUpdatePUC" visible="N" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    -->
+  </menu>
+
+  <menu name="Compare Recipes" func="RECIPE_COMPARE_" visible="T" >
+    <item name="Compare Process Recipes" func="PROCESS_RECIPE_COMPARE" property="VIEW,RMS_RECIPE_EDITOR,RMS_UPLOAD_RECIPE,RMS_RECIPE_HISTORY,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeCompare.ProcessRecipeComparePUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Compare Sequence Recipes" func="SEQUENCE_RECIPE_COMPARE" property="VIEW,RMS_RECIPE_HISTORY,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeCompare.SequenceRecipeComparePUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="RMS Report" func="REPORT" visible="T">
+    <item name="Tool History" func="EQP_HISTORY" property="VIEW,SORT,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.History.EQPHistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Parameter History" func="PARAM_HISTORY" property="VIEW,SORT,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.History.ParamHistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Recipe History" func="RECIPE_HISTORY" property="VIEW,SORT,EXCEL_EXPORT,RMS_RECIPE_EDITOR,RMS_RECIPE_COMPARE" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.History.RecipeHistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Revision History" func="REVISION_HISTORY" property="VIEW,SEARCH,COPY_CHART,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Report.RevisionHistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Recipe Validation History" func="VALIDATION_HISTORY" property="VIEW,SORT,RMS_RECIPE_HISTORY,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.History.ValidationHistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Modeling Status" func="REGISTRATION_STATUS" property="VIEW,RMS_COPY_CHART,EXCEL_EXPORT,RMS_VIEW_DETAIL_EQP_INFO,RMS_VIEW_DETAIL_RECIPE_INFO" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Report.RegistrationStatusPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Validation Result" func="VALIDATION" property="VIEW,RMS_COPY_CHART,RMS_RECIPE_VALIDATION_HISTORY,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.Report.ValidationReportPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="ECM Modeling" func="MODELING" visible="T">
+    <item name="EC Tool Registration"  func="EC_EQP_MODELING"   property="VIEW,SORT,SAVE,DELETE,RMS_ECLIST,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll" classname="BISTel.eRMS.ECM.Page.ToolModeling.ToolModelingPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>    
+    <item name="Equipment Constant ID" func="EC_MODELING" property="VIEW,ADD,DELETE,SAVE,RMS_ECLIST_UPLOAD,RMS_SELECTED_ECLIST_UPLOAD,RMS_ECLIST_VALUE_UPLOAD,RMS_ECEDITOR,COPY,EXCEL_EXPORT,EXCEL_IMPORT,SORT" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll" classname="BISTel.eRMS.ECM.Page.ECManagement.ECIDManagementPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="ECM Management" func="MANAGEMENT" visible="T" >
+    <item name="Equipment Constant SPEC Editor" func="EC_EDITOR" property="VIEW,DELETE,SAVE,RMS_ECVALUE_UPLOAD,RMS_ECVALUE_DOWNLOAD,COPY,EXCEL_EXPORT,SORT,Modify_Interlock" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll" classname="BISTel.eRMS.ECM.Page.ECManagement.ECEditorPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Equipment Constant Comparisons " func="EC_COMPARE" property="VIEW,RMS_ECVALUE_UPLOAD,RMS_ECEDITOR,EXCEL_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll" classname="BISTel.eRMS.ECM.Page.ECCompare.ECComparePUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="ECM Report" func="REPORT" visible="T">
+    <item name="EC Tool History"       func="ECM_EQP_HISTORY"        property="VIEW,SORT,EXPORT" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll"  classname="BISTel.eRMS.ECM.Page.History.EQPHistoryPUC"        visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="ECID History"       func="ECM_EC_HISTORY"         property="VIEW,SORT,EXPORT" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll"  classname="BISTel.eRMS.ECM.Page.History.ECIDHistoryPUC"       visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="EC SPEC History"    func="ECM_ECSPEC_HISTORY"     property="VIEW,SORT,EXPORT" dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll"  classname="BISTel.eRMS.ECM.Page.History.ECSpecHistoryPUC"     visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="EC Validation History" func="ECM_VALIDATION_HISTORY" property="VIEW,SORT,RMS_ECSPEC_HISTORY,EXPORT"           dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll"  classname="BISTel.eRMS.ECM.Page.History.ValidationHistoryPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Modeling Status Report"   func="ECM_REGISTRATION_STATUS"  property="VIEW,RMS_COPY_CHART,EXCEL_EXPORT"                     dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll"  classname="BISTel.eRMS.ECM.Page.Report.RegistrationStatusPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Validation Result Report" func="ECM_VALIDATION_RESULT"    property="VIEW,RMS_COPY_CHART,EXCEL_EXPORT,ECM_VALIDATION_HISTORY"  dll="DLLS/eRMS/BISTel.eRMS.ECM.Page.dll"  classname="BISTel.eRMS.ECM.Page.Report.ValidationReportPUC"   visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="Approval" func="APPROVAL_" visible="T">
+    <item name="Approval List" func="APPROVAL_LIST" property="VIEW,SORT,EXCEL_EXPORT,RMS_VIEWAPPROVAL" dll="DLLS/eRMS/BISTel.eRMS.Approval.Page.dll" classname="BISTel.eRMS.Approval.Page.ApprovalListPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Approval authority config" func="APPROVAL_AUTHORITY_CONFIG" property="VIEW,SORT,SAVE,DELETE" url="" dll="DLLS/eRMS/BISTel.eRMS.Approval.Page.dll" classname="BISTel.eRMS.Approval.Page.ApprovalAuthorityConfigPUC" visible="Y" mymenu="N" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+  </menu>
+
+  <menu name="Transference" func="TRANSFERENCE" visible="T">
+    <item name="XML Import Export"        func="IMPORT_EXPORT_XML"    property="VIEW,SAVE,RMS_IMPORT,RMS_EXPORT" dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.RecipeManagement.ImportExportXML" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>
+    <item name="Transference : Process Recipe"     func="RMS_TRANS_RECIPE"     property="VIEW,RMS_RECIPE_COMPARE" dll="DLLS/eRMS/BISTel.eRMS.Page.dll"  classname="BISTel.eRMS.Page.Transference.TransRecipePUC"    visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="Y" helpurl="Application/eRMS/Help/RMS_UG_Eng.pdf"/>    
+  </menu>
+
+</menus>

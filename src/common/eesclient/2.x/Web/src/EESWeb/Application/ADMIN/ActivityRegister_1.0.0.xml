@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>
+  <!-- BISTel Inc. Common Activities-->
+  <Activity name = "Break">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.BreakActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Breaking a loop</Description>
+  </Activity>
+  <Activity name = "Continue">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.ContinueActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Continuing a loop</Description>
+  </Activity>
+  <Activity name = "DateTime">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.DateTimeActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.CommonActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Functions related DateTime</Description>
+  </Activity>
+  <Activity name = "End">
+    <ActivityType>E</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.EndActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description>End of workflow</Description>
+  </Activity>
+  <Activity name = "FootPrint">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.FootPrintActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.CommonActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Logging user-define log message</Description>
+  </Activity>
+  <Activity name = "For">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.ForActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Looping through set of flow for the provided count</Description>
+  </Activity>
+  <Activity name = "If-else">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.IfElseActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Checking a condition</Description>
+  </Activity>
+  <Activity name = "If-elseCond">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.IfElseConditionActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Condition for If-else activity</Description>
+  </Activity>
+  <Activity name = "Note">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.NoteActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.CommonActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Comments within workflow</Description>
+  </Activity>
+  <Activity name = "Start">
+    <ActivityType>S</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.StartActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description>Start of workflow</Description>
+  </Activity>
+  <Activity name = "String">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.StringActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.CommonActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>String related functions</Description>
+  </Activity>
+  <Activity name = "SubWorkflow">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.SubWorkflowActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.CommonActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>SubWorkflow</Description>
+  </Activity>
+  <Activity name = "Switch">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.SwitchActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Checking a condition</Description>
+  </Activity>
+  <Activity name = "SwitchCase">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.SwitchCaseActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Condition for Switch Activity</Description>
+  </Activity>
+  <Activity name = "Terminate">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.TerminateActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Terminating workflow</Description>
+  </Activity>
+  <Activity name = "Variable">
+    <ActivityType>C</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.CommonActivity.VariableActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.CommonActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Defining local variables</Description>
+  </Activity>
+  <Activity name = "While">
+    <ActivityType>F</ActivityType>
+    <DesignClassName>BISTel.Common.GraphicalWorkflow.FlowActivity.WhileActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\LIB\BISTel.Common.GraphicalWorkflow.FlowActivity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Looping through set of flow while provided condition is true</Description>
+  </Activity>
+  <!-- BISTel Inc. R2R Activities-->
+	<Activity name = "Allocator">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eR2R.Activity.AllocatorActivity</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+		<RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.AllocatorActivity</RuntimeClassName>		
+		<RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\DeadbandActivity.class</RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Assigning data from various sources to various targets</Description>		
+	</Activity>
+	<Activity name = "BISTel.eR2R.Activity.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eR2R.Activity.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.Common.dll</DesignClassPath>	
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Common Library for R2R Activity</Description>
+	</Activity>
+	<Activity name = "BISTel.eR2R.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eR2R.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Common.dll</DesignClassPath>		
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>	
+		<Description>Common Library for R2R</Description>	
+	</Activity>
+  <Activity name = "Calculator">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.CalculatorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.CalculatorActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\CalculatorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Calculating a formula</Description>
+  </Activity>
+  <Activity name = "Controller">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.ControllerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.ControllerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\ControllerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined Control algorithm</Description>
+  </Activity>
+  <Activity name = "DataFilter">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.DataFilterActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.DataFilterActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\DataFilterActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Filtering out data</Description>
+  </Activity>
+  <Activity name = "Deadband">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.DeadbandActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.DeadbandActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\DeadbandActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined Band checking algorithm</Description>
+  </Activity>
+  <Activity name = "EventGenerator">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.EventGeneratorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.EventGeneratorActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\EventGeneratorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Triggering internal event</Description>
+  </Activity>
+  <Activity name = "Feedforward">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.FeedforwardActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.FeedforwardActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\FeedforwardActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Saving feedforward metrology</Description>
+  </Activity>
+  <Activity name = "LotData">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.LotDataActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.LotDataActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\LotDataActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Managing data related LOT</Description>
+  </Activity>
+  <Activity name = "Matrix">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.MatrixActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.MatrixActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\MatrixActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Calculating a matrix formula</Description>
+  </Activity>
+  <Activity name = "Optimizer">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.OptimizerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.OptimizerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\OptimizerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined optimization algorithm</Description>
+  </Activity>
+  <Activity name = "Predictor">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.PredictorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.PredictorActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\PredictorActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Pre-Defined prediction algorithm</Description>
+  </Activity>
+  <Activity name = "R2REnd">
+    <ActivityType>E</ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.R2REndActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.R2REndActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\R2REndActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description>End of R2R workflow</Description>
+  </Activity>
+  <Activity name = "R2RStart">
+    <ActivityType>S</ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.R2RStartActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.R2RStartActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\R2RStartActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description>Start of R2R workflow</Description>
+  </Activity>
+  <Activity name = "State">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.StateActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.StateActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\StateActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Managing data related R2R State</Description>
+  </Activity>
+  <Activity name = "Statistics">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.StatisticsActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.StatisticsActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\StatisticsActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Calculating in statistical functions</Description>
+  </Activity>
+  <Activity name = "Transform">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Activity.TransformActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Flow.Activity.TransformActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\TransformActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Transforming data</Description>
+  </Activity>
+  <!-- Custom Activities-->
+  <Activity name = "ContextInformationManager">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Custom.Activity.ContextInformationManagerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Custom.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Custom.Flow.Activity.ContextInformationManagerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\ContextInformationManagerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Gathering the context information of ongoing run in a equipment</Description>
+  </Activity>
+  <Activity name = "FFManager">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Custom.Activity.FFManagerActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Custom.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Custom.Flow.Activity.FFManagerActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\FFManagerActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Managing Feedforward metrology before saving</Description>
+  </Activity>
+  <Activity name = "Notification">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Custom.Activity.NotificationActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Custom.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Custom.Flow.Activity.NotificationActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\NotificationActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Sending email or pager</Description>
+  </Activity>
+  <Activity name = "ReplyMsg">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eR2R.Custom.Activity.ReplyMsgActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eR2R\BISTel.eR2R.Custom.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.R2R.Custom.Flow.Activity.ReplyMsgActivity</RuntimeClassName>
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\PPServer\Classes\ReplyMsgActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description>Generating reply message for other system</Description>
+  </Activity>
+</Activities>

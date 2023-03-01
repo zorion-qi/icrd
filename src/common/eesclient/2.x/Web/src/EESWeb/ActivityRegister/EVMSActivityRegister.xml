@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Activities>
+  	<!-- BISTel Inc. VMS Common & VMS Activities Common -->
+	<Activity name = "BISTel.eVMS.Activity.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eVMS.Activity.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.Common.dll</DesignClassPath>	
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>
+		<Description>Common Library for eVMS Activity</Description>
+	</Activity>
+	<Activity name = "BISTel.eVMS.Common">			
+		<ActivityType></ActivityType>		
+		<DesignClassName>BISTel.eVMS.Common</DesignClassName>
+		<DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Common.dll</DesignClassPath>		
+		<RuntimeClassName></RuntimeClassName>		
+		<RuntimeClassPath></RuntimeClassPath>
+		<RuntimeCodeType>CL</RuntimeCodeType>				
+		<IsVisible>True</IsVisible>	
+		<Description>Common Library for eVMS</Description>	
+	</Activity>
+  	<!-- BISTel Inc. eVMS Activities -->
+  <Activity name = "Assign">			
+    <ActivityType></ActivityType>		
+    <DesignClassName>BISTel.eR2R.Activity.AllocatorActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.VMS.Flow.Activity.AssignActivity</RuntimeClassName>		
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eVMS\AssignActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>				
+    <IsVisible>True</IsVisible>
+    <Description>Assigning data from various sources to various targets</Description>		
+  </Activity>
+  <Activity name = "BasicStatistic">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.BasicStatisticActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Correlation">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.CorrelationActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Distribution">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.DistributionActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Importance">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.ImportanceActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "PCA">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.PCAActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Predict">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.PredictActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.VMS.Flow.Activity.PredictActivity</RuntimeClassName>		
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eVMS\PredictActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "RemoveOutliers">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.RemoveOutliersActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Retrain">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.RetrainActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.VMS.Flow.Activity.RetrainActivity</RuntimeClassName>		
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eVMS\RetrainActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Test">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.TestActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "Train">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.TrainActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "TransformVariables">
+    <ActivityType></ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.TransformVariablesActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>True</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "VMSBegin">
+    <ActivityType>S</ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.VMSBeginActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.VMS.Flow.Activity.VMSBeginActivity</RuntimeClassName>		
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eVMS\VMSBeginActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "VMSEnd">
+    <ActivityType>E</ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.VMSEndActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>		
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "VMSStart">
+    <ActivityType>S</ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.VMSStartActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName></RuntimeClassName>
+    <RuntimeClassPath></RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description></Description>
+  </Activity>
+  <Activity name = "VMSTerminate">
+    <ActivityType>E</ActivityType>
+    <DesignClassName>BISTel.eVMS.Activity.VMSTerminateActivity</DesignClassName>
+    <DesignClassPath>C:\Program Files\BISTel\EES\DLLS\eVMS\BISTel.eVMS.Activity.dll</DesignClassPath>
+    <RuntimeClassName>BISTel.PeakPerformance.VMS.Flow.Activity.VMSTerminateActivity</RuntimeClassName>		
+    <RuntimeClassPath>C:\Program Files\BISTel\EES\ActivityRegister\eVMS\VMSTerminateActivity.class</RuntimeClassPath>
+    <RuntimeCodeType>CL</RuntimeCodeType>
+    <IsVisible>False</IsVisible>
+    <Description></Description>
+  </Activity>
+
+</Activities>

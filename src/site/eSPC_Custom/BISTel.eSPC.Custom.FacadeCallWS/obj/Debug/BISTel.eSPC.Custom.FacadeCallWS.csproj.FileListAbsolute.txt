@@ -1,0 +1,9 @@
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.eSPC.Custom.FacadeCallWS.dll.config
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.eSPC.Custom.FacadeCallWS.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.eSPC.Custom.FacadeCallWS.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.csproj.AssemblyReference.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.csproj.CoreCompileInputs.cache
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.pdb
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.PeakPerformance.Client.CommonLibrary.dll
+D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.csproj.CopyComplete

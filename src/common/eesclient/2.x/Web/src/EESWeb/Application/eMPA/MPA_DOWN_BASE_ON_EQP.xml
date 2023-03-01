@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <Spread index="0" rowwidth="110" description="Down Base on Equipment">
+    <RowHeader index="0" key="A" caption="MPA_COLUMN_COUNT" visible="true" />
+    <RowHeader index="1" key="B" caption="MPA_COLUMN_MTBA"  visible="true" />
+    <RowHeader index="2" key="C" caption="MPA_COLUMN_MTTR"  visible="true" />
+    
+  </Spread>
+</Settings>

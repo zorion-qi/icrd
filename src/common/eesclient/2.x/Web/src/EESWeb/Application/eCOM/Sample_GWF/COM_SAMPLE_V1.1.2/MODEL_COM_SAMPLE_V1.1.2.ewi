@@ -1,0 +1,48 @@
+<Workflow appname="COM" modeltype="MODEL" modelrawid="118" name="COM_SAMPLE_EE">
+  <Property>
+    <modelproperty>
+      <state state_type="OCAP_CONDITION_STATE" state_name="ModelAllCondition" key_name="CONDITION_ALL_RECIPE_KEY" key_items="APPLICATION_NAME;LOCATION_RAWID;AREA_RAWID;EQP_MODEL;EQP_ID;EQP_MODULE_ID;PARAM_NAME;">
+        <item name="BOTH_DATA" array_use_yn="Y" stack_size="50">
+        </item>
+        <item name="FAULT_DATA" array_use_yn="Y" stack_size="50">
+        </item>
+        <item name="WARNING_DATA" array_use_yn="Y" stack_size="50">
+        </item>
+        <item name="BOTH_OCAP_LAST_DATA" array_use_yn="N" stack_size="">
+        </item>
+        <item name="FAULT_OCAP_LAST_DATA" array_use_yn="N" stack_size="">
+        </item>
+        <item name="WARNING_OCAP_LAST_DATA" array_use_yn="N" stack_size="">
+        </item>
+      </state>
+      <state state_type="OCAP_CONDITION_STATE" state_name="ModelSameCondition" key_name="CONDITION_SAME_RECIPE_KEY" key_items="APPLICATION_NAME;LOCATION_RAWID;AREA_RAWID;EQP_MODEL;EQP_ID;EQP_MODULE_ID;PARAM_NAME;RECIPE_ID;">
+        <item name="BOTH_DATA" array_use_yn="Y" stack_size="50">
+        </item>
+        <item name="FAULT_DATA" array_use_yn="Y" stack_size="50">
+        </item>
+        <item name="WARNING_DATA" array_use_yn="Y" stack_size="50">
+        </item>
+        <item name="BOTH_OCAP_LAST_DATA" array_use_yn="N" stack_size="">
+        </item>
+        <item name="FAULT_OCAP_LAST_DATA" array_use_yn="N" stack_size="">
+        </item>
+        <item name="WARNING_OCAP_LAST_DATA" array_use_yn="N" stack_size="">
+        </item>
+      </state>
+      <state state_type="OCAP_RANGE_STATE" state_name="ModelSameRange" key_name="RANGE_SAME_RECIPE_KEY" key_items="LOCATION_RAWID;AREA_RAWID;EQP_MODEL;EQP_ID;EQP_MODULE_ID;RECIPE_ID;">
+        <item name="LOT_DATA" array_use_yn="Y" stack_size="20">
+        </item>
+        <item name="SUBSTRATE_DATA" array_use_yn="Y" stack_size="30">
+        </item>
+      </state>
+      <state state_type="OCAP_RANGE_STATE" state_name="ModelAllRange" key_name="RANGE_ALL_RECIPE_KEY" key_items="LOCATION_RAWID;AREA_RAWID;EQP_MODEL;EQP_ID;EQP_MODULE_ID;">
+        <item name="LOT_DATA" array_use_yn="Y" stack_size="20">
+        </item>
+        <item name="SUBSTRATE_DATA" array_use_yn="Y" stack_size="30">
+        </item>
+      </state>
+    </modelproperty>
+  </Property>
+  <Method methodrawid="94" name="EVENT_REPORT" workflowrawid="559" version="2" />
+  <Method methodrawid="93" name="FAULT_REPORT" workflowrawid="560" version="2" />
+</Workflow>

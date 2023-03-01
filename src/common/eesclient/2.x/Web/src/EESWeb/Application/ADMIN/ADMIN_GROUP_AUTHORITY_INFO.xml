@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <Page key="GROUP_AUTHORITY_INFO" sourcename="AuthorityGroupPUC_V2">
+    <Buttons key="GROUP_AUTHORITY_INFO_GROUP_REGISTER_BTN">
+      <Button index="0">
+        <ButtonKey>ADD</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </Button>
+      <Button index="1">
+        <ButtonKey>MODIFY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </Button>
+      <Button index="2">
+        <ButtonKey>DELETE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </Button>
+    </Buttons>
+    <Header key="GROUP_AUTHORITY_INFO_GROUP_REGISTER_SPREAD">
+      <Column index="0">
+        <HeaderKey>GROUP_AUTHORITY_INFO_GROUP_REGISTER_ALL</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>ALL</Field>
+        <Width>80</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="1">
+        <HeaderKey>GROUP_AUTHORITY_INFO_GROUP_REGISTER_SOLUTION</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>SOLUTION</Field>
+        <Width>75</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>NULL
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+      <Column index="2">
+        <HeaderKey>GROUP_AUTHORITY_INFO_GROUP_REGISTER_MENU</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <Field>MENU</Field>
+        <Width>150</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData>NULL
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <ContextMenuName></ContextMenuName>
+      </Column>
+
+    </Header>
+  </Page>
+</Settings>

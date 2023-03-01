@@ -1,0 +1,716 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<multilanguage>
+	<message>
+    <code name="SPC_INFO_LOADING_DATA">Searching for data.</code>
+    <code name="SPC_INFO_CLICK_SERIES">Please select a series for Viewing OCAP.</code>
+    <code name="SPC_INFO_SELECT_RULE">Please select a rule</code>
+    <code name="SPC_INFO_SEARCH_SAMPLE_DATA">Please search sample data first.</code>
+    <code name="SPC_INFO_INPUT_OUTLIER_VALUE">Please input value to set outlier.</code>
+    <code name="SPC_WARNING_IMPORT_COLUMN_VALUE_CANT_BE_MODIFIED">{0} column's value can't be modified. Please modify the excel file correctly or select the other file.</code>
+    <code name="SPC_WARNING_IMPORT_COLUMN_IS_NOT_EXIST">{0} column is not exist. please check the selected excel file.</code>
+    <code name="SPC_WARNING_IMPORT_ROW_COUNT_DIFFERENT">The number of the imported excel's is not matched with the current data.</code>
+    <code name="SPC_ERROR_IMPORT">Error occurred when read the selected excel file.@@nPlease check the file format.</code>
+    <code name="SPC_ERROR_INPUT_WHAT">Please input {0}.</code>
+    <code name="SPC_INFO_SELECT_MODEL_OR_CHART_ID">Please select SPC MODEL or input CHART ID.</code>
+    <code name="SPC_INFO_SELECT_AREA">Please Select Area.</code>
+    <code name="SPC_INFO_SELECT_EQPMODEL">Please Select EQP Model.</code>
+    <code name="SPC_INFO_SELECT_OR_CREATE_MODEL">Please Create/Select SPC Model.</code>
+    <code name="SPC_INFO_SELECT_MODEL">Please Select SPC Model.</code>
+    <code name="SPC_INFO_CREATE_MODEL">There is no SPC Model. @@nMove to Create SPC Model Pop-up.</code>
+    <code name="SPC_INFO_SEARCH">Please Search first.</code>
+    <code name="SPC_INFO_REGION_SPREAD">Please, specify the region on the spread.</code>
+    <code name="SPC_INFO_SELECT_ROW">Please, select a row.</code>
+    <code name="SPC_INFO_SELECT_SINGLE_ITEM">Select only single item.</code>
+    <code name="SPC_INFO_SELECT_SINGLE_MAIN_MODEL">Select only Main SPC Model item.</code>
+    <code name="SPC_INFO_MAIN_NOT_ELIMINATE">The main configuration will not be able to eliminate.</code>
+    <code name="SPC_INFO_MULTI_CALC_EXECUTE">MultiCalculation is executed, because of the multiple selection.</code>
+    <code name="SPC_INFO_MAIN_CANT_CALC">The main configuration will not be able to calculate.</code>
+    <code name="SPC_INFO_NEED_MS_OFFICE">You need microsoft office to read this file.</code>
+    <code name="SPC_INFO_CHART_ID_NOT_EXIST">CHART_ID {0} does not exist</code>
+    <code name="SPC_INFO_RAWID_NOT_EXIST">rawid {0} does not exist</code>
+    <code name="SPC_INFO_IMPORT">Data import completed.</code>
+    <code name="SPC_DIALOG_DELETE_CONFIG">Are you sure to delete selected configuration?</code>
+    <code name="SPC_DIALOG_DELETE_SPC_MODEL">Main/Sub Configuration will be deleted permanently. @@n Are you sure to delete selected SPC Model?</code>
+    <code name="SPC_INFO_ALREADY_ELIMINATED">[{0}]@@n@@nThis model was eliminated already.</code>
+    <code name="SPC_INFO_MODEL_ELIMINATED">This model was eliminated already.</code>
+    <code name="SPC_INFO_INTERLOCK_CANT_MODIFY">[INTERLOCK_YN]'s value can't be modified. Please modify the excel file correctly or select the other file.</code>
+    <code name="SPC_INFO_ACTIVATION_CANT_MODIFY">[ACTIVATION_YN]'s value can't be modified. Please modify the excel file correctly or select the other file.</code>
+    <code name="SPC_INFO_PASTE_ONLY_LIMIT">You can paste the data for only spec/control limit field.</code>
+    <code name="SPC_INFO_NO_PASTE_SPC_MODEL">There is no SPC Model to paste.</code>
+    <code name="SPC_INFO_SELECT_TARGET_MODEL">Please, select a target SPC Model.</code>
+    <code name="SPC_INFO_CHART_VALIDATION">Chart ID : {0} @@n{1} value is smaller than {2} value. Please Check it.</code>
+    <code name="SPC_INFO_INPUT_AUTO_CALC_PERIOD">Please input auto calculation period of Auto Calculation Option.</code>
+    <code name="SPC_INFO_INPUT_MIN_SAMPLE">Please input minimum samples of Auto Calculation Option.</code>
+    <code name="SPC_INFO_INPUT_DEFUALT_PERIOD">Please input default period of Auto Calculation Option.</code>
+    <code name="SPC_INFO_INPUT_MAX_PERIOD">Please input maximum period of Auto Calculation Option.</code>
+    <code name="SPC_INFO_INPUT_CONTROL_LIMIT">Please input control limit of Auto Calculation Option.</code>
+    <code name="SPC_INFO_INPUT_THRESHOLD">Please input control limit threshold of Auto Calculation Option.</code>
+    <code name="SPC_INFO_INPUT_AUTO_CALC_OPTION">Please input Auto Calculation Option.</code>
+    <code name="SPC_INFO_VALID_INPUT_NUM">Please input number between 1 and 100.</code>
+    <code name="SPC_INFO_VALID_DECIMAL">Please input number up to second decimal place.</code>
+    <code name="SPC_INFO_VALID_THRESHOLD">Control limit threshold can not be Zero(0).</code>
+    <code name="SPC_INFO_SELECT_OPTION">Please Select Control Limit to Use Option.</code>
+    <code name="SPC_INFO_INPUT_CALC_VALUE">Please input value of Calculation Value.</code>
+    <code name="SPC_INFO_VALID_SET_CONTEXT_EMPTY">It's not allow to set context value as empty when the group is checked.</code>
+    <code name="SPC_INFO_VALID_SET_CONTEXT_SINGLE_ITEM">It's not allow to set context value as single item when the group is checked.</code>
+    <code name="SPC_INFO_INPUT_PARAM">Please input parameter.</code>
+    <code name="SPC_INFO_INPUT_SAMPLE_CNT">Please input sample count.</code>
+    <code name="SPC_INFO_COMPOSE_CONTEXT">Please compose context.</code>
+    <code name="SPC_INFO_DUPLICATE_CONTEXT">Duplicated context. Please check context.</code>
+    <code name="SPC_INFO_DUPLICATE_FILTER">Duplicated filter. Please check filter.</code>
+    <code name="SPC_INFO_INPUT_CONTEXT_VALUE">Please input context value.</code>
+    <code name="SPC_INFO_VALID_SUB_CONFIG_CONTEXT">Sub configuration can not use the astrisks(*) as the context value.</code>
+    <code name="SPC_INFO_INPUT_FILTER">Please input filter value.</code>
+    <code name="SPC_INFO_VALID_CONTEXT_CHAR_SIZE">Context value can not over 1024 characters. Please check it.</code>
+    <code name="SPC_INFO_VALID_SUB_CONFIG_FILTER">Sub configuration can not use the astrisks(*) as the filter value.</code>
+    <code name="SPC_INFO_SELECT_PARAM_TYPE">Pelease select parameter type.</code>
+    <code name="SPC_INFO_ENTER_PARAM">First, enter the parameter.</code>
+    <code name="SPC_INFO_MAIN_CANT_USE_OPERTION">Main Config that has sub configuration can not use this operation.</code>
+    <code name="SPC_INFO_NO_CONTEXT_FIELD">No data in the Context field.</code>
+    <code name="SPC_INFO_NO_FILTER_KEY">No FILTER KEY Datas.</code>
+    <code name="SPC_INFO_EMPTY_CHANGE_UNCHECK">It's not allow to set context value as empty when the group is checked. @@nGroup changed to be unchecked.</code>
+    <code name="SPC_INFO_SINGLE_ITEM_CHANGE_UNCHECK">It's not allow to set context value as single item when the group is checked.@@nGroup changed to be unchecked.</code>
+    <code name="SPC_INFO_VALID_CHECK_GROUP_EMPTY">It's not allow to check group when the context value is empty.</code>
+    <code name="SPC_INFO_VALID_CHECK_GROUP_SINGLE_ITEM">It's not allow to check group when the context value is single item.</code>
+    <code name="SPC_INFO_SELECT_PARAM">Please select a parameter.</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_CNT">Please input a number for restricted sample count smaller than 10000.</code>
+    <code name="SPC_INFO_VALID_INPUT_HOUR">Please input a number for restricted hours smaller than 100.</code>
+    <code name="SPC_INFO_VALID_INPUT_DAY">Please input a number for restricted days smaller than 30.</code>
+    <code name="SPC_INFO_BINDING_JOB_WORKING">Binding job is working now. wait a moment.</code>
+    <code name="SPC_INFO_DUPLICATE_AREA">Duplicated area already exists.</code>
+    <code name="SPC_INFO_NO_DATA">There is no data.</code>
+    <code name="SPC_INFO_NO_DATA_FOR_WHAT">There is no {0} data.</code>
+    <code name="SPC_INFO_SELECT_ITEM">Please, Select Item.</code>
+    <code name="SPC_INFO_INPUT_SAMPLE_CONDITION">Please input sampling condition.</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_PERIOD">Please input sampling period value smaller than 100.</code>
+    <code name="SPC_INFO_VALID_INPUT_CNT">Please input sampling count value smaller than 10000.</code>
+    <code name="SPC_INFO_VALID_INPUT_CONDITION">Please input sampling condition value greater than 0.</code>
+    <code name="SPC_INFO_CHECK_PERIOD">Please check search period.</code>
+    <code name="SPC_INFO_SEARCH_SAMPLE_DATA_USE_BTN">Please search sample data first by using Draw Chart Button.</code>
+    <code name="SPC_INFO_INPUT_SIGMA">Please input SIGMA value.</code>
+    <code name="SPC_INFO_INPUT_PERCENT">Please input % value.</code>
+    <code name="SPC_INFO_INPUT_CONSTANT">Please input CONSTANT value.</code>
+    <code name="SPC_INFO_INPUT_VALUE_AS_NUM">Please input {0} value as number.</code>
+    <code name="SPC_INFO_INPUT_VALUE">Please input {0} value.</code>
+    <code name="SPC_INFO_NO_CALC_CONTROL_LIMIT">There is no data to calculate control limit.</code>
+    <code name="SPC_INFO_CALC_VALUE_BIGGER">Calculated {0} value is bigger than {1} value.</code>
+    <code name="SPC_INFO_CALC_VALUE_SMALLER">Calculated {0} value is smaller than {1} value.</code>
+    <code name="SPC_INFO_ERROR_CALC">Error occurred when calculate control limit.</code>
+    <code name="SPC_INFO_VALID_SVAE_CALC_BIGGER">You can not save the calculation result.@@nCalculated {0} value is bigger than {1} value.</code>
+    <code name="SPC_INFO_VALID_SVAE_CALC_SMALLER">You can not save the calculation result.@@nCalculated {0} value is smaller than {1} value.</code>
+    <code name="SPC_INFO_VALID_SVAE_CALC_TARGET">You can not save the calculation result.@@nTarget value is smaller than LSL value or bigger than USL.</code>
+    <code name="SPC_INFO_NO_DISPLAY_DATA">There is no data to display.</code>
+    <code name="SPC_INFO_SINGLE_DATA_CANT_MARKING">Can not use point marking function when chart has single data.</code>
+    <code name="SPC_INFO_SELECT_EQP_MODULE">Please select EQP ID/Module ID items.</code>
+    <code name="SPC_INFO_NO_COMPARE_CHART_ID">There is no chart id to be compared.</code>
+    <code name="SPC_INFO_SELECT_ONE_SPC_MODEL">Select only one SPC Model.</code>
+    <code name="SPC_INFO_COPY_SOURCE">Please copy source SPC model first.</code>
+    <code name="SPC_INFO_TARGET_SAME">Target SPC Model is same as source SPC Model.@@nPlease remove source SPC Model from target SPC Models.</code>
+    <code name="SPC_INFO_DIALOG_COPY">Are you sure to copy selected configuration?</code>
+    <code name="SPC_INFO_SELECT_CHART_ID">Please, select a chart ID.</code>
+    <code name="SPC_INFO_SELECT_SINGLE_CHART_ID">Select only single chart ID.</code>
+    <code name="SPC_INFO_CHART_ID_TYPE">Chart ID : {0} Chart Type : {1} @@n{2} value is smaller than {3} value. Please Check it.</code>
+    <code name="SPC_INFO_SEARCH_PARAMETER">Please search a parameter fisrt.</code>
+    <code name="SPC_INFO_SEARCH_SPC_MODEL_LIST">Please search spc model list first.</code>
+    <code name="SPC_INFO_SEARCH_SPC_MODEL">Please search spc model.</code>
+    <code name="SPC_INFO_SELECT_ONE_MODEL">Please select only one model.</code>
+    <code name="SPC_INFO_SEARCH_HISTORY">Please search history list first.</code>
+    <code name="SPC_INFO_SELECT_COMPARE_MODEL">Please select models to be compared.</code>
+    <code name="SPC_INFO_SELECT_VERSION">Please select version to be deleted.</code>
+    <code name="SPC_INFO_SELECT_ONE_VERSION">Please select only one version to be deleted.</code>
+    <code name="SPC_INFO_CANT_DEL_LAST_VERSION">User can not delete latest version.</code>
+    <code name="SPC_INFO_SUCCESS_DEL_VERSION">SPC Model version data is deleted successfully.</code>
+    <code name="SPC_INFO_FAIL_DEL_VERSION">Failed to delete SPC Model version data.</code>
+    <code name="SPC_INFO_VALID_INPUT_NUM_GREATER_THAN_ZERO">please input a number greater than 0.</code>
+    <code name="SPC_INFO_VALID_PN_VALUE">PN {0} value is smaller than PN {1} value. Please Check it.</code>
+    <code name="SPC_INFO_VALID_C_VALUE">C {0} value is smaller than C {1} value. Please Check it.</code>
+    <code name="SPC_INFO_VALID_P_VALUE">P {0} value is smaller than P {1} value. Please Check it.</code>
+    <code name="SPC_INFO_VALID_U_VALUE">U {0} value is smaller than U {1} value. Please Check it.</code>
+    <code name="SPC_INFO_INPUT_MODEL_NAME">Please input SPC model name.</code>
+    <code name="SPC_INFO_EXIST_SAME_MODEL_NAME">SPC Model that has same model name already exist.</code>
+    <code name="SPC_INFO_EXIST_SAME_MODEL_CONTEXT">SPC models that has the same PARAMETER and CONTEXT KEY/VALUE already exist. @@n@@nThe existing models : {0} @@n@@nIf you add a model with the same condition as existing models, the data storage will grow more accordingly. @@nNevertheless, do you want to add this SPC model?</code>
+    <code name="SPC_INFO_EXIST_SAME_SUB_MODEL_CONTEXT">A sub-model with same CONTEXT KEY/VALUE already exists. @@nPlease check a existing sub-model.</code>
+    <code name="SPC_INFO_DIALOG_SAVE_CHECK_GROUP_MODEL">If the Group is checked, the sub configurations will be deleted. @@n Are you sure to save the configuration?</code>
+    <code name="SPC_INFO_DIALOG_GROUPING_CONTEXT_MAIN_OR_SUB">Yes: The Added(Modified) Grouping Context(Exclude List) of Main Configuration will be applied to each Sub Configuration also.@@nNo: Only Main Configuration will be changed.@@nCancel: Cancel Save.</code>
+    <code name="SPC_INFO_DIALOG_APPLY_SPEC_MAIN_OR_SUB">Yes: The Rule/Spec Limit/Control Limit of Main Configuration will be applied to each Sub Configuration also.@@nNo: Only Main Configuration will be changed.@@nCancel: Cancel Save.</code>
+    <code name="SPC_INFO_DIALOG_APPLY_SPEC_MAIN_OR_SUB_WITH_PM">Yes: The Rule/Spec Limit/Control Limit/PM Recalculation of Main Configuration will be applied to each Sub Configuration also.@@nNo: Only Main Configuration will be changed.@@nCancel: Cancel Save.</code>
+    <code name="SPC_INFO_NO_CHANGE_DATA">There is no change data.</code>
+    <code name="SPC_INFO_CONTEXT_INFO_NOT_EXIST">Context Info does not exist.</code>
+    <code name="SPC_INFO_HISTORY_INFO_NOT_EXIST">History info does not exist.</code>
+    <code name="SPC_INFO_INPUT_THRESHOLD_CONDITION">Please input threshold condition.</code>
+    <code name="SPC_INFO_CACL_COMPLETE">Calculate completed.</code>
+    <code name="SPC_INFO_VALID_ENTER_INT">Please enter integer from 1 to 100.</code>
+    <code name="SPC_INFO_EXECUTE_CALC">Execute the Calculation first.</code>
+    <code name="SPC_INFO_SELECT_ROWS">Please select rows.</code>
+    <code name="SPC_INFO_SELECT_A_ROW">Please select a row.</code>
+    <code name="SPC_INFO_SELECT_OCAP_ITEM">Please select OCAP Item.</code>
+    <code name="SPC_INFO_INPUT_RULE_OPT">Please input rule option value.</code>
+    <code name="SPC_INFO_DUPLICATE_RULE">Duplicated Rule.</code>
+    <code name="SPC_INFO_VAILD_INPUT_FIELD">You can only input number or ';' into value field.</code>
+    <code name="SPC_INFO_VAILD_INPUT_FIELD_COMMA">You can only input number or ',' into value field.</code>
+    <code name="SPC_INFO_NOT_SAVE_TOGGLE_INFO">Not saved toggle information will be deleted. Would you like to process?</code>
+    <code name="SPC_INFO_NO_ANNOTATE_OCAP">No Annotated OCAP Data.</code>
+    <code name="SPC_INFO_NO_SAVE_DATA">There is no data to save.</code>
+    <code name="SPC_INFO_NO_CONTEXT_GROUP_FILTER">There is no contxt to group and filter</code>
+    <code name="SPC_INFO_EMPTY_OR_NUM">There is an empty or non-numeric value.</code>
+    <code name="SPC_INFO_SELECT_TYPE">Please Select a Type.</code>
+    <code name="SPC_INFO_DRAW_CHART">Please Draw Chart.</code>
+    <code name="SPC_INFO_VALID_CONTEXT">It's not allow to set context value as '*' when the group is checked.</code>
+    <code name="SPC_INFO_VALID_FILTER_CHAR_SIZE">filter value can not over 1024 characters. Please check it.</code>
+    <code name="SPC_INFO_VALID_CHECK_GROUP_ASTRISKS">It's not allow to check group when the context value is '*'.</code>
+    <code name="SPC_INFO_VALUE_IS_EMPTY">{0} value is empty. Please Check it.</code>
+    <code name="SPC_INFO_UCL_IS_EMPTY">UCL value is empty. Please Check it.</code>
+    <code name="SPC_INFO_LCL_IS_EMPTY">LCL value is empty. Please Check it.</code>
+    <code name="SPC_INFO_SELECT_EQP">Please Select EQP ID.</code>
+    <code name="SPC_INFO_SELECT_MODULE">Please Select MODULE ID.</code>
+    <code name="SPC_INFO_SELECT_RECIPE">Please Select RECIPE ID.</code>
+    <code name="SPC_INFO_SELECT_STEP">Please Select STEP ID.</code>
+    <code name="SPC_INFO_VAILD_GROUP_NAME">Group Name is empty. please Input the group name</code>
+    <code name="SPC_INFO_NOT_USE_UNASSIGNED_MODEL">'UNASSIGNED MODEL' can't use at the group name. please input other name.</code>
+    <code name="SPC_INFO_NOT_USE_SPECIAL_CHAR">Group name is unavailable. @@nGroup name can't contains \, &lt;, &gt;, |, /, *, ?, :</code>
+    <code name="SPC_INFO_DUPLICATE_GROUP_NAME">Group name is duplicated</code>
+    <code name="SPC_INFO_INPUT_GROUP_NAME">Please input the Group Name.</code>
+    <code name="SPC_INFO_SELECT_GROUP_NAME">Please select the Group.</code>
+    <code name="SPC_INFO_SAVE_GROUP_LIST_FIRST">Please Save the Group List.</code>
+    <code name="SPC_INFO_RELOAD_GROUP_LIST">{0} is not contains {1}. Please reloads Model Group List.</code>
+    <code name="SPC_INFO_DUPLICATE_ALL_MODELS">All the selected models are duplicated. Please select the other models.</code>
+    <code name="SPC_INFO_DUPLICATE_MODEL_EXIST">Duplicated Models exist. Not duplicated models added to the group mapping list.</code>
+    <code name="SPC_INFO_INPUT_INT">Please enter an integer.</code>
+    <code name="SPC_INFO_NOT_EXIST_RULE_MASTER">Not Exist SPC Rule Master Data.</code>
+    <code name="SPC_INFO_NO_SPC_MODEL">There is no SPC Model.</code>
+    <code name="SPC_INFO_SELECT_SERIES">Please select series to link Trace Data.</code>
+    <code name="SPC_INFO_SELECT_TRACE_SUM_DATA">Only Trace Summary Data can link trace data.</code>
+    <code name="SPC_INFO_CANT_DRAW_TRACE_CHART">Can not draw Trace Chart.(No {0})</code>
+    <code name="SPC_INFO_OPERATION_CANCEL">Operation has been cancelled.</code>
+    <code name="SPC_INFO_SELECT_FOLDER">Please select a folder to be saved.</code>
+    <code name="SPC_INFO_FOLDER_NOT_EXIST">Selected folder does not exist.</code>
+    <code name="SPC_INFO_EXPORT_DATA_NOT_EXIST">Export data does not exist.</code>
+    <code name="SPC_INFO_EXPORT_COMPLETE">Data export is completed.</code>
+    <code name="SPC_INFO_EXPORT_DATA_FIRST">Please export data first.</code>
+    <code name="SPC_INFO_HAS_NO_DATA">{0} has no data.</code>
+    <code name="SPC_INFO_ERROR_PARSING">Error in Parsing Process.</code>
+    <code name="SPC_INFO_NO_INFO_PROD_MAPPING">There is no information of ProductID Mapping for parsing data.</code>
+    <code name="SPC_INFO_SUB_CANT_ACTIVE">The sub configuration can not be active when the main configuration is inactive.</code>
+    <code name="SPC_INFO_VALID_VALUE_SMALLER">{0} value is smaller than {1} value. Please Check it.</code>
+    <code name="SPC_INFO_VALID_VALUE_BIGGER">{0} value is bigger than {1} value. Please Check it.</code>
+    <code name="SPC_INFO_VALID_TARGET_VALUE">Target value is smaller than LCL value or bigger than UCL value. Please Check it.</code>
+    <code name="SPC_INFO_INPUT_SPEC_LIMIT">Please input spec/control limit value as number.</code>
+    <code name="SPC_INFO_OCAP_NOT_EXIST">OCAP information is not exist.</code>
+    <code name="SPC_INFO_NO_DATA_MAPPING_FOR_STEP">There is no Data Mapping Information for each Step.</code>
+    <code name="SPC_INFO_CHOOSE_ITEM_FOR_STEP">Please choose the item to use for base step.</code>
+    <code name="SPC_INFO_CHOOSE_ITEM_FOR_TARGET">Please choose the item to use for Target.</code>
+    <code name="SPC_INFO_CANT_SELECT_MORE_THAN_ONE">You can't select more than 1 item.</code>
+    <code name="SPC_INFO_NO_ITEM_PASTE">There is no item to paste.</code>
+    <code name="SPC_INFO_SELECT_MAIN">Please select a main model.</code>
+    <code name="SPC_INFO_RULE_VALID_POSITIVE_NUMBER">Please input only positive number in {0} value.</code>
+    <code name="SPC_WARNING_NO_FILE">The file {0} is not exist. Please check it.</code>
+    <code name="SPC_INFO_CHECK_RULE_LIST_VALUES">Last character is not available. please check it.</code>
+    <code name="SPC_INFO_NO_CHANGED_ITEM">There is no selected item. Please check it.</code>
+    <code name="SPC_INFO_COPY_CONTEXT_FOR_ONLY_MAIN">'Context Information' can't be pasted to sub models. Please select only main model.</code>
+    <code name="SPC_INFO_SET_SUMMARY_DATA_OPTION">Please set summary data option.</code>
+    <code name="SPC_INFO_NO_DATA_SUMMARY_OPTION">There is no item to set summary data option.</code>
+    <code name="SPC_INFO_NO_SELETED_CHAMBER">Please select one of EQP/chamber.</code>
+    <code name="SPC_INFO_NO_SELETED_RECIPESTEP">Please select Recipe/Steps.</code>
+    <code name="SPC_INFO_VALIDATING_RULE">Validating Rule.</code>
+    <code name="SPC_INFO_RULE_VALUE_NOT_SET">{0} value is not set before. @@nIf you want to apply this rule in practice, you should set {0} value. </code>
+    <code name="SPC_INFO_NO_SAME_CONTEXT">There is no same context key between source model and target model. @@nTherefore Context Information could not be pasted. </code>
+    <code name="SPC_INFO_VALUE_IS_NOT_EXIST">{0} value is not exist. Please check it. </code>
+    <code name="SPC_INFO_CHART_DATA_COUNT_LIMIT">Data count is bigger than {0} (data count : {1}). @@nThe searching time might be long. Would you want to keep searching?</code>
+    <code name="SPC_INFO_INVALID_INPUT">{0} value is not allowed in {1}. Please check it.</code>
+    <code name="SPC_INFO_VALID_INPUT_RAW_SAMPLE_CNT">Please input a number for restricted Raw sample count smaller than 12500.</code>
+    <code name="SPC_INFO_VALID_INPUT_MEAN_SAMPLE_CNT">Please input a number for restricted Mean sample count smaller than 500.</code>
+    <code name="SPC_INFO_INPUT_RAW_SAMPLE_CNT">Please input Raw sample count.</code>
+    <code name="SPC_INFO_INPUT_MEAN_SAMPLE_CNT">Please input Mean sample count.</code>
+    <code name="SPC_INFO_OPTION_ADDED_OR_CHANGED_CAN_NOT_SUSPEND">Options added or changed can not suspend.</code>
+    <code name="SPC_INFO_OPTION_ADDED_OR_CHANGED_CAN_NOT_RESET">Options added or changed can not reset.</code>
+    <code name="SPC_INFO_THE_ADDED_OR_MODEIFIED_RULE_GROUP_CAN_NOT_SUSPEND">The added or modified Rule Group can not suspend.</code>
+    <code name="SPC_INFO_THE_ADDED_OR_MODEIFIED_RULE_GROUP_CAN_NOT_RESET">The added or modified Rule Group can not reset.</code>
+    <code name="SPC_INFO_SUCCESSFULLY_SEND_MSG">Successfully sent Message.</code>
+    <code name="SPC_INFO_SUCCESSFULLY_SEND_MSG_OF_SUB">Successfully sent Message of Sub Model.</code>
+    <code name="SPC_INFO_SUCCESSFULLY_SEND_MSG_OF_MAIN">Successfully sent Message of Main Model.</code>
+    <code name="SPC_INFO_HAVE_TO_ADD_RULE">You have to add rule.</code>
+    <code name="SPC_INFO_CANNOT_BE_OPERATED_IN_DEAULT_MODEL_OR_CREATE_MODEL">It can not be operated in Default Model or Create Model.</code>
+    <code name="SPC_INFO_AN_INACTIVE_RULEGROUP_CANNOT_SUSPEND">An inactive RuleGroup can not suspend.</code>
+    <code name="SPC_INFO_AN_INACTIVE_RULEGROUP_CANNOT_RESET">An inactive RuleGroup can not reset.</code>
+    <code name="SPC_INFO_BOTH_RULEGROUP_IN_SUBCHART_AND_RULEGROUP_IN_MAINCHART_ARE_INACTIVE">Both the Rule Group in the Sub Chart and the Rule Group in the Main Chart are inactive.</code>
+    <code name="SPC_INFO_ALL_RULEGROUP_IN_MAINCHART_IS_INCATIVE">All Rule Group in the Main Chart is inactive.</code>
+    <code name="SPC_INFO_SETTIME_IS_EARLIER_THAN_THE_CURRENT_TIME">The set time is earlier than the current time.</code>
+    <code name="SPC_INFO_START_TIME_IS_LATER_THAN_END_TIME">Start time is later than end time.</code>
+    <code name="SPC_INFO_MISSING_COMMENT">Missing comment text in the comment statement.</code>
+    <code name="SPC_INFO_NOT_EXIST">The data does not exist.</code>
+    <code name="SPC_INFO_ADD_CONTEXT">Adding Context</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_GREATER_THAN_OPTION">please input sample count greater than {0}.</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_SMALLER_THAN_OPTION">please input sample count smaller than {0}.</code>
+    <code name="SPC_INFO_VALID_INPUT_PERIOD_GREATER_THAN_OPTION">please input period greater than zero.</code>
+    <code name="SPC_INFO_VALID_INPUT_VAL_GREATER_THAN_OPTION">please input {0} greater than {1}.</code>
+    <code name="SPC_INFO_VALID_INPUT_VAL_SMALLER_THAN_OPTION">please input {0} smaller than {1}.</code>
+    <code name="SPC_INFO_SELECT_INPUT_DATA">Select {0}.</code>
+    <code name="SPC_SUCCESS_VALIDATE_DATA">Successfully validated a data.</code>
+    <code name="SPC_FAIL_VALIDATE_DATA">Failed to validate data.</code>
+    <code name="SPC_CHECK_DELETE_EXIST_STANDARD_MODEL">The green row's standard model already exists. Do you want to update existing standard model?</code>
+    <code name="SPC_INFO_SUCCESS_N">Success : {0}</code>
+    <code name="SPC_INFO_FAILED_N">Failed : {0}</code>
+    <code name="SPC_INFO_TODO_SAVE_OVERWRITE_SPEC">Press the 'Save' button to save the overwritten specifications.</code>
+  </message>
+	<variable>
+		<!--Start eSPC-->
+		<!--POP TITLE-->
+		<code name="SPC_POPUP_TITLE_SPC_CONFIGURATION">SPC Configuration</code>
+		<code name="SPC_POPUP_TITLE_OCAP_DETAILS">OCAP Details</code>
+		<code name="SPC_POPUP_TITLE_CHART_VIEW">Chart View</code>
+		<code name="SPC_POPUP_TITLE_CHART_DATA_VIEW">Chart Data</code>
+		<code name="SPC_POPUP_TITLE_SELECT_CHART_TO_VIEW">Select Chart to View</code>
+		<code name="SPC_POPUP_TITLE_PROCESS_CAPABILITY">Control Chart</code>
+		<code name="SPC_POPUP_TITLE_OCAP_CONTEXT_LIST">Context List</code>
+		<code name="SPC_POPUP_TITLE_OCAP_INTERLOCK">Interlock</code>
+		<code name="SPC_POPUP_TITLE_ANALYSIS_CHART_VIEW">Analysis</code>
+		<code name="SPC_POPUP_TITLE_KEY_STEP_DATAMAPPING">Step별 Data Mapping</code>
+		<code name="SPC_POPUP_TITLE_KEY_SPCMODEL_LIST">SPC Model List</code>
+		<code name="SPC_POPUP_TITLE_KEY_SELECT_OPERATION">Select Operation</code>
+		<code name="SPC_POPUP_TITLE_ANALYSISCHART_SETUP">Chart Setup</code>
+		<code name="SPC_POPUP_TITLE_SELECTED_OCAP_LIST">Selected OCAP List</code>
+    <code name="SPC_POPUP_TITLE_KEY_ADD_STANDARD">Add Standard for SPC Model</code>
+    <code name="SPC_POPUP_TITLE_KEY_APP_STANDARD_STATE">SPC Model Standard Application State</code>
+    <code name="SPC_POPUP_TITLE_KEY_VIEW_STANDARD_HISTORY">SPC Model Standard History</code>
+    <code name="SPC_POPUP_TITLE_KEY_STANDARD_EXCLUDE">Exclude</code>
+    <code name="SPC_POPUP_TITLE_KEY_STANDARD_INFORMATION">Standard Information</code>
+    <code name="SPC_POPUP_TITLE_KEY_APPLICATION_STATE">Application State</code>
+    <code name="SPC_POPUP_TITLE_EXCEL_IMPORT">Excel Import</code>
+    <code name="SPC_POPUP_TITLE_PRODUCT_ID_LIST">Product ID</code>
+    <code name="SPC_POPUP_TITLE_RECIPE_LIST">Recipe ID</code>
+    <code name="SPC_POPUP_TITLE_STEP_LIST">Step ID</code>
+    <code name="SPC_POPUP_TITLE_TRACE_EVENT_SUM_PARAM_LIST">Trace/Event Sum Param</code>
+    <code name="SPC_POPUP_TITLE_STANDARD_LIST">SPC Standard List</code>
+		<!--TITLE-->
+		<code name ="SPC_TITLE_SPC_MODELING">SPC Modeling</code>
+		<code name ="SPC_TITLE_OCAP_LIST">OCAP List</code>
+		<code name ="SPC_TITLE_SPC_CHART">SPC Chart</code>
+		<code name ="SPC_TITLE_PROCESS_CAPABILITY">Ppk Report</code>
+		<code name ="SPC_TITLE_CONTROL_CHART">SPC Control Chart</code>
+		<code name ="SPC_TITLE_ANALYSIS">Analysis</code>
+		<code name ="SPC_TITLE_PROBE_DATA">Multi Data</code>
+		<code name ="SPC_TITLE_SPC_CALCULATION">SPC Calculation</code>
+    <!--SPC-704 MultiCalculate-->
+    <code name ="SPC_TITLE_SPC_MULTICALCULATION">SPC MultiCalculation</code>
+
+    <!--SPC ATT Modeling-->
+    <code name ="SPC_TITLE_ATT_CONTROL_CHART">SPC ATT Control Chart</code>
+    
+    
+		<!--CONDITION TITLE-->
+		<code name="SPC_CONDITION_TITLE_DEFAULT">Default</code>
+		<code name="SPC_CONDITION_TITLE_STEP">Step</code>
+		<code name="SPC_CONDITION_TITLE_MODEL">Model</code>
+		<!--TAB-->
+		<code name="SPC_TAB_CONTEXT_CONFIGURATION">Context Configuration</code>
+		<code name="SPC_TAB_RULE_CONFIGURATION">Rule Configuration</code>
+		<code name="SPC_TAB_MAILING_GROUP">Mailing Group</code>
+		<code name="SPC_TAB_OPTIONAL_CONFIGURATION">Optional Configuration</code>
+		<code name="SPC_TAB_AUTO_CALCULATION">Auto Calculation</code>
+    <!--SPC DATA LEVEL-->
+    <code name="SPC_DATA_LEVEL_LOT">LOT</code>
+    <code name="SPC_DATA_LEVEL_WAFER">WAFER</code>
+		<!--START LABEL-->
+		<!--LABEL A-->
+		<code name ="SPC_LABEL_AREA">AREA</code>
+    <code name ="SPC_LABEL_AVG">Average</code>
+    <code name ="SPC_LABEL_ANNOTATION_DATA">Annotation Data</code>
+		<!--LABEL B-->
+		<!--LABEL C-->
+		<code name ="SPC_LABEL_CASSETTE_SLOT">CASSETTE SLOT</code>
+		<code name ="SPC_LABEL_CHART_CONTEXT">Chart Context</code>
+		<code name ="SPC_LABEL_CHART_DATA">Chart Data</code>
+		<code name ="SPC_LABEL_CONTEXT_KEY">CONTEXT Key</code>
+		<code name ="SPC_LABEL_CONTEXT_VALUE">CONTEXT Value</code>
+		<code name ="SPC_LABEL_CONDITION_EQP_ID">EQP ID</code>
+		<code name ="SPC_LABEL_CONDITION_PRODUCT">PRODUCT ID</code>
+		<code name ="SPC_LABEL_CONDITION_OPERATION">OPERATION ID</code>
+		<code name ="SPC_LABEL_CONDITION_PARAMETER">Parameter</code>
+		<code name ="SPC_LABEL_CONDITION_PERIOD">Period</code>
+		<code name ="SPC_LABEL_CONDITION_SORTING_KEY">Sorting Key</code>
+		<code name ="SPC_LABEL_CP">Cp</code>
+		<code name ="SPC_LABEL_CPK">Cpk</code>
+		<code name ="SPC_LABEL_CHART_LIST">Chart List</code>
+		<!--LABEL D-->
+		<code name ="SPC_LABEL_DATA_RELATED">Data Related</code>
+    <code name ="SPC_LABEL_DATA_LEVEL">Data Level</code>
+    <code name ="SPC_LABEL_DCSPECNAME">DC SPEC NAME</code>
+		<code name ="SPC_LABEL_DCP_ID">DCP ID</code>
+		<!--LABEL E-->
+		<code name ="SPC_LABEL_EQP">EQP</code>
+		<code name ="SPC_LABEL_EQP_ID">EQP ID</code>
+		<code name ="SPC_LABEL_EQP_STATUS">EQP STATUS</code>
+		<code name ="SPC_LABEL_EQP_ALIAS">EQP ID</code>
+		<code name ="SPC_LABEL_EQP_MODEL">EQP Model</code>
+		<code name ="SPC_LABEL_EQP_MODEL_NAME">EQP MODEL NAME</code>
+		<!--LABEL F-->
+		<!--LABEL H-->
+		<!--LABEL I-->
+		<code name ="SPC_LABEL_INFORMATION">Information</code>
+		<code name ="SPC_LABEL_ITEM">Item</code>
+		<!--LABEL J-->
+		<!--LABEL K-->
+		<!--LABEL L-->
+		<code name ="SPC_LABEL_LSL">Lower Spec Limit</code>
+		<code name ="SPC_LABEL_LCL">Upper Control Limit</code>
+		<code name ="SPC_LABEL_LOWER">Lower</code>
+		<code name ="SPC_LABEL_LOT_ID">LOT ID</code>
+		<code name ="SPC_LABEL_LOT_TYPE">LOT TYPE</code>
+		<code name ="SPC_LABEL_LOT_TYPE_CD">LOT TYPE CODE</code>
+		<code name ="SPC_LABEL_LOT_STATUS_CD">LOT STATUS CODE</code>
+		<code name ="SPC_LABEL_LINE">Line</code>
+    <code name ="SPC_LABEL_MINSAMPLECNT">Lot/Wafer</code>
+    <code name ="SPC_LABEL_UNIT_LOT">Lots</code>
+
+		<!--LABEL M-->
+		<code name ="SPC_LABEL_MODEL">SPC Model</code>
+		<code name ="SPC_LABEL_MIN">Min</code>
+		<code name ="SPC_LABEL_MAX">Max</code>
+		<code name ="SPC_LABEL_MODULE_NAME">MODULE NAME</code>
+		<code name ="SPC_LABEL_MODEL_NAME">MODEL NAME</code>
+		<code name ="SPC_LABEL_MODULE_ID">MODULE ID</code>
+		<code name ="SPC_LABEL_MAIN_LOT">MAIN LOT</code>
+		<code name ="SPC_LABEL_MEASURE_EQP_ID">MEASURE EQP ID</code>
+		<code name ="SPC_LABEL_MEASURE_OPERATION_ID">MEASURE OPERATION ID</code>
+		<code name ="SPC_LABEL_MODULE_RAWID">MODULE RAWID</code>
+		<code name ="SPC_LABEL_MOCVDNAME">MOCVDNAME</code>
+		<code name ="SPC_LABEL_MODULE_ALIAS">MODULE ALIAS</code>
+    <code name ="SPC_LABEL_MODULEALIAS">MODULE_ALIAS</code>
+		<code name ="SPC_LABEL_MAIN_MODULE_ID">MAIN MODULE ID</code>
+		<code name ="SPC_LABEL_PROCESS_DTTS">PROCESS DTTS</code>
+		<!--LABEL N-->
+    <code name ="SPC_LABEL_NORMAL_TYPE_LIST">NORMAL TYPE</code>
+    <code name ="SPC_LABEL_NORMAL_OPTION_LIST">NORMAL OPTION</code>
+    <code name ="SPC_LABEL_NORMAL_OPTION_VALUE_LIST">NORMAL OPTION VALUE</code>
+		<!--LABEL O-->
+		<code name ="SPC_LABEL_OPERATION_ID">OPERATION ID</code>
+    <code name ="SPC_LABEL_OPERATION_NUMBER">OPERATION NUMBER</code>
+    <code name ="SPC_LABEL_ORIGINAL_PARAM_VALUE_LIST">ORIGINAL VALUE</code>
+		<!--LABEL P-->
+		<code name ="SPC_LABEL_PPID">PPID</code>
+		<code name ="SPC_LABEL_PP">Pp</code>
+		<code name ="SPC_LABEL_PPK">Ppk</code>
+		<code name ="SPC_LABEL_PRODUCT_ID">PRODUCT ID</code>
+		<code name ="SPC_LABEL_PRODUCT_GRP_ID">PRODUCT GROUP ID</code>
+		<code name ="SPC_LABEL_PARAMETER">Parameter</code>
+		<code name ="SPC_LABEL_PARAM_ALIAS">Parameter Alias</code>
+		<code name ="SPC_LABEL_PARAM_NAME">Parameter Name</code>
+		<code name ="SPC_LABEL_PRIORITY">Priority</code>
+		<code name ="SPC_LABEL_PARAMETER_CHARACTERISTIC">Parameter Characteristic</code>
+		<!--LABEL R-->
+		<code name ="SPC_LABEL_RUCL">Range UCL</code>
+		<code name ="SPC_LABEL_RCL">Range CL</code>
+		<code name ="SPC_LABEL_RTARGET">Range Target</code>
+		<code name ="SPC_LABEL_RLCL">Range LCL</code>
+		<code name ="SPC_LABEL_RANGE">Range</code>
+		<code name ="SPC_LABEL_RECIPE_ID">RECIPE ID</code>
+    <code name ="SPC_LABEL_REMETFLAG">REMETFLAG</code>
+		<!--LABEL S-->
+		<code name ="SPC_LABEL_SUCL">STDDEV UCL</code>
+		<code name ="SPC_LABEL_SCL">STDDEV CL</code>
+		<code name ="SPC_LABEL_STARGET">STDDEV Target</code>
+		<code name ="SPC_LABEL_SLCL">STDDEV LCL</code>
+		<code name ="SPC_LABEL_STDDEV">STDDEV</code>
+		<code name ="SPC_LABEL_STEP_ID">STEP ID</code>
+		<code name ="SPC_LABEL_STATUS_CD">STATUS CD</code>
+		<code name ="SPC_LABEL_SUBSTRATE_ID">SUBSTRATE ID</code>
+		<code name ="SPC_LABEL_SEARCH_PERIOD">Search Period</code>
+		<code name ="SPC_LABEL_SUB_DATA">Sub Data</code>
+    <code name ="SPC_LABEL_UNIT_SUBSTRATE">Substrates</code>
+		<!--LABEL T-->
+		<code name ="SPC_LABEL_TARGET">Target</code>
+		<code name ="SPC_LABEL_TIME">Time</code>
+		<!--LABEL U-->
+		<code name ="SPC_LABEL_USL">Upper Spec Limit</code>
+		<code name ="SPC_LABEL_UCL">Upper Control Limit</code>
+		<code name ="SPC_LABEL_UPPER">Upper</code>
+		<code name ="SPC_LABEL_UNIT_ID">UNIT ID</code>
+		<!--END LABEL -->
+		<!--START SERIES-->
+		<code name="SPC_SERIES_AVG">Average</code>
+		<code name="SPC_SERIES_CONTROL_LIMIT">Control Limit</code>
+		<code name="SPC_SERIES_MIN_MAX">Min/Max</code>
+		<code name="SPC_SERIES_POINT">Point</code>
+		<code name="SPC_SERIES_SPEC">Spec</code>
+    <code name="SPC_SERIES_VAL">Value</code>
+		<!--END SERIES-->
+		<!--START BUTTON-->
+		<code name="SPC_BUTTON_OK">OK</code>
+    <code name="SPC_BUTTON_YES">Yes</code>
+    <code name="SPC_BUTTON_NO">No</code>
+    <code name="SPC_BUTTON_SAVE">Save</code>
+    <code name="SPC_BUTTON_RESUSE">REUSE</code>
+		<code name="SPC_BUTTON_CANCEL">Cancel</code>
+		<code name="SPC_BUTTON_CLOSE">Close</code>
+    <code name="SPC_BUTTON_ADD">Add</code>
+		<code name="SPC_BUTTON_DELETE">Delete</code>
+		<code name="SPC_BUTTON_EXECUTION">Execution</code>
+		<code name="SPC_BUTTON_VIEWCHART">View Chart</code>
+		<code name="CHECK_INTERLOCK">Check Interlock</code>
+		<code name="UNCHECK_INTERLOCK">UnCheck Interlock</code>
+		<!--END BUTTON-->
+		<!--START SEARCH CONDITION-->
+		<code name="SPC_MODEL_NAME">Model Name</code>
+		<code name="SPC_MODEL_RAWID">RAWID</code>
+		<code name="SPC_SPC_RULE">SPC RULE</code>
+		<code name="SPC_COMMENT">COMMENT</code>
+		<code name="SPC_DESCRIPTION">DESCRIPTION</code>
+		<code name="SPC_DURING_IDLE">DURING IDLE</code>
+		<!--code name="SPC_MODULE_NAME">MODULE NAME</code-->
+		<!--code name="SPC_RECIPE_ID">RECIPE ID</code-->
+		<code name="SPC_RECIPE_RAWID">RECIPE RAWID</code>
+		<!--code name="SPC_STEP_ID">STEP ID</code-->
+		<code name="SPC_STEP_RAWID">STEP RAWID</code>
+		<code name="SPC_STEP_NUMBER">STEP NUMBER</code>
+		<code name="SPC_STEP_NAME">STEP NAME</code>
+		<code name="SPC_DCP_RAWID">DCP RAWID</code>
+		<code name="SPC_VARIABLE_ID">VARIABLE ID</code>
+		<!--END SEARCH CONDITION-->
+		<!--START Column Header-->
+		<!--Column Header A-->
+		<code name="SPC_AREA">AREA</code>
+    <code name="SPC_AVG">AVERAGE</code>
+    <code name="SPC_CPK_AVG">AVERAGE(CPK)</code>
+    <code name="SPC_AUTO_CALCULATE">CALCULATION Y/N</code>
+    <code name="SPC_ALARM_LEVEL">ALARM LEVEL</code>
+		<!--Column Header C-->
+		<code name="SPC_CODE">CODE</code>
+		<code name="SPC_CHAMBER_ID">CHAMBER ID</code>
+		<code name="SPC_CONTEXT_KEY">CONTEXT KEY</code>
+    <code name="SPC_CONTEXTKEY">CONTEXT_KEY</code>
+		<code name="SPC_CONTEXT_ITEM">CONTEXT ITEM</code>
+		<code name="SPC_CONTEXT_VALUE">CONTEXT VALUE</code>
+		<code name="SPC_CASSETTE_SLOT">CASSETTE SLOT</code>
+    <code name="SPC_CASSETTESLOT">CASSETTE_SLOT</code>
+    <code name="SPC_CP">Cp</code>
+    <code name="SPC_CPK">Cpk</code>
+    <code name="SPC_CPU">Cpu</code>
+    <code name="SPC_CPL">Cpl</code>
+    <code name="SPC_CA">Ca</code>
+    <code name="SPC_CP_CL">Cp(CL)</code>
+    <code name="SPC_CPK_CL">Cpk(CL)</code>
+    <code name="SPC_CPU_CL">Cpu(CL)</code>
+    <code name="SPC_CPL_CL">Cpl(CL)</code>
+    <code name="SPC_CALCULATE_COUNT">CALCULATION COUNT</code>
+    <code name="SPC_CALCULATION_OPTION">CALCULATION OPTION</code>
+    <code name="SPC_CALCULATION_VALUE">CALCULATION VALUE</code>
+    <code name="SPC_CALCULATION_SIDED">CALCULATION SIDED</code>
+    <code name="SPC_CONTROL_LIMIT">CONTROL LIMIT</code>
+    <!--Column Header D-->
+		<code name="SPC_DATA_TYPE">DATA TYPE</code>
+		<code name="SPC_DEFAULT_CHART_LIST">Default Charts</code>
+		<!--Column Header E-->
+		<code name="SPC_EQP_ID">EQP ID</code>
+    <code name="SPC_EQPID">EQP_ID</code>
+		<code name="SPC_EXCLUDE_LIST">EXCLUDE LIST</code>
+    <code name="SPC_EXCLUDE_MODULE_ID">EXCLUDE MODULE</code>
+    <code name="SPC_EXCLUDE_PRODUCT_ID">EXCLUDE PRODUCT</code>
+    <code name="SPC_EXCLUDE_RECIPE_ID">EXCLUDE RECIPE</code>
+    <code name="SPC_EXCLUDE_STEP_ID">EXCLUDE STEP</code>
+		<!--Column Header F-->
+		<code name="SPC_FILTER_KEY">FILTER KEY</code>
+		<code name="SPC_FILTER_VALUE">FILTER VALUE</code>
+		<!--Column Header G-->
+		<code name="SPC_GROUP">GROUP</code>
+		<!--Column Header K-->
+		<code name="SPC_KEY">KEY</code>
+		<!--Column Header L-->
+		<code name="SPC_LOT_ID">LOT ID</code>
+    <code name="SPC_LOTID">LOT_ID</code>
+    <code name="SPC_LOT_TYPE">LOT TYPE</code>
+    <code name="SPC_LOTTYPE">LOT_TYPE</code>
+		<code name="SPC_LOT_QTY">LOT QTY</code>
+		<code name="SPC_LSL">LSL</code>
+		<code name="SPC_LCL">LCL</code>
+		<!--Column Header M-->
+		<code name="SPC_NAME">NAME</code>
+		<code name="SPC_MAIN_CHART">MAIN CHART</code>
+		<code name="SPC_MEAN">AVERAGE</code>
+		<code name="SPC_MIN">MIN</code>
+		<code name="SPC_MAX">MAX</code>
+		<code name="SPC_MODEL">MODEL</code>
+		<code name="SPC_MAIN_MODULE_ID">MAIN MODULE ID</code>
+		<code name="SPC_MODULE_ID">MODULE ID</code>
+    <code name="SPC_MODULEID">MODULE_ID</code>
+    <code name="SPC_MODULE_NAME">MODULE NAME</code>
+    <code name="SPC_MODULENAME">MODULE_NAME</code>
+    <code name="SPC_MODULE_ALIAS">MODULE ALIAS</code>
+    <code name="SPC_MODULEALIAS">MODULE_ALIAS</code>
+    <code name="SPC_MEAN_UCL">MEAN_UCL</code>
+    <code name="SPC_MEAN_LCL">MEAN_LCL</code>
+    <!--Column Header N-->
+		<code name="SPC_NO">NO</code>
+		<!--Column Header O-->
+		<code name="SPC_OPERATION_ID">OPERATION ID</code>
+    <code name="SPC_OPERATIONID">OPERATION_ID</code>
+    <code name="SPC_OPERATION_NUMBER">OPERATION NUMBER</code>
+		<code name="SPC_OPTION_NAME">OPTION NAME</code>
+		<code name="SPC_OCAP">OCAP</code>
+		<code name="SPC_OCAP_RAWID">RAW ID</code>
+		<code name="SPC_OOC_VALUE">OOC VALUE</code>
+		<code name="SPC_OOC_PROBLEM">PROBLEM</code>
+		<code name="SPC_OOC_CAUSE">CAUSE</code>
+		<code name="SPC_OOC_SOLUTION">SOLUTION</code>
+    <code name="SPC_OOC_COMMENT">COMMENT</code>
+    <code name="SPC_FALSE_ALARM_YN">FALSE ALARM</code>
+		<code name="SPC_OOC_TRX_SPC_RAWID">OCAP ID</code>
+    <code name="SPC_OOC_COUNT">OOC COUNT</code>
+    <code name="SPC_OOS_COUNT">OOS COUNT</code>
+		<!--Column Header P-->
+		<code name="SPC_PARAMETER">PARAMETER</code>
+		<code name="SPC_PARAMETER_NAME">PARAMETER NAME</code>
+		<code name="SPC_PRODUCT_ID">PRODUCT ID</code>
+    <code name="SPC_PRODUCTID">PRODUCT_ID</code>
+		<code name="SPC_PARAM_ALIAS">PARAMETER</code>
+		<code name="SPC_PP">Pp</code>
+		<code name="SPC_PPK">Ppk</code>
+		<code name="SPC_PPU">Ppu</code>
+		<code name="SPC_PPL">Ppl</code>
+    <code name="SPC_PP_CL">Pp(CL)</code>
+    <code name="SPC_PPK_CL">Ppk(CL)</code>
+    <code name="SPC_PPU_CL">Ppu(CL)</code>
+    <code name="SPC_PPL_CL">Ppl(CL)</code>
+		<code name="SPC_PERIOD">PERIOD</code>
+    <code name="SPC_PARAM_TYPE">PARAM TYPE</code>
+    <code name="SPC_PARAM_TYPE_CD">PARAM TYPE CD</code>
+		<!--Column Header R-->
+    <code name="SPC_RAW">RAW</code>
+    <code name="SPC_RAW_TARGET">RAW_TARGET</code>
+		<code name="SPC_RAWID">RAWID</code>
+		<code name="SPC_RULE">RULE</code>
+		<code name="SPC_RULE_NO">SPC RULE NO</code>
+		<code name="SPC_RULE_OPTION">RULE OPTION</code>
+		<code name="SPC_RULE_DESC">RULE DESC.</code>
+		<code name="SPC_RULE_COUNT">RULE COUNT</code>
+		<code name="SPC_RULE_ORDER">RULE ORDER</code>
+    <code name="SPC_RECIPE_ID">RECIPE ID</code>
+    <code name="SPC_RECIPEID">RECIPE_ID</code>
+    <!--Column Header S-->
+		<code name="SPC_STATUS">STATUS</code>
+		<code name="SPC_SUBSTRATE_ID">SUBSTRATE ID</code>
+    <code name="SPC_SUBSTRATEID">SUBSTRATE_ID</code>
+		<code name="SPC_STEP_ID">STEP ID</code>
+    <code name="SPC_STEPID">STEP_ID</code>
+		<code name="SPC_SPEC_TYPE">SPEC TYPE</code>
+		<code name="SPC_SPEC">SPEC</code>
+		<code name="SPC_STDEV">STDEV</code>
+		<code name="SPC_STDDEV">STDDEV</code>
+    <code name="SPC_CPK_STDDEV">STDDEV(CPK)</code>
+		<code name="SPC_SAMPLE_QTY">SAMPLE QTY</code>
+		<code name="SPC_SUM">SUM</code>
+		<code name="SPC_SUM_SQUARED">SUM SQUARED</code>
+    <code name="SPC_CPK_SAMPLE_QTY">SAMPLE QTY(CPK)</code>
+    <code name="SPC_CPK_SUM">SUM(CPK)</code>
+    <code name="SPC_CPK_SUM_SQUARED">SUM SQUARED(CPK)</code>
+		<code name="SPC_MODEL_CONFIG_RAWID">CHART ID</code>
+    <code name="SPC_RULE_GROUP">SPC RULE GROUP</code>
+    <code name="ACTIVATION_YN">ACTIVATION(Y/N)</code>
+    <code name="AUTO_PERIOD">AUTO PERIOD(min.)</code>
+    <code name="AUTO_RESET_YN">AUTO RESET(Y/N)</code>
+    <code name="AUTO_RESET_SAMPLE_COUNT">NORMAL DATA COUNT for AUTO RESET</code>
+    <code name="MANUAL_SUSPENSION_DTTS">MANUAL SUSPENSION (Date Time)</code>
+    <code name="SPC_SUSPENSION_MANUAL_BUTTON">MANUAL SUSPENSION (Date Time Button)</code>
+    <code name="SPC_SUSPENSION_MANUALRESET">MANUAL RESET</code>
+    <code name="COMMENTS">COMMENTS</code>
+		<!--Column Header T-->
+		<code name="SPC_TIME">TIME</code>
+		<!--Column Header U-->
+		<code name="SPC_UNIT">UNIT</code>
+		<code name="SPC_USE_MASTER">USE MASTER</code>
+		<code name="SPC_USL">USL</code>
+		<code name="SPC_UCL">UCL</code>
+		<!--Column Header V-->
+		<code name="SPC_V_INSERT">INSERT</code>
+		<code name="SPC_V_SELECT">SELECT</code>
+		<code name="SPC_V_MODIFY">MODIFY</code>
+		<code name="SPC_V_DELETE">DELETE</code>
+		<code name="SPC_VALUE">VALUE</code>
+    
+    <!-- eSPC Quality Control-->
+    <code name="SPC_STANDARD_SPEC_ID">STANDARD ID</code>
+    <code name="SPC_EXCLUDE_MODULE_ID">EXCLUDE MODULE</code>
+    <code name="SPC_EXCLUDE_PRODUCT_ID">EXCLUDE PRODUCT</code>
+    <code name="SPC_EXCLUDE_RECIPE_ID">EXCLUDE RECIPE</code>
+    <code name="SPC_EXCLUDE_STEP_ID">EXCLUDE STEP</code>
+    <code name="SPC_STANDARD_APP_RESULT">Spec Result</code>
+    <code name="SPC_ACTIVATE">ACTIVATE</code>
+    <code name="SPC_INTERLOCK">INTERLOCK</code>
+		<!--END Column Header-->
+		<!--Combo Box Item-->
+		<code name="RUN_CHART">Run Chart</code>
+		<code name="C_A_CHART">Correlation Analysis Chart</code>
+		<!--END Combo Box Item-->
+		<code name="HEADER_SPC_AREA">AREA</code>
+		<code name="HEADER_EQP_MODEL">EQP MODEL</code>
+		<code name="HEADER_SPC_MODEL_NAME">SPC MODEL NAME</code>
+		<code name="HEADER_PARAM_ALIAS">PARAM ALIAS</code>
+		<code name="HEADER_PARAM_TYPE_CD">PARAM TYPE CD</code>
+		<code name="HEADER_MAIN_YN">MAIN Y/N</code>
+		<code name="HEADER_INTERLOCK_YN">INTERLOCK Y/N</code>
+		<code name="HEADER_UPPER_SPEC">UPPER SPEC</code>
+		<code name="HEADER_LOWER_SPEC">LOWER SPEC</code>
+		<code name="HEADER_UPPER_CONTROL">UPPER CONTROL</code>
+		<code name="HEADER_LOWER_CONTROL">LOWER CONTROL</code>
+		<code name="HEADER_SAMPLE_COUNT">SAMPLE COUNT</code>
+		<code name="HEADER_EWMA_LAMBDA">EWMA LAMBDA</code>
+		<code name="HEADER_MOVING_COUNT">MOVING COUNT</code>
+		<code name="HEADER_AUTOCALC_YN">AUTOCALC Y/N</code>
+		<code name="HEADER_TARGET">TARGET</code>
+		<code name="HEADER_DEFAULT_CHART_LIST">DEFAULT CHART LIST</code>
+		<code name="HEADER_EQP_ID_CONTEXT">EQP ID</code>
+		<code name="HEADER_MODULE_ID_CONTEXT">MODULE ID</code>
+		<code name="HEADER_RECIPE_ID_CONTEXT">RECIPE ID</code>
+		<code name="HEADER_STEP_ID_CONTEXT">STEP ID</code>
+		<code name="HEADER_MODEL_CONFIG_RAWID">MODEL CONFIG RAWID</code>
+		<code name="SPC_MSG_SEARCH_PERIOD">Set the date within {0} days.</code>
+		<code name="SPC_MSG_MYCHART_MODIFY">Can not modify other user's chart.</code>
+		<code name="SPC_INITIAL_DISPLAY_CHART">RAW;X-BAR;STDDEV</code>
+    <code name="SPC_DATETIME_FORMAT_OCAP">dd/MM/yy HH:mm:ss</code>
+    <!--BY Chris-->
+		<code name="HEADER_RAW_UCL">RAW UCL</code>
+		<code name="HEADER_RAW_LCL">RAW LCL</code>
+		<code name="HEADER_STD_UCL">STD UCL</code>
+		<code name="HEADER_STD_LCL">STD LCL</code>
+		<code name="HEADER_MS_UCL">MS UCL</code>
+		<code name="HEADER_MS_LCL">MS LCL</code>
+    <code name="HEADER_MR_UCL">MR UCL</code>
+    <code name="HEADER_MR_LCL">MR LCL</code>
+		<code name="HEADER_SPC_RULE_NO">SPC RULE NO#</code>
+		<code name="HEADER_OCAP_LIST">OCAP LIST</code>
+		<code name="HEADER_ACTIVATION_YN">ACTIVATION Y/N</code>
+		<code name="SPC_CREATE_BY">CREATE BY</code>
+		<code name="SPC_CREATE_DTTS">CREATE TIME</code>
+		<code name="SPC_LAST_UPDATE_BY">LAST UPDATE BY</code>
+		<code name="SPC_LAST_UPDATE_DTTS">LAST UPDATE TIME</code>
+		<!--code name="SPC_OOC_COMMENT">COMMENT</code-->
+		<code name="HEADER_CENTER_LINE">CENTER LINE</code>
+		<code name="HEADER_RAW_CENTER_LINE">RAW CENTER LINE</code>
+		<code name="HEADER_STD_CENTER_LINE">STD CENTER LINE</code>
+		<code name="HEADER_RANGE_UCL">RANGE UCL</code>
+		<code name="HEADER_RANGE_LCL">RANGE LCL</code>
+		<code name="HEADER_RANGE_CENTER_LINE">RANGE CENTER LINE</code>
+		<code name="HEADER_EWMA_M_UCL">EWMA MEAN UCL</code>
+		<code name="HEADER_EWMA_M_LCL">EWMA MEAN LCL</code>
+		<code name="HEADER_EWMA_M_CENTER_LINE">EWMA MEAN CENTER LINE</code>
+		<code name="HEADER_EWMA_R_UCL">EWMA RANGE UCL</code>
+		<code name="HEADER_EWMA_R_LCL">EWMA RANGE LCL</code>
+		<code name="HEADER_EWMA_R_CENTER_LINE">EWMA RANGE CENTER LINE</code>
+		<code name="HEADER_EWMA_S_UCL">EWMA STD UCL</code>
+		<code name="HEADER_EWMA_S_LCL">EWMA STD LCL</code>
+		<code name="HEADER_EWMA_S_CENTER_LINE">EWMA STD CENTER LINE</code>
+		<code name="HEADER_MA_UCL">MA UCL</code>
+		<code name="HEADER_MA_LCL">MA LCL</code>
+		<code name="HEADER_MA_CENTER_LINE">MA CENTER LINE</code>
+		<code name="HEADER_MS_CENTER_LINE">MS CENTER LINE</code>
+    <code name="HEADER_MR_CENTER_LINE">MR CENTER LINE</code>
+		<code name="HEADER_ZONE_A_UCL">ZONE A UCL</code>
+		<code name="HEADER_ZONE_A_LCL">ZONE A LCL</code>
+		<code name="HEADER_ZONE_B_UCL">ZONE B UCL</code>
+		<code name="HEADER_ZONE_B_LCL">ZONE B LCL</code>
+		<code name="HEADER_ZONE_C_UCL">ZONE C UCL</code>
+		<code name="HEADER_ZONE_C_LCL">ZONE C LCL</code>
+    <code name="HEADER_SPC_GROUP_NAME">GROUP NAME</code>
+    <code name="HEADER_SPC_AUTOCALC_TYPE">AUTO CALC TYPE</code>
+    <!--End eSPC-->
+	</variable>
+</multilanguage>

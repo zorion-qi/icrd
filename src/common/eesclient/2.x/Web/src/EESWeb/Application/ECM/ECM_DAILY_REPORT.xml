@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="ECM_DAILY_REPORT" sourcename="ECDailyReportPUC">
+    <Buttons>
+      <button index="0">
+        <ButtonKey>EXCEL_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </Buttons>
+  </page>
+</Settings>

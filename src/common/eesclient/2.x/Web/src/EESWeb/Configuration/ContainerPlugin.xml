@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<container>
+  <plugin dll=""
+          interface="BISTel.PeakPerformance.Client.PlugIn.IMenuPlugIn"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.TitleBar.SolutionTitleBar" 
+          caption=""
+          docking="DockFixTop"
+          docking_alignment=""/>
+  <plugin dll=""
+          interface="BISTel.PeakPerformance.Client.PlugIn.IMenuPlugIn"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.Menu.ApplicationTopDownMenuPlugIn" 
+          caption=""
+          docking="DockFixTop"
+          docking_alignment=""/>
+  <plugin dll=""
+          interface="BISTel.PeakPerformance.Client.PlugIn.IToolBarPlugIn"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.ToolBar.MyMenuToolBarPlugIn"
+          caption=""
+          docking="DockFixDockTop"
+          docking_alignment=""/>
+
+<!-- SMD  <plugin dll=""
+        interface="BISTel.PeakPerformance.Client.PlugIn.IMenuPlugIn"
+        classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.Menu.ApplicationTopDown3DepthMenuPlugIn"
+        caption=""
+        docking="DockFixTop"
+        docking_alignment=""/>
+-->
+  <!-- GreenIT ToolBar
+<plugin dll="/eGreenIt/GreenItCustomizing.dll"
+        interface="BISTel.PeakPerformance.Client.PlugIn.IToolBarPlugIn"
+        classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.ToolBar.ToolMenuToolBarPlugIn"
+        caption=""
+        docking="DockFixDockTop"
+        docking_alignment=""/> -->
+
+  <!-- "BISTelPublicDemo.DemoPlugIn.DemoPagePlugIn" -->
+  <plugin dll="" 
+          interface="BISTel.PeakPerformance.Client.PlugIn.IPagePlugIn"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.Page.PagePlugIn" 
+          caption=""
+          docking=""
+          docking_alignment=""/>
+  <plugin dll=""
+          interface="BISTel.PeakPerformance.Client.PlugIn.IMoreInformation"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.MoreInformation.DataMoreInfo"
+          caption="Information"
+          docking="Float"
+          docking_alignment=""/>
+  <plugin key="UIMoreInfo"
+          dll=""
+          interface="BISTel.PeakPerformance.Client.PlugIn.IMoreInformation"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.MoreInformation.UIMoreInfo"
+          caption="Information"
+          docking="Float"           
+          docking_alignment=""
+          defualt="DockRight"
+          whenhidden="DockRightAutoHide"
+          whenopened="UnKnown"
+          />
+  <plugin key="UIMoreInfo1"
+          dll=""
+          interface="BISTel.PeakPerformance.Client.PlugIn.IMoreInformation"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.MoreInformation.UIMoreInfo"
+          caption="Information"
+          docking="Float"
+          docking_alignment=""
+          defualt="DockLeft"
+          />
+  <plugin dll="" 
+          interface="BISTel.PeakPerformance.Client.PlugIn.IStatusBarPlugIn"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.StatusBar.ContainerStatusBar"
+          caption=""
+          docking="DockFixBottom"
+          docking_alignment=""/>
+  <plugin dll="" 
+          interface="BISTel.PeakPerformance.Client.PlugIn.IPageListenerPlugIn"
+          classname="BISTel.PeakPerformance.Client.Customizing.DefaultPlugIn.Page.PageListPlugIn"
+          caption=""
+          docking="DockPageList"
+          docking_alignment=""/>
+</container>

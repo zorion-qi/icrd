@@ -1,0 +1,722 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<multilanguage>
+  <message>
+    <code name="SPC_INFO_LOADING_DATA">Searching for data.</code>
+    <code name="SPC_INFO_CLICK_SERIES">View OCAP을 실행하려면 Series를 선택하여 주십시요.</code>
+    <code name="SPC_INFO_SELECT_RULE">Rule을 선택하여 주십시요.</code>
+    <code name="SPC_INFO_SEARCH_SAMPLE_DATA">먼저 데이터를 조회하여 주십시요.</code>
+    <code name="SPC_INFO_INPUT_OUTLIER_VALUE">Outlier를 설정하기 위한 값을 입력하십시요.</code>
+    <code name="SPC_WARNING_IMPORT_COLUMN_VALUE_CANT_BE_MODIFIED">{0} 컬럼 값은 변경될 수 없습니다. 엑셀 파일을 올바르게 수정하거나 다른 파일을 선택하여 주십시요.</code>
+    <code name="SPC_WARNING_IMPORT_COLUMN_IS_NOT_EXIST">{0} 컬럼이 존재하지 않습니다. 엑셀 파일을 확인하여 주십시요.</code>
+    <code name="SPC_WARNING_IMPORT_ROW_COUNT_DIFFERENT">엑셀 파일의 Row 수가 현재 데이터의 갯수와 다릅니다.</code>
+    <code name="SPC_ERROR_IMPORT">엑셀 파일을 읽는 중에 에러가 발생하였습니다. @@n 파일의 형식을 확인해주세요.</code>
+    <code name="SPC_ERROR_INPUT_WHAT">{0} 를 입력하세요.</code>
+    <code name="SPC_INFO_SELECT_MODEL_OR_CHART_ID">SPC MODEL을 선택하거나, CHART ID를 입력해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_AREA">Area를 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SELECT_EQPMODEL">EQP Model을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SELECT_OR_CREATE_MODEL">SPC Model을 생성하거나 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SELECT_MODEL">SPC Model을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_CREATE_MODEL">SPC Model이 없습니다.. @@Crate SPC Model 팝업에서 Model을 생성하여 주십시오.</code>
+    <code name="SPC_INFO_SEARCH">먼저 검색을 해주십시오.</code>
+    <code name="SPC_INFO_REGION_SPREAD">스프레드에서 특정 영역을 지정해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_ROW">하나의 Row를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_SINGLE_ITEM">하나의 Item만 선택할 수 있습니다.</code>
+    <code name="SPC_INFO_SELECT_SINGLE_MAIN_MODEL">Main SPC Model Item만 선택할 수 있습니다.</code>
+    <code name="SPC_INFO_MAIN_NOT_ELIMINATE">The main configuration은 제거할 수 없습니다.</code>
+    <code name="SPC_INFO_MULTI_CALC_EXECUTE">여러 개를 선택하였으므로, MultiCalculation 이 실행됩니다.</code>
+    <code name="SPC_INFO_MAIN_CANT_CALC">The main configuration은 계산할 수 없습니다.</code>
+    <code name="SPC_INFO_NEED_MS_OFFICE">파일을 읽기 위해서는 MS Office가 있어야 합니다.</code>
+    <code name="SPC_INFO_CHART_ID_NOT_EXIST">CHART_ID {0}는 존재하지 않습니다.</code>
+    <code name="SPC_INFO_RAWID_NOT_EXIST">rawid {0}는 존재하지 않습니다.</code>
+    <code name="SPC_INFO_IMPORT">Data import가 완료되었습니다.</code>
+    <code name="SPC_DIALOG_DELETE_CONFIG">선택한 Configuration을 삭제하시겠습니까?</code>
+    <code name="SPC_DIALOG_DELETE_SPC_MODEL">Main/Sub Configuration이 완전히 삭제됩니다.. @@n 선택한 SPC Model을 삭제하시겠습니까?</code>
+    <code name="SPC_INFO_ALREADY_ELIMINATED">[{0}]@@n@@n이 모델은 이미 제거되었습니다.</code>
+    <code name="SPC_INFO_MODEL_ELIMINATED">이 모델은 이미 제거되었습니다.</code>
+    <code name="SPC_INFO_INTERLOCK_CANT_MODIFY">[INTERLOCK_YN]의 값은 수정할 수 없습니다. 엑셀 파일을 정확하게 수정하시거나 다른 파일을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_ACTIVATION_CANT_MODIFY">[ACTIVATION_YN]의 값은 수정할 수 없습니다. 엑셀 파일을 정확하게 수정하시거나 다른 파일을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_PASTE_ONLY_LIMIT">spec/control limit 필드에만 데이터를 붙여 넣을 수 있습니다.</code>
+    <code name="SPC_INFO_NO_PASTE_SPC_MODEL">붙여넣기 할 SPC Model이 없습니다.</code>
+    <code name="SPC_INFO_SELECT_TARGET_MODEL">타겟 SPC Model을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_CHART_VALIDATION">Chart ID : {0} @@n{1} 값이 {2} 값보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_AUTO_CALC_PERIOD">Auto Calculation 옵션의 auto calculation period의 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_MIN_SAMPLE">Auto Calculation 옵션의 Minimum samples의 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_DEFUALT_PERIOD">Auto Calculation 옵션의 Default 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_MAX_PERIOD">Auto Calculation 옵션의 maximum period 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_CONTROL_LIMIT">Auto Calculation 옵션의 control limit 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_THRESHOLD">Auto Calculation 옵션의 control limit threshold 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_AUTO_CALC_OPTION">Auto Calculation 옵션을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_NUM">1과 100 사이의 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_DECIMAL">소수점 둘째 자리 까지 숫자를 입력하세요.</code>
+    <code name="SPC_INFO_VALID_THRESHOLD">Control limit threshold 값은 0이 될 수 없습니다.</code>
+    <code name="SPC_INFO_SELECT_OPTION">Control Limit to Use Option의 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_CALC_VALUE">Calculation Value의 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_SET_CONTEXT_EMPTY">Group이 체크되어 있을 때, context의 값을 빈 값으로 설정할 수 없습니다.</code>
+    <code name="SPC_INFO_VALID_SET_CONTEXT_SINGLE_ITEM">Group이 체크되어 있을 때, context의 값을 단일 아이템으로 설정할 수 없습니다.</code>
+    <code name="SPC_INFO_INPUT_PARAM">파라미터를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_SAMPLE_CNT">sample count를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_COMPOSE_CONTEXT">context를 구성하십시오.</code>
+    <code name="SPC_INFO_DUPLICATE_CONTEXT">중복된 context 입니다. context를 확인해 주십시오.</code>
+    <code name="SPC_INFO_DUPLICATE_FILTER">중복된 필터입니다. 필터를 확인해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_CONTEXT_VALUE">context 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_SUB_CONFIG_CONTEXT">Sub configuration은 context 값에 astrisks(*)를 사용할 수 없습니다.</code>
+    <code name="SPC_INFO_INPUT_FILTER">필터 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_CONTEXT_CHAR_SIZE">Context 값은 1024 글자를 넘어갈 수 없습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_SUB_CONFIG_FILTER">Sub configuration은 필터 값에 astrisks(*)를 사용할 수 없습니다.</code>
+    <code name="SPC_INFO_SELECT_PARAM_TYPE">파라미터 타입을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_ENTER_PARAM">먼저, 파라미터 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_MAIN_CANT_USE_OPERTION">Sub configuration이 있는 Main Configuration은 이 operation을 사용할 수 없습니다.</code>
+    <code name="SPC_INFO_NO_CONTEXT_FIELD">Context 필드에 값이 존재하지 않습니다.</code>
+    <code name="SPC_INFO_NO_FILTER_KEY">필터 key 정보들이 없습니다.</code>
+    <code name="SPC_INFO_EMPTY_CHANGE_UNCHECK">Group이 체크 된 경우, context값을 빈 값으로 설정 할 수 없습니다. @@nGroup의 체크를 해제하십시오.</code>
+    <code name="SPC_INFO_SINGLE_ITEM_CHANGE_UNCHECK">Group이 체크 된 경우, context값을 단일 아이템으로 설정 할 수 없습니다.@@nGroup의 체크를 해제하십시오.</code>
+    <code name="SPC_INFO_VALID_CHECK_GROUP_EMPTY">context 값이 빈 값인 경우, Group을 Check할 수 없습니다.</code>
+    <code name="SPC_INFO_VALID_CHECK_GROUP_SINGLE_ITEM">context 값이 단일 아이템인 경우, Group을 Check할 수 없습니다.</code>
+    <code name="SPC_INFO_SELECT_PARAM">파라미터를 선택하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_CNT">10000 이하의 sample count를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_HOUR">100 이하의 시간(Hours)을 입력해 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_DAY">30 이하의 일(Days)을 입력해 주십시오.</code>
+    <code name="SPC_INFO_BINDING_JOB_WORKING">Binding 중입니다. 잠시만 기다려 주십시오.</code>
+    <code name="SPC_INFO_DUPLICATE_AREA">중복된 Area가 이미 존재합니다.</code>
+    <code name="SPC_INFO_NO_DATA">데이터가 없습니다.</code>
+    <code name="SPC_INFO_NO_DATA_FOR_WHAT">{0} 데이터가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_SELECT_ITEM">Item을 선택해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_SAMPLE_CONDITION">sampling condition을 입력해 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_PERIOD">100 이하의 sampling period 값을 입력해 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_CNT">10000 이하의 sample count를 입력해 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_CONDITION">0 보다 큰 sampling condition 값을 입력해 주십시오.</code>
+    <code name="SPC_INFO_CHECK_PERIOD">search period를 확인해 주십시오.</code>
+    <code name="SPC_INFO_SEARCH_SAMPLE_DATA_USE_BTN">Draw Chart Button을 사용하여 sample data를 검색 하십시오.</code>
+    <code name="SPC_INFO_INPUT_SIGMA">SIGMA 값을 입력해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_PERCENT">% 값을 입력해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_CONSTANT">CONSTANT 값을 입력해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_VALUE_AS_NUM">{0} 값을 숫자로 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_VALUE">{0} 값을 입력해 주십시오.</code>
+    <code name="SPC_INFO_NO_CALC_CONTROL_LIMIT">control limit을 계산 할 값이 없습니다.</code>
+    <code name="SPC_INFO_CALC_VALUE_BIGGER">계산된 {0} 값이 {1} 값 보다 큽니다.</code>
+    <code name="SPC_INFO_CALC_VALUE_SMALLER">계산된 {0} 값이 {1} 값 보다 작습니다.</code>
+    <code name="SPC_INFO_ERROR_CALC">Error occurred when calculate control limit.</code>
+    <code name="SPC_INFO_VALID_SVAE_CALC_BIGGER">계산된 결과를 저장할 수 없습니다.@@n계산된 {0} 값이 {1} 값 보다 큽니다.</code>
+    <code name="SPC_INFO_VALID_SVAE_CALC_SMALLER">계산된 결과를 저장할 수 없습니다.@@n계산된 {0} 값이 {1} 값 보다 작습니다.</code>
+    <code name="SPC_INFO_VALID_SVAE_CALC_TARGET">계산된 결과를 저장할 수 없습니다.@@nTarget값이 LSL 값 보다 작거나 USL 값 보다 큽니다.</code>
+    <code name="SPC_INFO_NO_DISPLAY_DATA">보여줄 데이터가 없습니다.</code>
+    <code name="SPC_INFO_SINGLE_DATA_CANT_MARKING">차트가 단일 데이터를 가진 경우, Point Marking 기능을 사용할 수 없습니다.</code>
+    <code name="SPC_INFO_SELECT_EQP_MODULE">EQP ID/Module ID 를 선택해 주십시오.</code>
+    <code name="SPC_INFO_NO_COMPARE_CHART_ID">비교할 수 있는 Chart Id가 없습니다.</code>
+    <code name="SPC_INFO_SELECT_ONE_SPC_MODEL">하나의 SPC Model을 선택해 주십시오.</code>
+    <code name="SPC_INFO_COPY_SOURCE">먼저, SPC Model을 복사 하십시오.</code>
+    <code name="SPC_INFO_TARGET_SAME">대상 SPC Model이 Source SPC Model과 동일합니다.@@n대상 SPC Model에서 Source SPC Model을 삭제하여 주십시오.</code>
+    <code name="SPC_INFO_DIALOG_COPY">선택한 Configuration을 복사 하시겠습니까?</code>
+    <code name="SPC_INFO_SELECT_CHART_ID">Chart ID를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_SINGLE_CHART_ID">단일 Chart ID 만 가능합니다.</code>
+    <code name="SPC_INFO_CHART_ID_TYPE">Chart ID : {0} Chart Type : {1} @@n{2} 값이 {3} 값 보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_SEARCH_PARAMETER">먼저, 파라미터를 검색 하십시오.</code>
+    <code name="SPC_INFO_SEARCH_SPC_MODEL_LIST">먼저, SPC Model List를 검색 하십시오..</code>
+    <code name="SPC_INFO_SEARCH_SPC_MODEL">먼저, SPC Model을 검색 하십시오.</code>
+    <code name="SPC_INFO_SELECT_ONE_MODEL">하나의 모델만 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SEARCH_HISTORY">먼저, History List를 검색 하십시오.</code>
+    <code name="SPC_INFO_SELECT_COMPARE_MODEL">비교할 모델을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SELECT_VERSION">삭제할 버전을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SELECT_ONE_VERSION">삭제할 버전을 하나만 선택하여 주십시오.</code>
+    <code name="SPC_INFO_CANT_DEL_LAST_VERSION">가장 최근의 버전은 삭제할 수 없습니다.</code>
+    <code name="SPC_INFO_SUCCESS_DEL_VERSION">SPC Model version이 성공적으로 삭제되었습니다.</code>
+    <code name="SPC_INFO_FAIL_DEL_VERSION">SPC Model version을 삭제하는데 실패하였습니다.</code>
+    <code name="SPC_INFO_VALID_INPUT_NUM_GREATER_THAN_ZERO">0 보다 큰 숫자를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_PN_VALUE">PN {0} 값이 PN {1} 값 보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_C_VALUE">C {0} 값이 C {1} 값 보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_P_VALUE">P {0} 값이 P {1} 값 보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_U_VALUE">U {0} 값이 U {1} 값 보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_MODEL_NAME">SPC Model의 이름을 입력해 주십시오.</code>
+    <code name="SPC_INFO_EXIST_SAME_MODEL_NAME">같은 이름의 SPC Model이 존재합니다. 다른 이름을 입력해 주십시오.</code>
+    <code name="SPC_INFO_EXIST_SAME_MODEL_CONTEXT">같은 이름이나 CONTEXT KEY/VALUE를 가진 SPC Model 이미 존재합니다. @@n@@nSPC Model Name : {0} @@n@@nSPC Model을 추가하면 데이터가 많이 증가할 수 있습니다. @@n정말 추가하시겠습니까? @@nYes: SPC Model 추가합니다. @@nNo:저장을 취소합니다.</code>
+    <code name="SPC_INFO_EXIST_SAME_SUB_MODEL_CONTEXT">같은 CONTEXT KEY/VALUE를 가진 Sub Model 이미 존재합니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_DIALOG_SAVE_CHECK_GROUP_MODEL">Group이 체크되어 있다면, sub configuration들이 삭제 됩니다. @@n Configuration을 저장하시겠습니까?</code>
+    <code name="SPC_INFO_DIALOG_GROUPING_CONTEXT_MAIN_OR_SUB">Yes: Main Configuration에 추가된(수정된) Grouping Context(Exclude List)가 각 Sub Configuration에 적용됩니다.@@nNo: 오직 Main Configuration만 변경 됩니다.@@nCancel: 저장을 취소합니다.</code>
+    <code name="SPC_INFO_DIALOG_APPLY_SPEC_MAIN_OR_SUB">Yes: Main Configuration의 Rule/Spec Limit/Control Limit가 각 Sub Configuration에 적용됩니다.@@nNo: 오직 Main Configuration만 변경 됩니다.@@nCancel: 저장을 취소합니다.</code>
+    <code name="SPC_INFO_DIALOG_APPLY_SPEC_MAIN_OR_SUB_WITH_PM">Yes: Main Configuration의 Rule/Spec Limit/Control Limit/PM Recalculation이 각 Sub Configuration에 적용됩니다.@@nNo: 오직 Main Configuration만 변경 됩니다.@@nCancel: 저장을 취소합니다.</code>
+    <code name="SPC_INFO_NO_CHANGE_DATA">변경된 데이터가 없습니다.</code>
+    <code name="SPC_INFO_CONTEXT_INFO_NOT_EXIST">Context 정보가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_HISTORY_INFO_NOT_EXIST">History 정보가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_INPUT_THRESHOLD_CONDITION">Threshold condition을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_CACL_COMPLETE">계산이 완료되었습니다.</code>
+    <code name="SPC_INFO_VALID_ENTER_INT">1 과 100 사이의 정수를 입력해 주십시오.</code>
+    <code name="SPC_INFO_EXECUTE_CALC">먼저 계산을 해주십시오.</code>
+    <code name="SPC_INFO_SELECT_ROWS">Row를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_A_ROW">하나의 Row를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_OCAP_ITEM">OCAP Item을 선택해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_RULE_OPT">Rule 옵션 값을 입력하여 주십시오.</code>
+    <code name="SPC_INFO_DUPLICATE_RULE">중복된 Rule입니다.</code>
+    <code name="SPC_INFO_VAILD_INPUT_FIELD">숫자 혹은 ;만 입력할 수 있습니다.</code>
+    <code name="SPC_INFO_VAILD_INPUT_FIELD_COMMA">숫자 혹은 ,만 입력할 수 있습니다.</code>
+    <code name="SPC_INFO_NOT_SAVE_TOGGLE_INFO">저장되지 않은 정보는 삭제됩니다. 진행하시겠습니까?</code>
+    <code name="SPC_INFO_NO_ANNOTATE_OCAP">OCAP 데이터가 없습니다.</code>
+    <code name="SPC_INFO_NO_SAVE_DATA">저장할 데이터가 없습니다.</code>
+    <code name="SPC_INFO_NO_CONTEXT_GROUP_FILTER">Group과 필터에 context가 없습니다.</code>
+    <code name="SPC_INFO_EMPTY_OR_NUM">빈 값이거나 숫자 이외의 값입니다.</code>
+    <code name="SPC_INFO_SELECT_TYPE">타입을 선택해 주십시오.</code>
+    <code name="SPC_INFO_DRAW_CHART">차트를 그려주십시오.</code>
+    <code name="SPC_INFO_VALID_CONTEXT">Group이 체크되어 있는 경우 context에 '*'을 설정 할 수 없습니다.</code>
+    <code name="SPC_INFO_VALID_FILTER_CHAR_SIZE">필터의 값은 1024 글자를 넘을 수 없습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_CHECK_GROUP_ASTRISKS">Context 값이 '*'인 경우 Group을 체크할 수 없습니다.</code>
+    <code name="SPC_INFO_VALUE_IS_EMPTY">{0} 값이 비었습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_UCL_IS_EMPTY">UCL 값이 비었습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_LCL_IS_EMPTY">LCL 값이 비었습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_EQP">EQP ID를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_MODULE">MODULE ID를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_RECIPE">RECIPE ID를 선택해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_STEP">STEP ID를 선택해 주십시오.</code>
+    <code name="SPC_INFO_VAILD_GROUP_NAME">Group 이름이 비었습니다. Group 이름을 입력해 주십시오.</code>
+    <code name="SPC_INFO_NOT_USE_UNASSIGNED_MODEL">'UNASSIGNED MODEL' 은 Group 이름으로 사용할 수 없습니다. 다른 이름을 입력해 주십시오.</code>
+    <code name="SPC_INFO_NOT_USE_SPECIAL_CHAR">Group 이름이 유효하지 않습니다. @@nGroup 이름에 \, &lt;, &gt;, |, /, *, ?, : 이 포함될 수 없습니다.</code>
+    <code name="SPC_INFO_DUPLICATE_GROUP_NAME">Group이 중복됩니다</code>
+    <code name="SPC_INFO_INPUT_GROUP_NAME">Group 이름을 입력해 주십시오.</code>
+    <code name="SPC_INFO_SELECT_GROUP_NAME">Group을 선택해 주십시오.</code>
+    <code name="SPC_INFO_SAVE_GROUP_LIST_FIRST">Group List를 저장해 주십시오.</code>
+    <code name="SPC_INFO_RELOAD_GROUP_LIST">{0}가 {1} 포함되지 않습니다. Model Group List를 다시 불러오십시오.</code>
+    <code name="SPC_INFO_DUPLICATE_ALL_MODELS">선택된 모든 모델들이 중복됩니다. 다른 모델들을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_DUPLICATE_MODEL_EXIST">중복된 모델이 존재합니다. 중복되지 않은 모델들을 선택하여 Group Mapping List에 추가하십시오.</code>
+    <code name="SPC_INFO_INPUT_INT">정수를 입력해 주십시오..</code>
+    <code name="SPC_INFO_NOT_EXIST_RULE_MASTER">SPC Rule Master에 데이터가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_NO_SPC_MODEL">SPC Model이 없습니다.</code>
+    <code name="SPC_INFO_SELECT_SERIES">Trace Data로 링크시킬 시리즈를 선택하십시오.</code>
+    <code name="SPC_INFO_SELECT_TRACE_SUM_DATA">Trace Summary Data만 Trace data로 링크시킬 수 있습니다.</code>
+    <code name="SPC_INFO_CANT_DRAW_TRACE_CHART">Trace Chart를 그릴 수 없습니다.(No {0})</code>
+    <code name="SPC_INFO_OPERATION_CANCEL">작업이 취소되었습니다.</code>
+    <code name="SPC_INFO_SELECT_FOLDER">저장할 폴더를 선택하여 주십시오.</code>
+    <code name="SPC_INFO_FOLDER_NOT_EXIST">선택한 폴더가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_EXPORT_DATA_NOT_EXIST">내보낼 데이터가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_EXPORT_COMPLETE">Data export가 완료되었습니다.</code>
+    <code name="SPC_INFO_EXPORT_DATA_FIRST">먼저 데이터를 Export 하십시오.</code>
+    <code name="SPC_INFO_HAS_NO_DATA">{0}에 데이터가 없습니다.</code>
+    <code name="SPC_INFO_ERROR_PARSING">파싱중에 에러가 발생하였습니다.</code>
+    <code name="SPC_INFO_NO_INFO_PROD_MAPPING">데이터를 파싱하기 위한 Product ID의 매핑 정보가 없습니다.</code>
+    <code name="SPC_INFO_SUB_CANT_ACTIVE">Main configuration이 비활성화 되어 있으면 Sub configuration도 활성화 할 수 없습니다.</code>
+    <code name="SPC_INFO_VALID_VALUE_SMALLER">{0} 값이 {1} 값 보다 작습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_VALUE_BIGGER">{0} 값이 {1} 값 보다 큽니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_VALID_TARGET_VALUE">Target 값이 LCL 값 보다 작거나 UCL 값 보다 큽니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_SPEC_LIMIT">spec/control limit 값을 숫자로 입력하여 주십시오.</code>
+    <code name="SPC_INFO_OCAP_NOT_EXIST">OCAP 정보가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_NO_DATA_MAPPING_FOR_STEP">각 Step별로 Data Mapping 정보가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_CHOOSE_ITEM_FOR_STEP">기본 Step에 사용할 항목을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_CHOOSE_ITEM_FOR_TARGET">타겟에 사용할 항목을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_CANT_SELECT_MORE_THAN_ONE">하나 이상 선택할 수 없습니다.</code>
+    <code name="SPC_INFO_NO_ITEM_PASTE">붙여넣을 항목이 없습니다.</code>
+    <code name="SPC_INFO_SELECT_MAIN">Main Model을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_RULE_VALID_POSITIVE_NUMBER">{0}의 값으로 0보다 큰 수를 입력하여 주십시오.</code>
+    <code name="SPC_WARNING_NO_FILE">파일 {0}은 존재하지 않습니다. 확인해 주십시오.</code>
+    <code name="SPC_INFO_CHECK_RULE_LIST_VALUES">마지막 문자에 ';' 또는 ','가 들어갈 수 없습니다.</code>
+    <code name="SPC_INFO_NO_CHANGED_ITEM">선택된 내용이 없습니다. 확인하여 주십시오.</code>
+    <code name="SPC_INFO_COPY_CONTEXT_FOR_ONLY_MAIN">'Context Information'은 main model에만 복사할 수 있습니다. main model을 선택하여 주십시오.</code>
+    <code name="SPC_INFO_SET_SUMMARY_DATA_OPTION">Summary Data Option을 설정해주세요.</code>
+    <code name="SPC_INFO_NO_DATA_SUMMARY_OPTION">Summary Data Option으로 설정된 항목이 없습니다.</code>
+    <code name="SPC_INFO_NO_SELETED_CHAMBER">EQP/chamber 중 하나를 선택해 주십시오.</code>
+    <code name="SPC_INFO_NO_SELETED_RECIPESTEP">Recipe/Step을 하나 이상 선택하여 주십시오.</code>
+    <code name="SPC_INFO_VALIDATING_RULE">Validating Rule.</code>
+    <code name="SPC_INFO_RULE_VALUE_NOT_SET">{0} 값이 설정되어있지 않습니다. @@n실제로 이 rule을 적용시키려 한다면, {0}값을 설정해야 합니다. </code>
+    <code name="SPC_INFO_NO_SAME_CONTEXT">Source model과 Target model 사이에 공통된 Context key가 없습니다. @@n그러므로 Context key는 복사되지 않습니다.</code>
+    <code name="SPC_INFO_CHART_DATA_COUNT_LIMIT">데이터의 수가 {0} 보다 많습니다 (총 {1}건). @@n검색 시간이 길어질 수 있는데, 검색을 계속 하시겠습니까?</code>
+    <code name="SPC_INFO_INVALID_INPUT">{0} 값은 {1}에 들어갈 수 없습니다. 확인하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_RAW_SAMPLE_CNT">12500 이하의 Raw sample count를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_MEAN_SAMPLE_CNT">500 이하의 Mean sample count를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_INPUT_RAW_SAMPLE_CNT">Raw sample count를 입력해 주십시오.</code>
+    <code name="SPC_INFO_INPUT_MEAN_SAMPLE_CNT">Mean sample count를 입력해 주십시오.</code>
+    <code name="SPC_INFO_OPTION_ADDED_OR_CHANGED_CAN_NOT_SUSPEND">옵션이 추가되거나 수정되면 유예 할 수 없습니다.</code>
+    <code name="SPC_INFO_OPTION_ADDED_OR_CHANGED_CAN_NOT_RESET">옵션이 추가되거나 수정되면 재설정 할 수 없습니다.</code>
+    <code name="SPC_INFO_THE_ADDED_OR_MODEIFIED_RULE_GROUP_CAN_NOT_SUSPEND">Rule Group이 추가되거나 수정되면 유예 할 수 없습니다.</code>
+    <code name="SPC_INFO_THE_ADDED_OR_MODEIFIED_RULE_GROUP_CAN_NOT_RESET">Rule Group이 추가되거나 수정되면 재설정 할 수 없습니다.</code>
+    <code name="SPC_INFO_SUCCESSFULLY_SEND_MSG">메세지를 보내는데 성공했습니다.</code>
+    <code name="SPC_INFO_SUCCESSFULLY_SEND_MSG_OF_SUB">서브 모델에 대한 메세지를 보내는데 성공했습니다.</code>
+    <code name="SPC_INFO_SUCCESSFULLY_SEND_MSG_OF_MAIN">메인 모델에 대한 메세지를 보내는데 성공했습니다.</code>
+    <code name="SPC_INFO_HAVE_TO_ADD_RULE">Rule Group을 추가해야합니다.</code>
+    <code name="SPC_INFO_CANNOT_BE_OPERATED_IN_DEAULT_MODEL_OR_CREATE_MODEL">Create Model 혹은 Default Model 에서는 동작할 수 없습니다.</code>
+    <code name="SPC_INFO_AN_INACTIVE_RULEGROUP_CANNOT_SUSPEND">Create Model 혹은 Default Model 에서는 유예 할 수 없습니다.</code>
+    <code name="SPC_INFO_AN_INACTIVE_RULEGROUP_CANNOT_RESET">Create Model 혹은 Default Model 에서는 재설정 할 수 없습니다.</code>
+    <code name="SPC_INFO_BOTH_RULEGROUP_IN_SUBCHART_AND_RULEGROUP_IN_MAINCHART_ARE_INACTIVE">메인 모델과 서브 모델의 유예 옵션이 모두 동작 중이지 않습니다.</code>
+    <code name="SPC_INFO_ALL_RULEGROUP_IN_MAINCHART_IS_INCATIVE">메인 모델의 유예 옵션이 모두 동작 중이지 않습니다.</code>
+    <code name="SPC_INFO_SETTIME_IS_EARLIER_THAN_THE_CURRENT_TIME">설정한 시간이 현재 시간보다 이전 시간입니다.</code>
+    <code name="SPC_INFO_START_TIME_IS_LATER_THAN_END_TIME">시작 시간이 끝 시간보다 이전 시간입니다.</code>
+    <code name="SPC_INFO_MISSING_COMMENT">Comment를 입력해주세요.</code>
+    <code name="SPC_INFO_NOT_EXIST">데이터가 존재하지 않습니다.</code>
+    <code name="SPC_INFO_ADD_CONTEXT">Adding Context</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_GREATER_THAN_OPTION">Sample Count에 {0}보다 큰 수를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_SAMPLE_SMALLER_THAN_OPTION">Sample Count에 {0}보다 작은 수를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_PERIOD_GREATER_THAN_OPTION">Period값에 0보다 큰 수를 입력하여 주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_VAL_GREATER_THAN_OPTION">{0}에 {1}보다 큰 값을 입력해주십시오.</code>
+    <code name="SPC_INFO_VALID_INPUT_VAL_SMALLER_THAN_OPTION">{0}에 {1}보다 작은 값을 입력해주십시오.</code>
+    <code name="SPC_INFO_SELECT_INPUT_DATA">{0}를 선택하여 주십시오.</code>
+    <code name="SPC_SUCCESS_VALIDATE_DATA">Successfully validated a data.</code>
+    <code name="SPC_FAIL_VALIDATE_DATA">Data 검증에 실패하였습니다.</code>
+    <code name="SPC_CHECK_DELETE_EXIST_STANDARD_MODEL">녹색으로 표시된 행은 동일한 standard model이 존재합니다. 기존의 standard model을 수정하시겠습니까?</code>
+    <code name="SPC_INFO_SUCCESS_N">Success : {0}</code>
+    <code name="SPC_INFO_FAILED_N">Failed : {0}</code>
+    <code name="SPC_INFO_TODO_SAVE_OVERWRITE_SPEC">'Save' 버튼을 눌러 Overwrite된 Spec 을 저장하십시오.</code>
+  </message>
+	<variable>
+		<!--Start eSPC-->
+		<!--POP TITLE-->
+		<code name="SPC_POPUP_TITLE_SPC_CONFIGURATION">SPC Configuration</code>
+		<code name="SPC_POPUP_TITLE_OCAP_DETAILS">OCAP Details</code>
+		<code name="SPC_POPUP_TITLE_CHART_VIEW">Chart View</code>
+		<code name="SPC_POPUP_TITLE_CHART_DATA_VIEW">Chart Data</code>
+		<code name="SPC_POPUP_TITLE_SELECT_CHART_TO_VIEW">Select Chart to View</code>
+		<code name="SPC_POPUP_TITLE_PROCESS_CAPABILITY">Control Chart</code>
+		<code name="SPC_POPUP_TITLE_OCAP_CONTEXT_LIST">Context List</code>
+		<code name="SPC_POPUP_TITLE_OCAP_INTERLOCK">Interlock</code>
+		<code name="SPC_POPUP_BUTTON_CHART_VIEW">View Chart</code>
+		<code name="SPC_POPUP_TITLE_ANALYSIS_CHART_VIEW">Analysis</code>
+		<code name="SPC_POPUP_TITLE_KEY_STEP_DATAMAPPING">Step별 Data Mapping</code>
+		<code name="SPC_POPUP_TITLE_KEY_SPCMODEL_LIST">SPC Model List</code>
+		<code name="SPC_POPUP_TITLE_KEY_SELECT_OPERATION">Select Operation</code>
+		<code name="SPC_POPUP_TITLE_ANALYSISCHART_SETUP">Chart Setup</code>
+		<code name="SPC_POPUP_TITLE_SELECTED_OCAP_LIST">Selected OCAP List</code>
+    <code name="SPC_POPUP_TITLE_KEY_ADD_STANDARD">Add Standard for SPC Model</code>
+    <code name="SPC_POPUP_TITLE_KEY_APP_STANDARD_STATE">SPC Model Standard Application State</code>
+    <code name="SPC_POPUP_TITLE_KEY_VIEW_STANDARD_HISTORY">SPC Model Standard History</code>
+    <code name="SPC_POPUP_TITLE_KEY_STANDARD_EXCLUDE">Exclude</code>
+    <code name="SPC_POPUP_TITLE_KEY_STANDARD_INFORMATION">Standard Information</code>
+    <code name="SPC_POPUP_TITLE_KEY_APPLICATION_STATE">Application State</code>
+    <code name="SPC_POPUP_TITLE_EXCEL_IMPORT">Excel Import</code>
+    <code name="SPC_POPUP_TITLE_PRODUCT_ID_LIST">Product ID</code>
+    <code name="SPC_POPUP_TITLE_RECIPE_LIST">Recipe ID</code>
+    <code name="SPC_POPUP_TITLE_STEP_LIST">Step ID</code>
+    <code name="SPC_POPUP_TITLE_TRACE_EVENT_SUM_PARAM_LIST">Trace/Event Sum Param</code>
+    <code name="SPC_POPUP_TITLE_STANDARD_LIST">SPC Standard List</code>
+		<!--TITLE-->
+		<code name ="SPC_TITLE_SPC_MODELING">SPC Modeling</code>
+		<code name ="SPC_TITLE_OCAP_LIST">OCAP List</code>
+		<code name ="SPC_TITLE_SPC_CHART">SPC Chart</code>
+		<code name ="SPC_TITLE_PROCESS_CAPABILITY">Ppk Report</code>
+		<code name ="SPC_TITLE_CONTROL_CHART">SPC Control Chart</code>
+		<code name ="SPC_TITLE_ANALYSIS">Analysis</code>
+		<code name ="SPC_TITLE_PROBE_DATA">Multi Data</code>
+		<code name ="SPC_TITLE_SPC_CALCULATION">SPC Calculation</code>
+    <!--SPC-704 MultiCalculate-->
+    <code name ="SPC_TITLE_SPC_MULTICALCULATION">SPC MultiCalculation</code>
+    
+		<!--CONDITION TITLE-->
+		<code name="SPC_CONDITION_TITLE_DEFAULT">Default</code>
+		<code name="SPC_CONDITION_TITLE_STEP">Step</code>
+		<code name="SPC_CONDITION_TITLE_MODEL">Model</code>
+		<!--TAB-->
+		<code name="SPC_TAB_CONTEXT_CONFIGURATION">Context Configuration</code>
+		<code name="SPC_TAB_RULE_CONFIGURATION">Rule Configuration</code>
+		<code name="SPC_TAB_MAILING_GROUP">Mailing Group</code>
+		<code name="SPC_TAB_OPTIONAL_CONFIGURATION">Optional Configuration</code>
+		<code name="SPC_TAB_AUTO_CALCULATION">Auto Calculation</code>
+    <!--SPC DATA LEVEL-->
+    <code name="SPC_DATA_LEVEL_LOT">LOT</code>
+    <code name="SPC_DATA_LEVEL_WAFER">WAFER</code>
+		<!--START LABEL-->
+		<!--LABEL A-->
+		<code name ="SPC_LABEL_AREA">AREA</code>
+    <code name ="SPC_LABEL_AVG">Average</code>
+    <code name ="SPC_LABEL_ANNOTATION_DATA">Annotation Data</code>
+		<!--LABEL B-->
+		<!--LABEL C-->
+		<code name ="SPC_LABEL_CASSETTE_SLOT">CASSETTE SLOT</code>
+		<code name ="SPC_LABEL_CHART_CONTEXT">Chart Context</code>
+		<code name ="SPC_LABEL_CHART_DATA">Chart Data</code>
+		<code name ="SPC_LABEL_CONTEXT_KEY">CONTEXT Key</code>
+		<code name ="SPC_LABEL_CONTEXT_VALUE">CONTEXT Value</code>
+		<code name ="SPC_LABEL_CONDITION_EQP_ID">EQP ID</code>
+		<code name ="SPC_LABEL_CONDITION_PRODUCT">Part ID</code>
+		<code name ="SPC_LABEL_CONDITION_OPERATION">Step ID</code>
+		<code name ="SPC_LABEL_CONDITION_PARAMETER">Parameter</code>
+		<code name ="SPC_LABEL_CONDITION_PERIOD">Period</code>
+		<code name ="SPC_LABEL_CONDITION_SORTING_KEY">Sorting Key</code>
+		<code name ="SPC_LABEL_CP">Cp</code>
+		<code name ="SPC_LABEL_CPK">Cpk</code>
+		<code name ="SPC_LABEL_CHART_LIST">Chart List</code>
+		<!--LABEL D-->
+		<code name ="SPC_LABEL_DATA_RELATED">Data Related</code>
+    <code name ="SPC_LABEL_DATA_LEVEL">Data Level</code>
+		<code name ="SPC_LABEL_DCSPECNAME">DC SPEC NAME</code>
+    <code name ="SPC_LABEL_DCP_ID">DCP ID</code>
+		<!--LABEL E-->
+		<code name ="SPC_LABEL_EQP">EQP</code>
+		<code name ="SPC_LABEL_EQP_ID">EQP ID</code>
+		<code name ="SPC_LABEL_EQP_STATUS">EQP STATUS</code>
+		<code name ="SPC_LABEL_EQP_ALIAS">EQP ID</code>
+		<code name ="SPC_LABEL_EQP_MODEL">EQP Model</code>
+		<code name ="SPC_LABEL_EQP_MODEL_NAME">EQP MODEL NAME</code>
+		<!--LABEL F-->
+		<!--LABEL H-->
+		<!--LABEL I-->
+		<code name ="SPC_LABEL_INFORMATION">Information</code>
+		<code name ="SPC_LABEL_ITEM">Item</code>
+		<!--LABEL J-->
+		<!--LABEL K-->
+		<!--LABEL L-->
+		<code name ="SPC_LABEL_LSL">Lower Spec Limit</code>
+		<code name ="SPC_LABEL_LCL">Upper Control Limit</code>
+		<code name ="SPC_LABEL_LOWER">Lower</code>
+		<code name ="SPC_LABEL_LOT_ID">LOT ID</code>
+		<code name ="SPC_LABEL_LOT_TYPE">LOT TYPE</code>
+		<code name ="SPC_LABEL_LOT_TYPE_CD">LOT TYPE CODE</code>
+		<code name ="SPC_LABEL_LOT_STATUS_CD">LOT STATUS CODE</code>
+		<code name ="SPC_LABEL_LINE">Line</code>
+    <code name ="SPC_LABEL_MINSAMPLECNT">Lot/Wafer</code>
+    <code name ="SPC_LABEL_UNIT_LOT">Lots</code>
+		<!--LABEL M-->
+		<code name ="SPC_LABEL_MODEL">SPC Model</code>
+		<code name ="SPC_LABEL_MIN">Min</code>
+		<code name ="SPC_LABEL_MAX">Max</code>
+		<code name ="SPC_LABEL_MODULE_NAME">MODULE NAME</code>
+		<code name ="SPC_LABEL_MODEL_NAME">MODEL NAME</code>
+		<code name ="SPC_LABEL_MODULE_ID">MODULE ID</code>
+		<code name ="SPC_LABEL_MAIN_LOT">MAIN LOT</code>
+		<code name ="SPC_LABEL_MEASURE_EQP_ID">MEASURE EQP ID</code>
+		<code name ="SPC_LABEL_MEASURE_OPERATION_ID">MEASURE OPERATION ID</code>
+		<code name ="SPC_LABEL_MOCVDNAME">MOCVDNAME</code>
+		<code name ="SPC_LABEL_MODULE_RAWID">MODULE RAWID</code>
+		<code name ="SPC_LABEL_MODULE_ALIAS">MODULE ALIAS</code>
+    <code name ="SPC_LABEL_MODULEALIAS">MODULE_ALIAS</code>
+		<code name ="SPC_LABEL_MAIN_MODULE_ID">MAIN MODULE ID</code>
+		<code name ="SPC_LABEL_PROCESS_DTTS">PROCESS DTTS</code>
+    <!--LABEL N-->
+    <code name ="SPC_LABEL_NORMAL_TYPE_LIST">NORMAL TYPE</code>
+    <code name ="SPC_LABEL_NORMAL_OPTION_LIST">NORMAL OPTION</code>
+    <code name ="SPC_LABEL_NORMAL_OPTION_VALUE_LIST">NORMAL OPTION VALUE</code>
+    <!--LABEL O-->
+    <code name ="SPC_LABEL_OPERATION_ID">OPERATION ID</code>
+    <code name ="SPC_LABEL_OPERATION_NUMBER">OPERATION NUMBER</code>
+    <code name ="SPC_LABEL_ORIGINAL_PARAM_VALUE_LIST">ORIGINAL VALUE</code>
+		<!--LABEL P-->
+		<code name ="SPC_LABEL_PPID">PPID</code>
+		<code name ="SPC_LABEL_PP">Pp</code>
+		<code name ="SPC_LABEL_PPK">Ppk</code>
+		<code name ="SPC_LABEL_PRODUCT_ID">PRODUCT ID</code>
+		<code name ="SPC_LABEL_PRODUCT_GRP_ID">PRODUCT GROUP ID</code>
+		<code name ="SPC_LABEL_PARAMETER">Parameter</code>
+		<code name ="SPC_LABEL_PARAM_ALIAS">Parameter Alias</code>
+		<code name ="SPC_LABEL_PARAM_NAME">Parameter Name</code>
+		<code name ="SPC_LABEL_PRIORITY">Priority</code>
+		<code name ="SPC_LABEL_PARAMETER_CHARACTERISTIC">Parameter Characteristic</code>
+		<!--LABEL R-->
+		<code name ="SPC_LABEL_RUCL">Range UCL</code>
+		<code name ="SPC_LABEL_RCL">Range CL</code>
+		<code name ="SPC_LABEL_RTARGET">Range Target</code>
+		<code name ="SPC_LABEL_RLCL">Range LCL</code>
+		<code name ="SPC_LABEL_RANGE">Range</code>
+		<code name ="SPC_LABEL_RECIPE_ID">RECIPE ID</code>
+    <code name ="SPC_LABEL_REMETFLAG">REMETFLAG</code>
+		<!--LABEL S-->
+		<code name ="SPC_LABEL_SUCL">STDDEV UCL</code>
+		<code name ="SPC_LABEL_SCL">STDDEV CL</code>
+		<code name ="SPC_LABEL_STARGET">STDDEV Target</code>
+		<code name ="SPC_LABEL_SLCL">STDDEV LCL</code>
+		<code name ="SPC_LABEL_STDDEV">STDDEV</code>
+		<code name ="SPC_LABEL_STEP_ID">STEP ID</code>
+		<code name ="SPC_LABEL_STATUS_CD">STATUS CD</code>
+		<code name ="SPC_LABEL_SUBSTRATE_ID">SUBSTRATE ID</code>
+		<code name ="SPC_LABEL_SEARCH_PERIOD">Search Period</code>
+		<code name ="SPC_LABEL_SUB_DATA">Sub Data</code>
+    <code name ="SPC_LABEL_UNIT_SUBSTRATE">Substrates</code>
+		<!--LABEL T-->
+		<code name ="SPC_LABEL_TARGET">Target</code>
+		<code name ="SPC_LABEL_TIME">Time</code>
+		<!--LABEL U-->
+		<code name ="SPC_LABEL_USL">Upper Spec Limit</code>
+		<code name ="SPC_LABEL_UCL">Upper Control Limit</code>
+		<code name ="SPC_LABEL_UPPER">Upper</code>
+		<code name ="SPC_LABEL_UNIT_ID">UNIT ID</code>
+		<!--END LABEL -->
+		<!--START SERIES-->
+		<code name="SPC_SERIES_AVG">Average</code>
+		<code name="SPC_SERIES_CONTROL_LIMIT">Control Limit</code>
+		<code name="SPC_SERIES_MIN_MAX">Min/Max</code>
+		<code name="SPC_SERIES_POINT">Point</code>
+		<code name="SPC_SERIES_SPEC">Spec</code>
+    <code name="SPC_SERIES_VAL">Value</code>
+		<!--END SERIES-->
+		<!--START BUTTON-->
+		<code name="SPC_BUTTON_OK">OK</code>
+    <code name="SPC_BUTTON_YES">Yes</code>
+    <code name="SPC_BUTTON_NO">No</code>
+    <code name="SPC_BUTTON_SAVE">Save</code>
+    <code name="SPC_BUTTON_RESUSE">REUSE</code>
+    <code name="SPC_BUTTON_CANCEL">Cancel</code>
+		<code name="SPC_BUTTON_CLOSE">Close</code>
+    <code name="SPC_BUTTON_ADD">Add</code>
+		<code name="SPC_BUTTON_DELETE">Delete</code>
+		<code name="SPC_BUTTON_EXECUTION">Execution</code>
+		<code name="SPC_BUTTON_VIEWCHART">View Chart</code>
+		<code name="CHECK_INTERLOCK">Check Interlock</code>
+		<code name="UNCHECK_INTERLOCK">UnCheck Interlock</code>
+		<!--END BUTTON-->
+		<!--START SEARCH CONDITION-->
+		<code name="SPC_MODEL_NAME">Model Name</code>
+		<code name="SPC_MODEL_RAWID">RAWID</code>
+		<code name="SPC_SPC_RULE">SPC RULE</code>
+		<code name="SPC_COMMENT">COMMENT</code>
+		<code name="SPC_DESCRIPTION">DESCRIPTION</code>
+		<code name="SPC_DURING_IDLE">DURING IDLE</code>
+    <!--code name="SPC_MODULE_NAME">MODULE NAME</code-->
+    <!--code name="SPC_RECIPE_ID">RECIPE ID</code-->
+		<code name="SPC_RECIPE_RAWID">RECIPE RAWID</code>
+    <!--code name="SPC_STEP_ID">STEP ID</code-->
+		<code name="SPC_STEP_RAWID">STEP RAWID</code>
+		<code name="SPC_STEP_NUMBER">STEP NUMBER</code>
+		<code name="SPC_STEP_NAME">STEP NAME</code>
+		<code name="SPC_DCP_RAWID">DCP RAWID</code>
+		<code name="SPC_VARIABLE_ID">VARIABLE ID</code>
+		<!--END SEARCH CONDITION-->
+		<!--START Column Header-->
+		<!--Column Header A-->
+		<code name="SPC_AREA">AREA</code>
+		<code name="SPC_AVG">AVERAGE</code>
+    <code name="SPC_CPK_AVG">AVERAGE(CPK)</code>
+    <code name="SPC_AUTO_CALCULATE">CALCULATION Y/N</code>
+    <code name="SPC_ALARM_LEVEL">ALARM LEVEL</code>
+		<!--Column Header C-->
+		<code name="SPC_CODE">CODE</code>
+		<code name="SPC_CHAMBER_ID">CHAMBER ID</code>
+		<code name="SPC_CONTEXT_KEY">CONTEXT KEY</code>
+    <code name="SPC_CONTEXTKEY">CONTEXT_KEY</code>
+		<code name="SPC_CONTEXT_ITEM">CONTEXT ITEM</code>
+		<code name="SPC_CONTEXT_VALUE">CONTEXT VALUE</code>
+		<code name="SPC_CASSETTE_SLOT">CASSETTE SLOT</code>
+    <code name="SPC_CASSETTESLOT">CASSETTE_SLOT</code>
+    <code name="SPC_CP">Cp</code>
+    <code name="SPC_CPK">Cpk</code>
+    <code name="SPC_CPU">Cpu</code>
+    <code name="SPC_CPL">Cpl</code>
+    <code name="SPC_CA">Ca</code>
+    <code name="SPC_CP_CL">Cp(CL)</code>
+    <code name="SPC_CPK_CL">Cpk(CL)</code>
+    <code name="SPC_CPU_CL">Cpu(CL)</code>
+    <code name="SPC_CPL_CL">Cpl(CL)</code>
+    <code name="SPC_CALCULATE_COUNT">CALCULATE COUNT</code>
+    <code name="SPC_CALCULATION_OPTION">CALCULATION OPTION</code>
+    <code name="SPC_CALCULATION_VALUE">CALCULATION VALUE</code>
+    <code name="SPC_CALCULATION_SIDED">CALCULATION SIDED</code>
+    <code name="SPC_CONTROL_LIMIT">CONTROL LIMIT</code>
+		<!--Column Header D-->
+		<code name="SPC_DATA_TYPE">DATA TYPE</code>
+		<code name="SPC_DEFAULT_CHART_LIST">Default Charts</code>
+		<!--Column Header E-->
+		<code name="SPC_EQP_ID">EQP ID</code>
+    <code name="SPC_EQPID">EQP_ID</code>
+		<code name="SPC_EXCLUDE_LIST">EXCLUDE LIST</code>
+    <code name="SPC_EXCLUDE_MODULE_ID">EXCLUDE MODULE</code>
+    <code name="SPC_EXCLUDE_PRODUCT_ID">EXCLUDE PRODUCT</code>
+    <code name="SPC_EXCLUDE_RECIPE_ID">EXCLUDE RECIPE</code>
+    <code name="SPC_EXCLUDE_STEP_ID">EXCLUDE STEP</code>
+		<!--Column Header F-->
+		<code name="SPC_FILTER_KEY">FILTER KEY</code>
+		<code name="SPC_FILTER_VALUE">FILTER VALUE</code>
+		<!--Column Header G-->
+		<code name="SPC_GROUP">GROUP</code>
+		<!--Column Header K-->
+		<code name="SPC_KEY">KEY</code>
+		<!--Column Header L-->
+		<code name="SPC_LOT_ID">LOT ID</code>
+    <code name="SPC_LOTID">LOT_ID</code>
+    <code name="SPC_LOT_TYPE">LOT TYPE</code>
+    <code name="SPC_LOTTYPE">LOT_TYPE</code>
+		<code name="SPC_LOT_QTY">LOT QTY</code>
+		<code name="SPC_LSL">LSL</code>
+		<code name="SPC_LCL">LCL</code>
+		<!--Column Header M-->
+		<code name="SPC_NAME">NAME</code>
+		<code name="SPC_MAIN_CHART">MAIN CHART</code>
+		<code name="SPC_MEAN">AVERAGE</code>
+		<code name="SPC_MIN">MIN</code>
+		<code name="SPC_MAX">MAX</code>
+		<code name="SPC_MODEL">MODEL</code>
+		<code name="SPC_MAIN_MODULE_ID">MAIN MODULE ID</code>
+		<code name="SPC_MODULE_ID">MODULE ID</code>
+    <code name="SPC_MODULEID">MODULE_ID</code>
+    <code name="SPC_MODULE_NAME">MODULE NAME</code>
+    <code name="SPC_MODULENAME">MODULE_NAME</code>
+    <code name="SPC_MODULE_ALIAS">MODULE ALIAS</code>
+    <code name="SPC_MODULEALIAS">MODULE_ALIAS</code>
+    <code name="SPC_MEAN_UCL">MEAN_UCL</code>
+    <code name="SPC_MEAN_LCL">MEAN_LCL</code>
+    <!--Column Header N-->
+		<code name="SPC_NO">NO</code>
+		<!--Column Header O-->
+		<code name="SPC_OPERATION_ID">OPERATION ID</code>
+    <code name="SPC_OPERATIONID">OPERATION_ID</code>
+    <code name="SPC_OPERATION_NUMBER">OPERATION NUMBER</code>
+		<code name="SPC_OPTION_NAME">OPTION NAME</code>
+		<code name="SPC_OCAP">OCAP</code>
+		<code name="SPC_OCAP_RAWID">RAW ID</code>
+		<code name="SPC_OOC_VALUE">OOC VALUE</code>
+		<code name="SPC_OOC_PROBLEM">PROBLEM</code>
+		<code name="SPC_OOC_CAUSE">CAUSE</code>
+		<code name="SPC_OOC_SOLUTION">SOLUTION</code>
+		<code name="SPC_OOC_TRX_SPC_RAWID">OCAP ID</code>
+    <code name="SPC_OOC_PROBLEM">PROBLEM</code>
+    <code name="SPC_OOC_CAUSE">CAUSE</code>
+    <code name="SPC_OOC_SOLUTION">SOLUTION</code>
+    <code name="SPC_OOC_COMMENT">COMMENT</code>
+    <code name="SPC_OOC_FALSE_ALARM">FALSE ALARM</code>
+    <code name="SPC_OOC_TRX_SPC_RAWID">OCAP ID</code>
+    <code name="SPC_OOC_COUNT">OOC COUNT</code>
+    <code name="SPC_OOS_COUNT">OOS COUNT</code>
+		<!--Column Header P-->
+		<code name="SPC_PARAMETER">PARAMETER</code>
+		<code name="SPC_PARAMETER_NAME">PARAMETER NAME</code>
+		<code name="SPC_PRODUCT_ID">PRODUCT ID</code>
+    <code name="SPC_PRODUCTID">PRODUCT_ID</code>
+		<code name="SPC_PARAM_ALIAS">PARAMETER</code>
+		<code name="SPC_PP">Pp</code>
+		<code name="SPC_PPK">Ppk</code>
+		<code name="SPC_PPU">Ppu</code>
+		<code name="SPC_PPL">Ppl</code>
+    <code name="SPC_PP_CL">Pp(CL)</code>
+    <code name="SPC_PPK_CL">Ppk(CL)</code>
+    <code name="SPC_PPU_CL">Ppu(CL)</code>
+    <code name="SPC_PPL_CL">Ppl(CL)</code>
+		<code name="SPC_PERIOD">PERIOD</code>
+    <code name="SPC_PARAM_TYPE">PARAM TYPE</code>
+    <code name="SPC_PARAM_TYPE_CD">PARAM TYPE CD</code>
+		<!--Column Header R-->
+    <code name="SPC_RAW">RAW</code>
+    <code name="SPC_RAW_TARGET">RAW_TARGET</code>
+		<code name="SPC_RAWID">RAWID</code>
+		<code name="SPC_RULE">RULE</code>
+		<code name="SPC_RULE_NO">SPC RULE NO</code>
+		<code name="SPC_RULE_OPTION">RULE OPTION</code>
+		<code name="SPC_RULE_DESC">RULE DESC.</code>
+		<code name="SPC_RULE_COUNT">RULE COUNT</code>
+		<code name="SPC_RULE_ORDER">RULE ORDER</code>
+    <code name="SPC_RECIPE_ID">RECIPE ID</code>
+    <code name="SPC_RECIPEID">RECIPE_ID</code>
+		<!--Column Header S-->
+		<code name="SPC_STATUS">STATUS</code>
+		<code name="SPC_SUBSTRATE_ID">SUBSTRATE ID</code>
+    <code name="SPC_SUBSTRATEID">SUBSTRATE_ID</code>
+		<code name="SPC_STEP_ID">STEP ID</code>
+    <code name="SPC_STEPID">STEP_ID</code>
+		<code name="SPC_SPEC_TYPE">SPEC TYPE</code>
+		<code name="SPC_SPEC">SPEC</code>
+		<code name="SPC_STDEV">STDEV</code>
+		<code name="SPC_STDDEV">STDDEV</code>
+    <code name="SPC_CPK_STDDEV">STDDEV(CPK)</code>
+		<code name="SPC_SAMPLE_QTY">SAMPLE QTY</code>
+		<code name="SPC_SUM">SUM</code>
+		<code name="SPC_SUM_SQUARED">SUM SQUARED</code>
+    <code name="SPC_CPK_SAMPLE_QTY">SAMPLE QTY(CPK)</code>
+    <code name="SPC_CPK_SUM">SUM(CPK)</code>
+    <code name="SPC_CPK_SUM_SQUARED">SUM SQUARED(CPK)</code>
+		<code name="SPC_MODEL_CONFIG_RAWID">CHART ID</code>
+    <code name="SPC_RULE_GROUP">SPC RULE GROUP</code>
+    <code name="ACTIVATION_YN">ACTIVATION(Y/N)</code>
+    <code name="AUTO_PERIOD">AUTO PERIOD(min.)</code>
+    <code name="AUTO_RESET_YN">AUTO RESET(Y/N)</code>
+    <code name="AUTO_RESET_SAMPLE_COUNT">NORMAL DATA COUNT for AUTO RESET</code>
+    <code name="MANUAL_SUSPENSION_DTTS">MANUAL SUSPENSION (Date Time)</code>
+    <code name="SPC_SUSPENSION_MANUAL_BUTTON">MANUAL SUSPENSION (Date Time Button)</code>
+    <code name="SPC_SUSPENSION_MANUALRESET">MANUAL RESET</code>
+    <code name="COMMENTS">COMMENTS</code>
+		<!--Column Header T-->
+		<code name="SPC_TIME">TIME</code>
+		<!--Column Header U-->
+		<code name="SPC_UNIT">UNIT</code>
+		<code name="SPC_USE_MASTER">USE MASTER</code>
+		<code name="SPC_USL">USL</code>
+		<code name="SPC_UCL">UCL</code>
+		<!--Column Header V-->
+		<code name="SPC_V_INSERT">INSERT</code>
+		<code name="SPC_V_SELECT">SELECT</code>
+		<code name="SPC_V_MODIFY">MODIFY</code>
+		<code name="SPC_V_DELETE">DELETE</code>
+		<code name="SPC_VALUE">VALUE</code>
+    
+    <!-- eSPC Quality Control-->
+    <code name="SPC_STANDARD_SPEC_ID">STANDARD ID</code>
+    <code name="SPC_EXCLUDE_MODULE_ID">EXCLUDE MODULE</code>
+    <code name="SPC_EXCLUDE_PRODUCT_ID">EXCLUDE PRODUCT</code>
+    <code name="SPC_EXCLUDE_RECIPE_ID">EXCLUDE RECIPE</code>
+    <code name="SPC_EXCLUDE_STEP_ID">EXCLUDE STEP</code>
+    <code name="SPC_STANDARD_APP_RESULT">Spec Result</code>
+    <code name="SPC_ACTIVATE">ACTIVATE</code>
+    <code name="SPC_INTERLOCK">INTERLOCK</code>
+    
+		<!--END Column Header-->
+		<!--Combo Box Item-->
+		<code name="RUN_CHART">Run Chart</code>
+		<code name="C_A_CHART">Correlation Analysis Chart</code>
+		<!--END Combo Box Item-->
+		<code name="HEADER_SPC_AREA">AREA</code>
+		<code name="HEADER_EQP_MODEL">EQP MODEL</code>
+		<code name="HEADER_SPC_MODEL_NAME">SPC MODEL NAME</code>
+		<code name="HEADER_PARAM_ALIAS">PARAM ALIAS</code>
+		<code name="HEADER_PARAM_TYPE_CD">PARAM TYPE CD</code>
+		<code name="HEADER_MAIN_YN">MAIN Y/N</code>
+		<code name="HEADER_INTERLOCK_YN">INTERLOCK Y/N</code>
+		<code name="HEADER_UPPER_SPEC">UPPER SPEC</code>
+		<code name="HEADER_LOWER_SPEC">LOWER SPEC</code>
+		<code name="HEADER_UPPER_CONTROL">UPPER CONTROL</code>
+		<code name="HEADER_LOWER_CONTROL">LOWER CONTROL</code>
+		<code name="HEADER_SAMPLE_COUNT">SAMPLE COUNT</code>
+		<code name="HEADER_EWMA_LAMBDA">EWMA LAMBDA</code>
+		<code name="HEADER_MOVING_COUNT">MOVING COUNT</code>
+		<code name="HEADER_AUTOCALC_YN">AUTOCALC Y/N</code>
+		<code name="HEADER_TARGET">TARGET</code>
+		<code name="HEADER_DEFAULT_CHART_LIST">DEFAULT CHART LIST</code>
+		<code name="HEADER_EQP_ID_CONTEXT">EQP ID</code>
+		<code name="HEADER_MODULE_ID_CONTEXT">MODULE ID</code>
+		<code name="HEADER_RECIPE_ID_CONTEXT">RECIPE ID</code>
+		<code name="HEADER_STEP_ID_CONTEXT">STEP ID</code>
+		<code name="HEADER_MODEL_CONFIG_RAWID">MODEL CONFIG RAWID</code>
+		<code name="SPC_MSG_SEARCH_PERIOD">조회기간은 {0}일 이내로 하십시오.</code>
+		<code name="SPC_MSG_MYCHART_MODIFY">다른 사용자의 My chart를 수정할 수 없습니다.</code>
+		<code name="SPC_INITIAL_DISPLAY_CHART">RAW;X-BAR;STDDEV</code>
+    <code name="SPC_DATETIME_FORMAT_OCAP">dd/MM/yy HH:mm:ss</code>
+		<!--BY Chris-->
+		<code name="HEADER_RAW_UCL">RAW UCL</code>
+		<code name="HEADER_RAW_LCL">RAW LCL</code>
+		<code name="HEADER_STD_UCL">STD UCL</code>
+		<code name="HEADER_STD_LCL">STD LCL</code>
+		<code name="HEADER_MS_UCL">MS UCL</code>
+		<code name="HEADER_MS_LCL">MS LCL</code>
+    <code name="HEADER_MR_UCL">MR UCL</code>
+    <code name="HEADER_MR_LCL">MR LCL</code>
+		<code name="HEADER_SPC_RULE_NO">SPC RULE NO#</code>
+		<code name="HEADER_OCAP_LIST">OCAP LIST</code>
+		<code name="HEADER_ACTIVATION_YN">ACTIVATION Y/N</code>
+		<code name="SPC_CREATE_BY">CREATE BY</code>
+		<code name="SPC_CREATE_DTTS">CREATE TIME</code>
+		<code name="SPC_LAST_UPDATE_BY">LAST UPDATE BY</code>
+		<code name="SPC_LAST_UPDATE_DTTS">LAST UPDATE TIME</code>
+    <!--code name="SPC_OOC_COMMENT">COMMENT</code-->
+		<code name="HEADER_CENTER_LINE">CENTER LINE</code>
+		<code name="HEADER_RAW_CENTER_LINE">RAW CENTER LINE</code>
+		<code name="HEADER_STD_CENTER_LINE">STD CENTER LINE</code>
+		<code name="HEADER_RANGE_UCL">RANGE UCL</code>
+		<code name="HEADER_RANGE_LCL">RANGE LCL</code>
+		<code name="HEADER_RANGE_CENTER_LINE">RANGE CENTER LINE</code>
+		<code name="HEADER_EWMA_M_UCL">EWMA MEAN UCL</code>
+		<code name="HEADER_EWMA_M_LCL">EWMA MEAN LCL</code>
+		<code name="HEADER_EWMA_M_CENTER_LINE">EWMA MEAN CENTER LINE</code>
+		<code name="HEADER_EWMA_R_UCL">EWMA RANGE UCL</code>
+		<code name="HEADER_EWMA_R_LCL">EWMA RANGE LCL</code>
+		<code name="HEADER_EWMA_R_CENTER_LINE">EWMA RANGE CENTER LINE</code>
+		<code name="HEADER_EWMA_S_UCL">EWMA STD UCL</code>
+		<code name="HEADER_EWMA_S_LCL">EWMA STD LCL</code>
+		<code name="HEADER_EWMA_S_CENTER_LINE">EWMA STD CENTER LINE</code>
+		<code name="HEADER_MA_UCL">MA UCL</code>
+		<code name="HEADER_MA_LCL">MA LCL</code>
+		<code name="HEADER_MA_CENTER_LINE">MA CENTER LINE</code>
+		<code name="HEADER_MS_CENTER_LINE">MS CENTER LINE</code>
+    <code name="HEADER_MR_CENTER_LINE">MR CENTER LINE</code>
+		<code name="HEADER_ZONE_A_UCL">ZONE A UCL</code>
+		<code name="HEADER_ZONE_A_LCL">ZONE A LCL</code>
+		<code name="HEADER_ZONE_B_UCL">ZONE B UCL</code>
+		<code name="HEADER_ZONE_B_LCL">ZONE B LCL</code>
+		<code name="HEADER_ZONE_C_UCL">ZONE C UCL</code>
+		<code name="HEADER_ZONE_C_LCL">ZONE C LCL</code>
+    <code name="HEADER_SPC_GROUP_NAME">GROUP NAME</code>
+    <code name="HEADER_SPC_AUTOCALC_TYPE">AUTO CALC TYPE</code>
+	
+	
+	<!--누락된 내용-->]
+	<code name="SPC_INFO_VALUE_IS_NOT_EXIST">{0}의 값이 이미 존재합니다. 확인해주세요.</code>
+	<code name ="SPC_TITLE_ATT_CONTROL_CHART">SPC ATT Control Chart</code>
+	<code name="SPC_FALSE_ALARM_YN">FALSE ALARM</code>
+		<!--End eSPC-->
+	</variable>
+</multilanguage>

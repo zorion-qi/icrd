@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menus>
+  <menu name="HOME" func="" visible="T" >
+    <item name="User Info" func="USER_INFO" property=""   dll="DLLS/eCOMMON/BISTel.Common.Page.dll" classname="BISTel.Common.Page.Home.UserInfo" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+  </menu>
+</menus>

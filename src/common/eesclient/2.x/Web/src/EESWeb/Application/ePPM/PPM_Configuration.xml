@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Config>
+  <Common area="product" ></Common>
+  <WOProcess useled ="false" manual_complete="true" manual_working="true" issite="false" show_comp_time="true" send_upmsg_tomes="true" cbm_manual_reset="true" is_del ="true" ></WOProcess>
+  <APPROVAL useApprover="true" check_task_time="true"></APPROVAL>
+  <APPUSECACHE iscached="false"></APPUSECACHE>
+  <PARTS isuseautocommit="true" durable_part_qty="10000"></PARTS>
+  <CBM workorder_check ="true" ResetType="TOTAL" viewAuto="false"></CBM>
+  <TBM MethodHourUsed ="false" workorder_check ="true"></TBM>
+  <CBMVirtualCheck useType="false"></CBMVirtualCheck>
+  <PMCardHistory useCount="10"></PMCardHistory>
+  <JOBPLAN IsProcedure="true"></JOBPLAN>
+   <PMCalendar startWeekday="1" period="WEEK" rowspan="6"> </PMCalendar>
+	<!--startWeekday: 0:Sun 1:Mon 2:Tue 3:Wed 4:Thu 5:Fri 5:Sat   period:WEEK or MONTH  -->
+</Config>

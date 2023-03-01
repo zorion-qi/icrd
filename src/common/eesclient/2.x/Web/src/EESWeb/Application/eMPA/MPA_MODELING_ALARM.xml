@@ -1,0 +1,373 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="MPA_MODELING_ALARM" sourcename="MPA_MODELING_ALARM">
+    <Header>
+      <Column index="0">
+        <HeaderKey>MPA_COLUMN_INSERT</HeaderKey>
+        <HeadName />
+        <Field>_INSERT</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>INSERT</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+        <Key>A</Key>
+      </Column>
+      <Column index="1">
+        <HeaderKey>MPA_COLUMN_MODIFY</HeaderKey>
+        <HeadName />
+        <Field>_MODIFY</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>MODIFY</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>B</Key>
+      </Column>
+      <Column index="2">
+        <HeaderKey>MPA_COLUMN_DELETE</HeaderKey>
+        <HeadName />
+        <Field>_DELETE</Field>
+        <Width>60</Width>
+        <MaxLength>5</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>DELETE</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>C</Key>
+      </Column>
+      <Column index="3">
+        <HeaderKey>MPA_COLUMN_MODULE_ID</HeaderKey>
+        <HeadName />
+        <Field>MODULE_ID</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+        <Key>D</Key>
+      </Column>
+      <Column index="4">
+        <HeaderKey>MPA_COLUMN_EQPID</HeaderKey>
+        <HeadName />
+        <Field>EQP_ID</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>E</Key>
+      </Column>
+      <Column index="5">
+        <HeaderKey>MPA_COLUMN_ALARMID</HeaderKey>
+        <HeadName />
+        <Field>ALARM_ID</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>F</Key>
+      </Column>
+      <Column index="6">
+        <HeaderKey>MPA_COLUMN_ALARM_CODE</HeaderKey>
+        <HeadName />
+        <Field>ALARM_CODE</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>G</Key>
+      </Column>
+      <Column index="7">
+        <HeaderKey>MPA_COLUMN_ALARM_TEXT</HeaderKey>
+        <HeadName />
+        <Field>ALARM_TEXT</Field>
+        <Width>120</Width>
+        <MaxLength>120</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>H</Key>
+      </Column>
+      <Column index="8">
+        <HeaderKey>MPA_COLUMN_ALARM_TYPE</HeaderKey>
+        <HeadName />
+        <Field>ALARM_TYPE</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>I</Key>
+      </Column>
+      <Column index="9">
+        <HeaderKey>MPA_COLUMN_ALARM_SEVERITY</HeaderKey>
+        <HeadName />
+        <Field>SEVERITY</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>J</Key>
+      </Column>      
+      <Column index="10">
+        <HeaderKey>MPA_COLUMN_DESCRIPTION</HeaderKey>
+        <HeadName />
+        <Field>DESCRIPTION</Field>
+        <Width>150</Width>
+        <MaxLength>150</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible/>
+        <ColumnVisible>true</ColumnVisible>
+        <Key>K</Key>
+      </Column>
+      <Column index="11">
+        <HeaderKey>MPA_COLUMN_STATE_ACTIVE_YN</HeaderKey>
+        <HeadName />
+        <Field>ACTIVE_YN</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue>false</DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <Key>L</Key>
+      </Column>
+      <Column index="12">
+        <HeaderKey>MPA_COLUMN_INTERLOCK_YN</HeaderKey>
+        <HeadName />
+        <Field>INTERLOCK_YN</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>MANDATORY</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue>false</DefaultValue>
+        <ComboVisible>false</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible>true</DefaultVisible>
+        <Key>M</Key>
+      </Column>
+      <Column index="13">
+        <HeaderKey>MPA_COLUMN_ALARM_INTERLOCK_CD</HeaderKey>
+        <HeadName />
+        <Field>ALARM_INTERLOCK_CD</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>COMBOBOXCODELIST</ColumnType>
+        <ColumnData />
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <Key>N</Key>
+      </Column>
+      <Column index="14">
+        <HeaderKey>MPA_COLUMN_RULE_INTERVAL</HeaderKey>
+        <HeadName />
+        <Field>RULE_INTERVAL</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute />
+        <ColumnType />
+        <ColumnData />
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue />
+        <ComboVisible />        
+        <DefaultVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>O</Key>
+      </Column>
+      <Column index="15">
+        <HeaderKey>MPA_COLUMN_RULE_COUNT</HeaderKey>
+        <HeadName />
+        <Field>RULE_COUNT</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute />
+        <ColumnType />
+        <ColumnData />
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue />
+        <ComboVisible />
+        <DefaultVisible />
+        <ColumnVisible>true</ColumnVisible>
+        <Key>P</Key>
+      </Column>
+      <Column index="16">
+        <HeaderKey>MPA_COLUMN_ALARM_ACTION_CD</HeaderKey>
+        <HeadName />
+        <Field>ALARM_ACTION_CD</Field>
+        <Width>100</Width>
+        <MaxLength>100</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>COMBOBOXCODELIST</ColumnType>
+        <ColumnData />
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible>true</ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+        <DefaultVisible></DefaultVisible>
+        <Key>Q</Key>
+      </Column>
+      <Column index="17">
+        <HeaderKey>MPA_COLUMN_ALARM_MESSAGE</HeaderKey>
+        <HeadName />
+        <Field>MESSAGE_CODE</Field>
+        <Width>120</Width>
+        <MaxLength>120</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+        <Key>R</Key>
+      </Column>
+      <Column index="18">
+        <HeaderKey>MPA_COLUMN_SAVED_RAWID</HeaderKey>
+        <HeadName />
+        <Field>SAVED_RAWID</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+        <Key>S</Key>
+      </Column>
+      <Column index="19">
+        <HeaderKey>MPA_COLUMN_ALARM_RAWID</HeaderKey>
+        <HeadName />
+        <Field>ALARM_RAWID_KEY</Field>
+        <Width>80</Width>
+        <MaxLength>80</MaxLength>
+        <SaveTable />
+        <SaveField />
+        <SequenceTable />
+        <ColumnAttribute>KEY</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData />
+        <CodeGroupText />
+        <DefaultValue />
+        <ComboVisible />
+        <ColumnVisible>false</ColumnVisible>
+        <Key>T</Key>
+      </Column>
+    </Header>
+  </page>
+</Settings>

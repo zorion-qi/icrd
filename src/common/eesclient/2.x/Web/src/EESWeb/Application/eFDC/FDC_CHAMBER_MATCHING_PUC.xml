@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+	<page key="CHAMBER_MATCHING" sourcename="FDC_CHAMBER_MATCHING_PUC" pagename="CHAMBER MATCHING">
+		<Header key="CHAMBER_MATCHING_LIST">
+			<Column index="0">
+				<HeaderKey>FDC_MODULE_ID</HeaderKey>
+				<HeadName></HeadName>
+				<Field>MODULE_ID</Field>
+				<Width>250</Width>
+				<MaxLength>300</MaxLength>
+				<SaveTable></SaveTable>
+				<SaveField></SaveField>
+				<SequenceTable></SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData></ColumnData>
+				<CodeGroupText></CodeGroupText>
+				<DefaultValue></DefaultValue>
+				<ComboVisible></ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="1">
+				<HeaderKey>FDC_RECIPE_ID</HeaderKey>
+				<HeadName></HeadName>
+				<Field>RECIPE_ID</Field>
+				<Width>120</Width>
+				<MaxLength>100</MaxLength>
+				<SaveTable></SaveTable>
+				<SaveField></SaveField>
+				<SequenceTable></SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData></ColumnData>
+				<CodeGroupText></CodeGroupText>
+				<DefaultValue></DefaultValue>
+				<ComboVisible></ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="2">
+				<HeaderKey>FDC_STEP_ID</HeaderKey>
+				<HeadName></HeadName>
+				<Field>STEP_ID</Field>
+				<Width>60</Width>
+				<MaxLength>100</MaxLength>
+				<SaveTable></SaveTable>
+				<SaveField></SaveField>
+				<SequenceTable></SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData></ColumnData>
+				<CodeGroupText></CodeGroupText>
+				<DefaultValue></DefaultValue>
+				<ComboVisible></ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="3">
+				<HeaderKey>FDC_RAW_DATA</HeaderKey>
+				<HeadName></HeadName>
+				<Field>RAW</Field>
+				<Width>120</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable></SaveTable>
+				<SaveField></SaveField>
+				<SequenceTable></SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData></ColumnData>
+				<CodeGroupText></CodeGroupText>
+				<DefaultValue></DefaultValue>
+				<ComboVisible></ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="4">
+				<HeaderKey>FDC_FACTOR_DATA</HeaderKey>
+				<HeadName></HeadName>
+				<Field>FACTOR</Field>
+				<Width>120</Width>
+				<MaxLength>50</MaxLength>
+				<SaveTable></SaveTable>
+				<SaveField></SaveField>
+				<SequenceTable></SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData></ColumnData>
+				<CodeGroupText></CodeGroupText>
+				<DefaultValue></DefaultValue>
+				<ComboVisible></ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+			<Column index="5">
+				<HeaderKey>FDC_STATUS</HeaderKey>
+				<HeadName></HeadName>
+				<Field>STATUS</Field>
+				<Width>100</Width>
+				<MaxLength>200</MaxLength>
+				<SaveTable></SaveTable>
+				<SaveField></SaveField>
+				<SequenceTable></SequenceTable>
+				<ColumnAttribute>READONLY</ColumnAttribute>
+				<ColumnType>NULL</ColumnType>
+				<ColumnData></ColumnData>
+				<CodeGroupText></CodeGroupText>
+				<DefaultValue></DefaultValue>
+				<ComboVisible></ComboVisible>
+				<ColumnVisible>true</ColumnVisible>
+			</Column>
+      <Column index="6">
+        <HeaderKey>FDC_MEAN</HeaderKey>
+        <HeadName></HeadName>
+        <Field>MEAN</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="7">
+        <HeaderKey>FDC_MAX</HeaderKey>
+        <HeadName></HeadName>
+        <Field>MAX</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="8">
+        <HeaderKey>FDC_MIN</HeaderKey>
+        <HeadName></HeadName>
+        <Field>MEAN</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="9">
+        <HeaderKey>FDC_STDDEV</HeaderKey>
+        <HeadName></HeadName>
+        <Field>STDDEV</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="10">
+        <HeaderKey>FDC_RANGE</HeaderKey>
+        <HeadName></HeadName>
+        <Field>RANGE</Field>
+        <Width>80</Width>
+        <MaxLength>20</MaxLength>
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType></ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>false</ColumnVisible>
+        <DefaultVisible>false</DefaultVisible>
+      </Column>
+      <Column index="11">
+        <HeaderKey>FDC_START_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>START_DTTS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+      <Column index="12">
+        <HeaderKey>FDC_END_DTTS</HeaderKey>
+        <HeadName>
+        </HeadName>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>END_DTTS</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>150</Width>
+        <MaxLength>50</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable>
+        </SaveTable>
+        <SaveField>
+        </SaveField>
+        <SequenceTable>
+        </SequenceTable>
+        <ColumnAttribute>READONLY</ColumnAttribute>
+        <ColumnType>DateTime</ColumnType>
+        <ColumnData>
+        </ColumnData>
+        <CodeGroupText>
+        </CodeGroupText>
+        <DefaultValue>
+        </DefaultValue>
+        <ComboVisible>
+        </ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+    </Header>
+	</page>
+</Settings>

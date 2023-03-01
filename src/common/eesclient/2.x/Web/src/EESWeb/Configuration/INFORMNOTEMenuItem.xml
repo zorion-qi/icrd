@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menus>
+  <menu name="EQ Inform Note" func="INFORMNOTE" visible="T" >
+    <item name="Inform Note" func="INFORMNOTE:INFORM_NOTE" property=""   dll="DLLS/ePMM/BISTel.ePMM.Page.dll" classname="BISTel.ePMM.Page.Inform_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="Inform Notice" func="INFORMNOTE:INFORM_NOTICE" property=""   dll="DLLS/ePMM/BISTel.ePMM.Page.dll" classname="BISTel.ePMM.Page.Inform_Notice_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+  </menu>
+  <menu name="Engr Inform Note" func="ENGR INFORMNOTE" visible="T" >
+    <item name="Process Base Inform Note" func="INFORMNOTE:PROC_INFORM_NOTE" property=""   dll="DLLS/ePMM/BISTel.ePMM.Page.dll" classname="BISTel.ePMM.Page.ProcInform_View" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+    <item name="SDPT Base Inform Note" func="INFORMNOTE:SDPT_INFORM_NOTE" property=""   dll="DLLS/eRMS/BISTel.eRMS.Page.dll" classname="BISTel.eRMS.Page.EngrInformNotePUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif"/>
+  </menu>
+</menus>

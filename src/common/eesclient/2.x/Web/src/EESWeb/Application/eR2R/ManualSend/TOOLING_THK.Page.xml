@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ManualSendConfiguration id="THK History View">
+  <!--
+    Node
+        Title : 
+			It will be shown at the Title bar
+			default = History View
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = N
+	    EditableBackColor:
+		    It is option to editable parameter values back color.
+		GroupColumn:
+			
+		SearchCondition file:
+			Setting the SearchCondition file name;
+    -->
+  <Title>Tooling THK History View</Title>
+  <EditableSend>Y</EditableSend>
+  <SendConfirm>Y</SendConfirm>
+  <EditableBackColor>#FA8072</EditableBackColor>
+  <GroupColumn>CHAMBER</GroupColumn>
+  <NotNullColumn>GLASS_ID</NotNullColumn>
+  <SearchCondition file="TOOLING_THK.SearchCondition.xml"></SearchCondition>
+  <PopupNotice>*只允许输入1位小数</PopupNotice>
+  <ButtonList>
+    <!--Button name="CHART_R2R">
+		<DLL>
+			<Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+			<Namespace>BISTel.eR2R.Ext.Page</Namespace>
+			<ClassName>Class1</ClassName>
+			<FunctionName>insertData</FunctionName>
+		</DLL>
+	</Button>
+	<Button name="INPUT_R2R">
+		<DLL>
+			<Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+			<Namespace>BISTel.eR2R.Ext.Page.ManualSend</Namespace>
+			<ClassName>test1</ClassName>
+			<FunctionName>insertData</FunctionName>
+		</DLL>
+	</Button-->
+  </ButtonList>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+ 
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+  <DataConfig useSQL="Y">
+    <ViewName>VW_R2R_CVD_DATA_TEST</ViewName>
+    <!--
+            visible :
+            editable :
+                if editable = Y, the column should be shown as edit-mode on the Send Pop-up UI
+                Before open the Send Pop-up UI, it should check for 1.EditableSend, 2.Authority, 3.Column editable
+        -->
+    <ColumnList>
+      <Column HeadName="CHK" Field="CHK" Width="30" ColumnAttribute="NULL" ColumnType="CHECKBOX" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Center" RegexPattern="" />
+	  <Column HeadName="Status" Field="R2R_STATUS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Result" Field="RESULT" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="EQP_ID" Field="EQP_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Chamber" Field="CHAMBER" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Glass ID" Field="GLASS_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Target THK" Field="TARGET_THK" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="ESE THK" Field="ESE_THK" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Unif_1" Field="UNI_L1" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC1_INT Tooling" Field="SRC1_INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC1 Use Tooling" Field="SRC1_USE_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_USL" Field="SRC1_USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="t/f_LSL" Field="SRC1_LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC2_INT Tooling" Field="SRC2_INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC2 Use Tooling" Field="SRC2_USE_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_USL" Field="SRC2_USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_LSL" Field="SRC_LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC3_INT Tooling" Field="SRC3_INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC3 Use Tooling" Field="SRC3_USE_TOOLING" Width="120" ColumnAttribute="" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_USL" Field="SRC3_USL" Width="120" ColumnAttribute="" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="^(0|[1-9][0-9]*|-[1-9][0-9]*)$" />
+      <Column HeadName="T/F_LSL" Field="SRC3_LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC4_INT Tooling" Field="SRC4_INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC4 Use Tooling" Field="SRC4_USE_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_USL" Field="SRC4_USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_LSL" Field="SRC4_LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC5_INT Tooling" Field="SRC5_INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC5 Use Tooling" Field="SRC5_USE_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_USL" Field="SRC5_USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_LSL" Field="SRC5_LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC6_INT Tooling" Field="SRC6_INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="SRC6 Use Tooling" Field="SRC6_USE_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_USL" Field="SRC6_USL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="T/F_LSL" Field="SRC6_LSL" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="TR" Field="TR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="RS" Field="RS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Unif_2" Field="UNI_L2" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Unif_3" Field="UNI_L3" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Common Type" Field="COMMON_TYPE" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+      <Column HeadName="Test Time" Field="OUTPUT_DTTS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+	  <Column HeadName="Depo Time" Field="DEPO_TIME" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+	  <Column HeadName="Create Time" Field="CREATE_DTTS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+	  <Column HeadName="Create User" Field="CREATE_BY" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="False" Alignment="Left" RegexPattern="" />
+    </ColumnList>
+	<PopupColumn useDLL="Y">
+		<ColumnList>
+			<Column HeadName="EQP_ID" Field="EQP_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="GLASS_ID" Field="GLASS_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Test Time" Field="OUTPUT_DTTS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Depo Time" Field="DEPO_TIME" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Target THK" Field="TARGET_THK" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="ESE THK" Field="ESE_THK" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Unif L1" Field="UNI_L1" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Unif L2" Field="UNI_L2" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Unif L3" Field="UNI_L3" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="TR" Field="TR" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="RS" Field="RS" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="UNIT_ID" Field="UNIT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="PRODUCT_ID" Field="PRODUCT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="OPERATION_ID" Field="OPERATION_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="MACHINE_ID" Field="MACHINE_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="SUB_UNIT_ID" Field="SUB_UNIT_ID" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="DEPO_TIME_ORIGIN" Field="DEPO_TIME_ORIGIN" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="True" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />
+			<Column HeadName="INPUT_INT_TOOLING" Field="INPUT_INT_TOOLING" Width="120" ColumnAttribute="NULL" ColumnType="NULL" ColumnVisible="False"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />	
+		</ColumnList>
+		<ColumnList>
+			<Column HeadName="Chamber(Unit ID)" Field="CHAMBER" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="2" PopVisible="" Alignment="Left" RegexPattern="" />
+			<Column HeadName="Common Type" Field="COMMON_TYPE" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="True" ColumnRowSpan="" PopVisible="" Alignment="Left" RegexPattern="" />
+			<Column HeadName="SRC" Field="SRC" Width="120" ColumnAttribute="READONLY" ColumnType="READONLY" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="True" Alignment="Left" RegexPattern="" />		
+			<Column HeadName="T/F USL" Field="USL" Width="120" ColumnAttribute="READONLY" ColumnType="READONLY" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="" Alignment="Left" RegexPattern="" />		
+			<Column HeadName="T/F LSL" Field="LSL" Width="120" ColumnAttribute="READONLY" ColumnType="READONLY" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="" Alignment="Left" RegexPattern="" />		
+			<Column HeadName="Intial Tooling" Field="INT_TOOLING" Width="120" ColumnAttribute="READONLY" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="" Alignment="Left" RegexPattern="" />		
+			<Column HeadName="Download Tooling" Field="DOWNLOAD_TOOLING" Width="120" ColumnAttribute="NULL" ColumnType="NULL" ColumnVisible="True"  IsRowSpan="False" ColumnRowSpan="" PopVisible="" Alignment="Left" RegexPattern="^[+-]?\d*\.?\d{1,1}$" />		
+		</ColumnList>
+		<DLL>
+			<Path>http://localhost/EES/DLLS/eR2R_Ext/BISTel.eR2R.Ext.Page.dll</Path>
+			<Namespace>BISTel.eR2R.Ext.Page</Namespace>
+			<ClassName>Class1</ClassName>
+			<FunctionName>GetDataThk</FunctionName>
+		</DLL>
+	</PopupColumn>  
+	
+    <!--
+            Need to thinking... How to implement for dynamic SQL in the configuration.
+            The content in QueryParam > refer must be mapping with search condition item.
+        -->
+    <SQL>
+		<SqlScript>
+	<![CDATA[
+
+WITH RAW_DATA AS(
+        SELECT RAWID
+                    , LOT_ID AS GLASS_ID
+					, PRODUCT_ID
+                    , OPERATION_ID
+					, UNIT_ID AS UNIT_NAME
+                    , EQP_ID
+        FROM LOT_HST_R2R
+        WHERE MODEL_GRP_NAME = 'EVEN_GROUP' 
+		AND CARRIER_ID = 'THK'
+		$1
+		$2          
+        ORDER BY RAWID DESC
+), PROCESS_DATA AS(
+    SELECT RAWID
+                , GLASS_ID
+                , EQP_ID
+                , UNIT_ID
+                , MAX(DECODE(INPUT_NAME, 'BLOCK', INPUT_VALUE, '')) MACHINE_ID
+                , MAX(DECODE(INPUT_NAME, 'SUB_UNIT_ID', INPUT_VALUE, '')) SUB_UNIT_ID
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -9)  , 'DEPO_TIME' , DECODE(UNIT_ID, 11, SUBSTR(INPUT_NAME, 0, 4),  DECODE(UNIT_ID, 14, SUBSTR(INPUT_NAME, 0, 4),SUBSTR(INPUT_NAME,0, 5))))) AS CHAMBER
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -9)  , 'DEPO_TIME' , TO_CHAR(TO_DATE(INPUT_VALUE,'MMDDHH24MISS'), 'MM/DD HH24:MI:SS'), '')) AS DEPO_TIME
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -9)  , 'DEPO_TIME' , INPUT_VALUE, '')) AS DEPO_TIME_ORIGIN
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -13)  , 'SRC1_DEPO_POS' , INPUT_VALUE, ''))  AS SRC1_DEPO_POS
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -13)  , 'SRC2_DEPO_POS' , INPUT_VALUE, ''))  AS SRC2_DEPO_POS
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -13)  , 'SRC3_DEPO_POS' , INPUT_VALUE, ''))  AS SRC3_DEPO_POS
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -13)  , 'SRC4_DEPO_POS' , INPUT_VALUE, ''))  AS SRC4_DEPO_POS
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -13)  , 'SRC5_DEPO_POS' , INPUT_VALUE, ''))  AS SRC5_DEPO_POS
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -13)  , 'SRC6_DEPO_POS' , INPUT_VALUE, ''))  AS SRC6_DEPO_POS
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -11)  , 'SRC1_T_F_SV' , INPUT_VALUE, DECODE(SUBSTR(INPUT_NAME, -13), 'SRC1_1_T_F_SV', INPUT_VALUE, '')))  AS SRC1_INT_TOOLING
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -11)  , 'SRC2_T_F_SV' , INPUT_VALUE, DECODE(SUBSTR(INPUT_NAME, -13), 'SRC2_1_T_F_SV', INPUT_VALUE, '')))  AS SRC2_INT_TOOLING
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -11)  , 'SRC3_T_F_SV' , INPUT_VALUE, DECODE(SUBSTR(INPUT_NAME, -13), 'SRC3_1_T_F_SV', INPUT_VALUE, '')))  AS SRC3_INT_TOOLING
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -11)  , 'SRC4_T_F_SV' , INPUT_VALUE, DECODE(SUBSTR(INPUT_NAME, -13), 'SRC4_1_T_F_SV', INPUT_VALUE, '')))  AS SRC4_INT_TOOLING
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -11)  , 'SRC5_T_F_SV' , INPUT_VALUE, DECODE(SUBSTR(INPUT_NAME, -13), 'SRC5_1_T_F_SV', INPUT_VALUE, '')))  AS SRC5_INT_TOOLING
+                , MAX(DECODE( SUBSTR(INPUT_NAME, -11)  , 'SRC6_T_F_SV' , INPUT_VALUE, DECODE(SUBSTR(INPUT_NAME, -13), 'SRC6_1_T_F_SV', INPUT_VALUE, '')))  AS SRC6_INT_TOOLING
+                , MAX(CREATE_DTTS) AS CREATE_DTTS
+    FROM (
+        SELECT RAWID
+                    , GLASS_ID
+                    , EQP_ID
+                    , UNIT_ID
+                    , INPUT_NAME
+                    , INPUT_VALUE
+                    , CREATE_DTTS
+        FROM (
+            SELECT RAW_DATA.RAWID
+                        , RAW_DATA.GLASS_ID
+                        , RAW_DATA.EQP_ID
+                        , IHR.UNIT_ID
+                        , IHR.INPUT_NAME
+                        , IHR.INPUT_VALUE
+                        , CREATE_DTTS
+            FROM INPUT_HST_R2R IHR JOIN RAW_DATA
+                     ON IHR.LOT_HST_RAWID = RAW_DATA.RAWID
+            WHERE MODEL_NAME = 'TOOLING_MODEL'
+                        AND UNIT_ID IN (1, 2, 3, 4, 5,6,7,8,9,10,11,12,13,14)
+                        AND (SUBSTR(INPUT_NAME, -9) = 'DEPO_TIME' OR SUBSTR(INPUT_NAME, -6) = 'T_F_SV' OR SUBSTR(INPUT_NAME, -11) = 'COMMON_TYPE' OR SUBSTR(INPUT_NAME,-8) = 'DEPO_POS' OR INPUT_NAME IN ('BLOCK', 'SUB_UNIT_ID'))
+        )
+    )
+    GROUP BY RAWID , GLASS_ID, EQP_ID, UNIT_ID
+), PROCESS_DATA_1 AS(
+    SELECT *
+    FROM PROCESS_DATA P JOIN (
+        SELECT CHAMBER AS CHAMBER_1, MAX(CREATE_DTTS) AS CREATE_DTTS_1
+        FROM PROCESS_DATA
+        GROUP BY  CHAMBER
+    ) C
+    ON P.CHAMBER = C.CHAMBER_1
+    AND P.CREATE_DTTS = C.CREATE_DTTS_1
+), MEASURE_DATA AS(
+    SELECT A.RAWID
+                , A.GLASS_ID
+                , A.EQP_ID
+                , A.UNIT_ID
+                , B.COMMON_TYPE
+                , A.UNI_L1
+                , A.UNI_L2
+                , A.UNI_L3
+                , A.OUTPUT_DTTS
+    FROM (
+        SELECT RAWID
+                    , GLASS_ID
+                    , EQP_ID
+                    , UNIT_ID
+                    , MAX(DECODE(LAYER, 'L1', OUTPUT_VALUE, '')) UNI_L1
+                    , MAX(DECODE(LAYER, 'L2', OUTPUT_VALUE, '')) UNI_L2
+                    , MAX(DECODE(LAYER, 'L3', OUTPUT_VALUE, '')) UNI_L3
+                    , OUTPUT_DTTS
+        FROM (
+            SELECT RAW_DATA.RAWID
+                        , RAW_DATA.GLASS_ID
+                        , RAW_DATA.EQP_ID
+                        , DECODE(SUBSTR(OHR.OUTPUT_NAME, 16, 1), 'a', 10, DECODE(SUBSTR(OHR.OUTPUT_NAME, 16, 1),'b',11, DECODE(SUBSTR(OHR.OUTPUT_NAME, 16, 1), 'c', 12, DECODE(SUBSTR(OHR.OUTPUT_NAME, 16, 1), 'd', 13, DECODE(SUBSTR(OHR.OUTPUT_NAME, 16, 1), 'e',14, SUBSTR(OHR.OUTPUT_NAME, 16, 1)))))) AS UNIT_ID
+                        , SUBSTR(OHR.OUTPUT_NAME, 4,2) AS LAYER
+                        , OHR.OUTPUT_VALUE
+                        , OHR.OUTPUT_DTTS
+            FROM OUTPUT_HST_R2R OHR JOIN RAW_DATA
+                      ON OHR.LOT_HST_RAWID = RAW_DATA.RAWID
+            WHERE MODEL_NAME = 'TOOLING_MODEL'
+                        AND SUBSTR(OHR.OUTPUT_NAME,  9, 3) = 'UNI'
+            )
+            GROUP BY RAWID, GLASS_ID, EQP_ID, UNIT_ID, OUTPUT_DTTS
+    ) A JOIN (
+            SELECT RAW_DATA.RAWID
+                        , RAW_DATA.GLASS_ID
+                        , RAW_DATA.EQP_ID
+                        , OHR.OUTPUT_VALUE AS COMMON_TYPE
+            FROM OUTPUT_HST_R2R OHR JOIN RAW_DATA
+                      ON OHR.LOT_HST_RAWID = RAW_DATA.RAWID
+            WHERE  MODEL_NAME = 'TOOLING_MODEL'
+                        AND OHR.OUTPUT_NAME = 'PRE_PROCESS_ID'
+     ) B 
+     ON A.RAWID = B.RAWID
+     AND A.GLASS_ID = B.GLASS_ID
+     AND A.EQP_ID = B.EQP_ID 
+), CAL_DATA AS(
+    SELECT RAWID
+                , GLASS_ID
+                , EQP_ID
+                , UNIT_ID
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC1_INITIAL_TOOLING', TARGET, '')) AS TARGET_THK
+                , MAX(DECODE(INPUT_NAME, 'ESE_THK', R2R_VALUE, '')) AS ESE_THK
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC1_INITIAL_TOOLING', R2R_VALUE, '')) AS SRC1_USE_TOOLING
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC1_INITIAL_TOOLING', R2R_STATUS, '')) AS R2R_STATUS
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC1_INITIAL_TOOLING', EXCEPTION_MESSAGE, '')) AS EXCEPTION_MESSAGE
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC1_INITIAL_TOOLING', USL, '')) AS SRC1_USL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC1_INITIAL_TOOLING', LSL, '')) AS SRC1_LSL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC2_INITIAL_TOOLING', R2R_VALUE, '')) AS SRC2_USE_TOOLING
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC2_INITIAL_TOOLING', USL, '')) AS SRC2_USL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC2_INITIAL_TOOLING', LSL, '')) AS SRC2_LSL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC3_INITIAL_TOOLING', R2R_VALUE, '')) AS SRC3_USE_TOOLING
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC3_INITIAL_TOOLING', USL, '')) AS SRC3_USL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC3_INITIAL_TOOLING', LSL, '')) AS SRC3_LSL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC4_INITIAL_TOOLING', R2R_VALUE, '')) AS SRC4_USE_TOOLING
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC4_INITIAL_TOOLING', USL, '')) AS SRC4_USL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC4_INITIAL_TOOLING', LSL, '')) AS SRC4_LSL            
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC5_INITIAL_TOOLING', R2R_VALUE, '')) AS SRC5_USE_TOOLING
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC5_INITIAL_TOOLING', USL, '')) AS SRC5_USL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC5_INITIAL_TOOLING', LSL, '')) AS SRC5_LSL 
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC6_INITIAL_TOOLING', R2R_VALUE, '')) AS SRC6_USE_TOOLING
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC6_INITIAL_TOOLING', USL, '')) AS SRC6_USL
+                , MAX(DECODE(SUBSTR(INPUT_NAME, -20), 'SRC6_INITIAL_TOOLING', LSL, '')) AS SRC6_LSL                                   
+                , MAX(DECODE(INPUT_NAME, 'RS', R2R_VALUE, '')) AS RS
+                , MAX(DECODE(INPUT_NAME, 'TR', R2R_VALUE, '')) AS TR
+                , MIN( CREATE_DTTS) AS CREATE_DTTS
+                , CREATE_BY
+    FROM (
+        SELECT RAW_DATA.RAWID
+                    , RAW_DATA.GLASS_ID
+                    , RAW_DATA.EQP_ID
+                    , IHR.UNIT_ID
+                    , IHR.INPUT_NAME
+                    , IHR.R2R_VALUE
+                    , IHR.R2R_STATUS
+                    , IHR.R2R_DEFAULT_VALUE AS TARGET
+                    , IHR.R2R_UPPER_LIMIT AS USL
+                    , IHR.R2R_LOWER_LIMIT AS LSL
+                    , IHR.CREATE_DTTS
+                    , IHR.LAST_UPDATE_BY AS CREATE_BY
+                    , IHR.EXCEPTION_MESSAGE
+        FROM INQUIRY_HST_R2R IHR JOIN RAW_DATA
+                 ON IHR.LOT_HST_RAWID = RAW_DATA.RAWID
+        WHERE MODEL_NAME = 'TOOLING_MODEL'
+                    AND (SUBSTR(IHR.INPUT_NAME, -15) = 'INITIAL_TOOLING' OR IHR.INPUT_NAME IN ( 'ESE_THK', 'RS','TR') )
+       )
+    GROUP BY RAWID, GLASS_ID, EQP_ID, UNIT_ID , CREATE_BY
+), RETURN_CODE AS(
+    SELECT DISTINCT P.RAWID
+                , P.UNIT_ID
+                , T.RETURN_CODE
+    FROM TOOLING_CAL_HST_R2R T JOIN PROCESS_DATA_1 P
+             ON T.LOT_HST_RAWID = P.RAWID
+             AND T.UNIT_ID = P.UNIT_ID
+)       
+    SELECT R.RAWID
+                , R.R2R_STATUS
+                , R.RESULT
+                , R.EQP_ID
+                , R.PRODUCT_ID
+                , R.OPERATION_ID
+				, R.UNIT_NAME
+                , R.UNIT_ID
+                , R.MACHINE_ID
+                , R.SUB_UNIT_ID
+                , E.CHAMBER
+                , R.GLASS_ID
+                , R.TARGET_THK
+                , R.ESE_THK
+                , R.UNI_L1
+                , R.UNI_L2
+                , R.UNI_L3
+                , R.SRC1_DEPO_POS
+                , R.SRC2_DEPO_POS
+                , R.SRC3_DEPO_POS
+                , R.SRC4_DEPO_POS
+                , R.SRC5_DEPO_POS
+                , R.SRC6_DEPO_POS
+                , R.DEPO_TIME_ORIGIN
+                , R.SRC1_INT_TOOLING
+                , R.SRC1_USE_TOOLING
+                , R.SRC1_USL
+                , R.SRC1_LSL
+                , R.SRC2_INT_TOOLING
+                , R.SRC2_USE_TOOLING
+                , R.SRC2_USL
+                , R.SRC2_LSL
+                , R.SRC3_INT_TOOLING
+                , R.SRC3_USE_TOOLING
+                , R.SRC3_USL
+                , R.SRC3_LSL
+                , R.SRC4_INT_TOOLING
+                , R.SRC4_USE_TOOLING
+                , R.SRC4_USL
+                , R.SRC4_LSL
+                , R.SRC5_INT_TOOLING
+                , R.SRC5_USE_TOOLING
+                , R.SRC5_USL
+                , R.SRC5_LSL
+                , R.SRC6_INT_TOOLING
+                , R.SRC6_USE_TOOLING
+                , R.SRC6_USL
+                , R.SRC6_LSL
+                , R.TR
+                , R.RS
+                , R.COMMON_TYPE
+                , R.OUTPUT_DTTS
+                , R.DEPO_TIME
+                , R.CREATE_DTTS
+                , R.CREATE_BY
+    FROM  EV_CHAMBER_LIST E LEFT JOIN (      
+        SELECT R.RAWID
+                    , DECODE(C.SRC1_USL, NULL, 'SPEC_OUT',CASE WHEN TO_NUMBER(C.SRC1_USE_TOOLING) > TO_NUMBER(C.SRC1_USL) OR TO_NUMBER(C.SRC1_USE_TOOLING) < TO_NUMBER(C.SRC1_LSL) THEN 'SPEC_OUT' ELSE 'SPEC_IN' END) AS R2R_STATUS
+                    ,RETURN_CODE.RETURN_CODE AS RESULT
+                    , R.EQP_ID
+                    , R.PRODUCT_ID
+                    , R.OPERATION_ID
+					, R.UNIT_NAME
+                    , P.UNIT_ID
+                    , P.MACHINE_ID
+                    , P.SUB_UNIT_ID
+                    , P.CHAMBER
+                    , R.GLASS_ID
+                    , C.TARGET_THK
+                    , C.ESE_THK
+                    , M.UNI_L1
+                    , M.UNI_L2
+                    , M.UNI_L3
+                    , P.SRC1_DEPO_POS
+                    , P.SRC2_DEPO_POS
+                    , P.SRC3_DEPO_POS
+                    , P.SRC4_DEPO_POS
+                    , P.SRC5_DEPO_POS
+                    , P.SRC6_DEPO_POS
+                    , P.DEPO_TIME_ORIGIN
+                    , P.SRC1_INT_TOOLING
+                    , C.SRC1_USE_TOOLING
+                    , C.SRC1_USL
+                    , C.SRC1_LSL
+                    , P.SRC2_INT_TOOLING
+                    , C.SRC2_USE_TOOLING
+                    , C.SRC2_USL
+                    , C.SRC2_LSL
+                    , P.SRC3_INT_TOOLING
+                    , C.SRC3_USE_TOOLING
+                    , C.SRC3_USL
+                    , C.SRC3_LSL
+                    , P.SRC4_INT_TOOLING
+                    , C.SRC4_USE_TOOLING
+                    , C.SRC4_USL
+                    , C.SRC4_LSL
+                    , P.SRC5_INT_TOOLING
+                    , C.SRC5_USE_TOOLING
+                    , C.SRC5_USL
+                    , C.SRC5_LSL
+                    , P.SRC6_INT_TOOLING
+                    , C.SRC6_USE_TOOLING
+                    , C.SRC6_USL
+                    , C.SRC6_LSL
+                    , C.TR
+                    , C.RS
+                    , M.COMMON_TYPE
+                    , M.OUTPUT_DTTS
+                    , P.DEPO_TIME
+                    , C.CREATE_DTTS
+                    , C.CREATE_BY
+        FROM RAW_DATA R JOIN PROCESS_DATA_1 P
+                  ON R.RAWID = P.RAWID
+                  JOIN MEASURE_DATA M
+                  ON R.RAWID = M.RAWID
+                  AND P.UNIT_ID = M.UNIT_ID
+                  JOIN CAL_DATA C
+                  ON R.RAWID = C.RAWID
+                  AND P.UNIT_ID = C.UNIT_ID
+                  JOIN RETURN_CODE 
+                  ON P.RAWID = RETURN_CODE.RAWID
+                  AND P.UNIT_ID = RETURN_CODE.UNIT_ID
+    ) R
+    ON E.CHAMBER = R.CHAMBER
+    ORDER BY E.CHAMBER
+        ]]>
+			</SqlScript>
+			<QueryParam>
+			<item id="$1" refer="START_TIME">AND TRACK_OUT_DTTS BETWEEN TO_DATE (:START_TIME,'YYYYMMDD HH24MISS') AND TO_DATE (:END_TIME,'YYYYMMDD HH24MISS') </item>
+			
+            <item id="$2" refer="EQP_ID">AND EQP_ID=:EQP_ID   </item>
+			
+        </QueryParam>
+        </SQL>
+
+        
+  </DataConfig>
+  </DataSources>
+  <SendConfig>
+    <!--
+        Node
+            SendToServer : It is option to send a message to R2R Server or not (default 'N')
+            SendInterface :
+                available option : EES | Custom
+                EES - Use Client Interface Configuration
+                Custom - Use the configuration data in the CustomInterface Node
+            CustomInterfaceConfig :
+ 
+        -->
+    <SendToServer>N</SendToServer>
+    <SendInterface>EES</SendInterface>
+	<SendTargetConfig>SEND_SERVER_TIB</SendTargetConfig> <!-- if SendInterface is EES,need to setting target config -->
+    <CustomInterfaceConfig>
+      <Type>Custom</Type>
+      <!-- TIB | AMQ | Custom -->
+      <Service />
+      <Network />
+      <Daemon />
+      <BrokerUrl />
+      <Subject>HKC.H4.TEST.$EQP_ID</Subject>
+	  <DestinationType />
+	  <CustomAssemblyPath></CustomAssemblyPath>
+	  <CustomAssemblyInfo>BISTel.eR2R.Ext.Page</CustomAssemblyInfo>
+      <CustomClassName>Class1</CustomClassName>
+      ...
+    </CustomInterfaceConfig>
+    <ValueMapping>
+      <!--
+            Node
+                item
+                    attribute
+                        id : it will be used as key in the message template
+                        type : fix | datetime | variable | list
+ 
+                    item node value must be one of the searched data column
+            -->
+      <item id="messagename" type="fix">R2REVRecipeDownload</item>
+      <item id="transactionid" type="variable">TRXID</item>
+	  <item id="eqpid" type="variable">EQP_ID</item>
+	  <item id="operationid" type="variable">OPERATION_ID</item>
+	  <item id="productid" type="variable">PRODUCT_ID</item>
+	  <item id="machineid" type="variable">MACHINE_ID</item>
+	  <item id="subunitid" type="variable">SUB_UNIT_ID</item>
+	  <item id="chamber" type="variable">CHAMBER</item>
+	  <item id="commontype" type="variable">COMMON_TYPE</item>
+	  <item id="paraname" type="list">SRC</item>
+	  <item id="downloadvalue" type="list">DOWNLOAD_TOOLING</item>
+	  <item id="depopos" type="list">DEPO_POS</item>
+    </ValueMapping>
+    <SendMessage>
+      <![CDATA[
+<MESSAGE>
+	<HEADER>
+		<MESSAGENAME>{messagename}</MESSAGENAME>
+		<TRANSACTIONID>{transactionid}</TRANSACTIONID>
+		<REPLYSUBJECTNAME>WHCSOT.G6D.BC.PROD.MES.Listen.{eqpid}</REPLYSUBJECTNAME>
+		<INBOXNAME/>
+		<LISTENER/>
+	</HEADER>
+	<BODY>
+		<ORIENTEDSITE>T4</ORIENTEDSITE>
+		<ORIENTEDFACTORYNAME>EL</ORIENTEDFACTORYNAME>
+		<CURRENTSITE>T4</CURRENTSITE>
+		<CURRENTFACTORYNAME>EL</CURRENTFACTORYNAME>
+		<PROCESSOPERATIONNAME>{operationid}</PROCESSOPERATIONNAME>
+		<PRODUCTSPECNAME>{productid}</PRODUCTSPECNAME>
+		<LINENAME>{eqpid}</LINENAME>
+		<LINERECIPENAME/>
+		<MACHINELIST>
+			<MACHINE>
+			<MACHINENAME>{machineid}</MACHINENAME>
+			<UNITNAME>{subunitid}</UNITNAME>
+			<MACHINERECIPENAME>0</MACHINERECIPENAME>
+			<UNIQUEKEY>{transactionid}</UNIQUEKEY>
+			<MODE>MANUAL</MODE>
+				<PARALIST>
+					<PARA>
+						<PARANAME>RECIPE</PARANAME>
+						<PARANAMEORIENTED/>
+						<PARAVALUE>0</PARAVALUE>
+					</PARA>
+					<PARA>
+						<PARANAME>UNIQUE_KEY</PARANAME>
+						<PARANAMEORIENTED/>
+						<PARAVALUE>{transactionid}</PARAVALUE>
+					</PARA>
+					<PARA>
+						<PARANAME>USE_FLAG</PARANAME>
+						<PARANAMEORIENTED/>
+						<PARAVALUE>2</PARAVALUE>
+					</PARA>
+					<PARA>
+						<PARANAME>{chamber}_COMMON_TYPE</PARANAME>
+						<PARANAMEORIENTED/>
+						<PARAVALUE>{commontype}</PARAVALUE>
+					</PARA>
+					[[LOOP id="paraidx" count="paraname"]]
+					<PARA>
+						<PARANAME>{chamber}_{paraname}_USE_FLAG</PARANAME>
+						<PARANAMEORIENTED/>
+						<PARAVALUE>Y</PARAVALUE>
+					</PARA>
+					<PARA>
+						<PARANAME>{chamber}_{paraname}_INITIAL_TOOLING</PARANAME>
+						<PARANAMEORIENTED/>
+						<PARAVALUE>{downloadvalue}</PARAVALUE>
+					</PARA>
+					[[ENDLOOP id="paraidx"]]
+				</PARALIST>
+			</MACHINE>
+		</MACHINELIST>
+	</BODY>
+	<RETURN>
+		<RETURNCODE>0</RETURNCODE>
+		<RETURNMESSAGE>0</RETURNMESSAGE>
+	</RETURN>
+</MESSAGE>
+]]>
+    </SendMessage>
+	<SendMessage column="UNIT_ID" value="11;13">
+      <![CDATA[
+<MESSAGE>
+	<HEADER>
+		<MESSAGENAME>{messagename}</MESSAGENAME>
+		<TRANSACTIONID>20201118161435000387</TRANSACTIONID>
+		<REPLYSUBJECTNAME>WHCSOT.G6D.BC.PROD.MES.Listen.{eqpid}</REPLYSUBJECTNAME>
+		<INBOXNAME/>
+		<LISTENER/>
+	</HEADER>
+	<BODY>
+		<ORIENTEDSITE>T4</ORIENTEDSITE>
+		<ORIENTEDFACTORYNAME>EL</ORIENTEDFACTORYNAME>
+		<CURRENTSITE>T4</CURRENTSITE>
+		<CURRENTFACTORYNAME>EL</CURRENTFACTORYNAME>
+		<PROCESSOPERATIONNAME>{operationid}</PROCESSOPERATIONNAME>
+		<PRODUCTSPECNAME>{productid}</PRODUCTSPECNAME>
+		<LINENAME>{eqpid}</LINENAME>
+		<LINERECIPENAME/>
+		<MACHINELIST>
+			<MACHINE>
+			<MACHINENAME>{machineid}</MACHINENAME>
+			<UNITNAME>{subunitid}</UNITNAME>
+			<MACHINERECIPENAME/>
+			<UNIQUEKEY>{transactionid}</UNIQUEKEY>
+			<MODE>MANUAL</MODE>
+			<PARALIST>
+				<PARA>
+					<PARANAME>RECIPE</PARANAME>
+					<PARANAMEORIENTED/>
+				<PARAVALUE/>
+				</PARA>
+				<PARA>
+					<PARANAME>UNIQUE_KEY</PARANAME>
+					<PARANAMEORIENTED/>
+					<PARAVALUE>{transactionid}</PARAVALUE>
+				</PARA>
+				<PARA>
+					<PARANAME>USE_FLAG</PARANAME>
+					<PARANAMEORIENTED/>
+					<PARAVALUE>2</PARAVALUE>
+				</PARA>
+				<PARA>
+					<PARANAME>{chamber}_COMMON_TYPE</PARANAME>
+					<PARANAMEORIENTED/>
+					<PARAVALUE>{commontype}</PARAVALUE>
+				</PARA>
+				[[LOOP id="paraidx" count="paraname"]]
+				<PARA>
+				<PARANAME>{chamber}_{paraname}_USE_FLAG</PARANAME>
+				<PARANAMEORIENTED/>
+				<PARAVALUE>Y</PARAVALUE>
+				</PARA>
+				<PARA>
+				<PARANAME>{chamber}_{paraname}_INITIAL_TOOLING</PARANAME>
+				<PARANAMEORIENTED/>
+				<PARAVALUE>{downloadvalue}</PARAVALUE>
+				</PARA>
+				<PARA>
+				<PARANAME>{chamber}_{paraname}_DEPO_POS</PARANAME>
+				<PARANAMEORIENTED/>
+				<PARAVALUE>{depopos}</PARAVALUE>
+				</PARA>
+				[[ENDLOOP id="paraidx"]]
+			</PARALIST>
+			</MACHINE>
+		</MACHINELIST>
+	</BODY>
+	<RETURN>
+		<RETURNCODE>0</RETURNCODE>
+		<RETURNMESSAGE>0</RETURNMESSAGE>
+	</RETURN>
+</MESSAGE>
+]]>
+    </SendMessage>
+  </SendConfig>
+  <PostAction>
+    <!--
+            describe the table/column info
+        -->
+    <Insert>
+      <Table name="LOT_HST_R2R" multiItem="F" multiRow="F">
+        <item id="RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_GRP_NAME" type="fix">EVEN_GROUP</item>
+        <item id="AREA" type="fix">EV</item>
+        <item id="LOT_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$</item>
+        <item id="EQP_ID" type="list">EQP_ID</item>
+        <item id="UNIT_ID" type="list">UNIT_NAME</item>
+		<item id="PRODUCT_ID" type="list">PRODUCT_ID</item>
+        <item id="OPERATION_ID" type="list">OPERATION_ID</item>
+		<item id="TRACK_IN_DTTS" type="SYSDATE" />
+        <item id="TRACK_OUT_DTTS" type="SYSDATE" />
+		<item id="CARRIER_ID" type="fix">THK</item>
+      </Table>
+	  <Table name="INPUT_HST_R2R" multiItem="T" multiRow="F">
+        <item id="RAWID" type="SEQUENCE">SEQ_INPUT_HST_R2R</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="fix">TOOLING_MODEL</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$_$UNIT_ID$</item>
+        <item id="UNIT_ID" type="list">UNIT_ID</item>
+		<MultiItem>
+          <Items>
+            <item id = "INPUT_NAME" type = "fix">BLOCK</item>
+            <item id = "INPUT_VALUE" type = "list">EQP_ID</item>
+          </Items>
+		  <Items>
+            <item id = "INPUT_NAME" type = "fix">SUB_UNIT_ID</item>
+            <item id = "INPUT_VALUE" type = "list">SUB_UNIT_ID</item>
+          </Items>
+		  <Items>
+            <item id = "INPUT_NAME" type = "list">INPUT_DEPO</item>
+            <item id = "INPUT_VALUE" type = "list">DEPO_TIME_ORIGIN</item>
+          </Items>
+        </MultiItem>
+        <item id="INPUT_DTTS" type="SYSDATE" />
+      </Table>
+	  <Table name="INPUT_HST_R2R" multiItem="T" multiRow="T">
+        <item id="RAWID" type="SEQUENCE">SEQ_INPUT_HST_R2R</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="fix">TOOLING_MODEL</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$_$UNIT_ID$</item>
+        <item id="UNIT_ID" type="list">UNIT_ID</item>
+		<MultiItem>
+          <Items>
+            <item id = "INPUT_NAME" type = "list">INPUT_INT_TOOLING</item>
+            <item id = "INPUT_VALUE" type = "list">INT_TOOLING</item>
+          </Items>
+		  <Items>
+            <item id = "INPUT_NAME" type = "list">INPUT_DEPO_POS</item>
+            <item id = "INPUT_VALUE" type = "list">DEPO_POS</item>
+          </Items>
+        </MultiItem>
+        <item id="INPUT_DTTS" type="SYSDATE" />
+      </Table>
+	  <Table name="OUTPUT_HST_R2R" multiItem="T" multiRow="F">
+        <item id="RAWID" type="SEQUENCE">SEQ_OUTPUT_HST_R2R</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="fix">TOOLING_MODEL</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$</item>
+        <item id="UNIT_ID" type="fix">-</item>
+		<MultiItem>
+          <Items>
+            <item id = "OUTPUT_NAME" type = "list">OUTPUT_UNI_L1</item>
+            <item id = "OUTPUT_VALUE" type = "list">UNI_L1</item>
+          </Items>
+		  <Items>
+            <item id = "OUTPUT_NAME" type = "list">OUTPUT_UNI_L2</item>
+            <item id = "OUTPUT_VALUE" type = "list">UNI_L2</item>
+          </Items>
+		  <Items>
+            <item id = "OUTPUT_NAME" type = "list">OUTPUT_UNI_L3</item>
+            <item id = "OUTPUT_VALUE" type = "list">UNI_L3</item>
+          </Items>
+		  <Items>
+            <item id = "OUTPUT_NAME" type = "fix">PRE_PROCESS_ID</item>
+            <item id = "OUTPUT_VALUE" type = "list">COMMON_TYPE</item>
+          </Items>
+        </MultiItem>
+        <item id="OUTPUT_DTTS" type="SYSDATE" />
+      </Table>
+	  <Table name="INQUIRY_HST_R2R" multiItem="T" multiRow="F">
+        <item id="RAWID" type="SEQUENCE">SEQ_INQUIRY_HST_R2R</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="fix">TOOLING_MODEL</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$_$UNIT_ID$</item>
+        <item id="UNIT_ID" type="list">UNIT_ID</item>
+		<MultiItem>
+          <Items>
+            <item id = "INPUT_NAME" type = "fix">ESE_THK</item>
+            <item id = "R2R_VALUE" type = "list">ESE_THK</item>
+          </Items>
+		  <Items>
+            <item id = "INPUT_NAME" type = "fix">RS</item>
+            <item id = "R2R_VALUE" type = "list">RS</item>
+          </Items>
+		  <Items>
+            <item id = "INPUT_NAME" type = "fix">TR</item>
+            <item id = "R2R_VALUE" type = "list">TR</item>
+          </Items>
+        </MultiItem>
+		<item id="R2R_DTTS" type="SYSDATE" />
+        <item id="REQUEST_DTTS" type="SYSDATE" />
+      </Table>
+	  <Table name="INQUIRY_HST_R2R" multiItem="T" multiRow="T">
+        <item id="RAWID" type="SEQUENCE">SEQ_INPUT_HST_R2R</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="MODEL_NAME" type="fix">TOOLING_MODEL</item>
+        <item id="SUBSTRATE_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$_$UNIT_ID$</item>
+        <item id="UNIT_ID" type="list">UNIT_ID</item>
+		<MultiItem>
+          <Items>
+            <item id = "INPUT_NAME" type = "list">INQUIRY_USE_TOOLING</item>
+            <item id = "R2R_VALUE" type = "list">DOWNLOAD_TOOLING</item>
+          </Items>
+        </MultiItem>
+		<item id="R2R_DEFAULT_VALUE" type="list">TARGET_THK</item>
+        <item id="R2R_UPPER_LIMIT" type="list">USL</item>
+        <item id="R2R_LOWER_LIMIT" type="list">LSL</item>
+        <item id="R2R_STATUS" type="fix">MANUAL</item>
+        <item id="R2R_DTTS" type="SYSDATE" />
+		<item id="REQUEST_DTTS" type="SYSDATE" />
+      </Table>
+	  <Table name="TOOLING_CAL_HST_R2R " multiItem="F" multiRow="T" useProColumn="F">
+        <item id="RAWID" type="SEQUENCE">SEQ_TOOLING_CAL_HST_R2R</item>
+		<item id="LOT_HST_RAWID" type="fix">LOT_HST_RAWID</item>
+        <item id="UNIT_ID" type="list">UNIT_ID</item>
+		<item id="GLASS_ID" type="vb_sysdate">L_$yyyyMMddHHmmss$</item>
+		<item id="SRC_NAME" type="list">SRC</item>
+		<item id="INITIAL_NAME" type="list">INPUT_INT_TOOLING</item>
+		<item id="INITIAL_VALUE" type="list">INT_TOOLING</item>
+        <item id="AVG_SE_VALUE" type="list">ESE_THK</item>
+        <item id="RESULT_NAME" type="list">INQUIRY_USE_TOOLING</item>
+        <item id="RESULT_VALUE" type="list">DOWNLOAD_TOOLING</item>
+		<item id="SYSTEM_MESSAGE" type="vb_sysdate">$yyyyMMddHHmmssfff$</item>
+		<item id="MANUAL_FLAG" type="fix">MANUAL</item>
+		<item id="LAST_UPDATE_DTTS" type="SYSDATE" />
+      </Table>
+    </Insert>
+    <!--
+            describe the class name and method name
+            UI should crate an instance of the below class, and call the method
+        -->
+    <Delegate>
+	  <!--
+	  <AssemblyInfo></AssemblyInfo>
+      <Class>Custom.Test.TestCustom</Class>
+      <Method>insertData</Method>
+	  -->
+    </Delegate>
+  </PostAction>
+</ManualSendConfiguration>

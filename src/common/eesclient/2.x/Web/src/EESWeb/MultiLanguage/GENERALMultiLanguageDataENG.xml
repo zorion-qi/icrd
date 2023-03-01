@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<multilanguage>
+  <message>
+    <!-- Exception Message & Operator Information -->
+    <code name="EXCEPTION_GLOBAL_MESSAGE">An exception is occurred, contact your administrator.</code>
+    <code name="EXCEPTION_OPERATOR_INFO_NAME">BISTel</code>
+    <code name="EXCEPTION_OPERATOR_INFO_TEL">+82-2-597-0911</code>
+    <code name="EXCEPTION_OPERATOR_INFO_EMAIL">bistel@bistel.co.kr</code>
+    <!-- GENERAL MESSAGE-->
+    <code name="GENERAL_NO_MODIFIED_DATA">No data change.</code>
+    <code name="GENERAL_MODIFIED_DATA">Save data change first.</code>
+    <code name="GENERAL_ASK_REMOVE">Do you want to delete the selected items?</code>
+    <code name="GENERAL_ASK_SAVE">Do you want to save?</code>
+    <code name="GENERAL_NO_ITEM">Please check {0}.</code>
+    <code name="GENERAL_NO_CHANGE">No change to save.</code>
+    <code name="GENERAL_SAVE_SUCCESS">You have successfully saved.</code>
+    <code name="GENERAL_SAVE_FAIL">You have failed to save.</code>
+    <code name="GENERAL_NO_SAVE_DATA">There is no data to save.</code>
+    <code name="GENERAL_SUCCESS">The process completed successfully.</code>
+    <code name="GENERAL_DELETE_SUCCESS">You have successfully deleted.</code>
+    <code name="GENERAL_DATA_SEARCH_FIRST">Please search data first.</code>
+    <code name="GENERAL_NO_GET_CONDITION">No data found under the conditions.</code>
+    <code name="GENERAL_INPUT_FIELD">Please input ({0}).</code>
+    <code name="GENERAL_INPUT_FIELD_LINE">Please input ({0}). (Line : {1})</code>
+    <code name="GENERAL_SEECT_EQUIPMENT">Select an equipment.</code>
+    <code name="GENERAL_NO_EQUIPMENT_DATA">No equipment data found.</code>
+    <code name="GENERAL_EXIST_DATA">(Line : {0}) already exists.</code>
+    <code name="GENERAL_EXIST_DATA_DETAIL">{0} already exists.</code>
+    <code name="GENERAL_NO_GET_SEARCH_CONDITION">No data found on the condition, {0}.</code>
+    <code name="GENERAL_NUMBER_ONLY">Please input a number.</code>
+    <code name="GENERAL_INTEGER_ONLY">Please input an integer.</code>
+    <code name="GENERAL_IS_RECOVERY">Do you want to restore?</code>
+    <code name="GENERAL_NO_DATA">No retrieved data.</code>
+    <code name="GENERAL_NOT_USE_6MONTH">Your account has not been logged in for more than six months.@@nContact your system administrator to unlock.</code>
+    <code name="GENERAL_USERID_LOCKED">Your account has been locked out.@@nContact your system administrator.</code>
+    <code name="GENERAL_FILE_NOT_EXIST">Cannot find the file:@@n[{0}]</code>
+    <code name="GENERAL_ASK_ACTION">Do you want to {0}?</code>
+    <code name="GENERAL_NO_WORKFLOWDATA">No saved workflow is found.</code>
+    <code name="GENERAL_INVALID_SPECIAL_CHARACTOR">Only letters, numbers, and underscores are allowed for {0}.</code>
+    <code name="GLOBAL_INFO_AUTHENTICATION_FAIL">Invalid User ID or Password.Please, try again.</code>
+    <code name="GLOBAL_INFO_AUTHENTICATION_PASSWORD_FAIL_COUNT">Invalid password. Please, try again. @@nYou have failed to login {0} time(s).</code>
+    <code name="GLOBAL_INFO_AUTHENTICATION_PASSWORD_FAIL_LOCKED">Because you have failed to login {0} times, the account is locked out.@@nPlease, contact your system administrator.</code>
+    <code name="GLOBAL_SAVE_DUPLICATION">The data already exists.</code>
+    <code name="GENERAL_OVER_FILE_LENGTH">Uploading file should not exceed {0}MB.</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_WORKFLOWRAWID">No workflow model is found.</code>
+    <code name="COMMON_WORKFLOW_MODEL_DEBUG_NEED_DIRECTORY">An activity path is required for debugging.</code>
+    <code name="COMMON_WORKFLOW_MODEL_DEBUG_NOT_EXIST_DIRECTORY">No activity path is found. - {0}</code>
+    <code name="COMMON_WORKFLOW_MODEL_NO_SAVED_DATA">There are unsaved data. Do you want to exit anyway?</code>
+    <code name="GENERAL_INPUT_DESCRIPTION">Type in a description.</code>
+    <code name="GENERAL_ORACLE_EXIST_DATA">The data cannot be deleted while being used.</code>
+    <code name="GENERAL_ORACLE_FIELD_LENTH">The value too large for defined column size.</code>
+    <code name="GENERAL_ORACLE_DATA_NULL">The null value cannot be inserted.</code>
+    <code name="GENERAL_SELECT_OBJECT">Select an {0} first.</code>
+    <code name="GENERAL_INPUT_PHONE_TYPE">Please input a number or '-'</code>
+    <code name="GENERAL_NOT_USE_CHECKDAY">Your account has not been logged in for more than {0} days.@@nContact your system administrator to unlock.</code>
+    <code name="GENERAL_NOT_ENOUGHT_SUFFICIENT">You don't have the authority to handle this process.</code>
+    <code name="GENERAL_DUPLICATED_DATA">Duplicated "{0}".</code>
+    <code name="PROCESS_QUERY">Querying data.</code>
+    <code name="PROCESS_LOADING_PAGE">Loading page, Please wait...</code>
+    <code name="PROCESS_OPENING_PAGE">Opening page, Please wait...</code>
+    <code name="PROCESS_LOADING_PAGE_DATA">Loading page data, Please wait...</code>
+    <code name="NO_CHECKED_FAULT_PRIVILEGE">At least one FAULT PRIVILEGE has to be provided.</code>
+    <code name="GENERAL_ERROR_UPPER_INPUT_CALCULATION_DATA">{0} cannot exceed {1}.</code>
+    <code name="NOT_FOUND_CLASS_IN_BINARAY">Not found class in {0} file.</code>
+    <code name="NOT_BLANK_VARIABLELIST">[Condition Name : {0}] VariableList is blank.</code>
+    <code name="NF_CS_AND_NS_IN_BINARAY">Not found class and namespace in {0} file.</code>
+    <code name="CS_NS_NOT_SAME_CHECK">Selected File Name does not contain Namespace, Are you sure this can be saved?</code>
+
+    <!-- APPROVAL -->
+    <code name="INFORMATION_NODATA">No retrieved data.</code>
+    <code name="INFORMATION_ALREADY">The data are already selected.</code>
+    <code name="INFORMATION_SAVE_COMPLETE">Saved successfully.</code>
+    <code name="INFORMATION_INPUT_SPACE">Space cannot be used.</code>
+    <code name="INFORMATION_APPROVAL_WASAPPROVAL">Your request is already approved.</code>
+    <code name="INFORMATION_APPROVAL_WASREVIEW">The request is already reviewed. Please resubmit your request.</code>
+    <code name="INFORMATION_APPROVAL_REJECT">Your request is already rejected.</code>
+    <code name="INFORMATION_APPROVAL_REJECT_IL">Do you want to reject the request? Click Yes to reject or No to review.</code>
+    <code name="INFORMATION_INFO_APPROVAL_REJECT">Your request is rejected.</code>
+    <code name="APPROVAL_REJECT_MAINT_IL">Do you want to shut down the equipment to request reexamination?</code>
+    <code name="APPROVAL_REJECT_PROCESS_IL">Do you want to request reexamination on the process? After the request, reserving recipe, reticle, or equipment will be prohibited.</code>
+    <code name="APPROVAL_INFO_APPROVAL_REVIEW">Reexamine the request.</code>
+    <code name="APPROVAL_INFO_APPROVAL_REREPORT">Resubmit your request.</code>
+    <code name="APPROVAL_INFO_FILL_ALL_SHEET_DATA">Fill out the sheet completely before the final request.</code>
+    <code name="APPROVAL_INFO_APPROVAL_APPROVED">Your request is approved.</code>
+    <code name="TITLS_APPROVAL_INFO">Request information.</code>
+    <code name="TITLS_APPROVAL_COMMENT">Comment on request.</code>
+    <!-- eECM -->
+    <code name="ECM_ERROR_MULTI_CHECKEDROW">Please, select only one single row.</code>
+    <code name="ECM_ERROR_NO_CHECKEDROW">Please, select a row.</code>
+    <code name="ECM_ERROR_NO_SEARCH_DATA">Data does not exist.</code>
+    <code name="ECM_INFO_CONDITION_SELECTEQP">Select the equipment.</code>
+    <code name="ECM_INFO_CONDITION_SELECTEC">Select the equipment constant.</code>
+    <code name="ECM_INFO_SAVE_SUCCESS">You successfully save modified data.</code>
+    <code name="ECM_INFO_SAVE_FAIL">You have failed to save modified data.</code>
+    <code name="ECM_INFO_NO_EDIT">Modified Data does not exist.</code>
+    <code name="ECM_ERROR_SEARCH">{0} Select a search condition.</code>
+    <code name="ECM_ERROR_NO_DATA">Data do not exist.</code>
+    <code name="ECM_ERROR_SEARCH_NO_CONDITION">Select a search condition.</code>
+    <code name="ECM_ERROR_SEARCH_MULTI">You can select multiple items of only one search condition. @@nPlease select search conditions again.</code>
+    <code name="ECM_ERROR_SEARCH_NO_DATA">No data are searched. Search data first.</code>
+    <code name="ECM_ERROR_BUTTON">You can activate the buttons by searching data.</code>
+    <code name="ECM_ERROR_SELECT_SINGLE_ROW">Select only one row.</code>
+    <code name="ECM_ERROR_NO_IMPORT_DATA">No data to import.</code>
+    <code name="ECM_ERROR_NO_EXPORT_DATA">No data to export.</code>
+    <code name="ECM_ERROR_NO_EXPORT_OVER_COL_COUNT">There are too many columns to export.</code>
+    <code name="ECM_ERROR_NO_EXPORT_OVER_ROW_COUNT">There are too many rows to export.</code>
+    <code name="ECM_ERROR_NO_MATCH_COL_COUNT">Number or name of imported columns do not match.</code>
+    <code name="ECM_ERROR_NO_PERMIT_BUTTON">The button is not available for the moment.</code>
+    <code name="ECM_ERROR_COPY">The ECID INFORMATION to paste already exists.</code>
+    <code name="ECM_INFO_NO_ECID_DATA_ECM">ECID DATA do not exist on ECM. @@nDo you want to upload from an equipment?@@n Click Yes to upload from an equipment.@@n Click No to upload from an Excel file.@@n Click Cancel to cancel.</code>
+    <code name="ECM_INFO_NO_ECV_DATA">ECV DATA do not exist on ECM. @@nDo you want to upload from an equipment?</code>
+    <code name="ECM_INFO_NO_CHANGE_DATA">No data are modified.</code>
+    <code name="ECM_INFO_DELETE_SUCCESS">Successfully deleted.</code>
+    <code name="ECM_INFO_COPY_SUCCESS">Successfully copied.</code>
+    <code name="ECM_INFO_IMPORT_SUCCESS">Successfully imported.</code>
+    <code name="ECM_INFO_EXPORT_SUCCESS">Successfully exported.</code>
+    <code name="ECM_INFO_DELETE_FAIL">Failed to delete.</code>
+    <code name="ECM_INFO_COPY_FAIL">Failed to copy.</code>
+    <code name="ECM_INFO_IMPORT_FAIL">Failed to import.</code>
+    <code name="ECM_INFO_EXPORT_FAIL">Failed to export.</code>
+    <code name="ECM_INFO_DELETE_CANCEL">Deleting is cancelled.</code>
+    <code name="ECM_INFO_SAVE_CANCEL">Saving is cancelled.</code>
+    <code name="ECM_INFO_COPY_CANCEL">Copying is cancelled.</code>
+    <code name="ECM_INFO_IMPORT_CANCEL">Importing is cancelled.</code>
+    <code name="ECM_INFO_EXPORT_CANCEL">Exporting is cancelled.</code>
+    <code name="ECM_INFO_SELECT_ROW">Select a row.</code>
+    <code name="ECM_INFO_ECID_DELETE">Do you want to delete the following ECID?</code>
+    <code name="ECM_INFO_PROGRESS_SAVE">Saving.</code>
+    <code name="ECM_INFO_PROGRESS_SEARCH">Searching.</code>
+    <code name="ECM_INFO_SAVE_IMPORT_DATA">Available after saving imported data.</code>
+    <code name="ECM_ERROR_VAL_NO_UNITTYPE">Unit type to validate parameter information cannot be found.</code>
+    <code name="ECM_ERROR_VAL_TARGET_LSL">TARGET should be higher than LSL.</code>
+    <code name="ECM_ERROR_VAL_TARGET_USL">TARGET should be lower than USL.</code>
+    <code name="ECM_ERROR_VAL_TARGET_INPUTMIN">TARGET should be higher than INPUT MIN.</code>
+    <code name="ECM_ERROR_VAL_TARGET_INPUTMAX">TARGET should be lower than INPUT MAX.</code>
+    <code name="ECM_ERROR_VAL_LSL_USL">LSL should be lower than USL.</code>
+    <code name="ECM_ERROR_VAL_LSL_INPUTMIN">LSL should be higher than INPUT MIN.</code>
+    <code name="ECM_ERROR_VAL_LSL_INPUTMAX">LSL should be lower than INPUT MAX.</code>
+    <code name="ECM_ERROR_VAL_USL_INPUTMIN">USL should be higher than INPUT MIN.</code>
+    <code name="ECM_ERROR_VAL_USL_INPUTMAX">USL should be lower than INPUT MAX.</code>
+    <code name="ECM_ERROR_VAL_NO_TARGET">Unless TARGET is input, you cannot input LSL, USL, nor select INTERLOCK.</code>
+    <!--GWF 띄어쓰기 및 줄바꿈 정상 적용-->
+    <code name="GWF_VALIDATION_TIP">
+      PARTIAL-VALIDATION: Save data and perform activities validation on the selected Workflow Model Tab
+      FULL-VALIDATION: Save data and perform all activities validation on the Workflow Model
+      NOT-VALIDATION: Save data that not perform validation
+    </code>
+
+
+    <!-- Approval -->
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_00">REJECT</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_01">HELLO</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_02">Mail is send in EES300 Approval System.</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_03">With the following content: This draft is to notify you that the rejecting.</code>
+    <code name="APPROVAL_GLOBAL_FOR_REJECT_MSG_04">Reject Comment</code>
+
+  </message>
+  <variable>
+    <!-- by Yumi-->
+    <code name="ADD">ADD</code>
+    <code name="ASSIGN TASK">ASSIGN TASK</code>
+    <code name="ATTACH">ATTACH</code>
+    <code name="BM ADD">BM ADD</code>
+    <code name="CONFORM">CONFORM</code>
+    <code name="CP ADD">CP ADD</code>
+    <code name="CREATE">CREATE</code>
+    <code name="MODIFY">MODIFY</code>
+    <code name="NEW">NEW</code>
+    <code name="PREVIEW PM CARD">PREVIEW PM CARD</code>
+    <code name="REJECT">REJECT</code>
+    <code name="REMOVE">REMOVE</code>
+    <code name="REPORT">REPORT</code>
+    <code name="SAVE AS">SAVE AS</code>
+    <!-- ################################# ECM ##################################### -->
+    <!-- Columns Define -->
+    <code name="ECM_COLUMN_INSERT">INSERT</code>
+    <code name="ECM_COLUMN_MODIFY">MODIFY</code>
+    <code name="ECM_COLUMN_UPDATE">UPDATE</code>
+    <code name="ECM_COLUMN_DELETE">DELETE</code>
+    <code name="ECM_COLUMN_SELECT">SELECT</code>
+    <code name="ECM_COLUMN_NEW">NEW</code>
+    <code name="ECM_COLUMN_EQP_OID">EQPOID</code>
+    <code name="ECM_COLUMN_EQP_OID_SOURCE">EQPOID_SOURCE</code>
+    <code name="ECM_COLUMN_EQP_OID_TARGET">EQPOID_TARGET</code>
+    <code name="ECM_COLUMN_EQP_ID">EQPID</code>
+    <code name="ECM_COLUMN_EQ_ID">EQ ID</code>
+    <code name="ECM_COLUMN_EC_ID">EC ID</code>
+    <code name="ECM_COLUMN_EC_ID_MIN">EC ID MIN</code>
+    <code name="ECM_COLUMN_EC_ID_MAX">EC ID MAX</code>
+    <code name="ECM_COLUMN_EQP_ID_SOURCE">EQPID_SOURCE</code>
+    <code name="ECM_COLUMN_EQP_ID_TARGET">EQPID_TARGET</code>
+    <code name="ECM_COLUMN_EC_NAME">EC NAME</code>
+    <code name="ECM_COLUMN_EC_NAME_SOURCE">SOURCE EC NAME</code>
+    <code name="ECM_COLUMN_EC_NAME_TARGET">TARGET EC NAME</code>
+    <code name="ECM_COLUMN_EC_VALUE">VALUE</code>
+    <code name="ECM_COLUMN_INTERLOCK">INTERLOCK</code>
+    <code name="ECM_COLUMN_EC_SPEC">OPTION VALUE</code>
+    <code name="ECM_COLUMN_EC_OPTION">OPTION</code>
+    <code name="ECM_COLUMN_EC_USEFLAG">USEFLAG</code>
+    <code name="ECM_COLUMN_EC_LSL">LSL</code>
+    <code name="ECM_COLUMN_EC_USL">USL</code>
+    <code name="ECM_COLUMN_EC_MIN">MIN</code>
+    <code name="ECM_COLUMN_EC_MAX">MAX</code>
+    <code name="ECM_COLUMN_EC_DEFAULT">DEFAULT</code>
+    <code name="ECM_COLUMN_EC_UNITS">UNITS</code>
+    <code name="ECM_COLUMN_EC_FORMAT">FORMAT</code>
+    <code name="ECM_COLUMN_SETUP_TIME">SETUP TIME</code>
+    <code name="ECM_COLUMN_USEFLAG">FLAG</code>
+    <code name="ECM_COLUMN_DATE">DATE</code>
+    <code name="ECM_COLUMN_EVENT">EVENT</code>
+    <code name="ECM_COLUMN_INTERLOCKCODE">IL CODE</code>
+    <code name="ECM_COLUMN_RESULT">RESULT</code>
+    <code name="ECM_COLUMN_LOT_ID">LOT ID</code>
+    <code name="ECM_COLUMN_AREA">AREA</code>
+    <code name="ECM_COLUMN_EQ_MODEL">MODEL</code>
+    <code name="ECM_COLUMN_DIFF_COUNT">변경된 갯수</code>
+    <!-- ECM Page Title-->
+    <code name="ECM_DAILY_REPORT">EC Summary</code>
+    <!-- LogSheet 관련 -->
+    <!-- Header Title -->
+    <code name="LOGSHEET_HEADER_FAB">FAB</code>
+    <code name="LOGSHEET_HEADER_AREA">AREA</code>;
+    <code name="LOGSHEET_HEADER_EQPMODEL">EQP MODEL</code>;
+    <code name="LOGSHEET_HEADER_SDPT">SDPT</code>;
+    <code name="LOGSHEET_HEADER_EQPID">EQP ID</code>;
+    <code name="LOGSHEET_HEADER_BAY">BAY</code>;
+    <code name="LOGSHEET_HEADER_EQPNAME">장비 이름</code>;
+    <code name="LOGSHEET_HEADER_EQPGROUP">장비 그룹</code>;
+    <code name="LOGSHEET_HEADER_EQPMODE">Mode</code>;
+    <code name="LOGSHEET_HEADER_LOTID">LOT ID</code>;
+    <code name="LOGSHEET_HEADER_RECIPE">RECIPE</code>;
+    <code name="LOGSHEET_HEADER_STATE">장비 상태</code>;
+    <code name="LOGSHEET_HEADER_EQPSTATE">장비 상세 상태</code>;
+    <code name="LOGSHEET_HEADER_SHEET_NAME">LOG SHEET NAME</code><code name="LOGSHEET_HEADER_SHEET_DESC">LOG SHEET DESCRIPTION</code>;
+    
+    <!-- Message Box에 나타날 내용--><code name="LOGSHEET_LOADING_DATA">Please Wait. Now Loading...</code><code name="LINK_EXPOLRER_NAME">http://fab301vfs01/sb300-1/index.php?action=entry|show@@@id=</code>
+
+    <!-- APPROVAL -->
+    <code name="APPROVAL_APPROVAL_ID">APPROVAL ID</code>
+    <code name="APPROVAL_APPROVAL_CONTENT">APPROVAL CONTENT</code>
+    <code name="APPROVAL_APPROVAL_REPORTER">APPROVAL REPORTER</code>
+    <code name="APPROVAL_APPROVAL_LINE">APPROVAL LINE</code>
+    <code name="APPROVAL_APPROVAL_STATE">APPROVAL STATE</code>
+    <code name="APPROVAL_APPROVAL_REPORT_DATE">APPROVAL REPORT DATE</code>
+    <code name="APPROVAL_CURRENT_APPROVAL_NAME">CURRENT APPROVAL NAME</code>
+    <code name="APPROVAL_DRAFT_NAME">DRAFTER</code>
+    <code name="APPROVAL_COMPLETE_APPROVAL_DATE">COMPLETE APPROVAL DATE</code>
+    <code name="APPROVAL_COMPLETE_APPROVER">COMPLETE APPROVER</code>
+    <code name="APPROVAL_WAIT_APPROVER">WAIT APPROVER</code>
+    <code name="APPROVAL_DRAFT_DATE">DRAFT DATE</code>
+    <code name="APPROVAL_REJECTED">REJECTED</code>
+    <code name="APPROVAL_APPROVAL">APPROVAL</code>
+    <code name="APPROVAL_FILLED_DESC">Sheet Filled Desc</code>
+    <code name="APPROVAL_RE_APPROVAL">REAPPROVAL</code>
+    <code name="APPROVAL_SEARCH">SEARCH</code>
+    <code name="APPROVAL_CONDITION">CONDTION</code>
+    <code name="APPROVAL_APPROVER">APPROVER</code>
+    <code name="APPROVAL_APPROVAL_INFO">APPROVAL Info</code>
+    <code name="APPROVAL_APPROVAL_REPORT">Report</code>
+
+  </variable>
+</multilanguage>

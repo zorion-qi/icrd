@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<objects xmlns="http://www.springframework.net">
+  <object name="CustomClass1" singleton="false" type="Custom.CustomMenu, Custom"></object>
+  <object name="CustomClass2" singleton="false" type="Custom.CustomMenu2, Custom"></object>
+</objects>

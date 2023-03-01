@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_REGISTRATION_STATUS_EQP_LIST" sourcename="RegistrationStatusPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_VIEW_DETAIL_EQP_INFO" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT"             HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" />
+      <Column	HeaderKey="RMS_COLUMN_ITEM"               HeadName=""	Field="NAME" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_EES_EQP"            HeadName=""	Field="TOTAL" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RMS_EQP"            HeadName=""	Field="EQP_RMS" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_RMS_APPLY"          HeadName=""	Field="USED" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_VALIDATION_MODE"    HeadName=""	Field="VALIDATION" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_DOWNLOAD_MODE"      HeadName=""	Field="DOWNLOAD" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_REGISTRATION_RATE"  HeadName="" Field="REGISTRATIONRATE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_APPLY_RATE"         HeadName="" Field="APPLYRATE" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+    </Header>
+  </page>
+  <page key="RMS_REGISTRATION_STATUS_EQP_CHART" sourcename="REGISTRATIONSTATUSPUC" format="2.0">  
+    <Buttons>
+      <button ButtonKey="RMS_COPY_CHART" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+  </page>
+  <page key="RMS_REGISTRATION_STATUS_RECIPE_LIST" sourcename="RegistrationStatusPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="RMS_VIEW_DETAIL_RECIPE_INFO" ButtonVisible="true" UserContextMenu="true" />
+      <button ButtonKey="EXCEL_EXPORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT"             HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" />
+      <Column	HeaderKey="RMS_COLUMN_ITEM"               HeadName=""	Field="NAME" width="150" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_REGISTERED_RECIPE"  HeadName=""	Field="TOTALRECIPE" width="110" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_INTERLOCK"          HeadName=""	Field="INTERLOCK" width="80" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="True" Alignment="Left" />
+      <Column	HeaderKey="RMS_COLUMN_WATING_APPROVAL"    HeadName=""	Field="APPROVAL" width="60" MaxLength="" SaveTable="" SaveField="" SequenceTable="" ColumnAttribute="Readonly" ColumnType="Null" ColumnData="" CodeGroupText="" DefaultValue="" ComboVisible="False" ColumnVisible="False" Alignment="Left" />
+    </Header>
+  </page>
+</Settings>

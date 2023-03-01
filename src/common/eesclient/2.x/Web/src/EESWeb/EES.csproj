@@ -1,0 +1,2283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B2CEE2E9-A597-47E6-BCD7-8998964B7B35}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BISTel.PeakPerformance.Web.EES</RootNamespace>
+    <AssemblyName>BISTel.PeakPerformance.Web.EES</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BISTel.PeakPerformance.Client.CommonLibrary">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.DBHandler">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.DBHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.EESSQLDataType">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.EESSQLDataType.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.SQLHandler">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.SQLHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Gauss">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Gauss.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.MSSQL">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.MSSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Oracle10g">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Oracle10g.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Oracle11g">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Oracle11g.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.OracleADO">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.OracleADO.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Utility">
+      <HintPath>..\..\..\..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ActivityRegister\ECOMActivityRegister.xml" />
+    <Content Include="ActivityRegister\ECOMActivityRegister_x86.xml" />
+    <Content Include="ActivityRegister\ECOMMONActivityRegister.xml" />
+    <Content Include="ActivityRegister\ECOMMONActivityRegister_x86.xml" />
+    <Content Include="ActivityRegister\EMPAActivityRegister.xml" />
+    <Content Include="ActivityRegister\EMPAActivityRegister_x86.xml" />
+    <Content Include="ActivityRegister\eMPA\BISTel.eMPA.Activity.dll" />
+    <Content Include="ActivityRegister\ER2RActivityRegister.xml" />
+    <Content Include="ActivityRegister\ER2RActivityRegister_x86.xml" />
+    <Content Include="ActivityRegister\ER2RvDOEActivityRegister.xml" />
+    <Content Include="ActivityRegister\EVMSActivityRegister.xml" />
+    <Content Include="Application\ADMIN\ActivityRegister_1.0.0.xml" />
+    <Content Include="Application\ADMIN\AdminConfig.xml" />
+    <Content Include="Application\ADMIN\ADMIN_CLIENT_LOGVIEWER.xml" />
+    <Content Include="Application\ADMIN\ADMIN_CONDITION_INFO_FOR_HISTORICAL_DATA.xml" />
+    <Content Include="Application\ADMIN\ADMIN_CUSTOM_CONTEXT.xml" />
+    <Content Include="Application\ADMIN\ADMIN_DYNAMIC_CONDITION.xml" />
+    <Content Include="Application\ADMIN\ADMIN_GROUP_AUTHORITY_INFO.xml" />
+    <Content Include="Application\ADMIN\ADMIN_GROUP_AUTHORITY_MULTI.xml" />
+    <Content Include="Application\ADMIN\ADMIN_HistoryPage_Config.xml" />
+    <Content Include="Application\ADMIN\ADMIN_LINE_REGISTER.xml" />
+    <Content Include="Application\ADMIN\ADMIN_PAGE_HIT_VIEW.xml" />
+    <Content Include="Application\ADMIN\ADMIN_PAGE_HIT_VIEW_FUNCTION.xml" />
+    <Content Include="Application\ADMIN\ADMIN_PAGE_HIT_VIEW_USER.xml" />
+    <Content Include="Application\ADMIN\ADMIN_USER_AUTHORITY_INFO.xml" />
+    <Content Include="Application\ADMIN\ControlExterMapper_Def_v1.xml" />
+    <Content Include="Application\ADMIN\WORKFLOW_SUB_WF_MODEL_REGISTER.xml" />
+    <Content Include="Application\ADMIN\WORKFLOW_WF_ACTIVITY_CATEGORY_REGISTER.xml" />
+    <Content Include="Application\ADMIN\WORKFLOW_WF_ACTIVITY_REGISTER.xml" />
+    <Content Include="Application\ADMIN\WORKFLOW_WF_METHOD_REGISTER.xml" />
+    <Content Include="Application\ADMIN\WORKFLOW_WF_MODEL_TYPE_REGISTER.xml" />
+    <Content Include="Application\APPCOMMON\ADVANCED_SEARCH_CONFIG.xml" />
+    <Content Include="Application\ECM\ECMFieldDefinition.xml" />
+    <Content Include="Application\ECM\ECM_DAILY_REPORT.xml" />
+    <Content Include="Application\ECM\ECM_ECID_ALL.xml" />
+    <Content Include="Application\ECM\ECM_ECID_LIST.xml" />
+    <Content Include="Application\ECM\ECM_ECIL_CODE.xml" />
+    <Content Include="Application\ECM\ECM_ECNAME_LIST.xml" />
+    <Content Include="Application\ECM\ECM_EC_COMPARE.xml" />
+    <Content Include="Application\ECM\ECM_EC_COMPARE_MODELING.xml" />
+    <Content Include="Application\ECM\ECM_EC_COMPARE_MODELING_INS.xml" />
+    <Content Include="Application\ECM\ECM_EC_COMPARE_REPORT.xml" />
+    <Content Include="Application\ECM\ECM_EC_INTERLOCK_APPLY_REPORT.xml" />
+    <Content Include="Application\ECM\ECM_EC_INTERLOCK_HISTORY.xml" />
+    <Content Include="Application\ECM\ECM_EC_INTERLOCK_OCCUR_DETAIL.xml" />
+    <Content Include="Application\ECM\ECM_EC_INTERLOCK_OCCUR_REPORT.xml" />
+    <Content Include="Application\ECM\ECM_EC_SPEC_COPY.xml" />
+    <Content Include="Application\ECM\ECM_EC_SPEC_COPY_POPUP.xml" />
+    <Content Include="Application\ECM\ECM_EC_VIEW.xml" />
+    <Content Include="Application\eCOM\COM_CONFIGURATION.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eCOM\COM_OCAP_MODULE_MAPPING.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eCOM\COM_MULTI_CONFIGURATION.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eCOM\COM_MULTI_HISTORY.xml" />
+    <Content Include="Application\eCOM\COM_REPEATED_OCAP.xml" />
+    <Content Include="Application\eCOM\COM_SERVER_BLOCK_CONTROL.xml" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.1.1\MODEL_COM_SAMPLE_V1.1.1.EVENT_REPORT.xml" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.1.1\MODEL_COM_SAMPLE_V1.1.1.FAULT_REPORT.xml" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.1.2\MODEL_COM_SAMPLE_V1.1.2.EVENT_REPORT.xml" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.1.2\MODEL_COM_SAMPLE_V1.1.2.FAULT_REPORT.xml" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.2.0\MODEL_COM_SAMPLE_V1.2.0.EVENT_REPORT.xml" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.2.0\MODEL_COM_SAMPLE_V1.2.0.FAULT_REPORT.xml" />
+    <Content Include="Application\eC_FDC\COMMON_FIELD.xml" />
+    <Content Include="Application\eC_FDC\FDC_ALARM_CONFIGURATION_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_ALARM_PARAMETER_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_CUSTOM_REPORT_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_DELETED_EQP_HISTORY_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_EVENT_DISPLAY_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_EXTERNAL_EVENT_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_FAB_OVERVIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_FAULT_ALARM_REPORT_SUB.xml" />
+    <Content Include="Application\eC_FDC\FDC_FAULT_LEVEL_PRIORITY_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_FAVORITE_CONDITION_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_INTERDICTION_MANAGEMENT_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_INTERLOCK_MANAGEMENT_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_LOTHISTORY_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_LOTLIST_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_MAIL_GROUP_CONFIGURATION_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_MULTIVARIATE_ANALYSIS_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_MULTIVARIATE_UC.xml" />
+    <Content Include="Application\eC_FDC\FDC_MULTI_BULLS_EYE_VIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_MULTI_FAULT_LEVEL_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_PATTERN_UC.xml" />
+    <Content Include="Application\eC_FDC\FDC_REALTIME_HISTORY_DATA_CHART_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_REAL_TIME_VIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_REPORT_CONFIG_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_SERACH_CONDITION.xml" />
+    <Content Include="Application\eC_FDC\FDC_SERIESGROUPING_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_SET_POINT_UC.xml" />
+    <Content Include="Application\eC_FDC\FDC_SPC_ADD_PARAM_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_SPC_ADD_RULE_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_SPC_SELECT_PERIOD_LOT_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_SPC_UC.xml" />
+    <Content Include="Application\eC_FDC\FDC_SPEC_HISTORY_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_STATUS_REPORT_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_STEP_TO_STEP_POPUP.xml" />
+    <Content Include="Application\eC_FDC\FDC_SUMMARY_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_SUMMARY_LOT_LIST_UC.xml" />
+    <Content Include="Application\eC_FDC\FDC_SUMMARY_MIGRATION_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_SUMMARY_REPORT_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_SUMMARY_SPEC_MODEL_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_TRACE_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_TRACE_MODEL_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_TRACE_SPEC_MODEL_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_TRACE_SUMMARY_REGISTER_PUC.xml" />
+    <Content Include="Application\eC_FDC\FDC_UNITED_CHART_UC.xml" />
+    <Content Include="Application\eC_FDC\FDC_VALIDATE_UC.xml" />
+    <Content Include="Application\eC_FDC\LotWaferTrackingPUC.xml" />
+    <Content Include="Application\eC_FDC\LOT_SUMMARY_PUC.xml" />
+    <Content Include="Application\eDCP\CASTING_LIST.xml" />
+    <Content Include="Application\eDCP\COMMON_CONFIG_AREA_CONFIG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eDCP\COMMON_CONFIG_CODE_CONFIG.xml" />
+    <Content Include="Application\eDCP\COMMON_CONFIG_FAB_CONFIG.xml" />
+    <Content Include="Application\eDCP\COMMON_FIELD.xml" />
+    <Content Include="Application\eDCP\CONNECTIVITY_CONFIG.xml" />
+    <Content Include="Application\eDCP\COPY_REPORT.xml" />
+    <Content Include="Application\eDCP\DATA_COLLECTOR_CONFIG.xml" />
+    <Content Include="Application\eDCP\DCP_ADMIN.xml" />
+    <Content Include="Application\eDCP\DCP_DC_CONFIG_DCP_ACTIVE.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_CONNECTOR_LOGGER.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_ALARM.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_COMMON.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_EVENT.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_TRACE_PARAM_UC.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_V2_ALARM.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_V2_EVENT.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_V2_PARAM_CONFIG.xml" />
+    <Content Include="Application\eDCP\DCP_EDA_STRATEGY_V2_TRACE_PARAM.xml" />
+    <Content Include="Application\eDCP\DCP_EQP_HISTORY.xml" />
+    <Content Include="Application\eDCP\DCP_LOTHISTORY_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eDCP\DCP_MSG_COMM_STATUS_MONITORING.xml" />
+    <Content Include="Application\eDCP\DCP_NORMALIZATION.xml" />
+    <Content Include="Application\eDCP\DCP_PLAN_MULTI_COPY.xml" />
+    <Content Include="Application\eDCP\DCP_PROHIBITED_TRACE_SUMMARY_PLAN.xml" />
+    <Content Include="Application\eDCP\DCP_ROLLBACK_CONFIG.xml" />
+    <Content Include="Application\eDCP\DCP_SEARCH_CONDITION.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_ALARM.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_ARGUMENT_SELECT.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_COMMON.xml" />
+    <Content Include="Application\eDCP\DCP_TEMPLATE_FORMULA.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_EVENT.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_EVENT_GROUP.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_TRACE_SUM_PLAN.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_TRACE_TIME_SUM_PLAN.xml" />
+    <Content Include="Application\eDCP\DCP_SECS_STRATEGY_VIRTUAL_DATA.xml" />
+    <Content Include="Application\eDCP\DCP_SERIESGROUPING_POPUP.xml" />
+    <Content Include="Application\eDCP\DCP_SESC_STRATEGY_TRACE_PARAM_UC.xml" />
+    <Content Include="Application\eDCP\DCP_STEP_TO_STEP_POPUP.xml" />
+    <Content Include="Application\eDCP\DCP_VP_SIMULATION_ARGUMENT.xml" />
+    <Content Include="Application\eDCP\DISPATCHING_CONFIG.xml" />
+    <Content Include="Application\eDCP\EDA_EQP_CONFIG.xml" />
+    <Content Include="Application\eDCP\EDA_USER_CONFIG.xml" />
+    <Content Include="Application\eDCP\eDCP_Config.xml" />
+    <Content Include="Application\eDCP\EDCP_TRACE_SUM_PARAM_PLAN_PUC.xml" />
+    <Content Include="Application\eDCP\eFDC\FDC_VIEW_SUMMARY_DATA_PUC.xml" />
+    <Content Include="Application\eDCP\EQPConfigPUC_Config.xml" />
+    <Content Include="Application\eDCP\EQP_POLICY_CONFIG.xml" />
+    <Content Include="Application\eDCP\EQP_CONFIG.xml" />
+    <Content Include="Application\eDCP\MODEL_CONFIG.xml" />
+    <Content Include="Application\eDCP\MODULE_MODEL_CONFIG.xml" />
+    <Content Include="Application\eDCP\PLAN_LIST.xml" />
+    <Content Include="Application\eDCP\RECIPE_CONFIG.xml" />
+    <Content Include="Application\eDCP\SCHEDULER_HISTORY.xml" />
+    <Content Include="Application\eDCP\SECS_MASTER_DATA_CONFIG.xml" />
+    <Content Include="Application\eDCP\SUM_PARAM_PLAN.xml" />
+    <Content Include="Application\eDCP\TARGET_CONFIG_PUC.xml" />
+    <Content Include="Application\eFDC\COMMON_FIELD.xml" />
+    <Content Include="Application\eFDC\FDC_ALARM_CONFIGURATION_PUC.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eFDC\FDC_ALARM_FAULT_LIST_UC.xml" />
+    <Content Include="Application\eFDC\FDC_ALARM_PARAMETER_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_CHAMBER_MATCHING_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_CONFIGURABLE_TABLE_UC.xml" />
+    <Content Include="Application\eFDC\FDC_CUSTOM_REPORT_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_DATA_COLLECTION_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_DATA_RESTRICTION_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_DELETED_EQP_HISTORY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_EVENT_DISPLAY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_EXTERNAL_EVENT_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_FAB_OVERVIEW_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_FAULT_ALARM_POPUP_SUB.xml" />
+    <Content Include="Application\eFDC\FDC_FAULT_ALARM_REPORT_SUB.xml" />
+    <Content Include="Application\eFDC\FDC_FAULT_BY_RECIPE_REPORT.xml" />
+    <Content Include="Application\eFDC\FDC_FAULT_LEVEL_PRIORITY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_FAVORITE_CONDITION_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_INTERDICTION_MANAGEMENT_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_INTERLOCK_MANAGEMENT_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_LOTHISTORY_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_LOTLIST_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MAIL_GROUP_CONFIGURATION_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_METROLOGY_DATA_VIEW_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_CONTRIBUTION_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_LOAD_MODEL_POPUP_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_MODEL_ANALYSIS_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_MODEL_BUILD_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_MODEL_CONDITION_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_RESULT_DATA_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_MSPC_VALIDATION_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MULTIVARIATE_ANALYSIS_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_MULTIVARIATE_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MULTI_BULLS_EYE_VIEW_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_MULTI_FAULT_LEVEL_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_MULTI_SPEC_COPY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_MVA_MODEL_LIST_UC.xml" />
+    <Content Include="Application\eFDC\FDC_MVA_MODEL_MANAGEMENT_BATCH_COPY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_MVA_MODEL_MANAGEMENT_CHANGE_HISTORY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_MVA_MODEL_MANAGEMENT_MODEL_COPY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_OCAP_SETTING_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_PATTERN_UC.xml" />
+    <Content Include="Application\eFDC\FDC_REALTIME_HISTORY_DATA_CHART_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_REAL_TIME_VIEW_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_REPORT_CONFIG_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_REPORT_LAUNCH_DCPLAN_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_STANDARD_ADD_POPUP.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eFDC\FDC_SERACH_CONDITION.xml" />
+    <Content Include="Application\eFDC\FDC_SERIESGROUPING_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_SERVER_REFRESH_HISTORY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_SET_POINT_UC.xml" />
+    <Content Include="Application\eFDC\FDC_SPC_ADD_PARAM_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_SPC_ADD_RULE_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_SPC_SELECT_PERIOD_LOT_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_SPC_UC.xml" />
+    <Content Include="Application\eFDC\FDC_STANDARD_INVALID_POPUP.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eFDC\FDC_STANDARD_HISTORY_POPUP.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eFDC\FDC_SPEC_HISTORY_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_STANDARD_MODEL_PUC.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eFDC\FDC_APP_STANDARD_STATUS_POPUP.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eSPC\SPC_APP_STANDARD_STATUS_POPUP.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eFDC\FDC_STATUS_REPORT_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_STEP_TO_STEP_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_SUMMARY_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_SUMMARY_LOT_LIST_UC.xml" />
+    <Content Include="Application\eFDC\FDC_SUMMARY_MIGRATION_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_SUMMARY_REPORT_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_SUMMARY_SPEC_MODEL_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_TOP_N_ALARM_REPORT.xml" />
+    <Content Include="Application\eFDC\FDC_TOP_N_FAULT_REPORT.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_DATA_VIEW_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SPEC_DATA_CTT_UC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SPEC_DATA_EQP_UC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SPEC_DATA_MODEL_UC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SPEC_DATA_UC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SPEC_SIMULATION_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SPEC_TEMPLATE_MODEL_UC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SUMMARY_REGISTER_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SUM_REPORT_CONFIG_POPUP.xml" />
+    <Content Include="Application\eFDC\FDC_TRACE_SUM_REPORT_PUC.xml" />
+    <Content Include="Application\eFDC\FDC_UNITED_CHART_UC.xml" />
+    <Content Include="Application\eFDC\FDC_VALIDATE_UC.xml" />
+    <Content Include="Application\eFDC\FDC_VIEW_SUMMARY_DATA_PUC.xml" />
+    <Content Include="Application\eFRPPM\FRPPM_CONFIGURATION.xml" />
+    <Content Include="Application\eFRPPM\FRPPM_SERVER_BLOCK_CONTROL.xml" />
+    <Content Include="Application\eFRPPM\Sample_GWF\COM_SAMPLE_01\MODEL_COM_SAMPLE_01.EVENT_REPORT.xml" />
+    <Content Include="Application\eFRPPM\Sample_GWF\COM_SAMPLE_01\MODEL_COM_SAMPLE_01.FAULT_REPORT.xml" />
+    <Content Include="Application\eMET\DCP_SECS_STRATEGY_ARGUMENT_SELECT.xml" />
+    <Content Include="Application\eMET\DCP_SECS_STRATEGY_VIRTUAL_DATA.xml" />
+    <Content Include="Application\eMET\MET_METROLOGY_DCP_STRATEGY.xml" />
+    <Content Include="Application\eMET\MET_PROCESS_METROLOGY_MAPPING.xml" />
+    <Content Include="Application\eMPA\Configuration\ImageFileList.xml" />
+    <Content Include="Application\eMPA\Configuration\Monitoring.xml" />
+    <Content Include="Application\eMPA\CustomAssemblyList.xml" />
+    <Content Include="Application\eMPA\CustomContextMenuConfig.xml" />
+    <Content Include="Application\eMPA\EquipmentImages\7CCF01_B.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CCF01_BM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CCF01_GR01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CCF01_RD01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CIC01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CIE01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CIS01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CMM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7COC01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\7CPS01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Aging-Inline.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ALTUS_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ALTUS_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ALTUS_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ALTUS_LChabmer_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ALTUS_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ALTUS_RChabmer_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_2300_EMAX_CT.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_2300_EMAX_CT_.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_AMAT_VANTAGE.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_DPS2_POLY.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_EMAX.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_ENDURA_M1.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_ENDURA_M2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_PRODUCER.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_REFLEXION.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AMT_ULTIMA.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AREA.bmp" />
+    <Content Include="Application\eMPA\EquipmentImages\AREA.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_ANL Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_ANL.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_AOI Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_AOI.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_AST Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_AST.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_CSC Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_CSC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_CVM Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_CVM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_CVP Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_CVP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_DED Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_DED.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_DEM Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_DEM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_DEP Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_DEP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_LCR Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_LCR.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MAC Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MAC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MCD Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MCD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MEL Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MEL.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MIC Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MIC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MTP Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_MTP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PAC Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PAC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PDC Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PDC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PVD Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PVD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PVG Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PVG.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PVP Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_PVP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_REP Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_REP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_REP090.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_STRI Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_STRI.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_STRU Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_STRU.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_TEG Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_TEG.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_TST Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_TST.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_UnPack.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_UPK Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_UPK.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_WED Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_WED.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_WEG Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_WEG.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_WEP Lavel.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\Array_WEP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Ass%27Y-Inline.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Assy-Inline.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ATTO_MAHA.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AXELIS_PS3.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AXi_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AXi_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AXi_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\AXi_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\BAY.png" />
+    <Content Include="Application\eMPA\EquipmentImages\bg_png.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Box_01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\button_arrow.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_Array-UnPack.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_BM-Repair.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CellCut.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_AOI-&amp;-RGB-Repair.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_BLine.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_BM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_Final_Inspection.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_GLine.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_ITO.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_Particle_Counter.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_PS.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_PS_Repair.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_SPM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CF_Unpack.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CHM-line.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_CT2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_ODF.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_PA+CT1.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_PA.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_PI.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_PSH.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_PSM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_Rework-Line.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_RLine.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_Rubbing.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Cell-InLine_UnPack.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_CET.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_CGM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_DAOI.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_EXC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_LLC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_LLR.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_LSC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_PAOI.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_PCT.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_PIRW.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CELL_SLR.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ch_01.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\ch_01.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\ch_01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ch_02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\CP-Inline.png" />
+    <Content Include="Application\eMPA\EquipmentImages\curva1.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\curva2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\curva3.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\curva4.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\DPSII_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\DPSII_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\DPSII_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\DPSII_loadport_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\DPSII_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Endura_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Endura_box_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Endura_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Endura_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ENTRON_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ENTRON_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ENTRON_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ENTRON_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ENTRON_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub1.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub1.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub3.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub3.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub4.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub4.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub5.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq01_sub5.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub01.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub02.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub03.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub04.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub04.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub05.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq02_sub05.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EQ1.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EQ2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EQ3.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EQ4.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_06.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_10.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_13.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_16.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_20.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_22.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eqp_23.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq_01.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\eq_01.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\eq_01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\eq_box.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EQ_Module1.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EQ_Module2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\EXCELIS_GSD_HE3.png" />
+    <Content Include="Application\eMPA\EquipmentImages\FAB.png" />
+    <Content Include="Application\eMPA\EquipmentImages\FAE01_ST01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\fd1.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\fd2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\fd3.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\fd4.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\fdbr.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\FDE09.png" />
+    <Content Include="Application\eMPA\EquipmentImages\file.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\FS103.png" />
+    <Content Include="Application\eMPA\EquipmentImages\FSE01_DE05.png" />
+    <Content Include="Application\eMPA\EquipmentImages\FSE01_ME02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\FSE01_ST03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HDPCVD_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HDPCVD_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HDPCVD_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HDPCVD_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Help_1.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\Help_2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\Help_3.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\help_Framework.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\help_Framework2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\help_Monitoring.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\HP300_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HP300_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HP300_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HP300_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\HP300_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_01.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_02.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_04.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_05.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_06.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_07.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_08.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_09.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_10.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_15.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_16.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_17.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_ch_eng.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_ch_nst.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_ch_prd.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_ch_sby.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_ch_sdt.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_ch_udt.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_lp_eng.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_lp_nst.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_lp_prd.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_lp_sby.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_lp_sdt.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\imp_lp_udt.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\install.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\IPS_IPS_NANO_ALD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_BLoadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_body_1.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_LLoadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_RLoadport_nst.PNG" />
+    <Content Include="Application\eMPA\EquipmentImages\K-WET300_TLoadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_C2Z2D.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_CF.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_F2YCD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_LCF.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_S2C2D.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_SC2D2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_SFC2D.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_SFYCD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KDNS_W_KNS_SZFCD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_ALD_DJ1206VN.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_KE_DD1223V.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_KE_DD1223VN.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_KE_DJ1205V.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_KE_DJ1205Va.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_KE_DJ1217S.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KE_KE_DJ1223V.png" />
+    <Content Include="Application\eMPA\EquipmentImages\KORNIC_KOR_KORONA_1200.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LIS.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP04.png" />
+    <Content Include="Application\eMPA\EquipmentImages\lp_01.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\lp_01.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\lp_01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP_02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LP_03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LRC_2300_EXELAN.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LRC_2300_METAL.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LRC_2300_POLY.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LRC_2300_WEB.png" />
+    <Content Include="Application\eMPA\EquipmentImages\LVE.png" />
+    <Content Include="Application\eMPA\EquipmentImages\main_fab.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\minus.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_BChamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_LChabmer_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NANO_ALD_RChabmer_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NETFramework_1.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\NETFramework_2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\NETFramework_3.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\new2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\newdata.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\NOVELLUS_ALTUS_BW.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NOVELLUS_GAMMA2130.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NOVELLUS_LYNX3.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NOVELLUS_SIERRA.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NOVELLUS_SPEED.png" />
+    <Content Include="Application\eMPA\EquipmentImages\NOVELLUS_VECTOR.png" />
+    <Content Include="Application\eMPA\EquipmentImages\OLB-Inline.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ProcChamber01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\PSK_EXTRIMA3000.png" />
+    <Content Include="Application\eMPA\EquipmentImages\PSK_TERA21.png" />
+    <Content Include="Application\eMPA\EquipmentImages\RealTime-Monitoring-1.png" />
+    <Content Include="Application\eMPA\EquipmentImages\RealTime-Monitoring-2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\REFLEXION_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\REFLEXION_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\REFLEXION_Chamber1_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\REFLEXION_Chamber2_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\REFLEXION_Chamber3_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\REFLEXION_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Robot.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SCCM_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SCCM_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SCCM_chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SCCM_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SES_W_SES_LP2CD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SES_W_SES_S2C2D.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SES_W_SES_X2D.png" />
+    <Content Include="Application\eMPA\EquipmentImages\SES_W_SES_X2ID.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Setup.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\Setup_1.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\Setup_2.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\Setup_3.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\spacer.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\State_01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\sub-module-sample_03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\sub-module-sample_06.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7CCF01_B.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7CCF01_BM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7CIC01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7CRW01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7F101.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FAE01-DE02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FCD01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FCV.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FCV01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FGE02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FHF01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FIC01-WET.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FMA01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FMR01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FS201.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FSP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FSP01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7LAH03.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7LPI.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7LRW.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7LSC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\T7PH04.png" />
+    <Content Include="Application\eMPA\EquipmentImages\tableHeader_bg.gif" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_KE_A303I.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_SCCM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_SCCM_TE.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_TRIAS_BM.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_TRIAS_CAP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_DNS_SCFD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_TEL_FSCD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_TEL_LC2D2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_TEL_LCFD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_TEL_SC2D2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_TEL_SCFD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TEL_W_TEL_SFCD.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TERA21_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TERA21_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TERA21_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TERA21_LChamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TERA21_loadport_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\TERA21_UChamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Thin.png" />
+    <Content Include="Application\eMPA\EquipmentImages\THIN01.png" />
+    <Content Include="Application\eMPA\EquipmentImages\THIN02.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Transfer_Robot.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Transfer_Robot2.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Transfer_Robot3.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Transfer_Robot4.png" />
+    <Content Include="Application\eMPA\EquipmentImages\Transfer_Robot5.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ULVAC_ENTRON_ARC.png" />
+    <Content Include="Application\eMPA\EquipmentImages\ULVAC_ULVAC_RISE-300.png" />
+    <Content Include="Application\eMPA\EquipmentImages\V810.jpg" />
+    <Content Include="Application\eMPA\EquipmentImages\VARIAN_VIISTA80HP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\VARIAN_VIISTA810EHP.png" />
+    <Content Include="Application\eMPA\EquipmentImages\VIISta810_bg.png" />
+    <Content Include="Application\eMPA\EquipmentImages\VIISta810_body.png" />
+    <Content Include="Application\eMPA\EquipmentImages\VIISta810_body_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\VIISta810_Chamber_nst.png" />
+    <Content Include="Application\eMPA\EquipmentImages\VIISta810_loadport_nst.png" />
+    <Content Include="Application\eMPA\log4net.xml" />
+    <Content Include="Application\eMPA\MPA_AREA_MONITORING.xml" />
+    <Content Include="Application\eMPA\MPA_ASTC_FILTER_RULE_SHEET.xml" />
+    <Content Include="Application\eMPA\MPA_ASTC_SETTING_HISTORY_SHHET.xml" />
+    <Content Include="Application\eMPA\MPA_DETAIL_EQP_STATUS_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_DOWN_ANALYSIS_SUMMARY.xml" />
+    <Content Include="Application\eMPA\MPA_DOWN_BASE_ON_EQP.xml" />
+    <Content Include="Application\eMPA\MPA_DOWN_BASE_ON_PERIOD.xml" />
+    <Content Include="Application\eMPA\MPA_DOWN_RULE.xml" />
+    <Content Include="Application\eMPA\MPA_DOWN_WORST_GRAPH.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_ALARM_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_EFFICIENCY_REPORT.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_EVENT_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_MODELING.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_MODELING_MAPPINGTABLE.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_OEE_MODELER.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_PARAM_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_STATE_CHART.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_STATUS_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_EQP_STATUS_REPORT.xml" />
+    <Content Include="Application\eMPA\MPA_EXTERNAL_EVENT_POPUP.xml" />
+    <Content Include="Application\eMPA\MPA_FABMONITORING_IMAGEREGISTER_POPUP.xml" />
+    <Content Include="Application\eMPA\MPA_GANTT_GRID_LOT_TRACE_CHART.xml" />
+    <Content Include="Application\eMPA\MPA_GANTT_GRID_PT_CHART.xml" />
+    <Content Include="Application\eMPA\MPA_INDEXTABLE.xml" />
+    <Content Include="Application\eMPA\MPA_INDEX_MANAGEMENT.XML" />
+    <Content Include="Application\eMPA\MPA_KPI_DATA.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_ANALYSIS_CONFIGURATION.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_ANALYSIS_CONFIGURATION_GROUP.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_ANALYSIS_CONFIGURATION_LOGIC.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_ANALYSIS_GROUP.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_ANALYSIS_LOGIC.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_CONFIGURATION.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_DETAIL_SUMMARY.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_DETAIL_TRACE_SUMMARY.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_DETAIL_TRACE_SUMMARY_LOT.xml" />
+    <Content Include="Application\eMPA\MPA_LOSS_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_LOT_INTERVAL_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_LOT_SUMMARY.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_ANALYSIS.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_CHART_RAW_DATA.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_COLLECTION_CONFIG.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_DATA_SHEET.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_LOG_COLLECTION_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_OOC_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_STEP_CONFIG.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_ST_SPEC_MODELING.xml" />
+    <Content Include="Application\eMPA\MPA_MCC_ST_SPEC_MODELING_POPUP.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_ALARM.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_ALARM_INLK_RULE.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_DOWNCONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_EQP_RAWDATA.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_EXTENAL_STATE_CODE.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_LOSS_DEFINITION.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_POPUPRULE.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_REALIP.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_RUNCONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_RUNDOWNCONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_RUNDOWNRULE.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_STANDARD_TIME_MGMT.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_STATE.xml" />
+    <Content Include="Application\eMPA\MPA_MODELING_STATE_CODE.xml" />
+    <Content Include="Application\eMPA\MPA_MONITORING_DEFAULT_DIAGRAM.xml" />
+    <Content Include="Application\eMPA\MPA_MONITORING_EQP_STATUS_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_MONITORING_REALTIME.xml" />
+    <Content Include="Application\eMPA\MPA_MONITORING_VIEW_MEMO.xml" />
+    <Content Include="Application\eMPA\MPA_MYMENU_ALARM_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_MYMENU_EVENT_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_MYMENU_MODULE.xml" />
+    <Content Include="Application\eMPA\MPA_MYMENU_PORT_EVENT.xml" />
+    <Content Include="Application\eMPA\MPA_MYMENU_PORT_STATUS.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_CHART_PL_PERIOD.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_CHART_PL_TREND.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_CHART_REPORT.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_CHART_REPORT_PERIOD.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_CHART_REPORT_TREND.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_GTP_REPORT_PERIOD.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_GTP_REPORT_TREND.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_RAM_REPORT_PERIOD_D.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_TABLE_PL.xml" />
+    <Content Include="Application\eMPA\MPA_OEE_TABLE_REPORT.xml" />
+    <Content Include="Application\eMPA\MPA_ONLINE_PARAM_INFO.xml" />
+    <Content Include="Application\eMPA\MPA_PARAM_ANALYSIS.xml" />
+    <Content Include="Application\eMPA\MPA_POPUP_GANTT_GRID_EQP_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_POPUP_MODULE_SHEET.xml" />
+    <Content Include="Application\eMPA\MPA_RUN_DOWN_RULE.xml" />
+    <Content Include="Application\eMPA\MPA_SETTING_RUN_DOWN_RULE.xml" />
+    <Content Include="Application\eMPA\MPA_SILTRONICSTATEMODELING.xml" />
+    <Content Include="Application\eMPA\MPA_STATE_GROUP_MONITORING.xml" />
+    <Content Include="Application\eMPA\MPA_STATE_HISTORY_CHART_GROUP_MONITORING.xml" />
+    <Content Include="Application\eMPA\MPA_STATE_MODELING.xml" />
+    <Content Include="Application\eMPA\MPA_ST_ANALYSIS.xml" />
+    <Content Include="Application\eMPA\MPA_ST_ANALYSIS_RAWDATA.xml" />
+    <Content Include="Application\eMPA\MPA_ST_SPEC_MODELING.xml" />
+    <Content Include="Application\eMPA\MPA_ST_SUMMARY_CONFIG.xml" />
+    <Content Include="Application\eMPA\MPA_ST_VIEW.xml" />
+    <Content Include="Application\eMPA\MPA_ST_VIEW_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_DIFFENCE_CHART.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_DIFFENCE_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_DIFFERENT_RAW_PROCESSTIME.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_DIFFERENT_RAW_TACTTIME.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_LOTTRACKINGCHART.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_LOT_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_LOT_HISTORY_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_LOT_SUMMARY.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_LOT_TRACE_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_LOT_TRACE_RAWDATA.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_PROCESS_TIME_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_PROCESS_TIME_RAW_PROCESS_TIME.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_PROCESS_TIME_RAW_PROCESS_UPEH.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_PROCESS_TIME_RAW_TACT_TIME.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_PR_ALARM_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_PR_EVENT_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_ST_SIMULATOR.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_ST_SIMULATOR_CONDITION.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_TAT_ALARM_HISTORY.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_TAT_CHART.xml" />
+    <Content Include="Application\eMPA\MPA_WIP_TAT_CONDITION.xml" />
+    <Content Include="Application\eMPA\REPORT3.xml" />
+    <Content Include="Application\eMPA\REPORT3_1.xml" />
+    <Content Include="Application\eMPA\REPORT4.xml" />
+    <Content Include="Application\eMPA\REPORT6.xml" />
+    <Content Include="Application\eMPA\REPORTCHAMBER.xml" />
+    <Content Include="Application\eMPA\REPORTDETAILGRAPHANALYSIS.xml" />
+    <Content Include="Application\eMPA\REPORTDOWNEVENT.xml" />
+    <Content Include="Application\eMPA\REPORTDOWNEVENTGRAPH.xml" />
+    <Content Include="Application\eMPA\REPORTEVENTCODE.xml" />
+    <Content Include="Application\eMPA\REPORTIMP.xml" />
+    <Content Include="Application\eMPA\REPORTINFORM.xml" />
+    <Content Include="Application\eMPA\REPORTMI.xml" />
+    <Content Include="Application\eMPA\REPORTPHOTO.xml" />
+    <Content Include="Application\eMPA\REPORTWETSINK.xml" />
+    <Content Include="Application\eMPA\REPORTWIP.xml" />
+    <Content Include="Application\eMPA\TROUBLECOUNTREPORT.xml" />
+    <Content Include="Application\ePPM\PPM_APPROVAL_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_BASECODE.xml" />
+    <Content Include="Application\ePPM\PPM_BMPM_HISTORY.xml" />
+    <Content Include="Application\ePPM\PPM_CBM_ADMIN_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_CBM_MANUAL_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_CBM_SIMUL_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_CBM_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_Configuration.xml" />
+    <Content Include="Application\ePPM\PPM_EC_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_EC_WO_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_INFORM_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_INTERVAL_TIME.xml" />
+    <Content Include="Application\ePPM\PPM_JOBPLAN_DETAIL.xml" />
+    <Content Include="Application\ePPM\PPM_JOBPLAN_SUBCHECK.xml" />
+    <Content Include="Application\ePPM\PPM_JOBPLAN_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_LED_CBM_MENUAL_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_LED_INFORMNOTE_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_LOSS_MGMT.xml" />
+    <Content Include="Application\ePPM\PPM_MAILING.xml" />
+    <Content Include="Application\ePPM\PPM_MODELING_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_PARTS_HISTORY_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_PARTS_INVENTORY_CONTROL.xml" />
+    <Content Include="Application\ePPM\PPM_PARTS_LOC_LINK_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_PARTS_RECOMMANDEDsTOCK_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_PARTS_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_PMCALENDAR_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_SYSTEM_CONFIG.xml" />
+    <Content Include="Application\ePPM\PPM_TASK.xml" />
+    <Content Include="Application\ePPM\PPM_TBM_SCHD_HISTORY.xml" />
+    <Content Include="Application\ePPM\PPM_TBM_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_TOOL_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_TROUBLE_COUNTER.xml" />
+    <Content Include="Application\ePPM\PPM_TROUBLE_LIST.xml" />
+    <Content Include="Application\ePPM\PPM_WAREHOUSE_VIEW.xml" />
+    <Content Include="Application\ePPM\PPM_WOTYPE_SUMMARY.xml" />
+    <Content Include="Application\ePPM\PPM_WO_VIEW.xml" />
+    <Content Include="Application\eReport\eReport.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_DELETE_EQUIPMENT_RECIPE.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_ECID.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_ECSPEC.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_ECTOOL.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_PARAMETER.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_RECIPE.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_RECIPE_DOWNLOAD.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_TITLE_ENG.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_TITLE_KOR.xml" />
+    <Content Include="Application\eRMS\APPROVAL_TEMPLATE_TOOL.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Approval.Page.ApprovalAuthorityConfigPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Approval.Page.ApprovalListPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.ECCompare.ECComparePUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.ECManagement.ECEditorPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.ECManagement.ECIDCopyPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.ECManagement.ECIDManagementPUC.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.ECManagement.ECSPECCopyPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.History.ECIDHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.History.ECSpecHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.History.EQPHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.History.ErrorDescriptionPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.History.OldValuePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.History.ValidationHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.Report.RegistrationStatusPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.Report.ValidationReportPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.ECM.Page.ToolModeling.ToolModelingPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.EQPHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.ErrorDescriptionPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.OldValuePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.ParamHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.RecipeHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.RecipeOldValuePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.History.ValidationHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Modeling.GoldenRecipeEqpRelationView.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Modeling.RDLMapperPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Modeling.RecipeAssignPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Modeling.RMModelPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Modeling.RMSEQPInfoPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Parameter.ParaCopyPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Parameter.RelationEditorPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Parameter.RMSParamInfoPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Parameter.UserParamInfoPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Transference.ProcessRecipeOverwriteCopyPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Transference.CopyRecipePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Transference.ProcessRecipeComparePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Transference.SequenceRecipeComparePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.ProcessRecipeOverwriteCopyPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeCompare.ProcessRecipeComparePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeCompare.ProcessRecipeComparePUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeCompare.SequenceRecipeComparePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeCompare.SequenceRecipeComparePUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.ActivateDeActivatePUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.AutoSaveModelingPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.EQPRecipeListPUC.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.ModelDeleteSpecCopyPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.ModelRecipeListPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.RealEQPRecipeListPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.RecipeMapPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeList.RecipeRelationMapPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.ComparingRecipeSelectionPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.CopyRecipePopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.DownloadRecipePopupWithDiff.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.ImportExportXML.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.ParameterEditorPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.ProcessRecipeEditorPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.SelectedUploadEQPPopup.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.RecipeManagement.SequenceRecipeEditorPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Transference.TransParameterPUC.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Transference.TransRecipePUC.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Report.RegistrationStatusPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Report.RevisionHistoryPUC.xml" />
+    <Content Include="Application\eRMS\BISTel.eRMS.Page.Report.ValidationReportPUC.xml" />
+    <Content Include="Application\eRMS\DCP_EQP_CONFIG.xml" />
+    <Content Include="Application\eRMS\DCP_MODEL_CONFIG.xml" />
+    <Content Include="Application\eRMS\DCP_MODULE_MODEL_CONFIG.xml" />
+    <Content Include="Application\eRMS\DCP_TARGET_CONFIG.xml" />
+    <Content Include="Application\eRMS\ERMSConfiguration.xml" />
+    <Content Include="Application\eRMS\InterfaceConfig.xml" />
+    <Content Include="Application\eRMS\RMSFieldDefinition.xml" />
+    <Content Include="Application\eSPC\SPC_STANDARD_INVALID_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_STANDARD_ADD_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_STANDARD_HISTORY_POPUP.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Application\eSPC\SPC_STANDARD_MODEL_PUC.xml" />
+    <Content Include="Application\eSPC\SPC_ANALYSIS_CHART_UC.xml" />
+    <Content Include="Application\eSPC\SPC_ATT_CONTROL_CHART_UC.xml" />
+    <Content Include="Application\eSPC\SPC_ATT_MODELING.xml" />
+    <Content Include="Application\eSPC\SPC_ATT_MODEL_COMPARE_UC.xml" />
+    <Content Include="Application\eSPC\SPC_ATT_MODEL_HISTORY.xml" />
+    <Content Include="Application\eSPC\SPC_ATT_OCAP_LIST_UC.xml" />
+    <Content Include="Application\eSPC\SPC_ATT_PROCESS_CAPABILITY_UC.xml" />
+    <Content Include="Application\eSPC\SPC_CHART_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_CHART_UC.xml" />
+    <Content Include="Application\eSPC\SPC_CONFIGURATION.xml" />
+    <Content Include="Application\eSPC\SPC_CONTROL_CHART_UC.xml" />
+    <Content Include="Application\eSPC\SPC_DATA_EXPORT.xml" />
+    <Content Include="Application\eSPC\SPC_MET_CONTROL_CHART_UC.xml" />
+    <Content Include="Application\eSPC\SPC_MET_MODELING.xml" />
+    <Content Include="Application\eSPC\SPC_MET_MODEL_COMPARE_UC.xml" />
+    <Content Include="Application\eSPC\SPC_MET_MODEL_HISTORY.xml" />
+    <Content Include="Application\eSPC\SPC_MET_PROCESS_CAPABILITY_UC.xml" />
+    <Content Include="Application\eSPC\SPC_MODELING.xml" />
+    <Content Include="Application\eSPC\SPC_MODELING_UC.xml" />
+    <Content Include="Application\eSPC\SPC_MODEL_COMPARE_UC.xml" />
+    <Content Include="Application\eSPC\SPC_MODEL_GROUP_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_MODEL_HISTORY.xml" />
+    <Content Include="Application\eSPC\SPC_MODEL_HISTORY_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_MULTIDATA_UC.xml" />
+    <Content Include="Application\eSPC\SPC_OCAP_DETAILS_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_OCAP_LIST_UC.xml" />
+    <Content Include="Application\eSPC\SPC_PPK_UC.xml" />
+    <Content Include="Application\eSPC\SPC_PROCESS_CAPABILITY_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_PROCESS_CAPABILITY_UC.xml" />
+    <Content Include="Application\eSPC\SPC_SEARCH_BY_AREA.xml" />
+    <Content Include="Application\eSPC\SPC_SERACH_CONDITION.xml" />
+    <Content Include="Application\eSPC\SPC_SPECIAL_LOT_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_SUMMARYDATA_OPTION_POPUP.xml" />
+    <Content Include="Application\eSPC\SPC_SUSPENSION.xml" />
+    <Content Include="Configuration\Configuration.xml">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Authority\PasswordConverter.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BackgroundContainer.aspx.cs">
+      <DependentUpon>BackgroundContainer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="..\..\..\CommonAssemblyInfo.cs">
+      <Link>CommonAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\..\CommonAssemblyVersion.cs">
+      <Link>CommonAssemblyVersion.cs</Link>
+    </Compile>
+    <Compile Include="Controls\MainLogin.ascx.cs">
+      <DependentUpon>MainLogin.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\MainLogin.ascx.designer.cs">
+      <DependentUpon>MainLogin.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\MessageHandler.cs" />
+    <Compile Include="Controls\Upload.aspx.cs">
+      <DependentUpon>Upload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Index.aspx.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Index.aspx.designer.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MainContainer.aspx.cs">
+      <DependentUpon>MainContainer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MainContainer.aspx.designer.cs">
+      <DependentUpon>MainContainer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.cs" />
+    <Compile Include="setup.aspx.cs">
+      <DependentUpon>setup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="setup.aspx.designer.cs">
+      <DependentUpon>setup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SetupCheckMain.aspx.cs">
+      <DependentUpon>SetupCheckMain.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SetupCheckMain.aspx.designer.cs">
+      <DependentUpon>SetupCheckMain.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartupKit.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>StartupKit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StartupKit.aspx.designer.cs">
+      <DependentUpon>StartupKit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Thema\ThemaA\LeftMenu.aspx.cs">
+      <DependentUpon>leftmenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Thema\ThemaA\LeftMenu.aspx.designer.cs">
+      <DependentUpon>leftmenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Thema\ThemaA\MainMenu.aspx.cs">
+      <DependentUpon>mainmenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Thema\ThemaA\TopMenu.aspx.cs">
+      <DependentUpon>topmenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Thema\ThemaA\TopMenu.aspx.designer.cs">
+      <DependentUpon>topmenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Thema\ThemaB\LeftMenu.aspx.cs">
+      <DependentUpon>LeftMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Thema\ThemaB\LeftMenu.aspx.designer.cs">
+      <DependentUpon>LeftMenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Thema\ThemaB\MainMenu.aspx.cs">
+      <DependentUpon>MainMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Thema\ThemaB\MainMenu.aspx.designer.cs">
+      <DependentUpon>MainMenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Thema\ThemaB\TopMenu.aspx.cs">
+      <DependentUpon>TopMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Thema\ThemaB\TopMenu.aspx.designer.cs">
+      <DependentUpon>TopMenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebContainer.aspx.cs">
+      <DependentUpon>WebContainer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebContainer.aspx.designer.cs">
+      <DependentUpon>WebContainer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebService\EESWebService\DataHandler.asmx.cs">
+      <DependentUpon>DataHandler.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebService\EESWebService\FileDownloader.asmx.cs">
+      <DependentUpon>FileDownloader.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebService\EESWebService\UserAuthorityWebService.asmx.cs">
+      <DependentUpon>UserAuthorityWebService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebService\EESWebService\WFReportTemplateInfo.asmx.cs">
+      <DependentUpon>WFReportTemplateInfo.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebService\EESWebService\MainContainer.asmx.cs">
+      <DependentUpon>MainContainer.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebService\EESWebService\LogWebService.asmx.cs">
+      <DependentUpon>LogWebService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BackgroundContainer.aspx" />
+    <Content Include="Configuration\ECOMMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\EPPMMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\Log.config" />
+    <Content Include="Configuration\VirtualParameterFunctionList.xml" />
+    <Content Include="Configuration\WebServiceIPList.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Controls\MainLogin.ascx" />
+    <Content Include="Controls\Upload.aspx" />
+    <Content Include="Flash\intro.swf" />
+    <Content Include="Flash\login.swf" />
+    <Content Include="Global.asax" />
+    <Content Include="ieupdate.js" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ACTIVATE_DEACTIVATE.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\APPROVAL_AUTHORITY_CONFIG.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\DCP_EQP_HISTORY.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ECM_ECSPEC_HISTORY.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ECM_EC_HISTORY.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ECM_EQP_HISTORY.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ECM_REGISTRATION_STATUS.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ECM_VALIDATION_HISTORY.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\ECM_VALIDATION_RESULT.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\EC_COMPARE.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\EC_EDITOR.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\EC_EQP_MODELING.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\EC_MODELING.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\MODEL_RECIPES.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\PROCESS_RECIPE_COMPARE.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\PROCESS_RECIPE_EDITOR.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\RM_MODEL.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\SEQUENCE_RECIPE_COMPARE.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\SEQUENCE_RECIPE_EDITOR.png" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Apply.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ApprovalDetailb.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ApprovalMulti.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DeleteRecipe.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_EQPRecipeAssign.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DemoteRecipe.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_IdletimeInitialization.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Log.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ModelSpecCopy.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_PartialUpload.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_PromoteRecipe.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ViewMSPCResultData.gif" />
+    <Content Include="Images\Skin2\8_2 Install\images\btn-download-ov.png" />
+    <Content Include="Images\Skin2\8_2 Install\images\btn-download.png" />
+    <Content Include="Images\Skin2\8_2 Install\images\Logo-img.png" />
+    <Content Include="Images\Skin2\8_2 Install\images\main2.png" />
+    <Content Include="Index.aspx" />
+    <Content Include="InstallFiles\dotnetfx2.0_eng.exe" />
+    <Content Include="InstallFiles\dotnetfx2.0_kor.exe" />
+    <Content Include="InstallFiles\FWInstaller.CAB" />
+    <Content Include="InstallFiles\FWInstaller.HTM" />
+    <Content Include="MainContainer.aspx" />
+    <Content Include="MultiLanguage\ECOMMultiLanguageDataENG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\ECOMMultiLanguageDataKOR.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\EPPMMultiLanguageDataENG.xml" />
+    <Content Include="MultiLanguage\EPPMMultiLanguageDataKOR.xml" />
+    <Content Include="Scripts\leftMenu.js" />
+    <Content Include="Scripts\object.js" />
+    <Content Include="Scripts\topMenu.js" />
+    <Content Include="SetupCheckMain.aspx" />
+    <Content Include="Sign\EESLicense.dll" />
+    <Content Include="StartupKit.aspx" />
+    <Content Include="StyleSheets\menu.css" />
+    <Content Include="StyleSheets\style.css" />
+    <Content Include="Thema\ThemaA\leftmenu.aspx" />
+    <Content Include="Thema\ThemaA\leftMenu.js" />
+    <Content Include="Thema\ThemaA\main.htm" />
+    <Content Include="Thema\ThemaA\mainmenu.aspx" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\b_menu01.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\b_menu03.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\icon_02.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\icon_03.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\icon_04.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\icon_arrow.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\icon_left_arrow_g.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\icon_left_title.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\left_img.jpg" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\left_line.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\left_title_bg.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\menu.css" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\space.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_area_hide.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_area_hide_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_area_show.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_area_show_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_bg.jpg" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_main.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_main.jpg" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_menu_bg.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_menu_bg_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_menu_lf.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_menu_lf_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_menu_rt.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_menu_rt_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_sub_bg_cn.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_sub_bg_cn_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_sub_bg_lf.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_sub_bg_lf_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_sub_bg_rt.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_sub_bg_rt_o.gif" />
+    <Content Include="Thema\ThemaA\SkinA\Menu\top_tail.jpg" />
+    <Content Include="Thema\ThemaA\topmenu.aspx" />
+    <Content Include="Thema\ThemaA\topMenu.js" />
+    <Content Include="Thema\ThemaB\LeftMenu.aspx" />
+    <Content Include="Thema\ThemaB\leftMenu.js" />
+    <Content Include="Thema\ThemaB\main.htm" />
+    <Content Include="Thema\ThemaB\MainMenu.aspx" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\icon_arr01.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\icon_arr02.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\icon_arr03.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_img.jpg" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_img_bg.jpg" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_04.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_05.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_06.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_07.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_08.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_09.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_sub_line.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_01.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_02.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_03.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_04.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_05.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_06.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_07.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_08.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\left_title_09.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\main.swf" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\menu.css" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\space.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_area_hide.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_area_hide_o.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_area_show.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_area_show_o.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_bg.jpg" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_main.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_menu_bg.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_menu_bg_o.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_menu_lf.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_menu_lf_o.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_menu_rt.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_menu_rt_o.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_sub_line.gif" />
+    <Content Include="Thema\ThemaB\SkinA\Menu\top_tail.jpg" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\icon_arr01.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\icon_arr02.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\icon_arr03.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_img.jpg" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_img_bg.jpg" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_menu_line.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_04.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_05.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_06.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_07.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_08.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_09.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_sub_line.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_01.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_02.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_03.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_04.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_05.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_06.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_07.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_08.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\left_title_09.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\main.swf" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\menu.css" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\space.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_area_hide.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_area_hide_o.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_area_show.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_area_show_o.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_bg.jpg" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_main.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_menu_bg.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_menu_bg_o.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_menu_lf.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_menu_lf_o.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_menu_rt.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_menu_rt_o.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_sub_line.gif" />
+    <Content Include="Thema\ThemaB\SkinB\Menu\top_tail.jpg" />
+    <Content Include="Thema\ThemaB\TopMenu.aspx" />
+    <Content Include="Thema\ThemaB\topMenu.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BackgroundContainer.aspx.resx">
+      <DependentUpon>BackgroundContainer.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\Upload.aspx.resx">
+      <DependentUpon>Upload.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Global.asax.resx">
+      <DependentUpon>Global.asax.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Thema\ThemaA\LeftMenu.aspx.resx">
+      <DependentUpon>LeftMenu.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Thema\ThemaA\MainMenu.aspx.resx">
+      <DependentUpon>MainMenu.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Thema\ThemaA\TopMenu.aspx.resx">
+      <DependentUpon>TopMenu.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Thema\ThemaB\LeftMenu.aspx.resx">
+      <DependentUpon>LeftMenu.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Thema\ThemaB\TopMenu.aspx.resx">
+      <DependentUpon>TopMenu.aspx.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Configuration\ADMINMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\ContainerPlugin.xml" />
+    <Content Include="Configuration\ESPCMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\EDCPMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\EFDCMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\EMPAMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\ER2RMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\ERMSMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\EVMSMenuItem.xml" />
+    <Content Include="Configuration\HomeMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Configuration\INFORMNOTEMenuItem.xml" />
+    <Content Include="Configuration\MainMenuItem.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_01.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_02.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_03.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_04.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_05.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_06.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_07.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_08.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_09.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_10.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_11.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\images\wframe_12.gif" />
+    <Content Include="Images\Skin2\2_1 Window_frame\Sample_WindowFrame.jpg" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_01.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_02.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_03.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_04.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_05.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_06.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_07.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_08.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_09.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_10.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_11.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwFrame_12.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_C.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_C_ov.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_N.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_N_ov.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_R.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_R_ov.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_X.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwfunction_X_ov.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwTitle_bg.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwTitle_cn.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwTitle_lf.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\images\dwTitle_rt.gif" />
+    <Content Include="Images\Skin2\2_2 Window_Data Popup\Sample_DataPopup.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_C.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_C_ov.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_N.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_N_ov.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_R.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_R_ov.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_X.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\dwfunction_X_ov.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\img_alert.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\img_error.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\img_message.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\img_question.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\img_time.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\install_setup.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_01.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_02.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_03.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_04.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_05.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_06.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_07.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\Mpop_08.gif" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\images\win_processing.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\Sample_Message Pop_Processing.jpg" />
+    <Content Include="Images\Skin2\2_3 Window_Message Popup\Sample_MessagePopup.jpg" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_C.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_C_ov.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_N.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_N_ov.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_R.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_R_ov.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_X.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_function_X_ov.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\images\Top_logo_ees.gif" />
+    <Content Include="Images\Skin2\3_1 Top Area\Sample_TopArea.jpg" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_admin_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_admin_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_eDCP_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_eDCP_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_eFDC_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_eFDC_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_empa_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_empa_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_epmm_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_epmm_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_er2r_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_er2r_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_erms_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_erms_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_home_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_home_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_informnote_on.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\images\App_informnote_ov.gif" />
+    <Content Include="Images\Skin2\3_2 Top Area_Application menu\Sample_TopArea.jpg" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_01_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_01_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_01_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_01_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_02_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_02_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_02_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_02_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_03_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_03_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_03_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_03_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_04_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_04_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_04_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_04_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_05_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_05_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_05_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_05_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_06.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_07.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_08.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_09.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_10.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_11.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_11_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_11_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_11_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_11_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_12.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_13.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_14.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_15.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_16.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_17.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_18.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_19.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_20.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_21.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_22.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_23.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_24.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_25.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_26.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_27.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_28.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_29.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_30.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_30_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_31.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_32.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_33.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_34.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_35.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_36.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_37.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_00_38.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_01_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_01_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_01_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_01_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_06.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_07.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_08.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_01_09.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_02_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_02_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_02_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_02_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_01_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_01_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_01_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_01_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_03_06.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_06.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_07.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_08.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_09.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_04_10.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_05_01.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_05_02.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_05_03.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_05_04.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_05_05.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_06.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_05_07.png" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\icon_list.txt" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\icons\sample_icon_01.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_admin.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_edcp.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_efdc.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_empa.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_epmm.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_er2r.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_erms.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\images\Mymenu_informnote.gif" />
+    <Content Include="Images\Skin2\3_3 Top Area_Mymenu\Sample_TopArea.jpg" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\btm_line.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icn_area.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icn_fold.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icn_infom.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icn_page.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icn_page_on.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icn_user.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\icon_logout.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_admin.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_bg.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_edcp.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_efdc.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_empa.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_epmm.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_er2r.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_erms.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_app_home.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_bg.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_bg_3depth.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_pin_auto.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_pin_fix.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\images\left_tab_on.gif" />
+    <Content Include="Images\Skin2\4_1 Left_Area\Sample_LeftArea.jpg" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\bullet_01.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\bullet_02.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\DCondition_head.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\DCondition_head_bg.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\DCondition_tab.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\pin_auto.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\images\pin_fix.gif" />
+    <Content Include="Images\Skin2\4_2 Right_Dynamic Condition\Sample_DynamicCondition.jpg" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\dwfunction_C.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\dwfunction_C_ov.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_admin.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_edcp.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_efdc.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_empa.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_epmm.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_er2r.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_erms.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_home.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_appicon_informnote.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_cn_on.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_cn_ov.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_lf_on.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_lf_ov.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_rt_on.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_tab_rt_ov.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_title_bg.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_title_bullet.gif" />
+    <Content Include="Images\Skin2\5_2 Main_Page title\images\Page_title_fr.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_01_head.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_02_cnt.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_03_tail.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_04.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_05.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_06.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_07.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_08.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_btn_max.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\images\panel_btn_mini.gif" />
+    <Content Include="Images\Skin2\5_3 Main_Panel\Sample_MainPage.jpg" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\SubTab_bg.gif" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\tab_dataselect_bg.gif" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\tab_dataselect_left.gif" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\tab_dataselect_right.gif" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\tab_dataUnselect_bg.gif" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\tab_dataUnselect_Left.gif" />
+    <Content Include="Images\Skin2\5_4 Main_sub tab\images\tab_dataUnselect_Right.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\bullet_01.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\bullet_02.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_01.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_02.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_03.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_04.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_05.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_06.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_07.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_08.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_btn_down.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\HPanel_btn_up.gif" />
+    <Content Include="Images\Skin2\5_5 Main_Hidden Panel\images\Label.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Active.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_AddBM.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_AddChamber.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_AddModel.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_AddPop.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Alarm.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Align.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Assign.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Calculator.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Calendar.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Camera.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Cancel.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ChangePlan.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_Expand.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_LotToLot.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_PointMarking.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_Property.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_SameStartPoint.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_ShiftHorizontal.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_ShiftVertical.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_SlotToSlot.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_StepToStep.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_XAxis.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Chart_YAxis.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_CheckIn.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_CheckOut.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Compare.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Copy.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_CopyChart.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_CopyTo.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Deactive.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Delete.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DeleteCheck.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DeleteColumn.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DeleteRow.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DeleteUncheck.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Deploy.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Discard.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Download.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_DownloadFormat.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Editor.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Enter.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Excel.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Execute.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ExpectParts.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Export.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ExportExcel.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Fall.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Filter.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Group.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_history.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_HistoryCondition.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_HistoryLotData.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Import.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ImportExcel.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_InsertRow.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Legend.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_LegendCheck.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_LegendLocation.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_MailLink.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_MissingDataHandling.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ModelingPM.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Modify.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ModifyData.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_MoveDown.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_MoveLeft.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_MoveRight.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_MoveUp.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_New.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_NormalDistribution.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Normalize.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Open.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Paste.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Popup.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Preview.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_PreviewEQP.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Property.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_RealTime.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Refresh.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Release.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Reload.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_RemoveOutlier.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Report.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Reset.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ReviewRecipe.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Rise.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_RunVisualWorkflowDesigner.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Save.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_SaveAs.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Search.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Select.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_SelectAll.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_SettingCustomer.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_SettingDefault.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_SettingDefaultSPEC.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Sort.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_StatisticsProcessControl.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Summary.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ToolDetail.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ToolTipCommand.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ToolTipMulti.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_UndoCheckOut.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Unlock.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Unselect.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Upload.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_Variation.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ViewDescript.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ViewEQP.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ViewModel.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ViewRecipe.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_WorkflowExplorer.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ZoomIn.gif" />
+    <Content Include="Images\Skin2\6_1 Element_Function Button\images\FNC_ZoomOut.gif" />
+    <Content Include="Images\Skin2\6_2 Element_Base Button\images\BT_BackgroundImage.gif" />
+    <Content Include="Images\Skin2\6_3 Element_Spread\Sample_spread color.jpg" />
+    <Content Include="Images\Skin2\6_3 Element_Spread\Sample_spread color2.jpg" />
+    <Content Include="Images\Skin2\6_4 Element_Chart color\chart bar_Sample.jpg" />
+    <Content Include="Images\Skin2\6_4 Element_Chart color\chart line_Sample.jpg" />
+    <Content Include="Images\Skin2\6_4 Element_Chart color\ChartColor_Sample.jpg" />
+    <Content Include="Images\Skin2\8_1 Login\images\BgStyle2a.png" />
+    <Content Include="Images\Skin2\8_1 Login\images\bg_winform.jpg" />
+    <Content Include="Images\Skin2\8_1 Login\images\btn_login.jpg" />
+    <Content Include="Images\Skin2\8_1 Login\images\ButtonC_on.gif" />
+    <Content Include="Images\Skin2\8_1 Login\images\ButtonC_ov.gif" />
+    <Content Include="Images\Skin2\8_1 Login\images\ButtonL_on.gif" />
+    <Content Include="Images\Skin2\8_1 Login\images\ButtonL_ov.gif" />
+    <Content Include="Images\Skin2\8_1 Login\images\infom.gif" />
+    <Content Include="Images\Skin2\8_1 Login\images\Login Style 1.jpg" />
+    <Content Include="Images\Skin2\8_1 Login\images\Login Style 2.jpg" />
+    <Content Include="Images\Skin2\8_1 Login\images\Login Style 3.jpg" />
+    <Content Include="Images\Skin2\8_1 Login\images\PopLogin1.png" />
+    <Content Include="Images\Skin2\8_1 Login\images\PopLogin2.png" />
+    <Content Include="Images\Skin2\8_1 Login\images\PopLogin3.png" />
+    <Content Include="Images\Skin2\8_1 Login\Sample_Login_R2R.jpg" />
+    <Content Include="Images\Skin2\8_2 Install\images\bg.jpg" />
+    <Content Include="Images\Skin2\8_2 Install\images\btn_install1_on.gif" />
+    <Content Include="Images\Skin2\8_2 Install\images\btn_install1_ov.gif" />
+    <Content Include="Images\Skin2\8_2 Install\images\btn_install2_on.gif" />
+    <Content Include="Images\Skin2\8_2 Install\images\btn_install2_ov.gif" />
+    <Content Include="Images\Skin2\8_2 Install\install_Sample.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Bdicon_bullet.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\Bdicon_new.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\Bdicon_topic.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\Bimage_main.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Bimage_top.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\btm_line.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\line_dot_gray_26.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\Mfooter_img_ees.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\Mfooter_img_hynix.gif" />
+    <Content Include="Images\Skin2\8_3 Board\images\Ptitle_Data.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Ptitle_Data_img.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Ptitle_Notice.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Ptitle_Notice_img.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Ptitle_QA.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\images\Ptitle_QA_img.jpg" />
+    <Content Include="Images\Skin2\8_3 Board\Sample_board_intro.jpg" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_1 MyMenu\9_1_1 mymenu.jpg" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon1.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon2.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon3.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon4.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon5.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon6.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon7.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon8.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gon9.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov1.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov2.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov3.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov4.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov5.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov6.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov7.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov8.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Gov9.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon1.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon2.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon3.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon4.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon5.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon6.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon7.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon8.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yon9.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov1.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov2.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov3.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov4.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov5.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov6.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov7.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov8.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\images\box_Yov9.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_ABS.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_ATAN.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_CEIL.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_COS.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_EXP.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_FLR.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_LOG.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_Rnd.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_RndD.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_RndU.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_SIN.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_SQRT.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\btn_TAN.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_0.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_00.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_1.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_2.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_3.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_4.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_5.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_6.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_7.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_8.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_9.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_division.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_i.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_minus.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_multi.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_paren_left.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_paren_right.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_percent.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_plus.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\images\cal_point.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\Sample-fomula.jpg" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_4 MPA\images\icon_play_on.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_4 MPA\images\icon_play_ov.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_4 MPA\images\icon_stop_on.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_4 MPA\images\icon_stop_ov.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_5 PMM\time.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_chamber.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_eqp.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_eqp_inline.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_eqp_sub.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_port.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_root.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_6 InfomNote\images\16tree_selcet.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\07_Folder.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\07_Uncheck.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\08_Check.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\09_OpeningFolder.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\AvailableParameters.png" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\End.png" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\Event.png" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\icn_align_on.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\icn_align_over.gif" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\No.png" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\Selected.png" />
+    <Content Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\Start.png" />
+    <Content Include="Images\Skin2\9_1 Page_spec\main_mymenu.jpg" />
+    <Content Include="Images\Skin2\9_1 Page_spec\sample_main.gif" />
+    <Content Include="Images\Skin2\Smaple.jpg" />
+    <Content Include="Images\Skin2\styleconfig.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="InstallFiles\FWInstaller1.CAB" />
+    <Content Include="InstallFiles\NETCFv2.wm.armv4i.cab" />
+    <Content Include="InstallFiles\PR_Mgt_LocalSetup.CAB" />
+    <Content Include="InstallFiles\PR_Mgt_Setup.CAB" />
+    <Content Include="InstallFiles\symbol.all.arm.cab" />
+    <Content Include="InstallFiles\System_SR_KO_wm.cab" />
+    <Content Include="MultiLanguage\ADMINMultiLanguageDataENG.xml" />
+    <Content Include="MultiLanguage\ADMINMultiLanguageDataKOR.xml" />
+    <Content Include="MultiLanguage\EDCPMultiLanguageDataENG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\EDCPMultiLanguageDataKOR.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\EFDCMultiLanguageDataENG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\EFDCMultiLanguageDataKOR.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\EMPAMultiLanguageDataENG.xml" />
+    <Content Include="MultiLanguage\EMPAMultiLanguageDataKOR.xml" />
+    <Content Include="MultiLanguage\ER2RMultiLanguageDataENG.xml" />
+    <Content Include="MultiLanguage\ER2RMultiLanguageDataKOR.xml" />
+    <Content Include="MultiLanguage\ERMSMultiLanguageDataENG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\ERMSMultiLanguageDataKOR.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\ESPCMultiLanguageDataENG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\ESPCMultiLanguageDataKOR.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\EVMSMultiLanguageDataENG.xml" />
+    <Content Include="MultiLanguage\EVMSMultiLanguageDataKOR.xml" />
+    <Content Include="MultiLanguage\GENERALMultiLanguageDataENG.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\GENERALMultiLanguageDataKOR.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="MultiLanguage\MainMultiLanguageData.xml" />
+    <Content Include="setup.aspx" />
+    <Content Include="WebContainer.aspx" />
+    <Content Include="WebService\EESWebService\DataHandler.asmx" />
+    <Content Include="WebService\EESWebService\FileDownloader.asmx" />
+    <Content Include="WebService\EESWebService\UserAuthorityWebService.asmx" />
+    <Content Include="WebService\EESWebService\WFReportTemplateInfo.asmx" />
+    <Content Include="WebService\EESWebService\MainContainer.asmx" />
+    <Content Include="WebService\EESWebService\LogWebService.asmx" />
+    <Content Include="Configuration\DBInfo.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="ActivityRegister\eCOMMON\README.emptydir" />
+    <Content Include="ActivityRegister\eCOM\AbstractCOMActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMAllocatorActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMBlockControlActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMCalculatorActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMConfigurationActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMDataFilterActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMEndActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMEQPInfoActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMExclusionActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMMultiStateActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMOCAPActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMOCAPSaveActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMRepeatedOCAPActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMStartActivity.class" />
+    <Content Include="ActivityRegister\eCOM\COMStateActivity.class" />
+    <Content Include="ActivityRegister\eMPA\README.emptydir" />
+    <Content Include="ActivityRegister\eR2R\README.emptydir" />
+    <Content Include="ActivityRegister\eVMS\README.emptydir" />
+    <Content Include="Application\eCOM\Help\COM_UG_Eng.pdf" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.1.1\MODEL_COM_SAMPLE_V1.1.1.ewi" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.1.2\MODEL_COM_SAMPLE_V1.1.2.ewi" />
+    <Content Include="Application\eCOM\Sample_GWF\COM_SAMPLE_V1.2.0\MODEL_COM_SAMPLE_V1.2.0.ewi" />
+    <Content Include="Application\eDCP\Help\DCP_UG_Eng.pdf" />
+    <Content Include="Application\eDCP\Help\DCP_UG_Kor.pdf" />
+    <Content Include="Application\eFDC\Help\FDC_UG_Eng.pdf" />
+    <Content Include="Application\eFDC\Help\FDC_UG_Kor.pdf" />
+    <Content Include="Application\eFDC\SUM_REPORT_TEMPLATE.xls" />
+    <Content Include="Application\eFRPPM\Help\COM_1.1.2_UG.pdf" />
+    <Content Include="Application\eFRPPM\Sample_GWF\COM_SAMPLE_01\MODEL_COM_SAMPLE_01.ewi" />
+    <Content Include="Application\eMPA\EquipmentImages\T7FS201.gif.psd" />
+    <Content Include="Application\ePPM\Help\PPM_UG.pdf" />
+    <Content Include="Application\eR2R\Help\R2R_UG_Eng.pdf" />
+    <Content Include="Application\eR2R\Help\R2R_UG_Kor.pdf" />
+    <Content Include="Application\eRMS\Help\RMS_UG_Eng.pdf" />
+    <Content Include="Application\eSPC\HELP\SPC_UG_Eng.pdf" />
+    <Content Include="Application\eSPC\HELP\SPC_UG_Kor.pdf" />
+    <None Include="Images\Skin2\2_0 Window\2_0 Window.ppt" />
+    <None Include="Images\Skin2\2_0 Window\Thumbs.db" />
+    <None Include="Images\Skin2\2_1 Window_frame\2_1 Window_frame.ppt" />
+    <None Include="Images\Skin2\2_1 Window_frame\Thumbs.db" />
+    <None Include="Images\Skin2\2_2 Window_Data Popup\2_2 Window_Data Popup.ppt" />
+    <None Include="Images\Skin2\2_3 Window_Message Popup\2_3Window_Message Popup.ppt" />
+    <None Include="Images\Skin2\2_3 Window_Message Popup\2_3Window_Message Prcessing.ppt" />
+    <None Include="Images\Skin2\3_1 Top Area\3_1 Top area.ppt" />
+    <None Include="Images\Skin2\3_2 Top Area_Application menu\3_2 Top area_Application Menu.ppt" />
+    <None Include="Images\Skin2\3_3 Top Area_Mymenu\3_3 Top area_Mymenu.ppt" />
+    <None Include="Images\Skin2\3_3 Top Area_Mymenu\My menu default list.xls" />
+    <None Include="Images\Skin2\4_1 Left_Area\4_1 Left_Area.ppt" />
+    <None Include="Images\Skin2\4_2 Right_Dynamic Condition\4_2 Right_DynmicCondition.ppt" />
+    <None Include="Images\Skin2\5_1 Main\5_1 main.ppt" />
+    <None Include="Images\Skin2\5_2 Main_Page title\5_2 Main_Page title.ppt" />
+    <None Include="Images\Skin2\5_3 Main_Panel\5_3 Main_panel.ppt" />
+    <None Include="Images\Skin2\5_4 Main_sub tab\5_4 Main_Sub tab.ppt" />
+    <None Include="Images\Skin2\5_5 Main_Hidden Panel\5_5 Main_Hidden Panel.ppt" />
+    <None Include="Images\Skin2\6_1 Element_Function Button\6_1 Element_Function Button.ppt" />
+    <None Include="Images\Skin2\6_1 Element_Function Button\Function Button list.xls" />
+    <None Include="Images\Skin2\6_2 Element_Base Button\6_2 Element_Base Button.ppt" />
+    <None Include="Images\Skin2\6_3 Element_Spread\6_2 Element_Spread.ppt" />
+    <None Include="Images\Skin2\6_4 Element_Chart color\6_4 Element_chart Color.ppt" />
+    <None Include="Images\Skin2\8_2 Install\install.ppt" />
+    <None Include="Images\Skin2\8_3 Board\8_3 Board.ppt" />
+    <None Include="Images\Skin2\9_1 Page_spec\9_1_1 MyMenu\9_1_1 mymenu.ppt" />
+    <None Include="Images\Skin2\9_1 Page_spec\9_1_2 ils\9_1_2 ils.ppt" />
+    <None Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\9_1_3 APC formula.ppt" />
+    <None Include="Images\Skin2\9_1 Page_spec\9_1_3 APC\eAPC ICON LIST.xls" />
+    <None Include="Images\Skin2\9_1 Page_spec\9_1_4 MPA\Mpa 수정사항.ppt" />
+    <None Include="Images\Skin2\9_1 Page_spec\9_1_7 FDC\images\Thumbs.db" />
+    <None Include="InstallFiles\BISTel.lpk" />
+    <None Include="InstallFiles\FWInstaller1.lpk" />
+    <Content Include="PPServer\ppserver.bat.conf" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Sign\bistelcert_20200306-20230423.pfx" />
+    <None Include="Thema\ThemaB\SkinA\Menu\main.fla" />
+    <None Include="Thema\ThemaB\SkinB\Menu\main.fla" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="WFReport\Template\content.html" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Activity_BG.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\GwfReport.css" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\eR2R_GWF_ReportTemplate.htm" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Icon1.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Icon2.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Icon3.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Logo_ees.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Top_BG1.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Top_BG2.gif" />
+    <Content Include="WFReport\Template\eR2RGWFReportTemplate\Top_BG3.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\GwfReport.css" />
+    <Content Include="WFReport\Template\GWFReportTemplate\GWF_ReportTemplate.htm" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Activity_BG.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Icon1.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Icon2.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Icon3.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Logo_ees.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Top_BG1.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Top_BG2.gif" />
+    <Content Include="WFReport\Template\GWFReportTemplate\Top_BG3.gif" />
+    <Content Include="WFReport\Template\main.html" />
+    <Content Include="WFReport\Template\menu.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DLLS\" />
+    <Folder Include="Images\Skin2\8_1 Login\R2RImage\" />
+    <Folder Include="upload\file\" />
+    <Folder Include="upload\picture\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>6309</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/EES</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

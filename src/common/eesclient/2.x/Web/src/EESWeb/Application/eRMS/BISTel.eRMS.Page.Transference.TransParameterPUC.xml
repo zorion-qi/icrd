@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+  <page key="RMS_TRANSFERENCE_PARAMETER" sourcename="TransParameterPUC" format="2.0">
+    <Buttons>
+      <button ButtonKey="SORT" ButtonVisible="true" UserContextMenu="true" />
+    </Buttons>
+    <Header>
+      <Column	HeaderKey="RMS_COLUMN_SELECT" HeadName="" Field="V_SELECT" Width="50" ColumnType="CHECKBOX" ColumnVisible="true" ColumnContextName = "" />
+    </Header>
+  </page>
+</Settings>

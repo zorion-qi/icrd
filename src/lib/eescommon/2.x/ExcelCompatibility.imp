@@ -1,0 +1,811 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<InputMaps>
+  <InputMap Name="WhenFocused_Normal" InputMapMode="WhenFocused" OperationMode="Normal">
+    <Parent>
+    <Entry>
+      <Key KeyCode="8" OnKeyRelease="false" />
+      <Value>StartEditing</Value>
+    </Entry>
+    <Entry>
+      <Key KeyChar="=" OnKeyRelease="false" />
+      <Value>StartEditingFormula</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="67" Modifiers="131072" OnKeyRelease="false" />
+      <Value>ClipboardCopy</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="86" Modifiers="131072" OnKeyRelease="false" />
+      <Value>ClipboardPasteAll</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="88" Modifiers="131072" OnKeyRelease="false" />
+      <Value>ClipboardCut</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="45" Modifiers="131072" OnKeyRelease="false" />
+      <Value>ClipboardCopy</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="46" Modifiers="65536" OnKeyRelease="false" />
+      <Value>ClipboardCut</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="45" Modifiers="65536" OnKeyRelease="false" />
+      <Value>ClipboardPasteAll</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+      <Value>Undo</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+      <Value>Redo</Value>
+    </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenFocused_ReadOnly" InputMapMode="WhenFocused" OperationMode="ReadOnly">
+    <Parent>
+      <Entry>
+        <Key KeyCode="67" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="45" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenFocused_RowMode" InputMapMode="WhenFocused" OperationMode="RowMode">
+    <Parent>
+      <Entry>
+        <Key KeyCode="13" OnKeyRelease="false" />
+        <Value>StartEditing</Value>
+      </Entry>
+      <Entry>
+        <Key KeyChar="=" OnKeyRelease="false" />
+        <Value>StartEditingFormula</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" Modifiers="262144" OnKeyRelease="false" />
+        <Value>ComboShowList</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="38" Modifiers="262144" OnKeyRelease="false" />
+        <Value>ComboShowList</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="115" OnKeyRelease="false" />
+        <Value>ShowSubEditor</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenFocused_SingleSelect" InputMapMode="WhenFocused" OperationMode="SingleSelect">
+    <Parent>
+      <Entry>
+        <Key KeyCode="67" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="45" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenFocused_MultiSelect" InputMapMode="WhenFocused" OperationMode="MultiSelect">
+    <Parent>
+      <Entry>
+        <Key KeyCode="67" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="45" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenFocused_ExtendedSelect" InputMapMode="WhenFocused" OperationMode="ExtendedSelect">
+    <Parent>
+      <Entry>
+        <Key KeyCode="67" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="45" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopy</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenAncestorOfFocused_Normal" InputMapMode="WhenAncestorOfFocused" OperationMode="Normal">
+    <Parent>
+    <Entry>
+      <Key KeyCode="113" OnKeyRelease="false" />
+      <Value>StartEditing</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="115" OnKeyRelease="false" />
+      <Value>Redo</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="13" OnKeyRelease="false" />
+      <Value>MoveToNextRow</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="13" Modifiers="65536" OnKeyRelease="false" />
+      <Value>MoveToPreviousRow</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="33" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToPreviousSheet</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="34" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToNextSheet</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="33" Modifiers="262144" OnKeyRelease="false" />
+      <Value>MoveToPreviousPageOfColumns</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="34" Modifiers="262144" OnKeyRelease="false" />
+      <Value>MoveToNextPageOfColumns</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="46" OnKeyRelease="false" />
+      <Value>ClearSelectedCellsData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="186" Modifiers="131072" OnKeyRelease="false" />
+      <Value>DateTimeNow</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="9" OnKeyRelease="false" />
+      <Value>MoveToNextColumnVisual</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="9" Modifiers="65536" OnKeyRelease="false" />
+      <Value>MoveToPreviousColumnVisual</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="65" Modifiers="131072" OnKeyRelease="false" />
+      <Value>SelectSheet</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="8" Modifiers="262144" OnKeyRelease="false" />
+      <Value>Undo</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="114" OnKeyRelease="false" />
+      <Value>None</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="35" OnKeyRelease="false" />
+      <Value>None</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="35" Modifiers="65536" OnKeyRelease="false" />
+      <Value>None</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="38" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToPreviousRowWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="40" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToNextRowWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="37" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToPreviousColumnWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="39" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToNextColumnWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="38" Modifiers="196608" OnKeyRelease="false" />
+      <Value>ExtendToPreviousRowWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="40" Modifiers="196608" OnKeyRelease="false" />
+      <Value>ExtendToNextRowWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="37" Modifiers="196608" OnKeyRelease="false" />
+      <Value>ExtendToPreviousColumnWithData</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="39" Modifiers="196608" OnKeyRelease="false" />
+      <Value>ExtendToNextColumnWithData</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>MoveToPreviousRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>MoveToNextRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>MoveToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>MoveToNextColumnVisual</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="38" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToPreviousRow</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="40" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToNextRow</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="37" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToPreviousColumnVisual</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="39" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToNextColumnVisual</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="33" OnKeyRelease="false" />
+        <Value>MoveToPreviousPageOfRows</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="34" OnKeyRelease="false" />
+        <Value>MoveToNextPageOfRows</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="33" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToPreviousPageOfRows</Value>
+    </Entry>
+    <Entry>
+      <Key KeyCode="34" Modifiers="65536" OnKeyRelease="false" />
+      <Value>ExtendToNextPageOfRows</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="33" Modifiers="196608" OnKeyRelease="false" />
+        <Value>MoveToPreviousSheet</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" Modifiers="196608" OnKeyRelease="false" />
+        <Value>MoveToNextSheet</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" OnKeyRelease="false" />
+        <Value>MoveToFirstColumn</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToFirstCell</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" Modifiers="131072" OnKeyRelease="false" />
+      <Value>MoveToLastCellWithData</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="36" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToFirstColumn</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="36" Modifiers="196608" OnKeyRelease="false" />
+        <Value>ExtendToFirstCell</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="35" Modifiers="196608" OnKeyRelease="false" />
+        <Value>ExtendToLastCellWithData</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="32" Modifiers="65536" OnKeyRelease="false" />
+        <Value>SelectRow</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="32" Modifiers="131072" OnKeyRelease="false" />
+        <Value>SelectColumn</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="32" Modifiers="196608" OnKeyRelease="false" />
+        <Value>SelectSheet</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="27" OnKeyRelease="false" />
+        <Value>CancelEditing</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="40" Modifiers="262144" OnKeyRelease="false" />
+        <Value>ComboShowList</Value>
+    </Entry>
+    <Entry>
+        <Key KeyCode="38" Modifiers="262144" OnKeyRelease="false" />
+        <Value>ComboShowList</Value>
+    </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenAncestorOfFocused_ReadOnly" InputMapMode="WhenAncestorOfFocused" OperationMode="ReadOnly">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>ScrollToPreviousRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>ScrollToNextRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>ScrollToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>ScrollToNextColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" OnKeyRelease="false" />
+        <Value>ScrollToPreviousPageOfRows</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" OnKeyRelease="false" />
+        <Value>ScrollToNextPageOfRows</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ScrollToPreviousPageOfColumns</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ScrollToNextPageOfColumns</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" OnKeyRelease="false" />
+        <Value>ScrollToFirstColumn</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" OnKeyRelease="false" />
+        <Value>ScrollToLastColumn</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ScrollToFirstCell</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ScrollToLastCell</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenAncestorOfFocused_RowMode" InputMapMode="WhenAncestorOfFocused" OperationMode="RowMode">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>MoveToPreviousRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>MoveToNextRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>MoveToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>MoveToNextColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="38" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToPreviousRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToNextRow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToNextColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" OnKeyRelease="false" />
+        <Value>MoveToPreviousPageOfRows</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" OnKeyRelease="false" />
+        <Value>MoveToNextPageOfRows</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToPreviousPageOfColumns</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToNextPageOfColumns</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" OnKeyRelease="false" />
+        <Value>MoveToFirstColumn</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" OnKeyRelease="false" />
+        <Value>MoveToLastColumn</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToFirstCell</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" Modifiers="131072" OnKeyRelease="false" />
+        <Value>MoveToLastCell</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="27" OnKeyRelease="false" />
+        <Value>CancelEditing</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="13" OnKeyRelease="false" />
+        <Value>StopEditing</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="9" OnKeyRelease="false" />
+        <Value>MoveToNextColumnWrap</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="9" Modifiers="65536" OnKeyRelease="false" />
+        <Value>MoveToPreviousColumnWrap</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="113" OnKeyRelease="false" />
+        <Value>ClearCell</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="114" OnKeyRelease="false" />
+        <Value>DateTimeNow</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="115" OnKeyRelease="false" />
+        <Value>ShowSubEditor</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" Modifiers="262144" OnKeyRelease="false" />
+        <Value>ComboShowList</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="38" Modifiers="262144" OnKeyRelease="false" />
+        <Value>ComboShowList</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenAncestorOfFocused_SingleSelect" InputMapMode="WhenAncestorOfFocused" OperationMode="SingleSelect">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>SelectPreviousItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>SelectNextItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>ScrollToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>ScrollToNextColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" OnKeyRelease="false" />
+        <Value>SelectPreviousPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" OnKeyRelease="false" />
+        <Value>SelectNextPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" OnKeyRelease="false" />
+        <Value>SelectFirstItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" OnKeyRelease="false" />
+        <Value>SelectLastItem</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenAncestorOfFocused_MultiSelect" InputMapMode="WhenAncestorOfFocused" OperationMode="MultiSelect">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>MoveToPreviousItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>MoveToNextItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>ScrollToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>ScrollToNextColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" OnKeyRelease="false" />
+        <Value>MoveToPreviousPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" OnKeyRelease="false" />
+        <Value>MoveToNextPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" OnKeyRelease="false" />
+        <Value>MoveToFirstItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" OnKeyRelease="false" />
+        <Value>MoveToLastItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="32" OnKeyRelease="false" />
+        <Value>ToggleItem</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenAncestorOfFocused_ExtendedSelect" InputMapMode="WhenAncestorOfFocused" OperationMode="ExtendedSelect">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>SelectPreviousItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>SelectNextItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>ScrollToPreviousColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>ScrollToNextColumnVisual</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="38" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToPreviousItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToNextItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" OnKeyRelease="false" />
+        <Value>SelectPreviousPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" OnKeyRelease="false" />
+        <Value>SelectNextPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="33" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToPreviousPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="34" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToNextPageOfItems</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" OnKeyRelease="false" />
+        <Value>SelectFirstItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" OnKeyRelease="false" />
+        <Value>SelectLastItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="36" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToFirstItem</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="35" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ExtendToLastItem</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenChildHasFocus">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>MoveChildUp</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>MoveChildDown</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>MoveChildLeft</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>MoveChildRight</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="9" OnKeyRelease="false" />
+        <Value>ActivateNextChild</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="9" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ActivatePreviousChild</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" Modifiers="131072" OnKeyRelease="false" />
+        <Value>IncreaseChildWidth</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" Modifiers="131072" OnKeyRelease="false" />
+        <Value>DecreaseChildWidth</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" Modifiers="131072" OnKeyRelease="false" />
+        <Value>IncreaseChildHeight</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="38" Modifiers="131072" OnKeyRelease="false" />
+        <Value>DecreaseChildHeight</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="46" OnKeyRelease="false" />
+        <Value>DeleteChild</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="27" OnKeyRelease="false" />
+        <Value>DeactivateChild</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+  <InputMap Name="WhenShapeHasFocus">
+    <Parent>
+      <Entry>
+        <Key KeyCode="38" OnKeyRelease="false" />
+        <Value>MoveShapeUp</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" OnKeyRelease="false" />
+        <Value>MoveShapeDown</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" OnKeyRelease="false" />
+        <Value>MoveShapeLeft</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" OnKeyRelease="false" />
+        <Value>MoveShapeRight</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="9" OnKeyRelease="false" />
+        <Value>ActivateNextShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="9" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ActivatePreviousShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" Modifiers="131072" OnKeyRelease="false" />
+        <Value>IncreaseShapeWidth</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" Modifiers="131072" OnKeyRelease="false" />
+        <Value>DecreaseShapeWidth</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="40" Modifiers="131072" OnKeyRelease="false" />
+        <Value>IncreaseShapeHeight</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="38" Modifiers="131072" OnKeyRelease="false" />
+        <Value>DecreaseShapeHeight</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="39" Modifiers="262144" OnKeyRelease="false" />
+        <Value>RotateShapeClockwise</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="37" Modifiers="262144" OnKeyRelease="false" />
+        <Value>RotateShapeCounterClockwise</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="46" OnKeyRelease="false" />
+        <Value>DeleteShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="67" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopyShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="86" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardPasteShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="88" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCutShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="45" Modifiers="131072" OnKeyRelease="false" />
+        <Value>ClipboardCopyShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="46" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ClipboardCutShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="45" Modifiers="65536" OnKeyRelease="false" />
+        <Value>ClipboardPasteShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="27" OnKeyRelease="false" />
+        <Value>DeactivateShape</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="90" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Undo</Value>
+      </Entry>
+      <Entry>
+        <Key KeyCode="89" Modifiers="131072" OnKeyRelease="false" />
+        <Value>Redo</Value>
+      </Entry>
+    </Parent>
+  </InputMap>
+</InputMaps>

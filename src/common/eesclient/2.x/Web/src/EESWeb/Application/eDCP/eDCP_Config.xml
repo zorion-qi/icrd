@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<pages>
+  <page name="SECS_DC_PLAN">
+    <!-- Save as context menu -->
+    <USE_DCP_SAVE_AS>true</USE_DCP_SAVE_AS>
+    <!-- Copy context menu -->
+    <USE_DCP_COPY>true</USE_DCP_COPY>
+    <!-- Use save to file -->
+    <USE_SAVE_TO_FILE>false</USE_SAVE_TO_FILE>
+  </page>
+</pages>

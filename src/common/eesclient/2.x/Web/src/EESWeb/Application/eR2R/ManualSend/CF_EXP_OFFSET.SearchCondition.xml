@@ -1,0 +1,327 @@
+<SearchCondition>
+  <Id>COMMON_REPORT_SEARCH_CONDITION</Id>
+  <DateSetting ReferId="LAST_UPDATE_DTTS" ReferColumn="LAST_UPDATE_DTTS" ReferAlias="CL">
+    <MaxPeriod unit="Y" count="1"></MaxPeriod>
+    <InitialValue>
+      <From unit="H" count="6"></From>
+      <To unit="H" count="0"></To>
+    </InitialValue>
+  </DateSetting>
+  <DataSources>
+    <DataSource id="ds01" type="1" queryonce="Y">
+      <SQL>
+        <SqlScript>
+          <![CDATA[
+WITH CONDITION_DATA
+     AS (SELECT DISTINCT LH.RAWID,
+                         LH.MODEL_GRP_NAME,
+                         CL.MODEL_NAME,
+                         LH.EQP_ID,
+                         CL.UNIT_NAME,
+                         CL.SUBUNIT_NAME AS SUB_UNIT_ID,
+                         LH.OPERATION_ID,
+                         LH.PRODUCT_ID,
+                         LH.RECIPE_ID,
+                         LH.LOT_ID,
+                         CL.SUBSTRATE_ID,
+                         LH.CREATE_BY,
+                         LH.CREATE_DTTS,
+                         CL.LAST_UPDATE_BY,
+                         CL.LAST_UPDATE_DTTS
+           FROM LOT_HST_R2R LH, CALC_PHL_EXP_HST_R2R_HKC4 CL
+          WHERE     LH.RAWID = CL.LOT_HST_RAWID
+		  $0 $1 $2 $3 $4 $5 $6 $7
+                AND LH.AREA = 'PHOTO_CF'
+                AND CL.MODEL_NAME IN ('PHL_EXP_OL_M1','PHL_EXP_TP_M1')),
+     RESULT_ALL_DATA
+     AS (  SELECT CONDITION_DATA.RAWID AS LOT_HST_RAWID,
+                  CONDITION_DATA.MODEL_GRP_NAME,
+                  CONDITION_DATA.MODEL_NAME,
+                  CONDITION_DATA.EQP_ID,
+                  CONDITION_DATA.OPERATION_ID,
+                  CONDITION_DATA.PRODUCT_ID,
+                  CONDITION_DATA.RECIPE_ID,
+                  CONDITION_DATA.LOT_ID,
+                  CONDITION_DATA.UNIT_NAME,
+                  CONDITION_DATA.SUB_UNIT_ID,
+                  SUBSTR (CONDITION_DATA.SUBSTRATE_ID,
+                          0,
+                          LENGTH (CONDITION_DATA.SUBSTRATE_ID) - 3)
+                     AS SUBSTRATE_ID,
+                  MAX (
+                     DECODE (CL.R2R_NAME,
+                             'PRO_OFFSETX_RCP_PARAM', CL.R2R_VALUE))
+                     AS PRO_OFFSET_X_PARAM,
+                  MAX (
+                     DECODE (CL.R2R_NAME,
+                             'PRO_OFFSETY_RCP_PARAM', CL.R2R_VALUE))
+                     AS PRO_OFFSET_Y_PARAM,
+                  MAX (
+                     DECODE (CL.R2R_NAME,
+                             'PRO_OFFSETTHETA_RCP_PARAM', CL.R2R_VALUE))
+                     AS PRO_OFFSET_THETA_PARAM,
+                  MAX (DECODE (CL.R2R_NAME, 'DOWN_OFFSET_X', CL.R2R_VALUE))
+                     AS DOWN_R2R_OFFSET_X,
+                  MAX (DECODE (CL.R2R_NAME, 'DOWN_OFFSET_Y', CL.R2R_VALUE))
+                     AS DOWN_R2R_OFFSET_Y,
+                  MAX (DECODE (CL.R2R_NAME, 'DOWN_OFFSET_THETA', CL.R2R_VALUE))
+                     AS DOWN_R2R_OFFSET_THETA,
+                  CL.SHOT_NO,
+                  CONDITION_DATA.CREATE_BY,
+                  MAX (CONDITION_DATA.CREATE_DTTS) AS CREATE_DTTS,
+                  CONDITION_DATA.LAST_UPDATE_BY,
+                  CONDITION_DATA.LAST_UPDATE_DTTS AS LAST_UPDATE_DTTS,
+                  CL.UNIT_ID
+             FROM CALC_PHL_EXP_HST_R2R_HKC4 CL INNER JOIN  CONDITION_DATA
+            ON     CL.LOT_HST_RAWID = CONDITION_DATA.RAWID
+                  AND CL.SUBSTRATE_ID = CONDITION_DATA.SUBSTRATE_ID
+                  AND CL.SUBUNIT_NAME = CONDITION_DATA.SUB_UNIT_ID
+                  AND CL.LAST_UPDATE_DTTS = CONDITION_DATA.LAST_UPDATE_DTTS
+                  AND CL.MODEL_NAME = CONDITION_DATA.MODEL_NAME
+         GROUP BY CONDITION_DATA.RAWID,
+                  CONDITION_DATA.MODEL_GRP_NAME,
+                  CONDITION_DATA.MODEL_NAME,
+                  CONDITION_DATA.EQP_ID,
+                  CONDITION_DATA.OPERATION_ID,
+                  CONDITION_DATA.PRODUCT_ID,
+                  CONDITION_DATA.RECIPE_ID,
+                  CONDITION_DATA.LOT_ID,
+                  CONDITION_DATA.UNIT_NAME,
+                  CONDITION_DATA.SUB_UNIT_ID,
+                  CONDITION_DATA.SUBSTRATE_ID,
+                  CONDITION_DATA.CREATE_BY,
+                  CONDITION_DATA.LAST_UPDATE_BY,
+                  CONDITION_DATA.LAST_UPDATE_DTTS,
+                  CL.MEASURE_TYPE,
+                  CL.SHOT_NO,
+                  CL.UNIT_ID),
+     RESULT_SINGLE_DATA
+     AS (  SELECT CHAD.LOT_HST_RAWID,
+                  CHAD.MODEL_NAME,
+                  CHAD.SUBSTRATE_ID,
+                  CHAD.SHOT_NO,
+                  MAX (CHAD.LAST_UPDATE_DTTS) AS LAST_UPDATE_DTTS,
+                  CHAD.SUB_UNIT_ID
+             FROM RESULT_ALL_DATA CHAD
+         GROUP BY CHAD.LOT_HST_RAWID,
+                  CHAD.MODEL_NAME,
+                  CHAD.SUBSTRATE_ID,
+                  CHAD.SHOT_NO,
+                  CHAD.SUB_UNIT_ID),
+     RESULT_DATA
+     AS (SELECT CHAD.LOT_HST_RAWID,
+                CHAD.MODEL_GRP_NAME,
+                CHAD.MODEL_NAME,
+                CHAD.EQP_ID,
+                CHAD.OPERATION_ID,
+                CHAD.PRODUCT_ID,
+                CHAD.RECIPE_ID,
+                CHAD.LOT_ID,
+                CHAD.UNIT_NAME,
+                CHAD.SUB_UNIT_ID,
+                CASE
+                   WHEN TO_NUMBER (CHAD.UNIT_ID) < 10
+                   THEN
+                      CHAD.SUBSTRATE_ID || '^0' || CHAD.UNIT_ID
+                   ELSE
+                      CHAD.SUBSTRATE_ID || '^' || CHAD.UNIT_ID
+                END
+                   AS SUBSTRATE_ID,
+                CHAD.SHOT_NO,
+                CHAD.PRO_OFFSET_X_PARAM,
+                CHAD.PRO_OFFSET_Y_PARAM,
+                CHAD.PRO_OFFSET_THETA_PARAM,
+                CHAD.DOWN_R2R_OFFSET_X,
+                CHAD.DOWN_R2R_OFFSET_Y,
+                CHAD.DOWN_R2R_OFFSET_THETA,
+                CHAD.CREATE_BY,
+                CHAD.CREATE_DTTS,
+                CHAD.LAST_UPDATE_BY,
+                CHAD.LAST_UPDATE_DTTS
+           FROM    RESULT_ALL_DATA CHAD
+                INNER JOIN
+                   RESULT_SINGLE_DATA CHSD
+                ON     CHAD.LOT_HST_RAWID = CHSD.LOT_HST_RAWID
+                   AND CHAD.MODEL_NAME = CHSD.MODEL_NAME
+                   AND CHAD.SUBSTRATE_ID = CHSD.SUBSTRATE_ID
+                   AND CHAD.SHOT_NO = CHSD.SHOT_NO
+                   AND CHAD.LAST_UPDATE_DTTS = CHSD.LAST_UPDATE_DTTS
+                   AND CHAD.SUB_UNIT_ID = CHSD.SUB_UNIT_ID),
+     TYPE_DATA
+     AS (SELECT RESULT_DATA.SUBSTRATE_ID,
+                RESULT_DATA.LOT_HST_RAWID,
+                RESULT_DATA.SUB_UNIT_ID,
+                RESULT_DATA.MODEL_NAME
+           FROM RESULT_DATA
+          WHERE RESULT_DATA.SHOT_NO = '-'),
+     VW_PARAM_ID
+     AS (SELECT VW.PARAM_ID, VW.PARAM_NAME
+           FROM VW_CF_EXP_RECIPE_PARAM_ID_HKC4 VW),
+     X_PARAM_ID
+     AS (SELECT RD.SHOT_NO, VW.PARAM_ID AS X_PARAM_ID, RD.LAST_UPDATE_DTTS
+           FROM    VW_PARAM_ID VW
+                INNER JOIN
+                   RESULT_DATA RD
+                ON VW.PARAM_NAME = RD.PRO_OFFSET_X_PARAM),
+     Y_PARAM_ID
+     AS (SELECT RD.SHOT_NO, VW.PARAM_ID AS Y_PARAM_ID, RD.LAST_UPDATE_DTTS
+           FROM    VW_PARAM_ID VW
+                INNER JOIN
+                   RESULT_DATA RD
+                ON VW.PARAM_NAME = RD.PRO_OFFSET_Y_PARAM),
+     THETA_PARAM_ID
+     AS (SELECT RD.SHOT_NO,
+                VW.PARAM_ID AS THETA_PARAM_ID,
+                RD.LAST_UPDATE_DTTS
+           FROM    VW_PARAM_ID VW
+                INNER JOIN
+                   RESULT_DATA RD
+                ON VW.PARAM_NAME = RD.PRO_OFFSET_THETA_PARAM)
+  SELECT RESULT_DATA.EQP_ID,
+         RESULT_DATA.UNIT_NAME AS UNIT_ID,
+         NVL (RESULT_DATA.SUB_UNIT_ID, '') AS SUB_UNIT_ID,
+         RESULT_DATA.OPERATION_ID,
+         RESULT_DATA.PRODUCT_ID,
+         RESULT_DATA.RECIPE_ID,
+         RESULT_DATA.LOT_ID,
+         SUBSTR (RESULT_DATA.SUBSTRATE_ID,
+                 0,
+                 LENGTH (RESULT_DATA.SUBSTRATE_ID) - 3)
+            AS GLASS_ID,
+         RESULT_DATA.LAST_UPDATE_BY,
+         TO_TIMESTAMP (
+            MAX (
+               TO_CHAR (RESULT_DATA.LAST_UPDATE_DTTS,
+                        'YYYY-MM-DD HH24:MI:SS.FF3')),
+            'YYYY-MM-DD HH24:MI:SS.FF3')
+            AS LAST_UPDATE_DTTS
+    FROM RESULT_DATA,
+         TYPE_DATA,
+         X_PARAM_ID XID,
+         Y_PARAM_ID YID,
+         THETA_PARAM_ID TID
+   WHERE     1 = 1
+         AND RESULT_DATA.SHOT_NO <> '-'
+         AND RESULT_DATA.SUBSTRATE_ID = TYPE_DATA.SUBSTRATE_ID
+         AND RESULT_DATA.LOT_HST_RAWID = TYPE_DATA.LOT_HST_RAWID
+         AND RESULT_DATA.SUB_UNIT_ID = TYPE_DATA.SUB_UNIT_ID
+         AND RESULT_DATA.MODEL_NAME = TYPE_DATA.MODEL_NAME
+         AND (    RESULT_DATA.DOWN_R2R_OFFSET_X IS NOT NULL
+              AND RESULT_DATA.DOWN_R2R_OFFSET_Y IS NOT NULL
+              AND RESULT_DATA.DOWN_R2R_OFFSET_THETA IS NOT NULL)
+         AND RESULT_DATA.SHOT_NO = XID.SHOT_NO
+         AND RESULT_DATA.LAST_UPDATE_DTTS = XID.LAST_UPDATE_DTTS
+         AND RESULT_DATA.SHOT_NO = YID.SHOT_NO
+         AND RESULT_DATA.LAST_UPDATE_DTTS = YID.LAST_UPDATE_DTTS
+         AND RESULT_DATA.SHOT_NO = TID.SHOT_NO
+         AND RESULT_DATA.LAST_UPDATE_DTTS = TID.LAST_UPDATE_DTTS
+GROUP BY RESULT_DATA.EQP_ID,
+         RESULT_DATA.UNIT_NAME,
+         RESULT_DATA.SUB_UNIT_ID,
+         RESULT_DATA.OPERATION_ID,
+         RESULT_DATA.PRODUCT_ID,
+         RESULT_DATA.RECIPE_ID,
+         RESULT_DATA.LOT_ID,
+         RESULT_DATA.SUBSTRATE_ID,
+         RESULT_DATA.LAST_UPDATE_BY 
+   ]]>
+        </SqlScript>
+        <QueryParam>
+          <item id="$1" refer="EQP_ID" fuzzy="N">AND LH.EQP_ID = :EQP_ID</item>
+          <item id="$2" refer="UNIT_ID" fuzzy="N">AND CL.UNIT_NAME = :UNIT_ID</item>
+          <item id="$3" refer="SUB_UNIT_ID" fuzzy="N">AND CL.SUBUNIT_NAME = :SUB_UNIT_ID</item>
+          <item id="$4" refer="OPERATION_ID" fuzzy="N">AND LH.OPERATION_ID = :OPERATION_ID</item>
+          <item id="$5" refer="PRODUCT_ID" fuzzy="N">AND LH.PRODUCT_ID = :PRODUCT_ID</item>
+          <item id="$6" refer="RECIPE_ID" fuzzy="N">AND LH.RECIPE_ID = :RECIPE_ID</item>
+          <item id="$7" refer="LOT_ID" fuzzy="N">AND LH.LOT_ID = :LOT_ID</item>
+        </QueryParam>
+      </SQL>
+    </DataSource>
+  </DataSources>
+  <Items>
+  <Item id="EQP_ID">
+    <DisplayName>EQP ID</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS</RelatedCondition>
+    <DisplayColumn>EQP_ID</DisplayColumn>
+    <ValueColumn>EQP_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>N</IncludeAll>
+  </Item>
+  <Item id="UNIT_ID">
+    <DisplayName>Unit</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID</RelatedCondition>
+    <DisplayColumn>UNIT_ID</DisplayColumn>
+    <ValueColumn>UNIT_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+  </Item>
+  <Item id="SUB_UNIT_ID">
+    <DisplayName>Sub Unit</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID,UNIT_ID</RelatedCondition>
+    <DisplayColumn>SUB_UNIT_ID</DisplayColumn>
+    <ValueColumn>SUB_UNIT_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+  </Item>
+  <Item id="OPERATION_ID">
+    <DisplayName>OPERATION ID</DisplayName>
+    <ConditionType>COMBO</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID,UNIT_ID,SUB_UNIT_ID</RelatedCondition>
+    <DisplayColumn>OPERATION_ID</DisplayColumn>
+    <ValueColumn>OPERATION_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>N</IncludeAll>
+  </Item>
+  <Item id="PRODUCT_ID">
+    <DisplayName>PRODUCT ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID,UNIT_ID,SUB_UNIT_ID,OPERATION_ID</RelatedCondition>
+    <DisplayColumn>PRODUCT_ID</DisplayColumn>
+    <ValueColumn>PRODUCT_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+	<MaxCount>10</MaxCount>
+  </Item>
+  <Item id="RECIPE_ID">
+    <DisplayName>RECIPE ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID,UNIT_ID,SUB_UNIT_ID,OPERATION_ID,PRODUCT_ID</RelatedCondition>
+    <DisplayColumn>RECIPE_ID</DisplayColumn>
+    <ValueColumn>RECIPE_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+	<MaxCount>10</MaxCount>
+  </Item>
+  <Item id="LOT_ID">
+    <DisplayName>LOT ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID,UNIT_ID,SUB_UNIT_ID,OPERATION_ID,PRODUCT_ID,RECIPE_ID</RelatedCondition>
+    <DisplayColumn>LOT_ID</DisplayColumn>
+    <ValueColumn>LOT_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+	<MaxCount>10</MaxCount>
+  </Item>
+  <Item id="GLASS_ID">
+    <DisplayName>GLASS_ID</DisplayName>
+    <ConditionType>MULTI_CHECK</ConditionType>
+    <DataSource type="1">ds01</DataSource>
+    <RelatedCondition>LAST_UPDATE_DTTS,EQP_ID,UNIT_ID,SUB_UNIT_ID,OPERATION_ID,PRODUCT_ID,RECIPE_ID,LOT_ID</RelatedCondition>
+    <DisplayColumn>GLASS_ID</DisplayColumn>
+    <ValueColumn>GLASS_ID</ValueColumn>
+    <Mandatory>N</Mandatory>
+    <IncludeAll>Y</IncludeAll>
+	<MaxCount>10</MaxCount>
+  </Item>
+</Items>
+</SearchCondition>

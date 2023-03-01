@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommonReportConfiguration id="PIL Chart Report">
+  <!--
+    Node
+        Title : It will be shown at the Title bar
+        EditableSend :
+            It determines whether parameter values can be editable by user before sent.
+            default = N.
+        SendConfirm :
+            It is option to check again for user's password to prevent accidental sending
+            Confirm dialog box always will be shown.
+            If Y, dialog box ask to user for the correct password.
+            If N, dialog box contain just simple confirm message.
+            default = Y
+    -->
+  <Title>PIL Chart Report</Title>
+  <SearchCondition file="TEMP.SearchCondition.xml"></SearchCondition>
+  <!--
+    Attribute
+        useSQL : It is option for using DB table/view or SQL
+  
+    Node
+        ViewName : DB table/view name that data will be searched.
+        ColumnList : Column List that data will be searched.
+        SQL : Custom defined SQL that data will be searched.
+    -->
+  <DataSources>
+    <DataConfig id="ds01" useSQL="Y" useDLL="N" useWebService="N">
+      <!--
+              Need to thinking... How to implement for dynamic SQL in the configuration.
+              The content in QueryParam > refer must be mapping with search condition item.
+          -->
+      <!---->
+      <SQL>
+        <SqlScript>
+          <![CDATA[
+select lot_hst_rawid, max(output_value) as opt_value, max(last_update_dtts) as update_dtts from output_hst_r2r where regexp_like(output_value,'^[0-9]+$') group by lot_hst_rawid
+		          
+   ]]>
+        </SqlScript>
+        <QueryParam>
+
+        </QueryParam>
+      </SQL>
+      <WebService/>
+      <DLL/>
+    </DataConfig>
+
+  </DataSources>
+  <ReportTabs>
+    <ReportTab title="Value History">
+      <Spread visible="T" useDataSource="ds01" autoColumn="Y" />
+      <Chart visible="F" />
+    </ReportTab>
+    <ReportTab title="Data Chart">
+      <Spread visible="F" />
+      <Chart visible="T" useDataSource="ds01" >
+      <!--It can define multi chart.-->
+          <Title>PIL Chart</Title>
+          <!--<GroupType>ALL_IN_ONE|EACH_CHART</GroupType>-->
+          <GroupType>ALL_IN_ONE</GroupType>
+          <Legend visible="T" location="TOP"/>      
+          <!-- if source is SQL_DEFINE, the content would be column name , otherwise would be standard value -->    
+          <Standard source="SQL_DEFINE" visible="F" vertAxis="LEFT" />
+          <Axes>
+            <Axis location="Top" visible ="F"/>
+            <Axis location="Bottom" visible ="T" automatic="T" />
+            <Axis location="Left" visible ="T" automatic="T" />
+            <Axis location="Right" visible ="F"/>
+          </Axes>
+          <Serieses>
+            <Series visible ="T" name="COL1">
+              <VertAxis>Left</VertAxis>
+              <HorizAxis>Bottom</HorizAxis>
+              <SeriesType>LINE</SeriesType>
+              <XMember>update_dtts</XMember>
+              <YMember>opt_value</YMember>
+              <LabelMember></LabelMember>
+              <Group></Group>
+              <ToolTip>lot_hst_rawid={lot_hst_rawid} \n opt_value={opt_value}, \n update_dtts={update_dtts}</ToolTip>
+              <PointerStyle>DIAMOND</PointerStyle>
+            </Series>          
+          </Serieses> 
+        </Chart>
+    </ReportTab>
+  </ReportTabs>
+</CommonReportConfiguration>

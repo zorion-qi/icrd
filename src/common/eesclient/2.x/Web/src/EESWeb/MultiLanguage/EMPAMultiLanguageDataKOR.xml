@@ -1,0 +1,1158 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<multilanguage>
+  <message>
+    <!-- eMPA -->
+    <code name="MPA_INFO_CONDITION_SELECTEQP">장비를 선택하십시오.</code>
+    <code name="MPA_INFO_CONDITION_SELECTCAPA">지수를 선택하십시오.</code>
+    <code name="MPA_INFO_CONDITION_SELECTEQPGRP">설비 그룹을 선택하십시오.</code>
+    <code name="MPA_INFO_CONDITION_INPUTEQPGRP">설비 그룹명을 입력하십시오.</code>
+    <code name="MPA_INFO_CONDITION_INPUTOTHEREQPGRP">다른 설비 그룹명을 입력하십시오.</code>
+    <code name="MPA_INFO_CONDITION_SELECT_GLASSID">Glass ID를 선택하여 주십시오.</code>
+    <code name="MPA_INFO_CONDITION_SELECT_LOTID">LOT ID를 선택하여 주십시오.</code>
+    <code name="MPA_INFO_AUTOREFRESH">아래 버튼을 클릭하면 매3초 마다 자동 Refresh 됩니다.</code>
+    <code name="MPA_INFO_CONDITION_SELEQPCAPA">설비와 지수를 선택하여 주십시오.</code>
+    <code name="MPA_INFO_EQUIPMENT_GROUP_LENGTH">Equipment Group Name을 64자 이하로 입력하세요.</code>
+    <code name="MPA_INFO_OBJECT_NAME_LENGTH">Name을 64자 이하로 입력하세요.</code>
+    <code name="MPA_INFO_SPREAD_DCLICKCELL">현재 cell을 클릭하시면 설비 상세 모니터링 화면이 팝업됩니다.</code>
+    <code name="MPA_INFO_SINGLE_DELETE_CHECKEDROW">삭제하고 싶은 Row를 선택하세요.</code>
+    <code name="MPA_INFO_NODATA1">Data does not exist.</code>
+    <code name="MPA_INFO_NOTEXIST_GLASSID">Glass ID가 존재하지 않습니다.</code>
+    <code name="MPA_INFO_NOTEXIST_COMPARE">비교 대상이 없습니다. 비교 대상을 먼저 조회 하십시오.</code>
+    <code name="MPA_INFO_CONDITION_NOLOT">선택된 LOT이 없습니다.</code>
+    <code name="MPA_INFO_CONDITION_NO2LOT">2개 이상의 Lot을 선택할 수 없습니다.</code>
+    <code name="MPA_INFO_CONDITION_INVAILD_DATETIME">Wrong search condition setting. The start time must be selected earlier than end time.</code>
+    <code name="MPA_INFO_CONDITION_ONLYONEDAY">검색 기간은 1일을 기준으로 하며 1일을 초과할 수 없습니다. 다시 기간을 설정하십시오.</code>
+    <code name="MPA_INFO_CONDITION_EMPTY">EQP ID를 선택하여 주십시오.</code>
+    <code name="MPA_INFO_SPREAD_EXPORT_NODATA">엑셀로 저장할 데이터가 없습니다.</code>
+    <code name="MPA_INFO_SPREAD_SELECT_CELLS">CELL의 범위를 선택하십시오.</code>
+    <code name="MPA_INFO_SPREAD_SINGLE_SELECT_CELLS">각 날짜에 대한 단일의 지수 컬럼을 선택하십시오.</code>
+    <code name="MPA_INFO_SPREAD_NO_NUMBER_CELLS">숫자인 컬럼만 Chart로 보여줍니다.</code>
+    <code name="MPA_INFO_SUCCESS_DELETE_EQPGRP">설비 그룹 정보를 성공적으로 삭제하였습니다.</code>
+    <code name="MPA_INFO_SUCCESS_SAVE_EQPGRP">설비 그룹 정보를 성공적으로 저장하였습니다.</code>
+    <code name="MPA_INFO_QUESTION_DELETE_EQPGRP">선택한 설비 그룹을 삭제하시겠습니까?</code>
+    <code name="MPA_INFO_QUESTION_SAVE_DOWNRULE">Down Rule을 저장하시겠습니까?</code>
+    <code name="MPA_INFO_QUESTION_SAVE_RUNRULE">Run Rule을 저장하시겠습니까?</code>
+    <code name="MPA_INFO_SUCCESS_SAVE_DOWNRULE">Down Rule을 성공적으로 구성하였습니다.</code>
+    <code name="MPA_INFO_SUCCESS_SAVE_RUNRULE">Run Rule을 성공적으로 구성하였습니다.</code>
+    <code name="MPA_INFO_SUCCESS_DEL_DOWNRULE">Down Rule을 성공적으로 삭제하였습니다.</code>
+    <code name="MPA_INFO_SUCCESS_DEL_RUNRULE">Run Rule을 성공적으로 삭제하였습니다.</code>
+    <code name="MPA_INFO_FAIL_SAVE_DOWNRULE">Down Rule을 성공적으로 구성하지 못하였습니다.</code>
+    <code name="MPA_INFO_FAIL_SAVE_RUNRULE">Run Rule을 성공적으로 구성하지 못하였습니다.</code>
+    <code name="MPA_INFO_SUCCESS_DELETE_DOWNRULE">Down Rule을 삭제하시겠습니까?</code>
+    <code name="MPA_INFO_SUCCESS_DELETE_RUNRULE">Run Rule을 삭제하시겠습니까?</code>
+    <code name="MPA_INFO_FAIL_DELETE_DOWNRULE">Down Rule을 삭제하지 못하였습니다.</code>
+    <code name="MPA_INFO_FAIL_DELETE_RUNRULE">Run Rule을 삭제하지 못하였습니다.</code>
+    <code name="MPA_INFO_CONDITION_NOEQP">선택된 설비가 없습니다. 설비를 선택하십시오.</code>
+    <code name="MPA_WARNING_RULE_OVERLAPPED">중복된 룰입니다.</code>
+    <code name="MPA_WARNING_CONDITION_ANDOR"> 의 AND 또는 OR 조건을 선택해 주십시오.</code>
+    <code name="MPA_WARNING_CONDITION_TARGETEQP">Target 설비 ID를 선택해 주십시오.</code>
+    <code name="MPA_WARNING_CONDITION_EXISTDOWNRULE">이미 선택하신 설비에 Down Rule이 존재 합니다. Down Rule을 추가 하시겠습니까?</code>
+    <code name="MPA_WARNING_CONDITION_EXISTRUNRULE">이미 선택하신 설비에 Run Rule이 존재 합니다. Run Rule을 추가 하시겠습니까?</code>
+    <code name="MPA_WARNING_CONDITION_ANDORGROUP">Group에 대한 AND 또는 OR 조건을 선택하십시오.</code>
+    <code name="MPA_ERR_SAVE_EQPGROUP">설비 그룹 정보를 저장하는 중에 에러가 발생하였습니다.</code>
+    <code name="MPA_ERR_DELETE_EQPGRP">설비 그룹 정보를 삭제하는 중에 에러가 발생하였습니다.</code>
+    <code name="MPA_INFO_RULEPOPTEXT1">1. 선택된 설비에 대해 AND 또는 OR 조건을 선택하십시오.</code>
+    <code name="MPA_INFO_RULEPOPTEXT2">2. Target 설비를 선택하여 주십시오.</code>
+    <code name="MPA_INFO_RULEPOPTEXT3">예) a AND b 는 a,b가 모두 Down 이면 Target 설비를 Down으로 변경합니다.</code>
+    <code name="MPA_INFO_RULEPOPTEXT4">a OR b 는 a,b중 하나만 Down이어도 Target 설비를 Down으로 변경합니다.</code>
+    <code name="MPA_INFO_RULEPOPTEXT5">예) a AND b 는 a,b가 모두 Run 이면 Target 설비를 Run으로 변경합니다.</code>
+    <code name="MPA_INFO_RULEPOPTEXT6">a OR b 는 a,b중 하나만 Run이어도 Target 설비를 Run으로 변경합니다.</code>
+    <code name="MPA_PROCESSING_DATA">처리중 입니다. 잠시만 기다리세요...</code>
+    <code name="MPA_LOADING_EXCEL">Excel File을 읽고 있습니다. 잠시만 기다리세요...</code>
+    <code name="MPA_LOADING_DATA">데이터를 조회하고 있습니다. 잠시만 기다리세요...</code>
+    <code name="MPA_OPENING_PAGE">페이지 여는중 입니다. 잠시만 기다리세요...</code>
+    <code name="MPA_LOADING_PAGE">페이지를 로딩중 입니다. 잠시만 기다리세요...</code>
+    <code name="MPA_ERR_PAGE_INIT">페이지 초기화중에 오류가 발생하였습니다. 기준정보를 확인하십시오.</code>
+    <code name="MPA_INFO_MYMONITOR_EMPTY">현 사용자에 대한 관심 설비와 지수가 등록되어 있지않습니다. MyMenu 화면에서 등록하시길 바랍니다.</code>
+    <code name="MPA_ERROR_CUSUM">CUSUM Chart는 Parameter 하나만 선택해야 합니다. </code>
+    <code name="MPA_FILTER_LOT"> [와일드카드(*)사용 : LOT*,*LOT*,*LOT ],       [ 콤마(,)사용 : LOT001,LOT002 ],             [ 특정 LOT 검색 : LOT001 ]</code>
+    <code name="MPA_FILTER_WIP"> [와일드카드(*)사용 : EX*,*EX*,*EX ], [ 콤마(,)사용 : EX01,EX02 ], [ 특정 검색 : EX01 ]</code>
+    <code name="MPA_SELECT_GROUP">그룹이 지정되지 않았습니다. 그룹을 지정하여 주십시오. </code>
+    <code name="MPA_AUTHENTIFICATION_FAIL">인증을 실패하였습니다.</code>
+    <code name="MPA_LODING_FAIL">데이터를 읽는데 실패하였습니다. 다시 시도하여 주세요.</code>
+    <code name="MPA_INFO_RAM_INDEX_SELECT">Please select index.</code>
+    <code name="MPA_INFO_RAM_INDEX_SELECT_AGAIN">Please select index again, Just can select 2 items of index.</code>
+    <code name="MPA_INFO_GTP_STATUS_DETAIL">There have no detail information for this state</code>
+    <code name="MPA_INFO_ST_SIMULATOR_LOWER_SPEC">Are you sure set the span time is </code>
+    <code name="MPA_INFO_ST_SIMULATOR_UPPER_SPEC">Are you sure set the screen rate is</code>
+    <code name="MPA_VALIDATION_ALARM_INTERLOCK01">Interlock을 적용 하기전에 Interlock Rule을 설정 하셔야 합니다.</code>
+    <code name="MPA_ITEM_ALARM_INTERLOCK_FILTER01">전체보기</code>
+    <code name="MPA_ITEM_ALARM_INTERLOCK_FILTER02">Rule 설정된 목록</code>
+    <code name="MPA_ITEM_ALARM_INTERLOCK_FILTER03">Rule 미설정된 목록</code>
+
+    <code name="MPA_ST_SPEC_POPUP_DUPLICATE">중복되는 항목이 존재합니다.</code>
+    <code name="MPA_ST_SPEC_POPUP_INVALID_LSL">LSL값이 유효하지 않습니다.</code>
+    <code name="MPA_ST_SPEC_POPUP_INVALID_TARGET">Target값이 유효하지 않습니다.</code>
+    <code name="MPA_ST_SPEC_POPUP_INVALID_USL">USL값이 유효하지 않습니다.</code>
+
+    <code name="MPA_BUTTON_PERMISSION_MSG">권한이 없습니다.</code>
+
+    <code name="MPA_ALLOW_SINGLE_SELECTED_ROW">하나의 행만 선택해 주시길 바랍니다.</code>
+    <code name="MPA_INFO_COPY_SUCCESS">복사가 성공적으로 수행되었습니다.</code>
+    <code name="MPA_INFO_COPY_FAIL">복사가 성공적으로 수행되지 않았습니다.</code>
+
+    <code name="MPA_INFO_ST_SIMULATOR_NORMAL_VALID">Sample size의 갯수는 1이상이어야 합니다.</code>
+
+    <code name="MPA_INPUT_CODE">STANDARD CODE 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_INPUT_STATE">STATE 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_INPUT_ALIAS">ALIAS 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_INPUT_STATELEVEL">LEVEL 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_INPUT_COLOR">COLOR 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_INPUT_USED_YN">USE 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+
+    <code name="MPA_LOSS_INPUT_CATEGORY">CATEGORY LIST 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_LOSS_INPUT_CODE">CODE 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_LOSS_INPUT_NAME">NAME 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_LOSS_INPUT_ALIAS">ALIAS 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name="MPA_LOSS_INPUT_COLOR">COLOR 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    
+    <code name="MPA_INPUT_UNIQUE_CHECK">중복되는 값이 존재합니다. 해당 컬럼의 값은 중복될 수 없습니다.</code>
+    <code name="MPA_INPUT_INVALID_VALUE">입력값이 유효하지 않습니다. 범위({0})</code>
+
+    <code name="MPA_ST_MGMT_ADD_VALID_MSG">데이터를 추가하기전에 반드시 조회를 먼저 해야 합니다.</code>
+    <code name="MPA_ST_MGMT_SELECT_ST_VALID_MSG">ST(Standard Time) Type을 선택 하지 않았습니다. ST(Standard Time) Type을 선택 하십시오.</code>
+    <code name="MPA_ST_MGMT_CONSTRAINT_VALID_MSG">추가 할 값은 기존값 포함하여 유일 해야 합니다. 중복되는 값이 존재합니다. 중복값 제외하고 추가 하시겠습니까?\r\nValues\r\n-EQPID:{0}\r\n-PRODUCT:{1}\r\n-RECIPE:{2}\r\n-RULE:{3}</code>
+    <code name="MPA_ST_MGMT_PRODUCTID_NOTCHECKED">Product ID를 선택하십시오.</code>
+
+    <code name="MPA_MYMON_REG_GROUP_VALID_MSG">조회를 먼저 하지 않으면, Group을 등록할 수 없습니다. 먼저 조회를 하십시오.</code>
+    <code name="MPA_MYMON_EXP_EXCEL_VALID_MSG">조회를 먼저 하지 않으면, Sheet의 데이터를 export할 수 없습니다. 먼저 조회를 하십시오.</code>
+
+    <code name="MPA_MYMON_HIST_VIEW_VALID_MSG">장비의 이력 정보를 보기위하여 장비가 선택되어야 합니다. 장비를 선택 하십시오.</code>
+
+    <code name="MPA_GRMON_UNIQUE_CHECK">STANDARD CODE 또는 STATE 컬럼은 고유값을 가져야합니다. 다시 확인하여 주십시오.</code>
+    <code name ="MPA_COLOR_VALID_CHECK">색상이 유효하지 않습니다. 다른 색상을 입력해 주십시오.</code>
+
+    <code name ="MPA_TEXT_VALID_CHECK">You must input the {0}.</code>
+
+    <code name="MPA_INPUT_PARA">{0} 컬럼의 값이 비어 있습니다. 필수 입력 사항입니다.</code>
+    <code name ="MPA_SELECT_CONDITION">Rule을 선택하여 주십시오.</code>
+    <code name ="MPA_STEP_SETTING_NO_DATA">Step Settings Data가 존재하지 않습니다.</code>
+    <code name ="MPA_CANT_SIMULATION">Historgam data가 존재하지 않으므로 Simulation을 할 수 없습니다.</code>
+    <code name ="MPA_NOT_CONFIRMED_MEMO">확인하지 않은 메모가 존재합니다.</code>
+    <code name ="MPA_SAVE_FAIL">저장에 실패하였습니다.{0}</code>
+    <code name ="MPA_SAME_GROUP_ID_EXIST">Group ID가 이미 존재합니다.</code>
+    <code name ="MPA_DATE_SHIFTLY_C">C구간의 검색은 23시 이후에 가능합니다.</code>
+
+  </message>
+  <variable>
+    <!-- ################################# eMPA ################################## -->
+
+    <!-- condition Part button -->
+    <code name="SEARCH">검색</code>
+
+    <!-- Condition Part label -->
+    <code name="PERIODTYPE">기간유형</code>
+    <code name="PERIOD">기간</code>
+    <code name="CAPATYPE">Capa. Type</code>
+    <code name="CAPA">지표</code>
+    <code name="VIEWTYPE">보기유형</code>
+    <code name="VIEWCOUNT">보기갯수</code>
+    <code name="MODEL">MODEL</code>
+    <code name="EQPID">EQ ID</code>
+    <code name="SUBEQPID">SUB-EQPID</code>
+    <code name="MODULELEVEL">LEVEL</code>
+    <code name="MODULE">MODULE</code>
+    <code name="YEAR">년</code>
+    <code name="MONTH">달</code>
+    <code name="PART">PART</code>
+    <code name="CNTTYPE">CNT TYPE</code>
+    <code name="ALARMCODE">ALARM CODE</code>
+    <code name="ALARMID">ALARM ID</code>
+    <code name="OK">확인</code>
+    <code name="CANCEL">취소</code>
+    <code name="EPQID">설비 목록</code>
+    <code name="CAPAID">지수 목록</code>
+    <code name="SELECTEDITEM">Selected Items</code>
+    <code name="EQPGROUP">설비 그룹</code>
+    <code name="SELECTEDEQP">선택한 설비</code>
+    <code name="SELECTEDCAPA">선택한 지수</code>
+    <code name="SELECTEDLOT">선택한 LOT</code>
+    <code name="TARGETEQP">Target 설비</code>
+    <code name="SETTIME">시간</code>
+    <code name="TIMEUNIT">(초)</code>
+    <code name="EQUIPMENTCAPA">설비 지수</code>
+    <code name="EQUIPMENTLIST">설비 목록</code>
+
+    <code name ="AUTOSET_SHIFT_A">A</code>
+    <code name ="AUTOSET_SHIFT_B">B</code>
+    <code name ="AUTOSET_SHIFT_C">C</code>
+    <code name ="AUTOSET_SHIFT_D">일간</code>
+    <code name ="AUTOSET_SHIFT_W">주간</code>
+    <code name ="AUTOSET_SHIFT_M">월간</code>
+    <code name ="AUTOSET_SHIFT_U">사용자 정의</code>
+
+    <!-- Data Part Button -->
+    <code name="EXPORT">내보내기</code>
+    <code name="ANALYSIS">분석</code>
+    <code name="RAWDATA">데이터</code>
+    <code name="COPYTO">복사</code>
+    <code name="SPCRULE">SPC Rule Chart</code>
+    <code name="EQPSEARCH">설비검색</code>
+    <code name="NORMAL">정규분포</code>
+    <code name="SAVE">저장</code>
+    <code name="SAVEAS">새이름으로 저장</code>
+    <code name="CLEAR">초기화</code>
+    <code name="DELETE">삭제</code>
+    <code name="CHARTVIEW">CHART</code>
+    <code name="SERIESTYPE">SERIES TYPE</code>
+    <code name="INITIALIZE">초기화</code>
+    <code name="ETC">기타</code>
+
+    <!-- Data Part label -->
+    <code name="FREEZECOL">고정 열</code>
+    <code name="BASETIME">기준시간</code>
+    <code name="CATEGORY">분석 유형</code>
+    <code name="CLOSE">닫기</code>
+    <code name="ALIGN">정렬</code>
+    <code name="DEFAULT">원래대로</code>
+
+    <code name="MPA_PRD">Productive Time</code>
+    <code name="MPA_UPTM">UpTime</code>
+    <code name="MPA_TTM">Total Time</code>
+
+    <code name="MPA_CURRENTTIME">금일 현재 시간</code>
+    <code name="MPA_YESTERDAY">어제</code>
+    <code name="MPA_PREVIOUS">이전 Shift</code>
+    <code name="MPA_USERDEFINED">사용자 정의</code>
+    <code name="MPA_DAILY">일간</code>
+    <code name="MPA_WEEKLY">주간</code>
+    <code name="MPA_MONTHLY">월간</code>
+
+    <code name="MPA_WORST_COUNT">수(Count)</code>
+    <code name="MPA_WORST_RATE">비율(Rate)</code>
+    <code name="MPA_WORST_CUMULATIVERATE">누적비율(Cumulative Rate)</code>
+    <code name="MPA_WORST_ETC">ETC(기타)</code>
+
+    <code name="MPA_TAT_TOTALLOT">Total LOT</code>
+    <code name="MPA_TAT_AVGTAT">TAT (AVG)</code>
+    <code name="MPA_TAT_MAXTAT">TAT (MAX)</code>
+    <code name="MPA_TAT_MINTAT">TAT (MIN)</code>
+    <code name="MPA_TAT_RUNRATIO">Run Ratio</code>
+    <code name="MPA_TAT_IDLERATIO">Idle Ratio</code>
+    <code name="MPA_TAT_ALARMCNT">Alarm (Cnt.)</code>
+    <code name="MPA_TAT_INTERLOCK">Interlock (Cnt.)</code>
+    <code name="MPA_TAT_CHART">Active/Waiting Time 분포</code>
+
+    <!-- 기타 라벨 모음 -->
+    <code name="MPA_POPUP_DEF_RULETARGETEQP">Target 설비</code>
+    <code name="MPA_POPUP_DEF_DOWNRULE1">기존 Down Rule</code>
+    <code name="MPA_POPUP_DEF_DOWNRULE2">신규 Down Rule</code>
+    <code name="MPA_POPUP_DEF_RUNRULE1">기존 Run Rule</code>
+    <code name="MPA_POPUP_DEF_RUNRULE2">신규 Run Rule</code>
+
+    <code name="MPA_ENG">Engineering Time</code>
+    <code name="MPA_SDT">Scheduled DownTime</code>
+    <code name="MPA_UDT">UnScheduled DownTime</code>
+    <code name="MPA_NST">Non-Scheduled Time</code>
+    <code name="MPA_SBY">Standby Time</code>
+
+    <code name="MPA_SIGN_EQUALS">같다.</code>
+    <code name="MPA_SIGN_NOTEQUALS">같지 않다.</code>
+    <code name="MPA_SIGN_GREATER">보다 크다.</code>
+    <code name="MPA_SIGN_GREATEREQUAL">보다 크거나 같다.</code>
+    <code name="MPA_SIGN_LESS">보다 작다.</code>
+    <code name="MPA_SIGN_LESSEQUAL">보다 작거나 같다.</code>
+
+    <code name="MPA_TTEST_COL1_TEXT">hypothesis</code>
+    <code name="MPA_TTEST_COL1_VALUE"> H0 : u1 = u2 H1 : u1 != u2 </code>
+    <code name="MPA_TTEST_COL2_TEXT">t-Statistic</code>
+    <code name="MPA_TTEST_COL3_TEXT">p-value</code>
+    <code name="MPA_TTEST_COL4_TEXT">Significance Level</code>
+    <code name="MPA_TTEST_COL5_TEXT">Result</code>
+    <code name="MPA_TTEST_COL1_VALUE1">귀무가설을 기각하고 대립가설을 받아들인다. 즉, 두 평균이 다르다.</code>
+    <code name="MPA_TTEST_COL1_VALUE2">대립가설을 기각하고 귀무가설을 받아들인다. 즉, 두 평균이 같다.</code>
+
+    <!-- Chart and Spread내의 text 정의 -->
+    <!--  *Loss -->
+    <code name="MPA_LOSSCHART_LEFT_TITLE1">분[Time]</code>
+    <code name="MPA_LOSSCHART_RIGHT_TITLE1">수[Glass]</code>
+    <code name="MPA_LOSSCHART_LEFT_TITLE2">표준 Glass_AVG</code>
+    <code name="MPA_LOSSCHART_HEADER">ST: {0}(분/Glass)   AVG: {1}(분/Glass)   Min: {2}(분)   Max: {3}(분)</code>
+    <code name="MPA_LOSSCHART_SERIES_NAME">표준 LOT 투입시간, 실제 LOT 투입시간, 설비 DOWN, PM, Jam Event 발생, Slow Speed</code>
+
+
+    <!-- eMPA Page Title-->
+    <code name="MPA_MONITORING_MYMONITORING">My Monitoring</code>
+    <code name="MPA_MONITORING_GROUPMONITORING">그룹 상세 정보</code>
+    <code name="MPA_MONITORING_EQPINFORMATION">설비 상세 정보</code>
+    <code name="MPA_MONITORING_EQPHISTORY">설비 HISTORY</code>
+
+    <code name="MPA_WIPANALYSIS_LOTSUMMARY">LOT SUMMARY</code>
+    <code name="MPA_WIPANALYSIS_LOTHISTORY">LOT HISTORY</code>
+    <code name="MPA_WIPANALYSIS_LOTTRACECHART">LOT TRACE CHART</code>
+    <code name="MPA_WIPANALYSIS_PROCESSTIME">PROCESS TIME ANALYSIS</code>
+    <code name="MPA_WIPANALYSIS_MCCANALYSIS">MCC 분석</code>
+    <code name="MPA_WIPANALYSIS_STANALYSIS">ST 분석</code>
+
+    <code name="MPA_INDEXANALYSIS_BASEONEQUIPMENT">설비별 분석</code>
+    <code name="MPA_INDEXANALYSIS_BASEONPERIOD">기간별 분석</code>
+    <code name="MPA_INDEXANALYSIS_TOTALREPORT">TOTAL REPORT</code>
+    <code name="MPA_INDEXANALYSIS_CUSTOMREPORT">사용자 정의 보고서</code>
+    <code name="MPA_INDEXANALYSIS_LOSSANALYSIS">유실율 분석</code>
+
+    <code name="MPA_DOWNANALYSIS_TOTALREPORT">TOTAL REPORT</code>
+    <code name="MPA_DOWNANALYSIS_DETAILREPORT">상세 보고서</code>
+    <code name="MPA_DOWNANALYSIS_BASEONEQUIPMENT">설비별 분석</code>
+    <code name="MPA_DOWNANALYSIS_BASEONPERIOD">기간별 분석</code>
+    <code name="MPA_DOWNANALYSIS_WORST10GRAPH">WORST10GRAPH</code>
+
+    <code name="MPA_MODELING_EQUIPMENT">EES Modeler-Equipment</code>
+    <code name="MPA_MODELING_EVENT">EES Modeler-Event</code>
+    <code name="MPA_MODELING_ALARM">EES Modeler-Alarm</code>
+    <code name="MPA_MODELING_STATUSVARIABLE">EES Modeler-Statusvariable</code>
+    <code name="MPA_MODELING_EVENTREPORT">EES Modeler-Eventreport</code>
+    <code name="MPA_MODELING_MCC">MCC Modeling</code>
+    <code name="MPA_MODELING_DOWNRULE">Down Rule</code>
+    <code name="MPA_MODELING_RUNRULE">Run Rule</code>
+    <code name="MPA_INDEXTABLE">Index_table</code>
+
+    <code name="MPA_MYMENU">My Menu</code>
+
+    <!-- eMPA Sub Title (DATA TAB TITLE)-->
+    <code name="MPA_EQPMONITORING">설비 정보</code>
+    <code name="MPA_EQPMONITORING_TITLE1">설비 상태 정보</code>
+    <code name="MPA_EQPMONITORING_TITLE2">설비상태 요약 정보</code>
+    <code name="MPA_EQPMONITORING_TITLE3">Sub-Unit및 Event/Alarm 정보</code>
+    <code name="MPA_EQPMONITORING_TITLE4">설비 전체 State 변경 정보</code>
+    <code name="MPA_EQPMONITORING_TITLE5">Main 설비 Event/Alarm 정보</code>
+    <code name="MPA_EQPMONITORING_TITLE6">Sub 설비 Event/Alarm 정보</code>
+
+    <code name="MPA_PORTINFORMATION_TITLE">PORT</code>
+    <code name="MPA_PORT_STATUS_CHANGE_SUMMARY">Port 상태 변경 요약 정보</code>
+    <code name="MPA_PORT_STATUS_CHANGE_CHART">Port 요약 차트</code>
+    <code name="MPA_PORT_EVENT_DATA">Port Event History Data </code>
+    <code name="MPA_PORT_EVENT_DATA_CHART">Port Event History Chart</code>
+
+    <code name="MPA_GRP_CHANGED_EQP_STATUS">설비 상태 변경 정보</code>
+    <code name="MPA_GRP_EQP_STATUS_SUMMARY">설비 상태 요약 정보</code>
+
+    <code name="MPA_DOWNBYEQP_TITLE">설비별 ALARM 동향</code>
+    <code name="MPA_DOWNBYPERIOD_TITLE">기간별 ALARM 동향</code>
+    <code name="MPA_DOWN_DETAILREPORT_TITLE">월간/일간 동향</code>
+    <code name="MPA_DOWN_TOTALREPORT_TITLE">TOTAL REPORT</code>
+    <code name="MPA_DOWN_WORST10_TITLE">WORST 10 DATA</code>
+    <code name="MPA_ALARM_TRENDCHART_TITLE">ALARM TREND CHART</code>
+
+    <code name="MPA_EQPHISTORY_ALARM_TITLE">ALARM</code>
+    <code name="MPA_EQPHISTORY_EVENT_TITLE">EVENT</code>
+    <code name="MPA_EQPHISTORY_STATE_TITLE">STATE</code>
+
+    <code name="MPA_MYMONITOR_TITLE">관심 설비 정보</code>
+    <code name="MPA_MYMENU_TITLE">설정</code>
+    <code name="MPA_EQPINFORMATION_TITLE">EQUIPMENTS</code>
+    <code name="MPA_SUBEQPINFORMATION_TITLE">SUB-EQUIPMENTS</code>
+    <code name="MPA_EQPHISTORY_TITLE">History Data</code>
+    <code name="MPA_EQP_STATE_STACK_CHART_TITLE">설비 상태 차트</code>
+
+    <code name="MPA_GROUPMON_TITLE1">현재 설비상태(건수)</code>
+    <code name="MPA_GROUPMON_TITLE2">현재 설비상태차트</code>
+    <code name="MPA_GROUPMON_TITLE3">설비상태 변경 이력</code>
+
+    <code name="MPA_WIPTRACECHART_TITLE">LOT Trace Chart</code>
+    <code name="MPA_WIPTRACECHART_TITLE2">Equipment State Chart</code>
+    <code name="MPA_WIPPROCTACTCHART_TITLE">Process Time / Tact Time Graph</code>
+    <code name="MPA_WIPEQPHISTORY_TITLE">LOT History</code>
+
+    <code name="MPA_WIPLOTSUMMARY_TITLE1">일별 생산량 변화(Total)</code>
+    <code name="MPA_WIPLOTSUMMARY_TITLE2">설비별 비교</code>
+    <code name="MPA_WIPLOTSUMMARY_TITLE3">Product별 비교</code>
+    <code name="MPA_WIPLOTSUMMARY_TITLE4">Recipe별 비교</code>
+    <code name="MPA_WIPLOTSUMMARY_TITLE5">Lot Summary RawData</code>
+
+    <code name="MPA_WIPST_TITLE1">일별 평균 작업시간 비교</code>
+    <code name="MPA_WIPST_TITLE2">설비별 작업 시간 비교</code>
+    <code name="MPA_WIPST_TITLE3">Product별 작업 시간 비교</code>
+    <code name="MPA_WIPST_TITLE4">Recipe별 작업 시간 비교</code>
+    <code name="MPA_WIPST_TITLE5">작업 시간 비교 RawData</code>
+
+    <code name="MPA_WIPLOTSUMMARY_CHART_LABEL_LEFT_PRODUCTIVITY">[ Productivity ]</code>
+    <code name="MPA_WIPLOTSUMMARY_CHART_LABEL_BOTTOM_DAY">[ DAY ]</code>
+
+    <code name="MPA_WIPST_TITLE">ST CHART</code>
+    <code name="MPA_WIPMCC_CHART">MCC CHART</code>
+    <code name="MPA_WIPMCC_DATA">LOT DATA</code>
+
+    <code name="MPA_MODELING_MCC_DATA">MCC 설정</code>
+
+    <code name="MPA_DOWNRULE1">Sub Equipment 목록</code>
+    <code name="MPA_DOWNRULE2">Down Rule 조건</code>
+    <code name="MPA_RUNRULE1">Sub Equipment 목록</code>
+    <code name="MPA_RUNRULE2">Run Rule 조건</code>
+
+    <code name="MPA_MODELING_STATE">STATE MODELING</code>
+
+    <code name="MPA_INDEX_BOE">설비별 지수 이력</code>
+    <code name="MPA_INDEX_BOE_CHART">설비별 지수 챠트</code>
+    <code name="MPA_INDEX_BOP">기간별 지수 이력</code>
+    <code name="MPA_INDEX_BOP_CHART">기간별 지수 챠트</code>
+    <code name="MPA_INDEX_TOTALREPORT">TOTAL REPORT CHART</code>
+    <code name="MPA_INDEX_CUSTOMREPORT">CUSTOM REPORT [ DATA / CHART ]</code>
+
+    <code name="MPA_SPC_XCHART">X-CHART</code>
+    <code name="MPA_SPC_RSCHART">Rs-CHART</code>
+    <code name="MPA_SPC_CUSUMCHART">CUSUM CHART</code>
+    <code name="MPA_SPC_EWMACHART">EWMA CHART</code>
+    <code name="MPA_SPC_MACHART">MA CHART</code>
+
+    <code name="MPA_LOSS_SUMMARY">유실 발생 Summary</code>
+    <code name="MPA_LOSS_DISTRIBUTION">유실 발생 분포</code>
+    <code name="MPA_LOSS_GENSTATE">유실 발생 변동(15일)</code>
+    <code name="MPA_LOSS_HISTORY">유실 발생 History</code>
+    <code name="MPA_LOSS_LOTINFO">LOT 정보</code>
+    <code name="MPA_LOSS_LOTPROGRESSTIME">설비 진행 시간</code>
+    <code name="MPA_LOSS_TACTLOSSLOTTRACE">LOT 진행별 TACT LOSS 및 설비 LOT Trace Chart</code>
+    <code name="MPA_SPREAD_FILTER">찾을 조건 :</code>
+
+    <code name="MPA_WIPANALYSIS_TAT_DATATAB1">TAT Chart</code>
+    <code name="MPA_WIPANALYSIS_TAT_DATATAB2">TAT Summary</code>
+    <code name="MPA_WIPANALYSIS_TAT_DATATAB3">Alarm History</code>
+
+    <code name="MPA_INDEXANALYSIS_DIFF_DATATAB1">Data 1</code>
+    <code name="MPA_INDEXANALYSIS_DIFF_DATATAB2">Data 2</code>
+    <code name="MPA_INDEXANALYSIS_DIFF_DATATAB3">Verification</code>
+    <code name="MPA_INFO_CONDITION_NO_SELECT">Please Select Condition First</code>
+
+    <!-- eMPA popup title -->
+    <code name="MPA_POPUP_TITLE_LOTTRACE">LOT TRACE Data</code>
+    <code name="MPA_POPUP_TITLE_TACTLOSS">LOT 진행별 TACT LOSS 데이터</code>
+    <code name="MPA_POPUP_TITLE_PROGRESSTIME">설비 진행 시간 데이터</code>
+    <code name="MPA_POPUP_TITLE_LOTTRACEANALYSIS">LOT TRACE Data Analysis</code>
+    <code name="MPA_POPUP_TITLE_PROCESSTIME">PROCESS TIME Data</code>
+    <code name="MPA_POPUP_TITLE_TACTTIME">TACT TIME Data</code>
+    <code name="MPA_POPUP_TITLE_DIFFRAWDATA">DIFFERENCE ANALYSIS</code>
+    <code name="MPA_POPUP_TITLE_UPEH">UPEH Data</code>
+    <code name="MPA_POPUP_TITLE_LOSSDETAIL">LOSS 데이터</code>
+    <code name="MPA_POPUP_TITLE_CAPAEQUIPMENT">설비별 지수 분석 CHART</code>
+    <code name="MPA_POPUP_TITLE_CAPAPERIOD">기간별 지수 분석 CHART</code>
+    <code name="MPA_POPUP_TITLE_LOTTRACECHART">LOT TRACE CHART</code>
+    <code name="MPA_POPUP_TITLE_NORMALDISTCHART">Normal Distribution</code>
+    <code name="MPA_POPUP_TITLE_MYMENU">관심 설비 등록</code>
+    <code name="MPA_POPUP_TITLE_EQUIPMENTINFO">설비 상세 정보</code>
+    <code name="MPA_POPUP_TITLE_MODELRUNRULE">Modeling Run Rule</code>
+    <code name="MPA_POPUP_TITLE_MODELDOWNRULE">Modeling Down Rule</code>
+    <code name="MPA_POPUP_TITLE_DEFINEDOWNRULE">Down Rule 정의</code>
+    <code name="MPA_POPUP_TITLE_DEFINERUNRULE">Run Rule 정의</code>
+    <code name="MPA_POPUP_TITLE_SPCRULE">SPC Rule</code>
+    <code name="MPA_POPUP_TITLE_LOSSLOTTRACE">LOT Trace 분석</code>
+    <code name="MPA_POPUP_TITLE_CUSTOMFILTER">사용자 지정 필터</code>
+    <code name="MPA_POPUP_TITLE_WORST10BYEQP">설비별 Alarm 발생 건수</code>
+    <code name="MPA_POPUP_TITLE_WORST10BYALARM">Alarm별 Alarm 발생 건수</code>
+    <code name="MPA_POPUP_TITLE_GTP_DETAIL_SD">SECOND STATE CHART</code>
+    <code name="MPA_POPUP_TITLE_GTP_DETAIL_TH">THIRD STATE CHART</code>
+    <code name="MPA_POPUP_TITLE_ALARM_TREND_EQP">ALARM TREND EQP</code>
+    <code name="MPA_POPUP_TITLE_ALARM_TREND_ALARM">ALARM TREND ALARM</code>
+    <code name="MPA_POPUP_TITLE_ALARM_INTERLOCK_RULE">Interlock Rule 설정</code>
+    <code name="MPA_POPUP_TITLE_ST_SUM_CONFIG">ST Summary 설정</code>
+    <code name="MCC_CHART_RAWDATA">MCC RAW DATA</code>
+
+    <!-- UI Style 설정 파일 경로 -->
+    <code name="MPA_PAGE_UI_GROUPMONITORING">UIStyle/StyleGroupMonitoring.xml</code>
+    <code name="MPA_PAGE_UI_EQUIPMENTHISTORY">UIStyle/StyleEqpHistory.xml</code>
+    <code name="MPA_PAGE_UI_DOWNRUNRULE">UIStyle/StyleDownRunRule.xml</code>
+    <code name="MPA_PAGE_UI_LOTHISTORY">UIStyle/StyleLOTHistory.xml</code>
+    <code name="MPA_PAGE_UI_LOTTRACECHART">UIStyle/StyleLOTTraceChart.xml</code>
+    <code name="MPA_PAGE_UI_PROCESSTIME">UIStyle/StyleProcessTime.xml</code>
+    <code name="MPA_PAGE_UI_MCC">UIStyle/StyleMCC.xml</code>
+    <code name="MPA_PAGE_UI_EQPLOSS">UIStyle/StyleEQPLoss.xml</code>
+    <code name="MPA_PAGE_UI_DOWNBASEONEQP">UIStyle/StyleDownBaseOnEquipment.xml</code>
+    <code name="MPA_PAGE_UI_DOWNBASEONPERIOD">UIStyle/StyleDownBaseOnPeriod.xml</code>
+    <code name="MPA_PAGE_UI_DOWNWORST10">UIStyle/StyleWorst10Graph.xml</code>
+    <code name="MPA_PAGE_UI_SUB_EQPINFOSUBUNIT">UIStyle/StyleEquipmentInfo.xml</code>
+    <code name="MPA_PAGE_UI_SUB_LOSSRAWDATA">UIStyle/StyleRawEQPLoss.xml</code>
+    <code name="MPA_PAGE_UI_SUB_LOTTRACEDATA">UIStyle/StyleRawLOTTrace.xml</code>
+    <code name="MPA_PAGE_UI_SUB_PROCESSTIMEDATA">UIStyle/StyleRawProcessTime.xml</code>
+    <code name="MPA_PAGE_UI_SUB_TACTTIMEDATA">UIStyle/StyleTactTime.xml</code>
+    <code name="MPA_PAGE_UI_SUB_LOSSPROCESSTIME">UIStyle/StyleLOSSProcessTime.xml</code>
+
+    <!-- ################################# MPA ##################################### -->
+
+    <!-- MPA Title Define -->
+    <code name="MPA_TITLE_EQP_MAPPING_DATA">Equipment Mapping Data</code>
+    <code name="MPA_TITLE_EQP_MODELING_DATA">Equipment Modeling Data</code>
+    <code name="MPA_TITLE_ST_MODELING">ST Modeling</code>
+    <code name="MPA_TITLE_VIRTUAL_EQP_MODELING">Virtual Equipment Modeling</code>
+    <code name="MPA_TITLE_PROCESS_GROUP_MODELING">Process Group Modeling</code>
+    <code name="MPA_TITLE_EPR_RATIO">EPR Ratio Modeling</code>
+    <code name="MPA_TITLE_KPI_REPORT">Key Performance Index Report</code>
+    <code name="MPA_TITLE_EQP_STATUS_REPORT">Equipment State Report</code>
+    <code name="MPA_TITLE_EQP_EFFICIENCY_REPORT">Equipment Efficiency Report</code>
+    <code name="MPA_TITLE_ALARM_REPORT">Alarm Monitoring Report</code>
+    <code name="MPA_TITLE_ST_VIEW_REPORT_TOP">ST View : Process/Tact Time</code>
+    <code name="MPA_TITLE_ST_VIEW_REPORT_BUTTOM">Standard Time Trend</code>
+    <code name="MPA_TITLE_GTP_REPORT">Graphic Tool Performance</code>
+    <code name="MPA_TITLE_OEE_CHART">OEE Chart Report</code>
+    <code name="MPA_TITLE_OEE_TABLE_REPORT">OEE Table Report</code>
+    <code name="MPA_TITLE_RAM_REPORT">Reliability, Availability, Maintainability Report</code>
+    <code name="MPA_WIPSTSIMULATOR_TITLE">Standard Time Simulator</code>
+    <code name="MPA_EQPSTATUS_TITLE">Eqp State</code>
+    <code name="MPA_AREA_MONITORING_TITLE">Area Monitoring</code>
+    <code name="MPA_EQP_GROUP_MODELING_TITLE">Eqp Group Modeling</code>
+    <code name="MPA_TITLE_EQPGISTORYCHART">Eqp History Chart</code>
+    <code name="MPA_TITLE_REALTIME">Real Time</code>
+
+    <code name="MPA_TITLE_ST_SPEC_MODEL">Modeling ST Specification</code>
+    <code name="MPA_TITLE_ST_SPEC_MODEL_POPUP">Add ST Specification</code>
+
+    <!-- Columns Define -->
+    <code name="MPA_COLUMN_INSERT">INSERT</code>
+    <code name="MPA_COLUMN_MODIFY">MODIFY</code>
+    <code name="MPA_COLUMN_UPDATE">UPDATE</code>
+    <code name="MPA_COLUMN_DELETE">DELETE</code>
+    <code name="MPA_COLUMN_SELECT">SELECT</code>
+    <code name="MPA_COLUMN_FILTER_RULE">RULE</code>
+    
+    <code name="MPA_COLUMN_NEW">NEW</code>
+    <code name="MPA_COLUMN_SITE">LINE</code>
+    <code name="MPA_COLUMN_AREA">AREA</code>
+    <code name="MPA_COLUMN_DEPT">DEPT</code>
+    <code name="MPA_COLUMN_EQP_MODEL">EQP MODEL</code>
+    <code name="MPA_COLUMN_EQP_GROUP">EQP GROUP</code>
+    <code name="MPA_COLUMN_EQP_ID">EQP ID</code>
+    <code name="MPA_COLUMN_UNITID">UNIT ID</code>
+    <code name="MPA_COLUMN_SUBUNIT">SUBUNIT ID</code>
+    <code name="MPA_COLUMN_SUBEQP_CODE">SUBUNIT ID</code>
+    <code name="MPA_COLUMN_SUBSTRATE_ID">SUBSTRATE ID</code>
+    <code name="MPA_COLUMN_MODULE_NAME">MODULE NAME</code>
+    <code name="MPA_COLUMN_MODULE_TYPE_CD">MODULE_TYPE_CD</code>
+    <code name="MPA_COLUMN_PARENT">PARENT_EQP_ID</code>
+    <code name="MPA_COLUMN_TARGETEQP">TARGET_EQPID</code>
+    <code name="MPA_COLUMN_RTC_STATUS">RTC STATE</code>
+    <code name="MPA_COLUMN_PCS_STATUS">PCS STATE</code>
+    <code name="MPA_COLUMN_OEE_ADDED_FLAG">OEE ADDED FALG</code>
+    <code name="MPA_COLUMN_TRIGGER">TARGET EQP</code>
+    <code name="MPA_COLUMN_ST_RULENAME">RULE NAME</code>
+    <code name="MPA_COLUMN_ST_TIME_SPEC">T/S 50%</code>
+    <code name="MPA_COLUMN_ST_SCREEN_RATE">S/R 30%</code>
+    <code name="MPA_COLUMN_LR_CHECK">LR CHECK</code>
+    <code name="MPA_COLUMN_LOW_RANK">LOW RANK</code>
+    <code name="MPA_COLUMN_HR_CHECK">HR CHECK</code>
+    <code name="MPA_COLUMN_HIGH_RANK">HIGH RANK</code>
+    <code name="MPA_COLUMN_ONLY_STEP">ONLY STEP</code>
+    <code name="MPA_COLUMN_SHORT_TERM_IDLE">SHORT TERM IDLE</code>
+    <code name="MPA_COLUMN_PRODUCT_ID">PRODUCT</code>
+    <code name="MPA_COLUMN_EQUIPMENT_ID">EQP ID</code>
+    <code name="MPA_COLUMN_RECIPE_ID">RECIPE</code>
+    <code name="MPA_COLUMN_LOT_ID">LOT ID</code>
+    <code name="MPA_COLUMN_STEP_ID">STEP</code>
+    <code name="MPA_COLUMN_PG1_ID">PG1</code>
+    <code name="MPA_COLUMN_PG2_ID">PG2</code>
+    <code name="MPA_COLUMN_PG3_ID">PG3</code>
+    <code name="MPA_COLUMN_PG4_ID">PG4</code>
+    <code name="MPA_COLUMN_PG5_ID">PG5</code>
+    <code name="MPA_COLUMN_PG1_COUNT">PG1_COUNT</code>
+    <code name="MPA_COLUMN_PG2_COUNT">PG2 COUNT</code>
+    <code name="MPA_COLUMN_PG3_COUNT">PG3 COUNT</code>
+    <code name="MPA_COLUMN_PG4_COUNT">PG4 COUNT</code>
+    <code name="MPA_COLUMN_PG5_COUNT">PG5 COUNT</code>
+    <code name="MPA_COLUMN_RATIO_PER">RATE%</code>
+    <code name="MPA_COLUMN_COUNT">건수</code>
+    <code name="MPA_COLUMN_RATE">비율(%)</code>
+    <code name="MPA_COLUMN_AC_RATE">누적 비율(%)</code>
+    <code name="MPA_COLUMN_CONDITION">CONDITION 1</code>
+    <code name="MPA_COLUMN_EMPTY_A">1</code>
+    <code name="MPA_COLUMN_LEVEL1">LEVEL1</code>
+    <code name="MPA_COLUMN_CONDITION1">CONDITION 2</code>
+    <code name="MPA_COLUMN_EMPTY_B">2</code>
+    <code name="MPA_COLUMN_LEVEL2">LEVEL2</code>
+    <code name="MPA_COLUMN_CONDITION2">CONDITION 3</code>
+    <code name="MPA_COLUMN_EMPTY_C">3</code>
+    <code name="MPA_COLUMN_LEVEL3">LEVEL3</code>
+    <code name="MPA_COLUMN_CONDITION3">CONDITION 4</code>
+    <code name="MPA_COLUMN_EMPTY_D">4</code>
+    <code name="MPA_COLUMN_LEVEL4">LEVEL4</code>
+    <code name="MPA_COLUMN_CONDITION4">CONDITION 5</code>
+    <code name="MPA_COLUMN_EMPTY_E">5</code>
+    <code name="MPA_COLUMN_LEVEL5">LEVEL5</code>
+    <code name="MPA_COLUMN_MODULE_ID">MODULE</code>
+    <code name="MPA_COLUMN_MODULE_NAME1">TARGET EQUIPMENT</code>
+    <code name="MPA_COLUMN_USER_NAME">USER ID</code>
+    <code name="MPA_COLUMN_RULE">DOWN RULE CONDITION</code>
+    <code name="MPA_COLUMN_RULE1">RUN RULE CONDITION</code>
+
+    <code name="MPA_COLUMN_ST_VALUE">ST(Sec.)</code>
+    <code name="MPA_COLUMN_OOC_YN">OOC YN</code>
+
+    <code name="MPA_COLUMN_CREATE_DTTS">생성 시간</code>
+    <code name="MPA_COLUMN_CREATE_BY">생성자</code>
+    <code name="MPA_COLUMN_UPDATED_DTTS">수정 시간</code>
+    <code name="MPA_COLUMN_UPDATED_BY">수정자</code>
+
+    <code name="MPA_COLUMN_MODULENAME">MODULE NAME</code>
+    <code name="MPA_COLUMN_CONDITION0">CONDITION</code>
+    <code name="MPA_COLUMN_INDEX">INDEX</code>
+    <code name="MPA_COLUMN_VALUE">VALUE</code>
+    <code name="MPA_COLUMN_EG_TYPE">EG TYPE</code>
+    <code name="MPA_COLUMN_EQP_MODULE_ID">EQP MODULE ID</code>
+    <code name="MPA_COLUMN_MESSAGEKIND">MESSAGE KIND</code>
+    <code name="MPA_COLUMN_MESSAGEID">MESSAGE ID</code>
+    <code name="MPA_COLUMN_MESSAGENAME">MAESSAGE NAME</code>
+    <code name="MPA_COLUMN_LASTTRIGGERDATETIME">DATETIME</code>
+    <code name="MPA_COLUMN_TRIGGERDATETIME">DATETIME</code>
+    <code name="MPA_COLUMN_STATE">STATE</code>
+    <code name="MPA_COLUMN_OLD_STATE">OLD STATE</code>
+    <code name="MPA_COLUMN_NEW_STATE">CURRENT STATE</code>
+    <code name="MPA_COLUMN_RECIPEID">RECIPE ID</code>
+    <code name="MPA_COLUMN_SEMIOLDSTATEID">OLD STATE</code>
+    <code name="MPA_COLUMN_SEMINEWSTATEID">NEW STATE</code>
+
+    <code name="MPA_COLUMN_MESSAGE_DTTS">EVENT TIME</code>
+
+    <code name="MPA_COLUMN_PREV_MESSAGE_DTTS">PREV CHG TIME</code>
+    <code name="MPA_COLUMN_CURR_MESSAGE_DTTS">CURRENT CHG TIME</code>
+
+    <code name="MPA_COLUMN_MESSAGE_CODE">EVENT CODE</code>
+    <code name="MPA_COLUMN_MESSAGE_TEXT">EVENT TEXT</code>
+
+    <code name="MPA_COLUMN_TACTTIME">TACT TIME</code>
+    <code name="MPA_COLUMN_MSGID">MESSAGE ID</code>
+    <code name="MPA_COLUMN_MSGTYPE">MESSAGE TYPE</code>
+    <code name="MPA_COLUMN_MSGNAME">MESSAGE NAME</code>
+    <code name="MPA_COLUMN_GENTIME">DURATION</code>
+    <code name="MPA_COLUMN_PREVSTATE">PREVIOUS STATE</code>
+    <code name="MPA_COLUMN_CURRSTATE">CURRENT STATE</code>
+    <code name="MPA_COLUMN_STEP">STEP</code>
+
+    <code name="MPA_COLUMN_EQID1">EQP ID1</code>
+    <code name="MPA_COLUMN_EQID2">EQP ID2</code>
+    <code name="MPA_COLUMN_EQID3">EQP ID3</code>
+
+    <code name="MPA_COLUMN_NEW_STATE1">STATE1</code>
+    <code name="MPA_COLUMN_NEW_STATE2">STATE2</code>
+    <code name="MPA_COLUMN_NEW_STATE3">STATE3</code>
+
+    <code name="MPA_COLUMN_MODULE_NAME0">MODULENAME1</code>
+    <code name="MPA_COLUMN_MODULE_NAME2">MODULENAME2</code>
+    <code name="MPA_COLUMN_MODULE_NAME3">MODULENAME3</code>
+
+    <code name="MPA_COLUMN_MODULE_ID">MODULE ID</code>
+    <code name="MPA_COLUMN_MEMO_DTTS">작성시간</code>
+    <code name="MPA_COLUMN_WRITER">작성자</code>
+    <code name="MPA_COLUMN_CONFIRMOR">확인자</code>
+    <code name="MPA_COLUMN_CONFIRM_YN">확인여부</code>
+
+    <code name="MPA_COLUMN_CONFIRM_DTTS">확인시간</code>
+    <code name="MPA_COLUMN_MEMO">메모</code>
+    <code name="MPA_COLUMN_COMMENTS">비고</code>
+
+    <code name="MPA_COLUMN_OPERATION_ID">OPERATION ID</code>
+    <code name="MPA_COLUMN_CONTEXT_KEY">CONTEXT KEY</code>
+
+    <code name="MPA_COLUMN_CONFIG">CONFIG</code>
+    <code name="MPA_COLUMN_MANUAL">MANUAL</code>
+    <code name="MPA_COLUMN_PERIOD_LIST">PERIOD LIST</code>
+    <code name="MPA_COLUMN_EG_TYPE_LIST">EG_TYPE LIST</code>
+    <code name="MPA_COLUMN_CATEGORY_LIST">CATEGORY LIST</code>
+    <code name="MPA_COLUMN_TACT_INTERVAL">TACT INTERVAL</code>
+
+    <code name="MPA_COLUMN_ELAPSED_TIME_MIN">경과 시간(분)</code>
+    <code name="MPA_COLUMN_ELAPSED_TIME_SEC">경과 시간(초)</code>
+    <code name="MPA_COLUMN_SLOT_ID">SLOT ID</code>
+
+    <code name="MPA_AXIS_LABEL_PT_LOT_LEFT">Minute</code>
+    <code name="MPA_AXIS_LABEL_PT_LOT_BOTTOM">LOT Count</code>
+    <code name="MPA_AXIS_LABEL_PT_SUBS_LEFT">Minute</code>
+    <code name="MPA_AXIS_LABEL_PT_SUBS_BOTTOM">Substrate Count</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_LEFT_EQP">[LOT Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_BOTTOM_EQP">[EQUIPMENT]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_LEFT_EQP">[Substrate Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_BOTTOM_EQP">[EQUIPMENT]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_LEFT_STEP">[LOT Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_BOTTOM_STEP">[RECIPE]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_LEFT_STEP">[Substrate Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_BOTTOM_STEP">[STEP]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_LEFT_PROD">[LOT Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_BOTTOM_PROD">[PRODUCT]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_LEFT_PROD">[Substrate Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_BOTTOM_PROD">[PRODUCT]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_LEFT_DAY">[LOT Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_LOT_BOTTOM_DAY">[DAY]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_LEFT_DAY">[Substrate Count]</code>
+    <code name="MPA_AXIS_LABEL_LS_SUBS_BOTTOM_DAY">[DAY]</code>
+    <code name="MPA_AXIS_LABEL_ST_LEFT_EQP">[Standard Time(Sec.)]</code>
+    <code name="MPA_AXIS_LABEL_ST_BOTTOM_EQP">[EQUIPMENT]</code>
+    <code name="MPA_AXIS_LABEL_ST_LEFT_STEP">[Standard Time(Sec.)]</code>
+    <code name="MPA_AXIS_LABEL_ST_BOTTOM_STEP">[STEP]</code>
+    <code name="MPA_AXIS_LABEL_ST_LEFT_RECIPE">[Standard Time(Sec.)]</code>
+    <code name="MPA_AXIS_LABEL_ST_BOTTOM_RECIPE">[RECIPE]</code>
+    <code name="MPA_AXIS_LABEL_ST_LEFT_PROD">[Standard Time(Sec.)]</code>
+    <code name="MPA_AXIS_LABEL_ST_BOTTOM_PROD">[PRODUCT]</code>
+    <code name="MPA_AXIS_LABEL_ST_LEFT_DAY">[Standard Time(Sec.)]</code>
+    <code name="MPA_AXIS_LABEL_ST_BOTTOM_DAY">[DAY]</code>
+    <code name="MPA_AXIS_LABEL_INDEX_BOTTOM">[DAY]</code>
+
+    <code name="MPA_GRP_EQP_ID">EQPID</code>
+    <code name="MPA_GRP_PRODUCT">PRODUCT</code>
+    <code name="MPA_GRP_STEP_ID">STEP</code>
+    <code name="MPA_GRP_LOTID">LOTID</code>
+    <code name="MPA_COLUMN_CHK">CHK</code>
+
+    <code name="MPA_GRP_SELECT_ITEM">Selected Items</code>
+
+    <code name="MPA_COLUMN_LOTID">LOTID</code>
+    <code name="MPA_COLUMN_STARTDATETIME">START DATETIME</code>
+    <code name="MPA_COLUMN_ENDDATETIME">END DATETIME</code>
+    <code name="MPA_COLUMN_PT_TOTALSECONDS">TOTAL SECONDS</code>
+    <code name="MPA_COLUMN_PT_TOTALMINUTE">PROCESS TIME(min)</code>
+
+    <code name="MPA_COLUMN_STARTTACTTIME">START TACT TIME</code>
+    <code name="MPA_COLUMN_ENDTACTTIME">END TACT TIME</code>
+    <code name="MPA_COLUMN_TT_TOTALSECONDS">TACT TOTAL SECONDS</code>
+
+    <code name="MPA_COLUMN_PROCESSTIME">PROCESS TIME</code>
+    <code name="MPA_COLUMN_PT_MIN">PROCESS TIME(Min)</code>
+
+    <code name="MPA_COLUMN_EQP_NAME">EQPID</code>
+    <code name="MPA_COLUMN_SUB_EQP_NAME">SUB-EQPID</code>
+    <code name="MPA_COLUMN_STEPID">STEP</code>
+    <code name="MPA_COLUMN_PRODUCTID">PRODUCT</code>
+    <code name="MPA_COLUMN_OPERATIONID">OPERATION</code>
+    <code name="MPA_COLUMN_PPID">PPID</code>
+    <code name="MPA_COLUMN_SUB_LOT">SUB-LOT</code>
+    <code name="MPA_COLUMN_BAR_NUMBER">BAR NUMBER</code>
+    <code name="MPA_COLUMN_SLOTID">SLOT ID</code>
+    <code name="MPA_COLUMN_AL_DTTS">발생시간</code>
+    <code name="MPA_COLUMN_ALID">ALARM ID</code>
+    <code name="MPA_COLUMN_AL_CODE">ALARM CODE</code>
+    <code name="MPA_COLUMN_AL_TEXT">ALARM TEXT</code>
+    <code name="MPA_COLUMN_AL_SEVERITY">ALARM 등급</code>
+
+    <code name="MPA_COLUMN_RUN">RUN</code>
+    <code name="MPA_COLUMN_GROUP">GROUP</code>
+    <code name="MPA_COLUMN_IDLE">IDLE</code>
+    <code name="MPA_COLUMN_ENG">ENG</code>
+    <code name="MPA_COLUMN_PM">PM</code>
+    <code name="MPA_COLUMN_DOWN">DOWN</code>
+    <code name="MPA_COLUMN_OFF_LINE">OFF LINE</code>
+    <code name="MPA_COLUMN_TOTAL">TOTAL</code>
+    <code name="MPA_COLUMN_EQPID">EQP ID</code>
+    <code name="MPA_COLUMN_EQID">EQP ID</code>
+    <code name="MPA_COLUMN_TAT">TAT</code>
+    <code name="MPA_COLUMN_CHART">CHART</code>
+    <code name="MPA_COLUMN_IPADDRESS">IP ADDRESS</code>
+    <code name="MPA_COLUMN_PORT">PORT</code>
+    <code name="MPA_COLUMN_PASSWORD">PASSWORD</code>
+    <code name="MPA_COLUMN_AUTOPORT">AUTO PORT</code>
+    <code name="MPA_COLUMN_AUTOLOGON">AUTO LOGON</code>
+    <code name="MPA_COLUMN_VIEWONLY">VIEW ONLY</code>
+    <code name="MPA_COLUMN_AUTOSCALE">AUTO SCALE</code>
+    <code name="MPA_COLUMN_SEVERITY_CD">SEVERITY</code>
+    <code name="MPA_COLUMN_OLDSTATEID">OLDSTATE ID</code>
+    <code name="MPA_COLUMN_NEWSTATEID">NEWSTATE ID</code>
+    <code name="MPA_COLUMN_EPR01">EPR01</code>
+    <code name="MPA_COLUMN_EPR02">EPR02</code>
+    <code name="MPA_COLUMN_EPR03">EPR03</code>
+    <code name="MPA_COLUMN_EPR04">EPR04</code>
+    <code name="MPA_COLUMN_EPR05">EPR05</code>
+    <code name="MPA_COLUMN_EPR06">EPR06</code>
+
+    <code name="MPA_COLUMN_CATEGORY">CATEGORY</code>
+    <code name="MPA_COLUMN_INDEX_CATEGORY">CATEGORY</code>
+    <code name="MPA_COLUMN_INDEX_CODE">CODE</code>
+    <code name="MPA_COLUMN_INDEX_NAME">NAME</code>
+    <code name="MPA_COLUMN_INDEX_ALIAS">ALIAS</code>
+    <code name="MPA_COLUMN_INDEX_DESCRIPTION">DESCRIPTION</code>
+    <code name="MPA_COLUMN_USERID">USER ID</code>
+    <code name="MPA_COLUMN_EMAILADDRESS">eMAIL ADDRESS</code>
+
+    <code name="MPA_COLUMN_SPEC_CATEGORY">CATEGORY</code>
+    <code name="MPA_COLUMN_LSL">LSL(Sec.)</code>
+    <code name="MPA_COLUMN_TARGET">TARGET(Sec.)</code>
+    <code name="MPA_COLUMN_USL">USL(Sec.)</code>
+   
+
+    <!-- ADD BY Wangfeng for EMPA-->
+    <code name="MPA_COLUMN_EQUIPMENTID">Equipment ID</code>
+    <code name="MPA_COLUMN_UP">UP(min)</code>
+    <code name="MPA_COLUMN_DN">DN(min)</code>
+    <code name="MPA_COLUMN_MOVEMENT">Movement(Gls or Panel)</code>
+    <code name="MPA_COLUMN_MTBA">MTBA(Hour)</code>
+    <code name="MPA_COLUMN_MTBF">MTBF(Hour)</code>
+    <code name="MPA_COLUMN_MTBI">MTBI(Hour)</code>
+    <code name="MPA_COLUMN_MTTR">MTTR(Hour)</code>
+    <code name="MPA_COLUMN_OEE">OEE(%)</code>
+    <code name="MPA_COLUMN_AE">AE(%)</code>
+    <code name="MPA_COLUMN_PE">PE(%)</code>
+    <code name="MPA_COLUMN_OE">OE(%)</code>
+    <code name="MPA_COLUMN_RE">RE(%)</code>
+    <code name="MPA_COLUMN_QE">QE(%)</code>
+
+    <code name="MPA_COLUMN_PR">PR</code>
+    <code name="MPA_COLUMN_SB">SB</code>
+    <code name="MPA_COLUMN_EN">EN</code>
+    <code name="MPA_COLUMN_SD">SD</code>
+    <code name="MPA_COLUMN_UD">UD</code>
+    <code name="MPA_COLUMN_NS">NS</code>
+
+    <code name="MPA_COLUMN_PR_PER">PR(%)</code>
+    <code name="MPA_COLUMN_SB_PER">SB(%)</code>
+    <code name="MPA_COLUMN_EN_PER">EN(%)</code>
+    <code name="MPA_COLUMN_SD_PER">SD(%)</code>
+    <code name="MPA_COLUMN_UD_PER">UD(%)</code>
+    <code name="MPA_COLUMN_NS_PER">NS(%)</code>
+    <code name="MPA_COLUMN_DOWN_PER">DOWN(%)</code>
+
+    <code name="MPA_COLUMN_EMPATRIGGER">Target EQP</code>
+    <code name="MPA_COLUMN_STSPANTIME">ST50%(SP Time[sec])</code>
+    <code name="MPA_COLUMN_STSCREENRATE">ST30%(SR[%])</code>
+    <code name="MPA_COLUMN_LRCHECK">LR-Check</code>
+    <code name="MPA_COLUMN_LOWRANK">Low Rank(min)</code>
+    <code name="MPA_COLUMN_HRCHECK">HR-Check</code>
+    <code name="MPA_COLUMN_HIGHRANK">High Rank(min)</code>
+    <code name="MPA_COLUMN_SHORTTERMIDLE">Short Term Idel(Sec)</code>
+    <code name="MPA_COLUMN_STI_PROCESS_TIME">STI PROCESS TIME</code>
+    <code name="MPA_COLUMN_STI_TACT_TIME">STI TACT TIME</code>
+    <code name="MPA_COLUMN_STI_PORT_TIME">STI PORT TIME</code>
+    <code name="MPA_COLUMN_STI_RUN_TIME">STI RUN TIME</code>
+    <code name="MPA_COLUMN_MAINSEQ">Main Seq</code>
+
+
+    <code name="MPA_COLUMN_EFF_OEE">EFF.OEE(%)</code>
+    <code name="MPA_COLUMN_EFF_AE">EFF.AE(%)</code>
+    <code name="MPA_COLUMN_EFF_PE">EFF.PE(%)</code>
+    <code name="MPA_COLUMN_EFF_OE">EFF.OE(%)</code>
+    <code name="MPA_COLUMN_EFF_RE">EFF.RE(%)</code>
+    <code name="MPA_COLUMN_EFF_QE">EFF.QE(%)</code>
+
+    <code name="MPA_COLUMN_EFF_PR">EFF.PR(min)</code>
+    <code name="MPA_COLUMN_EFF_SB">EFF.SB(min)</code>
+    <code name="MPA_COLUMN_EFF_EN">EFF.EN(min)</code>
+    <code name="MPA_COLUMN_EFF_SD">EFF.SD(min)</code>
+    <code name="MPA_COLUMN_EFF_UD">EFF.UD(min)</code>
+    <code name="MPA_COLUMN_EFF_NS">EFF.NS(min)</code>
+
+    <code name="MPA_COLUMN_OEE_TARGET">OEE TARGET</code>
+    <code name="MPA_COLUMN_OEE_ACTUAL">OEE ACTUAL</code>
+    <code name="MPA_COLUMN_AE_TARGET">AE TARGET</code>
+    <code name="MPA_COLUMN_AE_ACTUAL">AE ACTUAL</code>
+    <code name="MPA_COLUMN_OE_TARGET">OE TARGET</code>
+    <code name="MPA_COLUMN_OE_ACTUAL">OE ACTUAL</code>
+    <code name="MPA_COLUMN_RE_TARGET">RE TARGET</code>
+    <code name="MPA_COLUMN_RE_ACTUAL">RE ACTUAL</code>
+    <code name="MPA_COLUMN_QE_TARGET">QE TARGET</code>
+    <code name="MPA_COLUMN_QE_ACTUAL">QE ACTUAL</code>
+    <code name="MPA_COLUMN_TT_STD_TARGET">TARGET</code>
+    <code name="MPA_COLUMN_TT_ACTUAL">ACTUAL</code>
+
+    <code name="MPA_COLUMN_LOSS1">LOSSnon-of</code>
+    <code name="MPA_COLUMN_LOSS2">LOSSpsp</code>
+    <code name="MPA_COLUMN_LOSS3">LOSSsb</code>
+    <code name="MPA_COLUMN_LOSS4">LOSSen</code>
+    <code name="MPA_COLUMN_LOSS5">LOSSsd</code>
+    <code name="MPA_COLUMN_LOSS6">LOSSud</code>
+    <code name="MPA_COLUMN_LOSS7">LOSSns</code>
+
+
+    <code name="MPA_COLUMN_DATE">DATE</code>
+    <code name="MPA_COLUMN_SHIFT">SHIFT</code>
+
+
+    <code name="MPA_COLUMN_TT_STD">TT STD</code>
+    <code name="MPA_COLUMN_PE_TARGET">PE TARGET</code>
+    <code name="MPA_COLUMN_PE_ACTUAL">PE ACTUAL</code>
+    <code name="MPA_COLUMN_SCR">SCR</code>
+    <code name="MPA_COLUMN_RWK">RWK</code>
+
+    <code name="MPA_COLUMN_AE_TOTAL">AE TOTAL</code>
+    <code name="MPA_COLUMN_PE_TOTAL">PE TOTAL</code>
+    <code name="MPA_COLUMN_QE_TOTAL">QE TOTAL</code>
+    <code name="MPA_COLUMN_OE_TOTAL">OE TOTAL</code>
+    <code name="MPA_COLUMN_QELOSS_TOTAL">TOTAL</code>
+
+    <code name="MPA_COLUMN_AL_TYPE">ALARM TYPE</code>
+    <code name="MPA_COLUMN_WAIT_DTTS">WAIT TIME</code>
+    <code name="MPA_COLUMN_CLEAR_DTTS">ALARM OFF TIME</code>
+    <code name="MPA_COLUMN_WAIT_SECOND">WAIT TIME(S)</code>
+    <code name="MPA_COLUMN_CLEAR_SECOND">ALARM CLEAR TIME(SEC)</code>
+    <code name="MPA_COLUMN_TOTAL_SECOND">TOTAL TIME(S)</code>
+
+    <code name="MPA_COLUMN_ST_TIME">PT TARGET</code>
+    <code name="MPA_COLUMN_TACT_TIME">TT TARGET</code>
+    <code name="MPA_COLUMN_PT_STD">PROCESS TIME</code>
+    <code name="MPA_COLUMN_STT_STD">TACT TIME</code>
+    <code name="MPA_COLUMN_TOTALPROCESSCOUNT">TACT QTY</code>
+    <code name="MPA_COLUMN_DOWN_COUNT">DOWN COUNT</code>
+    <code name="MPA_COLUMN_ETT_STD">END TACT TIME</code>
+
+    <code name="MPA_COLUMN_RULE_NAME">RULE NAME</code>
+    <code name="MPA_COLUMN_PARAMETER1">PARAMETER 1(%)</code>
+    <code name="MPA_COLUMN_PARAMETER2">PARAMETER 2(%)</code>
+    <code name="MPA_COLUMN_STANDTIME_SEC">STANDARD TIME(Sec.)</code>
+    <code name="MPA_COLUMN_SIMULATION">SIMULATION</code>
+
+    <code name="MPA_COLUMN_PORT_ID">PORT ID</code>
+    <code name="MPA_COLUMN_UDRQ">ULRQ(Sec)</code>
+    <code name="MPA_COLUMN_ULCP">ULCP(Sec)</code>
+    <code name="MPA_COLUMN_LDRQ">LDRQ(Sec)</code>
+    <code name="MPA_COLUMN_LDCP">LDCP(Sec)</code>
+    <code name="MPA_COLUMN_OLD_MESSAGE_DTTS">START TIME</code>
+    <code name="MPA_COLUMN_PORT_TYPE">PORT TYPE</code>
+
+    <code name="MPA_COLUMN_STANDARD_CODE">STANDARD CODE</code>
+    <code name="MPA_COLUMN_ALIAS">ALIAS</code>
+    <code name="MPA_COLUMN_DISPLAY">DISPLAY</code>
+    <code name="MPA_COLUMN_STATE_PARENT">PARENT</code>
+    <code name="MPA_COLUMN_STATE_LEVEL">LEVEL</code>
+    <code name="MPA_COLUMN_STATE_RELEASE">RELEASE</code>
+    <code name="MPA_COLUMN_STATE_PRIORITY">PRIORITY</code>
+    <code name="MPA_COLUMN_COLOR">COLOR</code>
+    <code name="MPA_COLUMN_COLOR_TYPE">COLOR TYPE</code>
+    <code name="MPA_COLUMN_USED_YN">USE</code>
+    <code name="MPA_COLUMN_LOCATION">LOCATION</code>
+
+    <code name="MPA_COLUMN_ALARMID">ALARM ID</code>
+    <code name="MPA_COLUMN_ALARM_CODE">ALARM CODE</code>
+    <code name="MPA_COLUMN_ALARM_TEXT">ALARM TEXT</code>
+    <code name="MPA_COLUMN_ALARM_TYPE">ALARM TYPE</code>
+    <code name="MPA_COLUMN_ALARM_SEVERITY">SEVERITY</code>
+    <code name="MPA_COLUMN_DESCRIPTION">DESCRIPTION</code>
+    <code name="MPA_COLUMN_STATE_ACTIVE_YN">ACTIVE</code>
+    <code name="MPA_COLUMN_INTERLOCK_YN">INTERLOCK</code>
+    <code name="MPA_COLUMN_ALARM_INTERLOCK_CD">INTERLOCK RULE</code>
+    <code name="MPA_COLUMN_RULE_INTERVAL">RULE INTERVAL</code>
+    <code name="MPA_COLUMN_RULE_COUNT">RULE COUNT</code>
+    <code name="MPA_COLUMN_ALARM_ACTION_CD">ACTION CODE</code>
+    <code name="MPA_COLUMN_ALARM_MESSAGE">ALARM MESSAGE</code>
+    <code name="MPA_COLUMN_ALARM_RAWID">ALARM RAWID</code>
+
+
+    <!-- ADD BY Danny for EMPA-->
+    <code name="MPA_COLUMN_PROCESS_GROUP">PROCESS GROUP</code>
+    <code name="MPA_COLUMN_MPA_STATUS">MPA STATE</code>
+    <code name="MPA_COLUMN_TOOL_STATUS">TOOL STATE</code>
+    <code name="MPA_COLUMN_STATUS_CODE">CODE</code>
+    <code name="MPA_COLUMN_TOOL_ALARM">TOOL ALARM</code>
+    <code name="MPA_COLUMN_FDC_ALARM">FDC ALARM</code>
+    <code name="MPA_COLUMN_R2R_ALARM">R2R ALARM</code>
+    <code name="MPA_COLUMN_HEALTH_INDICATOR">HEALTH INDICATOR</code>
+    <code name="MPA_COLUMN_WAFER_ID">WAFER ID</code>
+    <code name="MPA_COLUMN_REMAINING_PT">REMAINING PT</code>
+
+    <code name="MPA_COLUMN_RSD_01">RSD 01</code>
+    <code name="MPA_COLUMN_RSD_02">RSD 02</code>
+    <code name="MPA_COLUMN_RSD_03">RSD 03</code>
+    <code name="MPA_COLUMN_RSD_04">RSD 04</code>
+    <code name="MPA_COLUMN_RSD_05">RSD 05</code>
+    <code name="MPA_COLUMN_RSD_06">RSD 06</code>
+    <code name="MPA_COLUMN_RSD_07">RSD 07</code>
+    <code name="MPA_COLUMN_RSD_08">RSD 08</code>
+    <code name="MPA_COLUMN_RSD_09">RSD 09</code>
+    <code name="MPA_COLUMN_RSD_10">RSD 10</code>
+    <code name="MPA_COLUMN_RSD_11">RSD 11</code>
+    <code name="MPA_COLUMN_RSD_12">RSD 12</code>
+    <code name="MPA_COLUMN_RSD_13">RSD 13</code>
+    <code name="MPA_COLUMN_RSD_14">RSD 14</code>
+    <code name="MPA_COLUMN_RSD_15">RSD 15</code>
+    <code name="MPA_COLUMN_RSD_16">RSD 16</code>
+    <code name="MPA_COLUMN_RSD_17">RSD 17</code>
+    <code name="MPA_COLUMN_RSD_18">RSD 18</code>
+    <code name="MPA_COLUMN_RSD_19">RSD 19</code>
+    <code name="MPA_COLUMN_RSD_20">RSD 20</code>
+
+    <code name="MPA_SPC_RULE_TEXT">
+      Rule1: 관리한계선을 벗어날 경우
+      Rule2: 연속된7개 이상의 점들이 중심선의 어느 한쪽에 위치
+      Rule3: 연속된11점 중 10점이상이 CL 어느 한쪽에 위치
+      Rule4: 연속된14점 중 12점이상이 CL 어느 한쪽에 위치
+      Rule5: 연속된17점 중 14점이상이 CL 어느 한쪽에 위치
+      Rule6: 연속된20점 중 16점이상이 CL 어느 한쪽에 위치
+      Rule7: 연속된3점 중 2점이상이 2시그마를 벗어날때
+      Rule8: 연속된5점 중 4점이상이 1시그마를 벗어날때
+      Rule9: 연속된7개이상의 점이 상승 또는 하락할때
+      Rule10: 연속된14개의 점이상이 1시그마안에 있을때
+    </code>
+
+    <code name="MPA_POLYGON_LABEL_SIZE_BY_FLOAT">0.5</code>
+    <code name="MPA_BEGIN_TIME">07:00:00</code>
+    <code name="MPA_COLUMN_EQP_STATE_COLOR">COLOR</code>
+    <code name="MPA_COLUMN_EQP_STATE">ITEM</code>
+    <code name="MPA_COLUMN_EQP_STATE_AVG">AVG</code>
+    <code name="MPA_COLUMN_EQP_STATE_TRIGGERDATETIME">TIME</code>
+    <code name="MPA_COLUMN_EQP_STATE_PERCENTAGE">%</code>
+    <code name="MPA_COLUMN_INQTY">INQTY</code>
+    <code name="MPA_COLUMN_OUTQTY">OUTQTY</code>
+    <code name="MPA_COLUMN_LOAD">LOAD(%)</code>
+    <code name="MPA_COLUMN_DA">FUNCTION(%)</code>
+    <code name="MPA_COLUMN_INDEXTIME">INDEX(%)</code>
+    <code name="MPA_COLUMN_UNLOAD">UNLOAD(%)</code>
+    <code name="MPA_COLUMN_RD">R/D</code>
+    <code name="MPA_COLUMN_B18">B18</code>
+    <code name="MPA_COLUMN_OPR_CH">OPR_CH</code>
+    <code name="MPA_COLUMN_EQP_CH">EQP_CH</code>
+    <code name="MPA_COLUMN_MET_CH">MET_CH</code>
+    <code name="MPA_COLUMN_TBM">TBM</code>
+    <code name="MPA_COLUMN_UT">UT</code>
+    <code name="MPA_COLUMN_QCM">QCM</code>
+    <code name="MPA_COLUMN_STOP">STOP</code>
+    <code name="MPA_COLUMN_ERROR">ERROR</code>
+    <code name="MPA_COLUMN_BM">BM</code>
+    <code name="MPA_COLUMN_STOP_ERROR">STOP_ERROR</code>
+    <code name="MPA_COLUMN_NEW_MTBA">MTBA</code>
+    <code name="MPA_COLUMN_MTTC">MTTC</code>
+    <code name="MPA_COLUMN_MTBO">MTBO</code>
+    <code name="MPA_COLUMN_NEW_MTBF">MTBF</code>
+    <code name="MPA_COLUMN_UPEH">UPEH</code>
+    <code name="MPA_COLUMN_TMTAPE">TM TAPE</code>
+    <code name="MPA_COLUMN_EPOXY">EPOXY</code>
+    <code name="MPA_COLUMN_COLLEC">COLLEC</code>
+    <code name="MPA_COLUMN_LF_NO">L/F NO</code>
+    <code name="MPA_COLUMN_TOTAL_TIME">TOTAL TIME</code>
+    <code name="MPA_COLUMN_LOAD_TIME">LOAD TIME</code>
+    <code name="MPA_COLUMN_DA_TIME">FUNCTION TIME</code>
+    <code name="MPA_COLUMN_INDEX_TIME">INDEX TIME</code>
+    <code name="MPA_COLUMN_FUNCTION_TIME">FUNCTION TIME</code>
+    <code name="MPA_COLUMN_UPLOAD_TIME">UPLOAD TIME</code>
+    <code name="MPA_COLUMN_JAM_TIME">JAM TIME</code>
+    <code name="MPA_COLUMN_JAM_COUNT">JAM CNT</code>
+    <code name="MPA_COLUMN_BREACKDOWN_TIME">BREACKDOWN TIME</code>
+    <code name="MPA_COLUMN_BREACKDOWN_COUNT">BREACKDOWN CNT</code>
+    <code name="MPA_COLUMN_RUN_DOWN">RUN DOWN</code>
+    <code name="MPA_COLUMN_DA_MEDIAN">FUNCTION MED</code>
+    <code name="MPA_COLUMN_DA_AVG">FUNCTION AVG</code>
+    <code name="MPA_COLUMN_DA_MIN">FUNCTION MIN</code>
+    <code name="MPA_COLUMN_DA_MAX">FUNCTION MAX</code>
+    <code name="MPA_COLUMN_PKG">PKG NAME</code>
+    <code name="MPA_COLUMN_LOCATION">LOCATION</code>
+    <code name="MPA_COLUMN_INPUT">INPUT</code>
+    <code name="MPA_COLUMN_OUTPUT">OUTPUT</code>
+    <code name="MPA_COLUMN_JAM">JAM</code>
+    <code name="MPA_COLUMN_ETC">ETC TIME</code>
+    <code name="MPA_COLUMN_INDEX_MED">INDEX MED</code>
+    <code name="MPA_COLUMN_INDEX_AVG">INDEX AVG</code>
+    <code name="MPA_COLUMN_INDEX_MIN">INDEX MIN</code>
+    <code name="MPA_COLUMN_INDEX_MAX">INDEX MAX</code>
+    <code name="MPA_COLUMN_SEQ_ID">SEQ ID</code>
+    <code name="MPA_COLUMN_EVENT_TYPE">EVENT TYPE</code>
+    <code name="MPA_COLUMN_LOT_CNT">LOT CNT</code>
+    <code name="MPA_COLUMN_EVENT_TIME">EVENT TIME</code>
+    <code name="MPA_COLUMN_CREATE_BY">CREATE BY</code>
+    <code name="MPA_COLUMN_LAST_UPDATE_DTTS">UPDATE DTTS</code>
+    <code name="MPA_COLUMN_LAST_UPDATE_BY">UPDATE BY</code>
+    <code name="MPA_COLUMN_V_SELECT">SELECT</code>
+    <code name="MPA_COLUMN_ST_TYPE">ST TYPE</code>
+    <code name="MPA_COLUMN_MEAN">MEAN</code>
+    <code name="MPA_COLUMN_STDDEV">STDDEV</code>
+    <code name="MPA_COLUMN_MAX">MAX</code>
+    <code name="MPA_COLUMN_MIN">MIN</code>
+    <code name="MPA_COLUMN_Q1">Q1</code>
+    <code name="MPA_COLUMN_Q3">Q3</code>
+    <code name="MPA_COLUMN_MEDIAN">MEDIAN</code>
+    <code name="MPA_COLUMN_SUM_START_DTTS">SUM START DTTS</code>
+    <code name="MPA_COLUMN_SUM_END_DTTS">SUM END DTTS</code>
+
+
+    <!-- Monitorying Custom -->
+    <code name="MPA_PAGE_TITLE_MONITORING_DETAIL">Detail Monitoring</code>
+    <code name="MPA_TAB_PAGE_TITLE_STANDARD_INFO">Standard Info</code>
+    <code name="MPA_TAB_PAGE_TITLE_PRODUCT_INFO">Product Info</code>
+    <code name="MPA_TAB_PAGE_TITLE_CONVERSION_INFO">Conversion Info</code>
+    <code name="MPA_TAB_PAGE_TITLE_EQP_DETAIL_INFO">EQP Detail Info</code>
+    <code name="MPA_COLUMN_PKG">PKG Info</code>
+    <code name="MPA_COLUMN_WAIT_LOT_ID">Waiting Lot ID</code>
+    <code name="MPA_COLUMN_LOT_START">Start Lot TIme</code>
+    <code name="MPA_COLUMN_CURRENT">Continue Time</code>
+    <code name="MPA_COLUMN_LOT_END">Lot End TIme</code>
+    <code name="MPA_COLUMN_PEICE_PART">Piece Part Info</code>
+    <code name="MPA_COLUMN_QUARITY">Quarity</code>
+    <code name="MPA_COLUMN_TOOL_LIST">Tool List</code>
+    <code name="MPA_COLUMN_EQP_STATUS">EQP State</code>
+    <code name="MPA_COLUMN_UFEH">UFEH</code>
+    <code name="MPA_COLUMN_RESTRICT_CONDITION">Restrict Condition</code>
+    <code name="MPA_COLUMN_ORDER_USER_ID">Order User</code>
+    <code name="MPA_COLUMN_ORDER_DTTS">Order TIme</code>
+    <code name="MPA_COLUMN_COMPLETE_DTTS">Complete Time</code>
+    <code name="MPA_COLUMN_CONFIRM_USER">Confirm User</code>
+    <code name="MPA_COLUMN_CONFIRM_DTTS_SITE">Confirm Time</code>
+    <code name="MPA_COLUMN_CONFIRM_WAIT_DTTS">Waiting Confirm Time</code>
+    <code name="MPA_COLUMN_EQP_ENG">EQP ENG</code>
+    <code name="MPA_COLUMN_EQP_START_DTTS">EQP Start Time</code>
+    <code name="MPA_COLUMN_BEFORE_CHANGE">Before Changing</code>
+    <code name="MPA_COLUMN_AFTER_CHANGE">After Changing</code>
+    <code name="MPA_COLUMN_SPIRIT_ENG">Spirit ENG</code>
+    <code name="MPA_COLUMN_DATE_TIME">Date Time</code>
+    <code name="MPA_COLUMN_MAINTENANCE_TIME">Maintenance Time</code>
+    <code name="MPA_COLUMN_PHENOMENON">Phenomenon</code>
+    <code name="MPA_COLUMN_CODE">Code</code>
+    <code name="MPA_COLUMN_OPERATOR">Operator</code>
+    <code name="MPA_COLUMN_OUTTIME">Out Time</code>
+    <code name="MPA_COLUMN_INTIME">In Time</code>
+    <code name="MPA_COLUMN_WORKINGTIME">Working Time (Minutes)</code>
+    <code name="MPA_COLUMN_OUT_QTY">Out QTY</code>
+    <code name="MPA_COLUMN_IN_QTY">In QTY</code>
+    <code name="MPA_COLUMN_SCRAP_QTY">Scrap QTY</code>
+    <code name="MPA_COLUMN_EQP_END_DTTS">EQP End Time</code>
+    <code name="MPA_COLUMN_EQP_DTTS">EQP Time (Minutes)</code>
+    <code name="MPA_COLUMN_COMMENTS">COMMENT</code>
+
+    <!-- LOSS Product -->
+    <code name="MPA_COLUMN_LOSS_DETAIL_ALIAS">Loss Name</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TIME">Time(Minute)</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TIMERATE">Time Rate(%)</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_FREQUENCY">Frequency</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_FREQUENCYRATE">Frequency(%)</code>
+
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_EQPID">EQP ID</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_LOTID">LOT ID</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_PREEVENTTIME">PREV. LAST SUBSTRATE END</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_FGOUTTIME">FIRST SUBSTRATE END</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_LGOUTTIME">LAST  SUBSTRATE END</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_QTY">QTY</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_TACTTIME">END TACT</code>
+    <code name="MPA_COLUMN_LOSS_DETAIL_TRACE_TOTALLOSS">TOTAL LOSS(Min.)</code>
+    <code name="MPA_COLUMN_LOSS_TITLE">NAME</code>
+    <code name="MPA_COLUMN_LOSS_EQPTYPE">LOSS NAME</code>
+
+    <code name="MPA_COLUMN_LOSS_TITLE_SSIT">표준 Substrate 투입 시간</code>
+    <code name="MPA_COLUMN_LOSS_TITLE_ASIT">실제 Substrate 투입 시간</code>
+    <code name="MPA_COLUMN_LOSS_TITLE_ULTI">Unload 반송시간(이전 Lot)</code>
+    <code name="MPA_COLUMN_LOSS_TITLE_STCL">Load 반송시간(현재 Lot)</code>
+    
+    <code name="MPA_COLUMN_MPA01_NAME">REFERENCE MODULE NAME</code>
+    <code name="MPA_COLUMN_MPA01_YN">INCLUDING EQUIPMENT EVENT</code>
+    <code name="MPA_COLUMN_UPDATE_STATE_YN">MANUAL STATE UPDATE</code>
+    <code name="MPA_COLUMN_CURRENT_STATE">CURRENT STATE</code>
+    <code name="MPA_COLUMN_UPDATE_STATE">UPDATE STATE</code>
+
+    <!-- MCC -->
+    <code name="MPA_COLUMN_GROUP_ID">GROUP</code>
+    <code name="MPA_COLUMN_USE_GROUP">USE GROUP</code>
+    <code name="MPA_COLUMN_ACTIVATE">Activate</code>
+    <code name="MPA_COLUMN_SEND_YN">Send YN</code>
+    <code name="MPA_COLUMN_OCAP_ACTION">Action</code>
+    <code name="MPA_COLUMN_ST_CATEGORY">ST Type</code>
+    <code name="MPA_COLUMN_MODIFY_MODEL">Model Group</code>
+    <code name="MPA_COLUMN_FILTER_CD">Use Filter</code>
+    <code name="MPA_COLUMN_USE_ASTC">Use ASTC</code>
+    <code name="MPA_COLUMN_ASTC">ASTC</code>
+    
+    <code name="MPA_COLUMN_STEP_NAME">STEP NAME</code>
+    <code name="MPA_COLUMN_START_CEID">Start CEID</code>
+    <code name="MPA_COLUMN_END_CEID">End CEID</code>
+    <code name="MPA_COLUMN_CEID_SELECT"> </code>
+    <code name="MPA_COLUMN_STANDARD_TIME">Standard Time(Sec)</code>
+    <code name="MPA_COLUMN_EQP_TYPE">EQP Type</code>
+
+    <code name="MPA_COLUMN_COLLECTION_MODE">Collection Mode</code>
+    <code name="MPA_COLUMN_SAVE_OPTION">Save Options</code>
+    <code name="MPA_COLUMN_INTERVAL_TYPE">Interval Type</code>
+    <code name="MPA_COLUMN_INTERVAL_VALUE">Interval Value</code>
+
+    <code name="MPA_COLUMN_FROMDATE">FROM DATE</code>
+    <code name="MPA_COLUMN_TODATE">TO DATE</code>
+    <code name="MPA_COLUMN_SUBSTRATE_CNT">SUBSTRATE CNT</code>
+
+    <code name="MPA_COLUMN_OCAP_CODE">OCAP CODE</code>
+    <code name="MPA_COLUMN_START_DTTS">START DTTS</code>
+    <code name="MPA_COLUMN_END_DTTS">END DTTS</code>
+    <code name="MPA_COLUMN_REASON">REASON</code>
+    <code name="MPA_COLUMN_HOST">HOST</code>
+    <code name="MPA_COLUMN_MODE">MODE</code>
+
+    <code name="MPA_COLUMN_PERIOD_SIZE">HISTORICAL PERIOD</code>
+    <code name="MPA_COLUMN_PERIOD_TYPE">PERIOD TYPE</code>
+    <code name="MPA_COLUMN_DATA_SIZE">DATA SIZE</code>
+    <code name="MPA_COLUMN_RULE_TYPE_CD">RULE CODE</code>
+    <code name="MPA_COLUMN_OUTLIER_TYPE_CD">OUTLIER CODE</code>
+    <code name="MPA_COLUMN_INTERVAL_SIZE">CALC. PERIOD</code>
+    <code name="MPA_COLUMN_INTERVAL_TYPE_CD">CALC. PERIOD TYPE</code>
+  </variable>
+</multilanguage>
