@@ -3,22 +3,22 @@
 	<page key="MULTI_SPC_MODELING" sourcename="MULTI_SPC_MODELING" pagename="Multiple SPC Model Modification">
 		<Buttons>
 			<button index="0">
-				<ButtonKey>VALIDATE</ButtonKey>
+				<ButtonKey>VALIDATION_FDC</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
 			<button index="1">
-				<ButtonKey>SAVE</ButtonKey>
+				<ButtonKey>SPC_SAVE</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
 			<button index="2">
-				<ButtonKey>IMPORT</ButtonKey>
+				<ButtonKey>SPC_IMPORT</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>true</UserContextMenu>
 			</button>
 			<button index="3">
-				<ButtonKey>EXPORT</ButtonKey>
+				<ButtonKey>SPC_EXPORT</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>true</UserContextMenu>
 			</button>

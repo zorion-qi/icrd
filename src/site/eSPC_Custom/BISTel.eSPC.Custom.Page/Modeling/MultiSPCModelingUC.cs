@@ -62,7 +62,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         int _ColIdx_ACTIVATION_YN = 0;
         int _ColIdx_ALARM_SUSPENSION = 0;
 
-        private int _ColIdx_PARAM_TYPE_CD = 0;
+        //private int _ColIdx_PARAM_TYPE_CD = 0;
         private int _ColIdx_RULE_LIST = 0;
         private int _ColIdx_OCAP_ACTION= 0;
 
@@ -136,7 +136,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private bool _bsprDataValidate = true;
 
-        private bool copyClicked = false;
+        //private bool copyClicked = false;
 
         private bool _importcompleted = true;
 
@@ -156,20 +156,29 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         enum iColIdx
         {
-            EXPAND,
+            DETAIL,
             SELECT,
             MODIFY,
-            MODEL_RAWID,
-            CHART_ID,
-            PARAM_ALIAS,
-            MAIN_YN
+            MAIN_YN,
+            INTERLOCK_YN,
+            ACTIVATION_YN,
+            CHART_ID        
         }
 
-
+        enum iDetailColIdx
+        {
+            SELECT,
+            MODEL_CONFIG_RAWID,
+            MODEL_RULE_RAWID,
+            SPC_RULE_NO,
+            OCAP,
+            ALARM_LEVEL,
+            RULE_ORDER
+        }
         #endregion
 
-        string _copyModel = "Copy Model Info";
-        string _pasteModel = "Paste Model Info";
+        //string _copyModel = "Copy Model Info";
+        //string _pasteModel = "Paste Model Info";
         private const string RULE_LIST = "RULE_LIST";
         private const string OCAP_ACTION = "OCAP";
         private const string MODE = "MODE";
@@ -188,14 +197,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         MultiLanguageHandler _lang;
 
-        bool isMETModelingPage = false;
-        bool isCallByECOM = false;
-
         private const string PAGE_KEY = "SPC_MODELING_MULTIPLE";
         private const string FUNC_KEY = "MULTI_SPC_MODELING";
         private const string EXPAND_TEXT = "+";
         private const string COLLAPSE_TEXT = "-";
         private ArrayList _arrSPCModelRawId = new ArrayList();
+        private DataTable _dtRules = new DataTable();
+        //private bool bValidate = false;
+        private ArrayList _arrEditableIndex = new ArrayList();
         #region ::: Properties
 
         #endregion
@@ -216,19 +225,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             BISTel.PeakPerformance.Client.CommonLibrary.GlobalDefinition.IsDeveloping = true;
 
-            this.KeyOfPage = this.GetType().FullName; // 필수 입력 (Key값을 받은 후 DC을 Active해주기 때문이다.
-
-            if (this.KeyOfPage != null )
-            {
-                if (this.KeyOfPage == "BISTel.eSPC.Custom.Page.Modeling.MultiSPCModelingUC")
-                {
-                    isMETModelingPage = false;
-                }
-                else if (this.KeyOfPage == "BISTel.eSPC.Page.Modeling.MET.Modeling.SPCModelingUC")
-                {
-                    isMETModelingPage = true;
-                }
-            }
+            this.KeyOfPage = this.GetType().FullName; 
 
             bool bUseComponent = false;
 
@@ -579,7 +576,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             setComponentCondition(llCondition);
 
-            this.ConfigListDataBinding();
+            //this.ConfigListDataBinding();
+            this.SpreadDataBinding();
         }
 
         #endregion
@@ -613,229 +611,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.InitializeCode();
             this.InitializeDataButton();
             this.InitializeBSpread();
+            
             this.InitializeLayout();
-            this.ProcessLink();
         }
 
-        private void ProcessLink()
-        {
-            try
-            {
-                if (!GlobalDefinition.PassData.ContainsKey("queryxml"))
-                {
-                    return;
-                }
-
-                string func = GlobalDefinition.PassData["func"];
-                string callBy = GlobalDefinition.PassData["callBy"];
-                string queryxml = GlobalDefinition.PassData["queryxml"];
-                GlobalDefinition.PassData.Clear();
-
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.LoadXml(queryxml);
-
-                XmlElement request = (XmlElement)xmlDoc.DocumentElement.GetElementsByTagName("request")[0];
-
-                if (callBy == "eCOM")
-                {
-                    this.isCallByECOM = true;
-                    this.OpenSpcModelingPageCallByECOM(request);
-                }
-                else
-                {
-                    base.MsgClose();
-
-                    XmlNode xNodeEQPID = request.GetElementsByTagName("EQP_ID")[0];
-                    XmlNode xNodeSumParamAlias = request.GetElementsByTagName("SUM_PARAM_ALIAS")[0];
-                    XmlNode xNodeEvSumParamAlias = request.GetElementsByTagName("EVENT_PARAM_ALIAS")[0];
-
-                    string strNodeEQPID = xNodeEQPID.InnerText;
-                    string strNodeSumParamAlias = "";
-                    if (xNodeSumParamAlias != null)
-                    {
-                        strNodeSumParamAlias = xNodeSumParamAlias.InnerText;
-                    }
-                    string strNodeEvSumParamAlias = "";
-                    if (xNodeEvSumParamAlias != null)
-                    {
-                        strNodeEvSumParamAlias = xNodeEvSumParamAlias.InnerText;
-                    }
-                    string strParamAliasT = "";
-                    bool istrace = true;
-
-                    if (!string.IsNullOrEmpty(strNodeSumParamAlias))
-                    {
-                        strParamAliasT = strNodeSumParamAlias;
-                    }
-                    else
-                    {
-                        strParamAliasT = strNodeEvSumParamAlias;
-                        istrace = false;
-                    }
-
-                    LinkedList llstCondtion = new LinkedList();
-                    llstCondtion.Add(Definition.CONDITION_KEY_CATEGORY, "SPC_MODEL_LEVEL");
-                    llstCondtion.Add(Definition.CONDITION_KEY_USE_YN, "Y");
-
-                    DataSet dsModelLevel = this._wsSPC.GetCodeData(llstCondtion.GetSerialData());
-
-                    string sSPCModelLevel = "";
-
-                    if (DSUtil.CheckRowCount(dsModelLevel))
-                    {
-                        sSPCModelLevel = dsModelLevel.Tables[0].Rows[0][COLUMN.CODE].ToString();
-                    }
-
-                    llstCondtion.Clear();
-
-                    llstCondtion.Add(Definition.CONDITION_KEY_EQP_ID, strNodeEQPID);
-                    DataSet dsBaseInfo = this._wsSPC.GetBaseInfoWithEQPID(llstCondtion.GetSerialData());
-
-                    llstCondtion.Clear();
-
-                    string sAreaRawIDT = string.Empty;
-                    string sAreaT = string.Empty;
-                    string sEQPModelT = string.Empty;
-
-                    if (DSUtil.CheckRowCount(dsBaseInfo))
-                    {
-                        sAreaRawIDT = dsBaseInfo.Tables[0].Rows[0][COLUMN.AREA_RAWID].ToString();
-                        sAreaT = dsBaseInfo.Tables[0].Rows[0][COLUMN.AREA].ToString();
-                        sEQPModelT = dsBaseInfo.Tables[0].Rows[0][COLUMN.EQP_MODEL].ToString();
-
-                        this._sLineRawid = dsBaseInfo.Tables[0].Rows[0][COLUMN.LOCATION_RAWID].ToString();
-                        this._sAreaRawid = sAreaRawIDT;
-                        this._sEQPModel = "";
-                    }
-
-                    llstCondtion.Add(Definition.CONDITION_KEY_AREA_RAWID, sAreaRawIDT);
-
-                    if (sSPCModelLevel.Equals(Definition.CONDITION_KEY_EQP_MODEL))
-                    {
-                        llstCondtion.Add(Definition.CONDITION_KEY_EQP_MODEL, sEQPModelT);
-                        this._sEQPModel = sEQPModelT;
-                    }
-
-                    llstCondtion.Add(Definition.CONDITION_KEY_PARAM_ALIAS, strParamAliasT);
-
-                    DataSet dsSPCModelInfo = this._wsSPC.GetSPCModelListbyBaseInfo(llstCondtion.GetSerialData());
-
-                    if (DSUtil.CheckRowCount(dsSPCModelInfo))
-                    {
-
-                        if (dsSPCModelInfo.Tables[0].Rows.Count == 1) //one - search
-                        {
-                            this._sSPCModelRawid = dsSPCModelInfo.Tables[0].Rows[0]["RAWID"].ToString();
-                            this._sSPCModelName = dsSPCModelInfo.Tables[0].Rows[0]["SPC_MODEL_NAME"].ToString();
-                            this.ConfigListDataBinding();
-                        }
-                        else //multi - show select model popup
-                        {
-                            BISTel.eSPC.Page.Common.SelectSPCModelListPopup ssMls = new BISTel.eSPC.Page.Common.SelectSPCModelListPopup();
-
-                            ssMls.isShowSubList = false;
-                            ssMls.sSPCModelLevel = sSPCModelLevel;
-                            ssMls.sAreaT = sAreaT;
-                            ssMls.sEQPModelT = sEQPModelT;
-                            ssMls.sAreaRawIDT = sAreaRawIDT;
-                            ssMls.dsSPCModelList = dsSPCModelInfo;
-                            ssMls.strParamAliasT = strParamAliasT;
-
-                            ssMls.InitializeControl();
-
-                            DialogResult dResult = ssMls.ShowDialog();
-
-                            if (dResult == DialogResult.OK)
-                            {
-                                this._sSPCModelRawid = ssMls.MODEL_RAWID;
-                                this._sSPCModelName = ssMls.MODEL_NAME;
-                                this.ConfigListDataBinding();
-                            }
-                        }
-                    }
-                    else
-                    {
-                        //show create spc model popup
-                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_NO_SPC_MODEL", null, null);
-
-                        SPCConfigurationPopup spcConifgPopup = new SPCConfigurationPopup();
-                        spcConifgPopup.SESSIONDATA = this.sessionData;
-                        spcConifgPopup.URL = this.URL;
-                        spcConifgPopup.PORT = this.Port;
-                        spcConifgPopup.CONFIG_MODE = ConfigMode.CREATE_MAIN_FROM;
-                        spcConifgPopup.LINE_RAWID = this._sLineRawid;
-                        spcConifgPopup.AREA_RAWID = this._sAreaRawid;
-                        spcConifgPopup.EQP_MODEL = this._sEQPModel;
-                        spcConifgPopup.MAIN_YN = "Y";
-                        spcConifgPopup.MODELINGTYPE = "TRACE";
-                        spcConifgPopup.ISTRACE = istrace;
-                        spcConifgPopup.PARAMALIAST = strParamAliasT;
-                        spcConifgPopup.InitializePopup();
-
-                        DialogResult result = spcConifgPopup.ShowDialog();
-
-                        if (result == DialogResult.OK)
-                        {
-                            DataTable dtModel = spcConifgPopup.SPCMODELDATA_DATASET.Tables[TABLE.MODEL_MST_SPC];
-                            this._sSPCModelRawid = dtModel.Rows[0][COLUMN.RAWID].ToString();
-                            this._sSPCModelName = dtModel.Rows[0][COLUMN.SPC_MODEL_NAME].ToString();
-
-                            if (llstDynamicCondition.Contains(Definition.CONDITION_SEARCH_KEY_SPCMODEL))
-                            {
-                                DataTable dtSPCModel = (DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL];
-
-                                dtSPCModel.Rows[0][DCUtil.VALUE_FIELD] = _sSPCModelRawid;
-                                dtSPCModel.Rows[0][DCUtil.DISPLAY_FIELD] = _sSPCModelName;
-                                dtSPCModel.Rows[0]["CHECKED"] = "T";
-
-                                while (dtSPCModel.Rows.Count > 1)
-                                {
-                                    dtSPCModel.Rows.RemoveAt(1);
-                                }
-                            }
-                            else
-                            {
-                                DataTable dtSPCModel = new DataTable();
-                                dtSPCModel.Columns.Add(DCUtil.VALUE_FIELD);
-                                dtSPCModel.Columns.Add(DCUtil.DISPLAY_FIELD);
-                                dtSPCModel.Columns.Add("CHECKED");
-                                dtSPCModel.Columns.Add(Definition.CONDITION_SEARCH_KEY_EQPMODEL);
-
-                                DataRow drNewRow = dtSPCModel.NewRow();
-                                drNewRow[DCUtil.VALUE_FIELD] = _sSPCModelRawid;
-                                drNewRow[DCUtil.DISPLAY_FIELD] = _sSPCModelName;
-                                drNewRow["CHECKED"] = "T";
-
-
-                                drNewRow[Definition.CONDITION_SEARCH_KEY_EQPMODEL] = _sEQPModel;
-
-                                dtSPCModel.Rows.Add(drNewRow);
-
-                                llstDynamicCondition.Add(Definition.CONDITION_SEARCH_KEY_SPCMODEL, dtSPCModel);
-                            }
-
-                            this.DynaminCondition.RefreshCondition(llstDynamicCondition);
-
-                            //초기화
-                            this.ConfigListDataBinding();
-
-                            Panel pnlDumy = new Panel();
-                            pnlDumy.Size = new Size(250, 500);
-                            this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", pnlDumy, false);
-                        }
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                MSGHandler.DisplayMessage(MSGType.Error, ex.Message);
-            }
-            finally
-            {
-                this.isCallByECOM = false;
-            }                        
-        }
         
         public void InitializeLayout()
         {
@@ -844,11 +623,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             //SPC-901            
             this.ColumnMappingByItems();
-            this.bsprData.ContextMenu.MenuItems.Add(this.bsprData.ContextMenu.MenuItems.Count, new MenuItem(_copyModel, copyModel_Click));
-            if (copyClicked)
-            {
-                this.bsprData.ContextMenu.MenuItems.Add(this.bsprData.ContextMenu.MenuItems.Count, new MenuItem(_pasteModel, pasteModel_Click));
-            }
+            //this.bsprData.ContextMenu.MenuItems.Add(this.bsprData.ContextMenu.MenuItems.Count, new MenuItem(_copyModel, copyModel_Click));
+            //if (copyClicked)
+            //{
+            //    this.bsprData.ContextMenu.MenuItems.Add(this.bsprData.ContextMenu.MenuItems.Count, new MenuItem(_pasteModel, pasteModel_Click));
+            //}
 
             if (_sfilter == null)
             {
@@ -873,10 +652,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 freeze.Click += new EventHandler(freeze_Click);
                 this.bsprData.ContextMenu.MenuItems.Add(freeze);                
             }
-            else
-            {
-            }
 
+            //int iHeight = splitContainer1.Height;
+            //splitContainer1.SplitterDistance = iHeight - 200;
+            //splitContainer1.IsSplitterFixed = false;
         }
 
         void bsprData_KeyUp(object sender, KeyEventArgs e)
@@ -909,39 +688,32 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         public void InitializeDataButton()
         {
-            if (this.isMETModelingPage)
+            this._slSpcModelingIndex = this._Initialization.InitializeButtonList(this.bbtnList, ref bsprData, PAGE_KEY, "", this.sessionData);
+
+            this.FunctionName = FUNC_KEY;
+
+            if (this.USE_STANDARD_MODEL)
             {
-                this._slSpcModelingIndex = this._Initialization.InitializeButtonList(this.bbtnList, ref bsprData, Definition.PAGE_KEY_SPC_MET_MODELING, "", this.sessionData);
-
-                this.FunctionName = Definition.FUNC_KEY_SPC_MET_MODELING;
-            }
-            else
-            {
-                this._slSpcModelingIndex = this._Initialization.InitializeButtonList(this.bbtnList, ref bsprData, PAGE_KEY, "", this.sessionData);
-
-                this.FunctionName = FUNC_KEY;
-
-                if (this.USE_STANDARD_MODEL)
+                Dictionary<string, string> applyButton = Configuration.Instance.ButtonList[Definition.ButtonKey.APPLY_STANDARD];
+                if (applyButton != null)
                 {
-                    Dictionary<string, string> applyButton = Configuration.Instance.ButtonList[Definition.ButtonKey.APPLY_STANDARD];
-                    if (applyButton != null)
-                    {
-                        this.bbtnList.Items.Add(Definition.ButtonKey.APPLY_STANDARD, true);
-                        this.bbtnList.Show();
-                        //apply standard button 젤앞으로.
-                        BImageButton ibtn = this.bbtnList.Items[Definition.ButtonKey.APPLY_STANDARD];
+                    this.bbtnList.Items.Add(Definition.ButtonKey.APPLY_STANDARD, true);
+                    this.bbtnList.Show();
+                    //apply standard button 젤앞으로.
+                    BImageButton ibtn = this.bbtnList.Items[Definition.ButtonKey.APPLY_STANDARD];
 
-                        int index = this.bbtnList.Items.ToArray().Select(s => s.Equals(ibtn)).ToList().FindIndex(s => s.Equals(true));
-                        this.bbtnList.Items.RemoveAt(index);
-                        this.bbtnList.Items.Insert(0, ibtn);
+                    int index = this.bbtnList.Items.ToArray().Select(s => s.Equals(ibtn)).ToList().FindIndex(s => s.Equals(true));
+                    this.bbtnList.Items.RemoveAt(index);
+                    this.bbtnList.Items.Insert(0, ibtn);
 
-                    }
                 }
             }
 
-            this.ApplyAuthory(this.bbtnList);
-        }
+            //Set Save button disabled
+            this.SetButtonEnable(Definition.ButtonKey.SPC_SAVE, false);
 
+            this.InitDetailButtons();
+        }
 
 
         public void InitializeBSpread()
@@ -975,807 +747,18 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this._ColIdx_INTERLOCK_YN = 0;
             this._ColIdx_ACTIVATION_YN = 0;
             this._ColIdx_ALARM_SUSPENSION = 0;
+
+            if (this._dtRules != null)
+            {
+                MemoryTool.DataTableRelease(ref this._dtRules);
+            }
+            this._dtRules = new DataTable();
         }
-
-
 
 
         #endregion
 
-        public void bbtnList_ButtonClick(string name)
-        {
-            if (name.Equals(Definition.ButtonKey.SEARCH_BY_AREA))
-            {
-                SearchModelByArea popUpSearchByArea = new SearchModelByArea();
-                popUpSearchByArea.SESSIONDATA = this.sessionData;
-                popUpSearchByArea.InitializeControl();
-
-                popUpSearchByArea.ShowDialog();
-
-                return;
-            }
-
-            else if (name.ToUpper().Equals("SPC_GROUPING"))
-            {
-                SPCModelGroupPopup popup = new SPCModelGroupPopup();
-                popup.InitializePopup();
-                popup.SESSIONDATA = this.sessionData;
-
-                if (this.isMETModelingPage)
-                    popup.IS_MET = true;
-                else
-                    popup.IS_MET = false;
-
-                popup.ShowDialog();
-
-                if (popup.DialogResult == DialogResult.Cancel)
-                {
-                    LinkedList ll = new LinkedList();
-                    ll = this.DynaminCondition.GetParameter();
-                    this.RefreshConditions(ll);
-                }
-
-                return;
-            }
-            
-            if (_sLineRawid == null || _sAreaRawid == null || this._sEQPModel == null)
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SEARCH", null, null);
-                return;
-            }
-
-            SortedList alSelectedRows = this.bsprData.GetSelectedRows();
-
-            if (name.ToUpper().Equals("SELECT"))
-            {
-                if (alSelectedRows.Count > 0)
-                {
-
-                    for (int i = 0; i < alSelectedRows.Count; i++)
-                    {
-                        this.bsprData.ActiveSheet.SetText((int)alSelectedRows.GetByIndex(i), this._ColIdx_SELECT, "True");
-                    }
-                }
-                //SPC-642 Louis
-                else
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_REGION_SPREAD", null, null);
-                }
-            }
-            
-            //added by enkim 2010.01.14 SPC Model Interlock 일괄 설정.
-            else if (name.Equals(Definition.ButtonKey.SAVE))
-            {
-                if (bsprData.ActiveSheet.RowCount <= 0) return;
-
-                if (!this._bsprDataValidate)
-                {
-                    this.bsprData.LeaveCellAction();
-                    return;
-                }
-
-                try
-                {
-
-                    string changedItems = string.Empty;
-
-                    DataSet _dsTemp = (DataSet)this.bsprData.DataSource;
-                    DataTable _dtTemp = _dsTemp.Tables[0];
-                    ArrayList arrTempRawID = new ArrayList();
-                    ArrayList arrTempInterlock = new ArrayList();
-                    ArrayList arrTempActivation = new ArrayList();
-                    ArrayList arrTempAlarmSuspension = new ArrayList();
-                    ArrayList arrTempMainYN = new ArrayList();
-
-                    ArrayList arrTempSpecRawID = new ArrayList();
-                    ArrayList arrTempSpecMainYN = new ArrayList();
-
-                    //SPC-676 By Louis
-                    ArrayList arrTempChartDescription = new ArrayList();
-
-                    ArrayList arrTempUPPER_SPEC = new ArrayList();
-                    ArrayList arrTempLOWER_SPEC = new ArrayList();
-                    ArrayList arrTempUPPER_CONTROL = new ArrayList();
-                    ArrayList arrTempLOWER_CONTROL = new ArrayList();
-                    ArrayList arrTempRAW_UCL = new ArrayList();
-                    ArrayList arrTempRAW_LCL = new ArrayList();
-                    ArrayList arrTempSTD_UCL = new ArrayList();
-                    ArrayList arrTempSTD_LCL = new ArrayList();
-                    ArrayList arrTempRANGE_UCL = new ArrayList();
-                    ArrayList arrTempRANGE_LCL = new ArrayList();
-                    ArrayList arrTempEWMA_MEAN_UCL = new ArrayList();
-                    ArrayList arrTempEWMA_MEAN_LCL = new ArrayList();
-                    ArrayList arrTempEWMA_RANGE_UCL = new ArrayList();
-                    ArrayList arrTempEWMA_RANGE_LCL = new ArrayList();
-                    ArrayList arrTempEWMA_STD_UCL = new ArrayList();
-                    ArrayList arrTempEWMA_STD_LCL = new ArrayList();
-                    ArrayList arrTempMA_UCL = new ArrayList();
-                    ArrayList arrTempMA_LCL = new ArrayList();
-                    ArrayList arrTempMS_UCL = new ArrayList();
-                    ArrayList arrTempMS_LCL = new ArrayList();
-                    ArrayList arrTempMR_UCL = new ArrayList();
-                    ArrayList arrTempMR_LCL = new ArrayList();
-                    ArrayList arrTempUPPER_TECHNICAL_LIMIT = new ArrayList();
-                    ArrayList arrTempLOWER_TECHNICAL_LIMIT = new ArrayList();
-                    ArrayList arrTempTARGET = new ArrayList();
-                    ArrayList arrTempCENTER_LINE = new ArrayList();
-                    ArrayList arrTempRAW_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempSTD_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempRANGE_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempEWMA_MEAN_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempEWMA_RANGE_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempEWMA_STD_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempMA_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempMS_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempMR_CENTER_LINE = new ArrayList();
-                    ArrayList arrTempSTD = new ArrayList();
-                    ArrayList arrTempZONE_A_UCL = new ArrayList();
-                    ArrayList arrTempZONE_A_LCL = new ArrayList();
-                    ArrayList arrTempZONE_B_UCL = new ArrayList();
-                    ArrayList arrTempZONE_B_LCL = new ArrayList();
-                    ArrayList arrTempZONE_C_UCL = new ArrayList();
-                    ArrayList arrTempZONE_C_LCL = new ArrayList();
-                    ArrayList arrConfigChangeCnt = new ArrayList();
-                    ArrayList arrSuspensionChangeCnt = new ArrayList();
-                    LinkedList llConfigList = new LinkedList();
-
-                    bool bDescChange = false;
-                    bool bLimitChange = false;
-                    bool bSuspensionChange = false;
-                    bool bConfigChange = false;
-
-                    for (int i = 0; i < this._dtTableOriginal.Rows.Count; i++)
-                    {
-                        //바뀐 경우만 Check
-                        if (_dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
-                            (
-                                (
-                                    (_dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_FALSE || _dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_N) &&
-                                    (_dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_TRUE || _dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_Y)
-                                ) ||
-                                (
-                                    (_dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_FALSE || _dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_N) &&
-                                    (_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_TRUE || _dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_Y)
-                                ) ||
-                                (
-                                    (_dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_Y) &&
-                                    (_dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_N)
-                                ) ||
-                                (
-                                    (_dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_Y) &&
-                                    (_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_N)
-                                ) 
-                            )
-                           )
-                        {
-                            bConfigChange = true;
-                            arrConfigChangeCnt.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
-                        }
-                        else
-                        {
-                            bConfigChange = false;
-                        }
-
-                        if (USE_SUSPENSION_YN && _dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
-                            (
-                                (
-                                    (_dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_FALSE || _dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_N) &&
-                                    (_dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_TRUE || _dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_Y)
-                                ) ||
-                                (
-                                    (_dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_Y) &&
-                                    (_dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_N)
-                                )
-                            )
-                           )
-                        {
-                            bSuspensionChange = true;
-                            arrSuspensionChangeCnt.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
-                        }
-                        else
-                        {
-                            bSuspensionChange = false;
-                        }
-
-
-                        if (bConfigChange || bSuspensionChange)
-                        {
-                            arrTempRawID.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
-                            arrTempInterlock.Add(_dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString());
-                            arrTempActivation.Add(_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString());
-                            if (USE_SUSPENSION_YN)
-                            {
-                                arrTempAlarmSuspension.Add(_dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString());
-                            }
-                            else
-                            {
-                                arrTempAlarmSuspension.Add(false);
-                            }
-                            arrTempMainYN.Add(_dtTemp.Rows[i][COLUMN.MAIN_YN].ToString());
-                        }
-
-                        if (
-                            this._dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
-                            (
-                            //SPC-676 by Louis
-                            this._dtTableOriginal.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() != _dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_SPEC].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_SPEC].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.TARGET].ToString() != _dtTemp.Rows[i][COLUMN.TARGET].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_CONTROL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RAW_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RAW_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MA_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MA_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MS_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MS_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MR_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MR_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString()
-                            )
-                            )
-                        {
-                            arrTempChartDescription.Add(_dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString());
-                            arrTempSpecRawID.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
-                            arrTempSpecMainYN.Add(_dtTemp.Rows[i][COLUMN.MAIN_YN].ToString());
-                            arrTempUPPER_SPEC.Add(_dtTemp.Rows[i][COLUMN.UPPER_SPEC].ToString());
-                            arrTempLOWER_SPEC.Add(_dtTemp.Rows[i][COLUMN.LOWER_SPEC].ToString());
-                            arrTempUPPER_CONTROL.Add(_dtTemp.Rows[i][COLUMN.UPPER_CONTROL].ToString());
-                            arrTempLOWER_CONTROL.Add(_dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString());
-                            arrTempRAW_UCL.Add(_dtTemp.Rows[i][COLUMN.RAW_UCL].ToString());
-                            arrTempRAW_LCL.Add(_dtTemp.Rows[i][COLUMN.RAW_LCL].ToString());
-                            arrTempSTD_UCL.Add(_dtTemp.Rows[i][COLUMN.STD_UCL].ToString());
-                            arrTempSTD_LCL.Add(_dtTemp.Rows[i][COLUMN.STD_LCL].ToString());
-                            arrTempRANGE_UCL.Add(_dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString());
-                            arrTempRANGE_LCL.Add(_dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString());
-                            arrTempEWMA_MEAN_UCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString());
-                            arrTempEWMA_MEAN_LCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString());
-                            arrTempEWMA_RANGE_UCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString());
-                            arrTempEWMA_RANGE_LCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString());
-                            arrTempEWMA_STD_UCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString());
-                            arrTempEWMA_STD_LCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString());
-                            arrTempMA_UCL.Add(_dtTemp.Rows[i][COLUMN.MA_UCL].ToString());
-                            arrTempMA_LCL.Add(_dtTemp.Rows[i][COLUMN.MA_LCL].ToString());
-                            arrTempMS_UCL.Add(_dtTemp.Rows[i][COLUMN.MS_UCL].ToString());
-                            arrTempMS_LCL.Add(_dtTemp.Rows[i][COLUMN.MS_LCL].ToString());
-                            arrTempMR_UCL.Add(_dtTemp.Rows[i][COLUMN.MR_UCL].ToString());
-                            arrTempMR_LCL.Add(_dtTemp.Rows[i][COLUMN.MR_LCL].ToString());
-                            arrTempUPPER_TECHNICAL_LIMIT.Add(_dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString());
-                            arrTempLOWER_TECHNICAL_LIMIT.Add(_dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString());
-                            arrTempTARGET.Add(_dtTemp.Rows[i][COLUMN.TARGET].ToString());
-                            arrTempCENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.CENTER_LINE].ToString());
-                            arrTempRAW_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.RAW_CENTER_LINE].ToString());
-                            arrTempSTD_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.STD_CENTER_LINE].ToString());
-                            arrTempRANGE_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString());
-                            arrTempEWMA_MEAN_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString());
-                            arrTempEWMA_RANGE_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString());
-                            arrTempEWMA_STD_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString());
-                            arrTempMA_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.MA_CENTER_LINE].ToString());
-                            arrTempMS_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.MS_CENTER_LINE].ToString());
-                            arrTempMR_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.MR_CENTER_LINE].ToString());
-                            arrTempSTD.Add(_dtTemp.Rows[i][COLUMN.STD].ToString());
-                            arrTempZONE_A_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_A_UCL].ToString());
-                            arrTempZONE_A_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_A_LCL].ToString());
-                            arrTempZONE_B_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_B_UCL].ToString());
-                            arrTempZONE_B_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_B_LCL].ToString());
-                            arrTempZONE_C_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_C_UCL].ToString());
-                            arrTempZONE_C_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_C_LCL].ToString());
-
-                            if(this._dtTableOriginal.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() != _dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString())
-                            {
-                                bDescChange = true;
-                            }
-                            if (this._dtTableOriginal.Rows[i][COLUMN.UPPER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_SPEC].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_SPEC].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.TARGET].ToString() != _dtTemp.Rows[i][COLUMN.TARGET].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_CONTROL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RAW_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RAW_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MA_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MA_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MS_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MS_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MR_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_UCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.MR_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_LCL].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() ||
-                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString())
-                            {
-                                bLimitChange = true;
-                            }
-                        }
-
-                    }
-
-                    // SPC-3177                    
-                    if(this.USE_STANDARD_MODEL && (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0))
-                    {
-                        if (!this.isValidByStandardForSave(arrTempRawID, arrTempSpecRawID)) return;
-                    }
-
-                    if (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0 )
-                    {
-                        if (arrTempRawID.Count > 0)
-                        {
-                            if(arrSuspensionChangeCnt.Count > 0)
-                            {
-                                changedItems += "AlarmSuspensionConfig,";
-                            }
-                            if(arrConfigChangeCnt.Count > 0)
-                            {
-                                changedItems += "Config,";
-                            }
-
-                            bool isMainActive = true;
-                            for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
-                            {
-                                if ((this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_FALSE || this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_N) && 
-                                    this.bsprData.GetCellText(i, (int)iColIdx.MAIN_YN) == Definition.VARIABLE_Y)
-                                {
-                                    isMainActive = false;
-                                    break;
-                                }
-                            }
-
-                            if (!isMainActive)
-                            {
-                                for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
-                                {
-                                    if (Convert.ToBoolean(this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN)) == true && this.bsprData.GetCellText(i, (int)iColIdx.MAIN_YN) == Definition.VARIABLE_N)
-                                    {
-                                        base.MsgClose();
-                                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SUB_CANT_ACTIVE", null, null);
-                                        return;
-                                    }
-                                }
-                            }
-
-                            LinkedList lnkLst = new LinkedList();
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempRawID);
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, arrTempInterlock);
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, arrTempActivation);
-                            if(USE_SUSPENSION_YN)
-                            {
-                                lnkLst.Add(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN, arrTempAlarmSuspension);
-                            }
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempMainYN);
-                            lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-
-                            bool bResult = true;
-
-                            
-                            //spc-977
-                            //Spec Limit 변경 없이 Activation, Interlock만 변경된 경우도 comment popup이 필요.  
-                            if (arrTempSpecRawID.Count < 1)
-                            {
-                                SPCModelSavePopup popup = new SPCModelSavePopup(ModifyMode.SUB, "");
-                                popup.InitializeControl();
-                                popup.CHANGED_ITEMS = changedItems.Substring(0, changedItems.Length - 1);
-                                DialogResult result = popup.ShowDialog();
-
-                                if (result != DialogResult.Yes)
-                                    return;
-
-                                lnkLst.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
-                                lnkLst.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
-
-                                //spc-977
-                                base.MsgShow(COMMON_MSG.Save_Data);
-
-                                bResult = this._wsSPC.SaveInterlockYN(lnkLst.GetSerialData());
-                            }
-                            else
-                            {
-                                //spc-977
-                                llConfigList = lnkLst;
-                            }
-
-                            if (!bResult)
-                            {
-                                base.MsgClose();
-                                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
-                                return;
-                            }
-
-                        }
-                        if (arrTempSpecRawID.Count > 0)
-                        {
-                            if (bLimitChange)
-                                changedItems += "Limit,";
-                            
-                            if(bDescChange)
-                                changedItems += "ETC,";
-
-                            LinkedList lnkLst = new LinkedList();
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
-                            lnkLst.Add(COLUMN.CHART_DESCRIPTION, arrTempChartDescription);
-                            lnkLst.Add(COLUMN.UPPER_SPEC, arrTempUPPER_SPEC);
-                            lnkLst.Add(COLUMN.LOWER_SPEC, arrTempLOWER_SPEC);
-                            lnkLst.Add(COLUMN.UPPER_CONTROL, arrTempUPPER_CONTROL);
-                            lnkLst.Add(COLUMN.LOWER_CONTROL, arrTempLOWER_CONTROL);
-                            lnkLst.Add(COLUMN.RAW_UCL, arrTempRAW_UCL);
-                            lnkLst.Add(COLUMN.RAW_LCL, arrTempRAW_LCL);
-                            lnkLst.Add(COLUMN.STD_UCL, arrTempSTD_UCL);
-                            lnkLst.Add(COLUMN.STD_LCL, arrTempSTD_LCL);
-                            lnkLst.Add(COLUMN.RANGE_UCL, arrTempRANGE_UCL);
-                            lnkLst.Add(COLUMN.RANGE_LCL, arrTempRANGE_LCL);
-                            lnkLst.Add(COLUMN.EWMA_MEAN_UCL, arrTempEWMA_MEAN_UCL);
-                            lnkLst.Add(COLUMN.EWMA_MEAN_LCL, arrTempEWMA_MEAN_LCL);
-                            lnkLst.Add(COLUMN.EWMA_RANGE_UCL, arrTempEWMA_RANGE_UCL);
-                            lnkLst.Add(COLUMN.EWMA_RANGE_LCL, arrTempEWMA_RANGE_LCL);
-                            lnkLst.Add(COLUMN.EWMA_STD_UCL, arrTempEWMA_STD_UCL);
-                            lnkLst.Add(COLUMN.EWMA_STD_LCL, arrTempEWMA_STD_LCL);
-                            lnkLst.Add(COLUMN.MA_UCL, arrTempMA_UCL);
-                            lnkLst.Add(COLUMN.MA_LCL, arrTempMA_LCL);
-                            lnkLst.Add(COLUMN.MS_UCL, arrTempMS_UCL);
-                            lnkLst.Add(COLUMN.MS_LCL, arrTempMS_LCL);
-                            lnkLst.Add(COLUMN.MR_UCL, arrTempMR_UCL);
-                            lnkLst.Add(COLUMN.MR_LCL, arrTempMR_LCL);
-                            lnkLst.Add(COLUMN.UPPER_TECHNICAL_LIMIT, arrTempUPPER_TECHNICAL_LIMIT);
-                            lnkLst.Add(COLUMN.LOWER_TECHNICAL_LIMIT, arrTempLOWER_TECHNICAL_LIMIT);
-                            lnkLst.Add(COLUMN.TARGET, arrTempTARGET);
-                            lnkLst.Add(COLUMN.CENTER_LINE, arrTempCENTER_LINE);
-                            lnkLst.Add(COLUMN.RAW_CENTER_LINE, arrTempRAW_CENTER_LINE);
-                            lnkLst.Add(COLUMN.STD_CENTER_LINE, arrTempSTD_CENTER_LINE);
-                            lnkLst.Add(COLUMN.RANGE_CENTER_LINE, arrTempRANGE_CENTER_LINE);
-                            lnkLst.Add(COLUMN.EWMA_MEAN_CENTER_LINE, arrTempEWMA_MEAN_CENTER_LINE);
-                            lnkLst.Add(COLUMN.EWMA_RANGE_CENTER_LINE, arrTempEWMA_RANGE_CENTER_LINE);
-                            lnkLst.Add(COLUMN.EWMA_STD_CENTER_LINE, arrTempEWMA_STD_CENTER_LINE);
-                            lnkLst.Add(COLUMN.MA_CENTER_LINE, arrTempMA_CENTER_LINE);
-                            lnkLst.Add(COLUMN.MS_CENTER_LINE, arrTempMS_CENTER_LINE);
-                            lnkLst.Add(COLUMN.MR_CENTER_LINE, arrTempMR_CENTER_LINE);
-                            lnkLst.Add(COLUMN.STD, arrTempSTD);
-                            lnkLst.Add(COLUMN.ZONE_A_UCL, arrTempZONE_A_UCL);
-                            lnkLst.Add(COLUMN.ZONE_A_LCL, arrTempZONE_A_LCL);
-                            lnkLst.Add(COLUMN.ZONE_B_UCL, arrTempZONE_B_UCL);
-                            lnkLst.Add(COLUMN.ZONE_B_LCL, arrTempZONE_B_LCL);
-                            lnkLst.Add(COLUMN.ZONE_C_UCL, arrTempZONE_C_UCL);
-                            lnkLst.Add(COLUMN.ZONE_C_LCL, arrTempZONE_C_LCL);
-                            lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                            
-
-                            bool bResult = false;
-
-                            //spc-977
-                            SPCModelSavePopup popup = new SPCModelSavePopup(ModifyMode.SUB, "");
-                            popup.InitializeControl();
-                            popup.CHANGED_ITEMS = changedItems.Substring(0, changedItems.Length - 1);
-                            DialogResult result = popup.ShowDialog();
-
-                            if (result != DialogResult.Yes)
-                                return;
-
-                            base.MsgShow(COMMON_MSG.Save_Data);
-
-                            //spc-977 Activation, Interlock y/n 변경이 없고 spec limit 변경만 있는 경우는 앞에서 save message를 보여주지 않으므로 보여주고,
-                            //Limit과 Config가 동시에 변경되는 경우에는 Comment와 Changed Item이 함께 들어가므로 같이 Save함.
-                            if (arrTempRawID.Count >0)
-                            {
-                                llConfigList.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
-                                llConfigList.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
-                                bResult = this._wsSPC.SaveInterlockYN(llConfigList.GetSerialData());
-                            }
-
-                            lnkLst.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
-                            lnkLst.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
-
-                            bResult = this._wsSPC.SaveSPCModelSpecData(lnkLst.GetSerialData());
-                            
-                            if(!bResult)
-                            {
-                                base.MsgClose();
-                                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
-                                return;
-                            }
-                        }
-
-                        LinkedList llRawid = this.CheckRawidDuplicate(arrTempSpecRawID, arrTempRawID);
-
-                        //SPC-977 한꺼번에 VERSION 올림.
-                        bool bVersion = this._wsSPC.SetIncreaseVersion(llRawid.GetSerialData());
-
-                        base.MsgClose();
-                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
-                        
-                        this.ConfigListDataBinding();
-
-                        Panel pnlDumy = new Panel();
-                        pnlDumy.Size = new Size(250, 500);
-                        this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage,
-                                                   "SPC Model Property", pnlDumy, false);
-                    }
-                    else
-                    {
-                        base.MsgClose();
-                        MSGHandler.DisplayMessage(MSGType.Information, this._mlthandler.GetMessage("GENERAL_NO_MODIFIED_DATA"));
-                        return;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    base.MsgClose();
-                    MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
-                }
-                finally
-                {
-                    base.MsgClose();
-                }
-            }
-            //added end
-            else if (name.Equals("EXPORT"))
-            {
-                // JIRA No.SPC-593 [GF]Dara Export Memory Out Issue - 2011.10.05 by ANDREW KO
-                // No.47 on GF Communication Sheet 20110612 V1.21 - 2011.10.05 by ANDREW KO
-                this.bsprData.Export(true);
-            }
-            else if (name.Equals(Definition.ButtonKey.IMPORT))
-            {
-                if (bsprData.ActiveSheet.RowCount <= 0) return;
-
-                ImportBsprData();
-            }
-        }
-
-        void chartViewPop_linkTraceDataViewEventPopup(object sender, EventArgs e, LinkedList llstTraceLinkData)
-        {
-            this.SendMessage("TRACE_DATA", true, llstTraceLinkData, 0);
-        }
-
-        private void ApplyStandardSpec()
-        {
-            try
-            {
-                ArrayList selectRowIdxList = this._SpreadUtil.GetCheckedRowIndex(this.bsprData, _ColIdx_SELECT);
-                if (selectRowIdxList.Count == 0)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ROWS", null, null);
-                    return;
-                }
-
-                this.MsgShow(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_SEARCHING_DATA));
-
-                DataSet dsStandard = MakeFindStandardDataSet(this._SpreadUtil.GetSelectedDataSet_V2(this.bsprData, (int)iColIdx.SELECT).Tables[0]);
-
-                LinkedList lnkLst = new LinkedList();
-                lnkLst.Add(Definition.CONDITION_KEY_MODEL, dsStandard.Tables[0]);
-
-                dsStandard = _wsSPC.FindAndValidationStandardModel(lnkLst.GetSerialData());
-                
-                DataRow[] noMatchRows = dsStandard.Tables[0].Select(String.Format("{0}='{1}'", Definition.CONDITION_KEY_RESULT, Definition.VALID_STATE.NO_MATCH));
-                int noMatchCnt = noMatchRows == null ? 0 : noMatchRows.Length;
-                if (dsStandard.Tables[0].Rows.Count > noMatchCnt)
-                {
-                    Dictionary<int, string> l_successList = new Dictionary<int, string>();
-                    Dictionary<int, string> l_failList = new Dictionary<int, string>();
-                    DataRow[] dr = null;
-                    for (int i = 0; i < selectRowIdxList.Count; i++)
-                    {
-                        int rowIdx = (int)selectRowIdxList[i];
-                        string chartId = this.bsprData.ActiveSheet.Cells[rowIdx, _ColIdx_CHART_ID].Text;
-                        dr = dsStandard.Tables[0].AsEnumerable().Where(r => r.Field<string>(COLUMN.CHART_ID).Equals(chartId)
-                                                                              && !string.IsNullOrEmpty(r.Field<string>(Definition.CONDITION_KEY_STANDARD_LSL))
-                                                                              && !string.IsNullOrEmpty(r.Field<string>(Definition.CONDITION_KEY_STANDARD_USL))).ToArray();
-                        if (dr == null || dr.Length == 0)
-                        {
-                            l_failList.Add(rowIdx, chartId);
-                            continue;
-                        }
-                                               
-                        try
-                        {
-                            ManualSpecOverwrite(dr[0], rowIdx);
-                            l_successList.Add(rowIdx, chartId);
-                        }
-                        catch (Exception ex)
-                        {
-                            l_failList.Add(rowIdx, chartId);
-                            LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-                        }
-
-                    }
-
-                    StringBuilder messageFormat = new StringBuilder();
-                    messageFormat.Append("Apply "+string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ADD_SPEC_SUCCESS_N), l_successList.Count));
-                    messageFormat.AppendLine().Append(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_TODO_SAVE_OVERWRITE_SPEC));
-
-                    this.MsgClose();
-                    MSGHandler.DisplayMessage(MSGType.Information, messageFormat.ToString());
-                }
-                else
-                {
-                    this.MsgClose();
-                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA_FOR_WHAT), "matched standard spec"));
-                }
-
-                MemoryTool.DataSetRelease(ref dsStandard);
-            }
-            catch (Exception ex)
-            {
-                this.MsgClose();
-                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-            }
-        }
-
-        /// <summary>
-        /// 1. Standard 의 USL, LSL 로 Overwrite 한다.
-        /// 2. Spec Overwrite 시 기존 Mean Control / Raw Control Validation 후 보정
-        /// </summary>
-        private void ManualSpecOverwrite(DataRow dr, int rowIndex)
-        {
-            try
-            { 
-                // 1. Standard 의 USL, LSL 로 Overwrite 한다.
-                string usl = dr[Definition.CONDITION_KEY_STANDARD_USL].ToString();
-                string lsl = dr[Definition.CONDITION_KEY_STANDARD_LSL].ToString();
-
-                setManualCellText(rowIndex, _ColIdx_UPPER_SPEC, usl);
-                setManualCellText(rowIndex, _ColIdx_LOWER_SPEC, lsl);
-
-                // 2. Spec Overwrite 시 기존 Mean Control / Raw Control Validation 후 보정
-                double std_usl, std_lsl;
-                if (double.TryParse(usl, out std_usl) && double.TryParse(lsl, out std_lsl))
-                {
-                    double dTarget = (std_usl + std_lsl) / 2;
-                    this.bsprData.SetCellText(rowIndex, this._ColIdx_TARGET, dTarget.ToString());//target 도 overwrite해줘야한다...
-
-                    // 2-1. mean_ucl > std.usl이면 mean_ucl=std.usl업데이트, mean_lcl < std.lsl이면 mean_lcl=std.lsl업데이트        
-                    string mean_ucl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_UPPER_CONTROL].Text;
-                    string mean_lcl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_LOWER_CONTROL].Text;
-                    double d_m_ucl, d_m_lcl;
-                    bool writeMeanUCL = double.TryParse(mean_ucl, out d_m_ucl) && d_m_ucl > std_usl;
-                    bool writeMeanLCL = double.TryParse(mean_lcl, out d_m_lcl) && d_m_lcl < std_lsl;
-
-                    if (writeMeanUCL)
-                    {
-                        setManualCellText(rowIndex, _ColIdx_UPPER_CONTROL, usl);
-                        d_m_ucl = std_usl;
-                    }
-
-                    if (writeMeanLCL)
-                    {
-                        setManualCellText(rowIndex, _ColIdx_LOWER_CONTROL, lsl);
-                        d_m_lcl = std_lsl;
-                    }
-
-                    // 2-2. raw_ucl > std.usl이면 raw_ucl=std.usl업데이트, raw_lcl < std.lsl이면 raw_lcl=std.lsl업데이트
-                    string raw_ucl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_RAW_UCL].Text;
-                    string raw_lcl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_RAW_LCL].Text;
-                    double d_r_ucl, d_r_lcl;
-                    bool writeRawUCL = double.TryParse(raw_ucl, out d_r_ucl) && d_r_ucl > std_usl;
-                    bool writeRawLCL = double.TryParse(raw_lcl, out d_r_lcl) && d_r_lcl < std_lsl;
-                    if (writeRawUCL)
-                    {
-                        setManualCellText(rowIndex, _ColIdx_RAW_UCL, usl);
-                        d_r_ucl = std_usl;
-                    }
-
-                    if (writeRawLCL)
-                    {
-                        setManualCellText(rowIndex, _ColIdx_RAW_LCL, lsl);
-                        d_r_lcl = std_lsl;
-                    }
-
-                    // 2-3. Overwrite 후 Lower, Upper비교하고 Validation 통과 되지않으면 Lower, Upper Standard Spec 반영 이경우  Center 도 overwrite.
-                    //      Validatoin 통과되었으나 하나라도 Overwrite된경우, 둘다 값이 있다면 Center변경
-                    if (writeMeanUCL != writeMeanLCL && d_m_ucl < d_m_lcl)
-                    {
-                        setManualCellText(rowIndex, _ColIdx_UPPER_CONTROL, usl);
-                        setManualCellText(rowIndex, _ColIdx_LOWER_CONTROL, lsl);
-                        d_m_ucl = std_usl;
-                        d_m_lcl = std_lsl;
-
-                        double dMeanCenter = (d_m_ucl + d_m_lcl) / 2;
-                        this.bsprData.SetCellText(rowIndex, this._ColIdx_CENTER_LINE, dMeanCenter.ToString());
-                    }                    
-                    else if (writeMeanUCL != writeMeanLCL && !string.IsNullOrEmpty(mean_ucl) && !string.IsNullOrEmpty(mean_lcl))
-                    {
-                        double dMeanCenter = (d_m_ucl + d_m_lcl) / 2;
-                        this.bsprData.SetCellText(rowIndex, this._ColIdx_CENTER_LINE, dMeanCenter.ToString());
-                    }
-
-                    if (writeRawUCL != writeRawLCL && d_r_ucl < d_r_lcl)
-                    {
-                        setManualCellText(rowIndex, _ColIdx_RAW_UCL, usl);
-                        setManualCellText(rowIndex, _ColIdx_RAW_LCL, lsl);
-                        d_r_ucl = std_usl;
-                        d_r_lcl = std_lsl;
-
-                        double dRawCenter = (d_r_ucl + d_r_lcl) / 2;
-                        this.bsprData.SetCellText(rowIndex, this._ColIdx_RAW_CENTER_LINE, dRawCenter.ToString());
-                    }
-                    else if (writeRawUCL != writeRawLCL && !string.IsNullOrEmpty(raw_ucl) && !string.IsNullOrEmpty(raw_lcl))
-                    {
-                        double dRawCenter = (d_r_ucl + d_r_lcl) / 2;
-                        this.bsprData.SetCellText(rowIndex, this._ColIdx_RAW_CENTER_LINE, dRawCenter.ToString());
-                    }
-
-                    // 2-4. 둘다 Overwrite된경우도 Center 변경
-                    if (writeMeanUCL && writeMeanLCL)
-                    {
-                        double dMeanCenter = (d_m_ucl + d_m_lcl) / 2;
-                        this.bsprData.SetCellText(rowIndex, this._ColIdx_CENTER_LINE, dMeanCenter.ToString());
-                    }
-                    if (writeRawUCL && writeRawLCL)
-                    {
-                        double dRawCenter = (d_r_ucl + d_r_lcl) / 2;
-                        this.bsprData.SetCellText(rowIndex, this._ColIdx_RAW_CENTER_LINE, dRawCenter.ToString());
-                    }
-                    
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-
-        private void setManualCellText(int rowIdx, int colIdx, string specValue)
-        {
-            this.bsprData.SetCellText(rowIdx, colIdx, specValue);
-            this.bsprData.ActiveSheet.Cells[rowIdx, colIdx].ForeColor = Color.Red;
-        }
-
-        private DataSet MakeFindStandardDataSet(DataTable dt)
-        {
-            DataSet ds = new DataSet();
-
-            try
-            {
-                List<string> colList = new List<string>();
-                colList.Add(Definition.CONDITION_KEY_CHART_ID);
-                colList.Add(Definition.COL_USL);
-                colList.Add(Definition.COL_LSL);
-                colList.Add(Definition.CONDITION_KEY_PARAM_TYPE_CD);
-                colList.Add(Definition.CONDITION_KEY_PARAM_ALIAS);
-                if (dt.Columns.Contains(Definition.CONDITION_KEY_MODULE_ID))
-                    colList.Add(Definition.CONDITION_KEY_MODULE_ID);
-                if (dt.Columns.Contains(Definition.CONDITION_KEY_PRODUCT_ID))
-                    colList.Add(Definition.CONDITION_KEY_PRODUCT_ID);
-                if (dt.Columns.Contains(Definition.CONDITION_KEY_RECIPE_ID))
-                    colList.Add(Definition.CONDITION_KEY_RECIPE_ID);
-                if (dt.Columns.Contains(Definition.CONDITION_KEY_STEP_ID))
-                    colList.Add(Definition.CONDITION_KEY_STEP_ID);
-
-                ds.Tables.Add(dt.DefaultView.ToTable(false, colList.ToArray()));
-
-                ds.Tables[0].Columns[COLUMN.CHART_ID].ColumnName = COLUMN.MODEL_CONFIG_RAWID;
-                ds.Tables[0].Columns.Add(Definition.CONDITION_KEY_EQP_MODEL);
-
-                foreach (DataRow r in ds.Tables[0].Rows)
-                    r[Definition.CONDITION_KEY_EQP_MODEL] = this._sEQPModel;
-
-                ds.AcceptChanges();
-            }
-            catch(Exception ex) {
-                throw ex;
-            }
-
-            return ds;
-        }
-
+        
         /// <summary>
         /// Import data of bsprData spread from a excel file
         /// </summary>
@@ -2016,670 +999,604 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         #region ::: User Defined Method.
 
-        private void ConfigListDataBinding()
+        private void SpreadDataBinding()
         {
             try
-            {                
+            {
                 DataTable dt = ((DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL]);
                 while (dt != null && dt.Rows.Count > 1)
                 {
                     dt.Rows.RemoveAt(0);
                 }
 
-                string strParamAlias = "";
-                //초기화
                 _llstSearchCondition.Clear();
-                //_llstSearchCondition.Add(Definition.CONDITION_KEY_MODEL_RAWID, this._sSPCModelRawid);
                 _llstSearchCondition.Add(Definition.CONDITION_KEY_MODEL_RAWID, this._arrSPCModelRawId);
-                _llstSearchCondition.Add(Definition.VARIABLE_USE_COMMA, _bUseComma);
 
-                //Louis >> Cancle기능 추가
+                this.btxtSPCModelName.Text = this._sSPCGroupName;
+
+                this.InitializeDetailSpread();
+                this.bSpreadDetail.ClearData();
+
                 EESProgressBar.ShowProgress(this, this._lang.GetMessage(Definition.LOADING_DATA), true);
+
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
-                AsyncCallHandler ach = new AsyncCallHandler(EESProgressBar.AsyncCallManager);
 
+                //Search data from WebService
+                AsyncCallHandler ach = new AsyncCallHandler(EESProgressBar.AsyncCallManager);
                 _dsSPCModeData = (DataSet)ach.SendWait(this, "GetMultiSPCModelData", new object[] { _llstSearchCondition }, Timeout.Infinite);
+
                 stopwatch.Stop();
+                
                 EESProgressBar.CloseProgress(this);
 
                 if (!DSUtil.CheckRowCount(_dsSPCModeData, TABLE.MODEL_MST_SPC))
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_ALREADY_ELIMINATED",new string[]{ _sSPCModelName}, null);
+                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_ALREADY_ELIMINATED", new string[] { _sSPCModelName }, null);
                     return;
-                }
-
-                //this.btxtSPCModelName.Text = this._sSPCModelName;
-                this.btxtSPCModelName.Text = this._sSPCGroupName;
+                }               
 
                 DataTable dtConfig = _dsSPCModeData.Tables[TABLE.MODEL_CONFIG_MST_SPC];
                 DataTable dtContext = _dsSPCModeData.Tables[TABLE.MODEL_CONTEXT_MST_SPC];
                 DataTable dtRuleMst = _dsSPCModeData.Tables[TABLE.MODEL_RULE_MST_SPC];
-                //DataTable dtSuspension = _dsSPCModeData.Tables[TABLE.MODEL_SUSPENSION_MST_SPC];
-
-                //
+                this._dtRules = dtRuleMst;
 
                 LogHandler.ClientLogWrite(string.Format("Process=[Searching],SPC Model Count=[{0}],Take Time=[{1}]ms", dtConfig.Rows.Count, stopwatch.ElapsedMilliseconds));
-
-                EESProgressBar.ShowProgress(this, MSGHandler.GetMessage("PROCESS_LOADING_PAGE_DATA"), false);
-
                 stopwatch.Reset();
                 stopwatch.Restart();
+                EESProgressBar.ShowProgress(this, MSGHandler.GetMessage("PROCESS_LOADING_PAGE_DATA"), false);
 
-                int ColIdx_CONFIG_MODEL_RAWID = dtConfig.Columns.IndexOf(COLUMN.MODEL_RAWID);
-                int ColIdx_CONFIG_RAWID = dtConfig.Columns.IndexOf(COLUMN.RAWID);
-                int ColIdx_CONFIG_PARAM_ALIAS = dtConfig.Columns.IndexOf(COLUMN.PARAM_ALIAS);
-                int ColIdx_CONFIG_MAIN_YN = dtConfig.Columns.IndexOf(COLUMN.MAIN_YN);
-                int ColIdx_CONFIG_VERSION = dtConfig.Columns.IndexOf(COLUMN.VERSION);
-                int ColIdx_CONFIG_CHART_MODE_CD = dtConfig.Columns.IndexOf(COLUMN.CHART_MODE_CD);
-
-                int ColIdx_CONFIG_CHART_DESCRIPTON = dtConfig.Columns.IndexOf(COLUMN.CHART_DESCRIPTION);
-                int ColIdx_CONFIG_UPPER_SPEC = dtConfig.Columns.IndexOf(COLUMN.UPPER_SPEC);
-                int ColIdx_CONFIG_LOWER_SPEC = dtConfig.Columns.IndexOf(COLUMN.LOWER_SPEC);
-                int ColIdx_CONFIG_UPPER_CONTROL = dtConfig.Columns.IndexOf(COLUMN.UPPER_CONTROL);
-                int ColIdx_CONFIG_LOWER_CONTROL = dtConfig.Columns.IndexOf(COLUMN.LOWER_CONTROL);
-                int ColIdx_CONFIG_RAW_UCL = dtConfig.Columns.IndexOf(COLUMN.RAW_UCL);
-                int ColIdx_CONFIG_RAW_LCL = dtConfig.Columns.IndexOf(COLUMN.RAW_LCL);
-                int ColIdx_CONFIG_PARAM_TYPE_CD = dtConfig.Columns.IndexOf(COLUMN.PARAM_TYPE_CD);
-
-                int ColIdx_CONFIG_INTERLOCK_YN = dtConfig.Columns.IndexOf(COLUMN.INTERLOCK_YN);
-                int ColIdx_CONFIG_ALARM_SUSPENSION = dtConfig.Columns.IndexOf(COLUMN.ALARM_SUSPENSION);
-                int ColIdx_CONFIG_ACTIVATION_YN = dtConfig.Columns.IndexOf(COLUMN.ACTIVATION_YN);
-                int ColIdx_CONFIG_CREATE_BY = dtConfig.Columns.IndexOf(COLUMN.CREATE_BY);
-                int ColIdx_CONFIG_CREATE_DTTS = dtConfig.Columns.IndexOf(COLUMN.CREATE_DTTS);
-                int ColIdx_CONFIG_LAST_UPDATE_BY = dtConfig.Columns.IndexOf(COLUMN.LAST_UPDATE_BY);
-                int ColIdx_CONFIG_LAST_UPDATE_DTTS = dtConfig.Columns.IndexOf(COLUMN.LAST_UPDATE_DTTS);
-
-                int ColIdx_CONFIG_STD_UCL = dtConfig.Columns.IndexOf(COLUMN.STD_UCL);
-                int ColIdx_CONFIG_STD_LCL = dtConfig.Columns.IndexOf(COLUMN.STD_LCL);
-                int ColIdx_CONFIG_RANGE_UCL = dtConfig.Columns.IndexOf(COLUMN.RANGE_UCL);
-                int ColIdx_CONFIG_RANGE_LCL = dtConfig.Columns.IndexOf(COLUMN.RANGE_LCL);
-                int ColIdx_CONFIG_EWMA_M_UCL = dtConfig.Columns.IndexOf(COLUMN.EWMA_M_UCL);
-                int ColIdx_CONFIG_EWMA_M_LCL = dtConfig.Columns.IndexOf(COLUMN.EWMA_M_LCL);
-                int ColIdx_CONFIG_EWMA_R_UCL = dtConfig.Columns.IndexOf(COLUMN.EWMA_R_UCL);
-                int ColIdx_CONFIG_EWMA_R_LCL = dtConfig.Columns.IndexOf(COLUMN.EWMA_R_LCL);
-                int ColIdx_CONFIG_EWMA_S_UCL = dtConfig.Columns.IndexOf(COLUMN.EWMA_S_UCL);
-                int ColIdx_CONFIG_EWMA_S_LCL = dtConfig.Columns.IndexOf(COLUMN.EWMA_S_LCL);
-                int ColIdx_CONFIG_MA_UCL = dtConfig.Columns.IndexOf(COLUMN.MA_UCL);
-                int ColIdx_CONFIG_MA_LCL = dtConfig.Columns.IndexOf(COLUMN.MA_LCL);
-                int ColIdx_CONFIG_MS_UCL = dtConfig.Columns.IndexOf(COLUMN.MS_UCL);
-                int ColIdx_CONFIG_MS_LCL = dtConfig.Columns.IndexOf(COLUMN.MS_LCL);
-                int ColIdx_CONFIG_MR_UCL = dtConfig.Columns.IndexOf(COLUMN.MR_UCL);
-                int ColIdx_CONFIG_MR_LCL = dtConfig.Columns.IndexOf(COLUMN.MR_LCL);
-                int ColIdx_CONFIG_UPPER_TECHNICAL_LIMIT = dtConfig.Columns.IndexOf(COLUMN.UPPER_TECHNICAL_LIMIT);
-                int ColIdx_CONFIG_LOWER_TECHNICAL_LIMIT = dtConfig.Columns.IndexOf(COLUMN.LOWER_TECHNICAL_LIMIT);
-                int ColIdx_CONFIG_TARGET = dtConfig.Columns.IndexOf(COLUMN.TARGET);
-                int ColIdx_CONFIG_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.CENTER_LINE);
-                int ColIdx_CONFIG_RAW_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.RAW_CENTER_LINE);
-                int ColIdx_CONFIG_STD_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.STD_CENTER_LINE);
-                int ColIdx_CONFIG_RANGE_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.RANGE_CENTER_LINE);
-                int ColIdx_CONFIG_EWMA_M_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.EWMA_M_CENTER_LINE);
-                int ColIdx_CONFIG_EWMA_R_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.EWMA_R_CENTER_LINE);
-                int ColIdx_CONFIG_EWMA_S_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.EWMA_S_CENTER_LINE);
-                int ColIdx_CONFIG_MA_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.MA_CENTER_LINE);
-                int ColIdx_CONFIG_MS_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.MS_CENTER_LINE);
-                int ColIdx_CONFIG_MR_CENTER_LINE = dtConfig.Columns.IndexOf(COLUMN.MR_CENTER_LINE);
-                int ColIdx_CONFIG_STD = dtConfig.Columns.IndexOf(COLUMN.STD);
-                int ColIdx_CONFIG_ZONE_A_UCL = dtConfig.Columns.IndexOf(COLUMN.ZONE_A_UCL);
-                int ColIdx_CONFIG_ZONE_A_LCL = dtConfig.Columns.IndexOf(COLUMN.ZONE_A_LCL);
-                int ColIdx_CONFIG_ZONE_B_UCL = dtConfig.Columns.IndexOf(COLUMN.ZONE_B_UCL);
-                int ColIdx_CONFIG_ZONE_B_LCL = dtConfig.Columns.IndexOf(COLUMN.ZONE_B_LCL);
-                int ColIdx_CONFIG_ZONE_C_UCL = dtConfig.Columns.IndexOf(COLUMN.ZONE_C_UCL);
-                int ColIdx_CONFIG_ZONE_C_LCL = dtConfig.Columns.IndexOf(COLUMN.ZONE_C_LCL);
-
-
-                int CoLIdx_CONTEXT_CONTEXT_KEY_NAME = dtContext.Columns.IndexOf("CONTEXT_KEY_NAME");
-                int CoLIdx_CONTEXT_CONTEXT_VALUE = dtContext.Columns.IndexOf(COLUMN.CONTEXT_VALUE);
-
-                int ColIdx_RULE_SPC_RULE_NO = dtRuleMst.Columns.IndexOf(COLUMN.SPC_RULE_NO);
-                int ColIdx_RULE_OCAP_LIST = dtRuleMst.Columns.IndexOf(COLUMN.OCAP_LIST);
-
-
-                //#01. SPC Model Chart List를 위한 Datatable 생성
-                DataTable dtSPCModelChartList = new DataTable();
-                //test
-                dtSPCModelChartList.Columns.Add(" ");
-                dtSPCModelChartList.Columns.Add(COLUMN.SELECT, typeof(Boolean));
-                dtSPCModelChartList.Columns.Add("MODIFY", typeof(Boolean));
-                dtSPCModelChartList.Columns.Add(COLUMN.MODEL_RAWID);
-                dtSPCModelChartList.Columns.Add(COLUMN.CHART_ID);
-                dtSPCModelChartList.Columns.Add(COLUMN.PARAM_ALIAS);
-                dtSPCModelChartList.Columns.Add(COLUMN.MAIN_YN);
-                dtSPCModelChartList.Columns.Add(COLUMN.VERSION);
-                dtSPCModelChartList.Columns.Add(MODE);
-
-                dtSPCModelChartList.Columns.Add(COLUMN.INTERLOCK_YN);
-                dtSPCModelChartList.Columns.Add(COLUMN.ACTIVATION_YN);
-
-                //CONTEXT COLUMN 생성
-                DataRow[] drConfigs = dtConfig.Select(COLUMN.MAIN_YN + " = 'Y'", COLUMN.RAWID);
-
-                if (drConfigs != null && drConfigs.Length > 0)
-                {
-                    DataRow[] drMainContexts = dtContext.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, drConfigs[0][COLUMN.RAWID]), COLUMN.KEY_ORDER);
-
-                    foreach (DataRow drMainContext in drMainContexts)
-                    {
-                        dtSPCModelChartList.Columns.Add(drMainContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString());
-                    }
-                }
-
-                //MODEL 정보 COLUMN 생성
-                dtSPCModelChartList.Columns.Add(RULE_LIST);
-                dtSPCModelChartList.Columns.Add(OCAP_ACTION);
-                dtSPCModelChartList.Columns.Add(COLUMN.CHART_DESCRIPTION);
-                dtSPCModelChartList.Columns.Add(COLUMN.UPPER_SPEC);
-                dtSPCModelChartList.Columns.Add(COLUMN.LOWER_SPEC);
-                dtSPCModelChartList.Columns.Add(COLUMN.UPPER_CONTROL);
-                dtSPCModelChartList.Columns.Add(COLUMN.LOWER_CONTROL);
-                dtSPCModelChartList.Columns.Add(COLUMN.RAW_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.RAW_LCL);
-
-                //added by enkim 2010.06.17  visible and edit column.
-                dtSPCModelChartList.Columns.Add(COLUMN.STD_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.STD_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.RANGE_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.RANGE_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.MA_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.MA_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.MS_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.MS_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.MR_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.MR_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.UPPER_TECHNICAL_LIMIT);
-                dtSPCModelChartList.Columns.Add(COLUMN.LOWER_TECHNICAL_LIMIT);
-                //added end
-
-                dtSPCModelChartList.Columns.Add(COLUMN.PARAM_TYPE_CD);
-                
-                if(USE_SUSPENSION_YN)
-                {
-                    dtSPCModelChartList.Columns.Add(COLUMN.ALARM_SUSPENSION);
-                }
-                
-                dtSPCModelChartList.Columns.Add(COLUMN.CREATE_BY);
-                dtSPCModelChartList.Columns.Add(COLUMN.CREATE_DTTS);
-                dtSPCModelChartList.Columns.Add(COLUMN.LAST_UPDATE_BY);
-                dtSPCModelChartList.Columns.Add(COLUMN.LAST_UPDATE_DTTS);
-
-
-                //added by enkim 2010.06.17  invisible colum
-                dtSPCModelChartList.Columns.Add(COLUMN.TARGET);
-                dtSPCModelChartList.Columns.Add(COLUMN.CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.RAW_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.STD_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.RANGE_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.MA_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.MS_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.MR_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.STD);
-                dtSPCModelChartList.Columns.Add(COLUMN.ZONE_A_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.ZONE_A_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.ZONE_B_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.ZONE_B_LCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.ZONE_C_UCL);
-                dtSPCModelChartList.Columns.Add(COLUMN.ZONE_C_LCL);
-
-                //added end
-                this._ColIdx_MODEL_RAWID = dtSPCModelChartList.Columns.IndexOf(COLUMN.MODEL_RAWID);
-                this._ColIdx_CHART_ID = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_ID);
-                this._ColIdx_PARAM_ALIAS = dtSPCModelChartList.Columns.IndexOf(COLUMN.PARAM_ALIAS);
-                this._ColIdx_VERSION = dtSPCModelChartList.Columns.IndexOf(COLUMN.VERSION);
-                this._ColIdx_MODE = dtSPCModelChartList.Columns.IndexOf(MODE);
-
-                this._ColIdx_MAIN_YN = dtSPCModelChartList.Columns.IndexOf(COLUMN.MAIN_YN);
-                this._ColIdx_RULE_LIST = dtSPCModelChartList.Columns.IndexOf(RULE_LIST);
-                this._ColIdx_OCAP_ACTION = dtSPCModelChartList.Columns.IndexOf(OCAP_ACTION);
-                this._ColIdx_CHART_DESCRIPTION = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_DESCRIPTION);
-                this._ColIdx_UPPER_SPEC = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_SPEC);
-                this._ColIdx_LOWER_SPEC = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_SPEC);
-                this._ColIdx_UPPER_CONTROL = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_CONTROL);
-                this._ColIdx_LOWER_CONTROL = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_CONTROL);
-                this._ColIdx_RAW_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RAW_UCL);
-                this._ColIdx_RAW_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RAW_LCL);
-                this._ColIdx_STD_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD_UCL);
-                this._ColIdx_STD_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD_LCL);
-                this._ColIdx_RANGE_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RANGE_UCL);
-                this._ColIdx_RANGE_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RANGE_LCL);
-                this._ColIdx_EWMA_MEAN_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_MEAN_UCL);
-                this._ColIdx_EWMA_MEAN_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_MEAN_LCL);
-                this._ColIdx_EWMA_RANGE_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_RANGE_UCL);
-                this._ColIdx_EWMA_RANGE_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_RANGE_LCL);
-                this._ColIdx_EWMA_STD_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_STD_UCL);
-                this._ColIdx_EWMA_STD_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_STD_LCL);
-                this._ColIdx_MA_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MA_UCL);
-                this._ColIdx_MA_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MA_LCL);
-                this._ColIdx_MS_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MS_UCL);
-                this._ColIdx_MS_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MS_LCL);
-                this._ColIdx_MR_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_UCL);
-                this._ColIdx_MR_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_LCL);
-                this._ColIdx_UPPER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_TECHNICAL_LIMIT);
-                this._ColIdx_LOWER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_TECHNICAL_LIMIT);
-                this._ColIdx_TARGET = dtSPCModelChartList.Columns.IndexOf(COLUMN.TARGET);
-                this._ColIdx_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.CENTER_LINE);
-                this._ColIdx_RAW_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.RAW_CENTER_LINE);
-                this._ColIdx_STD_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD_CENTER_LINE);
-                this._ColIdx_RANGE_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.RANGE_CENTER_LINE);
-                this._ColIdx_EWMA_MEAN_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_MEAN_CENTER_LINE);
-                this._ColIdx_EWMA_RANGE_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_RANGE_CENTER_LINE);
-                this._ColIdx_EWMA_STD_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_STD_CENTER_LINE);
-                this._ColIdx_MA_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MA_CENTER_LINE);
-                this._ColIdx_MS_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MS_CENTER_LINE);
-                this._ColIdx_MR_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_CENTER_LINE);
-                this._ColIdx_STD = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD);
-                this._ColIdx_ZONE_A_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.ZONE_A_UCL);
-                this._ColIdx_ZONE_A_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.ZONE_A_LCL);
-                this._ColIdx_ZONE_B_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.ZONE_B_UCL);
-                this._ColIdx_ZONE_B_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.ZONE_B_LCL);
-                this._ColIdx_ZONE_C_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.ZONE_C_UCL);
-                this._ColIdx_ZONE_C_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.ZONE_C_LCL);
-                this._ColIdx_PARAM_TYPE_CD = dtSPCModelChartList.Columns.IndexOf(COLUMN.PARAM_TYPE_CD);
-
-                this._ColIdx_INTERLOCK_YN = dtSPCModelChartList.Columns.IndexOf(COLUMN.INTERLOCK_YN);
-                this._ColIdx_ACTIVATION_YN = dtSPCModelChartList.Columns.IndexOf(COLUMN.ACTIVATION_YN);
-                this._ColIdx_ALARM_SUSPENSION = dtSPCModelChartList.Columns.IndexOf(COLUMN.ALARM_SUSPENSION);
-
-                this._ColIdx_CREATE_BY = dtSPCModelChartList.Columns.IndexOf(COLUMN.CREATE_BY);
-                this._ColIdx_CREATE_DTTS = dtSPCModelChartList.Columns.IndexOf(COLUMN.CREATE_DTTS);
-                this._ColIdx_LAST_UPDATE_BY = dtSPCModelChartList.Columns.IndexOf(COLUMN.LAST_UPDATE_BY);
-                this._ColIdx_LAST_UPDATE_DTTS = dtSPCModelChartList.Columns.IndexOf(COLUMN.LAST_UPDATE_DTTS);
-
-
-
-                // Loading chart code code master data 
-                LinkedList llCondition = new LinkedList();
-                llCondition.Add(Definition.CONDITION_KEY_CATEGORY, Definition.CODE_CATEGORY_CHART_MODE);
-                DataSet _dsChartMode = this._wsSPC.GetCodeData(llCondition.GetSerialData());
-
-                Dictionary<string, string> modeCodeData = new Dictionary<string, string>();
-                if (_dsChartMode != null && _dsChartMode.Tables.Count > 0)
-                {
-                    foreach (DataRow dr in _dsChartMode.Tables[0].Rows)
-                    {
-                        modeCodeData.Add(dr[COLUMN.CODE].ToString(), dr[COLUMN.NAME].ToString());
-                    }
-                }
-                try
-                {
-                    //#02. CONFIG MST에 생성된 CONTEXT COLUMN에 Data 입력
-                    foreach (DataRow drConfig in dtConfig.Rows)
-                    {
-                        DataRow drChartList = dtSPCModelChartList.NewRow();
-
-                        drChartList[_ColIdx_MODEL_RAWID] = drConfig[ColIdx_CONFIG_MODEL_RAWID].ToString();
-                        drChartList[_ColIdx_CHART_ID] = drConfig[ColIdx_CONFIG_RAWID].ToString();
-                        drChartList[_ColIdx_PARAM_ALIAS] = drConfig[ColIdx_CONFIG_PARAM_ALIAS].ToString();
-                        drChartList[_ColIdx_MAIN_YN] = drConfig[ColIdx_CONFIG_MAIN_YN].ToString();
-                        //#Version이 Null 또는 Empty인 경우 대비 Check Logic 추가
-                        if (!string.IsNullOrEmpty(drConfig[ColIdx_CONFIG_VERSION].ToString()))
-                        {
-                            drChartList[_ColIdx_VERSION] = (1 + Convert.ToDouble(drConfig[ColIdx_CONFIG_VERSION].ToString()) / 100).ToString("N2");
-                        }
-                        string modeValue = drConfig[ColIdx_CONFIG_CHART_MODE_CD].ToString();
-                        if (modeCodeData.ContainsKey(modeValue))
-                        {
-                            modeValue = modeCodeData[modeValue];
-                        }
-                        drChartList[_ColIdx_MODE] = modeValue;
-
-                        if (strParamAlias == "")
-                        {
-                            strParamAlias = drConfig[ColIdx_CONFIG_PARAM_ALIAS].ToString();
-                        }
-
-                        DataRow[] drContexts = dtContext.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, drConfig[ColIdx_CONFIG_RAWID]));
-
-                        foreach (DataRow drContext in drContexts)
-                        {
-                            //2009-11-27 bskwon 추가 : Sub Model 상속 구조가 아닌경우 예외처리
-                            if (!dtSPCModelChartList.Columns.Contains(drContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString()))
-                            {
-                                dtSPCModelChartList.Columns.Add(drContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString());
-                            }
-
-                            drChartList[drContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString()] = drContext[CoLIdx_CONTEXT_CONTEXT_VALUE].ToString();
-                        }
-
-                        //MODEL 정보                
-                        drChartList[_ColIdx_CHART_DESCRIPTION] = drConfig[ColIdx_CONFIG_CHART_DESCRIPTON].ToString();
-                        drChartList[_ColIdx_UPPER_SPEC] = drConfig[ColIdx_CONFIG_UPPER_SPEC].ToString();
-                        drChartList[_ColIdx_LOWER_SPEC] = drConfig[ColIdx_CONFIG_LOWER_SPEC].ToString();
-                        drChartList[_ColIdx_UPPER_CONTROL] = drConfig[ColIdx_CONFIG_UPPER_CONTROL].ToString();
-                        drChartList[_ColIdx_LOWER_CONTROL] = drConfig[ColIdx_CONFIG_LOWER_CONTROL].ToString();
-                        drChartList[_ColIdx_RAW_UCL] = drConfig[ColIdx_CONFIG_RAW_UCL].ToString();
-                        drChartList[_ColIdx_RAW_LCL] = drConfig[ColIdx_CONFIG_RAW_LCL].ToString();
-                        drChartList[_ColIdx_PARAM_TYPE_CD] = drConfig[ColIdx_CONFIG_PARAM_TYPE_CD].ToString();
-                        drChartList[_ColIdx_INTERLOCK_YN] = _ComUtil.NVL(drConfig[ColIdx_CONFIG_INTERLOCK_YN], "N", true) == "Y" ? true : false;
-
-                        if (USE_SUSPENSION_YN)
-                        {
-                            drChartList[_ColIdx_ALARM_SUSPENSION] = _ComUtil.NVL(drConfig[ColIdx_CONFIG_ALARM_SUSPENSION], "N", true) == "Y" ? true : false;
-                        }
-
-                        drChartList[_ColIdx_ACTIVATION_YN] = _ComUtil.NVL(drConfig[ColIdx_CONFIG_ACTIVATION_YN], "N", true) == "Y" ? true : false;
-                        drChartList[_ColIdx_CREATE_BY] = drConfig[ColIdx_CONFIG_CREATE_BY].ToString();
-                        drChartList[_ColIdx_CREATE_DTTS] = drConfig[ColIdx_CONFIG_CREATE_DTTS] == DBNull.Value ? null : DateTime.Parse(drConfig[ColIdx_CONFIG_CREATE_DTTS].ToString()).ToString(Definition.DATETIME_FORMAT_MS).ToString();
-                        drChartList[_ColIdx_LAST_UPDATE_BY] = drConfig[ColIdx_CONFIG_LAST_UPDATE_BY].ToString();
-                        drChartList[_ColIdx_LAST_UPDATE_DTTS] = drConfig[ColIdx_CONFIG_LAST_UPDATE_DTTS] == DBNull.Value ? null : DateTime.Parse(drConfig[ColIdx_CONFIG_LAST_UPDATE_DTTS].ToString()).ToString(Definition.DATETIME_FORMAT_MS).ToString();
-
-                        //added by enkim 2010.06.17
-                        drChartList[_ColIdx_STD_UCL] = drConfig[ColIdx_CONFIG_STD_UCL].ToString();
-                        drChartList[_ColIdx_STD_LCL] = drConfig[ColIdx_CONFIG_STD_LCL].ToString();
-                        drChartList[_ColIdx_RANGE_UCL] = drConfig[ColIdx_CONFIG_RANGE_UCL].ToString();
-                        drChartList[_ColIdx_RANGE_LCL] = drConfig[ColIdx_CONFIG_RANGE_LCL].ToString();
-                        drChartList[_ColIdx_EWMA_MEAN_UCL] = drConfig[ColIdx_CONFIG_EWMA_M_UCL].ToString();
-                        drChartList[_ColIdx_EWMA_MEAN_LCL] = drConfig[ColIdx_CONFIG_EWMA_M_LCL].ToString();
-                        drChartList[_ColIdx_EWMA_RANGE_UCL] = drConfig[ColIdx_CONFIG_EWMA_R_UCL].ToString();
-                        drChartList[_ColIdx_EWMA_RANGE_LCL] = drConfig[ColIdx_CONFIG_EWMA_R_LCL].ToString();
-                        drChartList[_ColIdx_EWMA_STD_UCL] = drConfig[ColIdx_CONFIG_EWMA_S_UCL].ToString();
-                        drChartList[_ColIdx_EWMA_STD_LCL] = drConfig[ColIdx_CONFIG_EWMA_S_LCL].ToString();
-                        drChartList[_ColIdx_MA_UCL] = drConfig[ColIdx_CONFIG_MA_UCL].ToString();
-                        drChartList[_ColIdx_MA_LCL] = drConfig[ColIdx_CONFIG_MA_LCL].ToString();
-                        drChartList[_ColIdx_MS_UCL] = drConfig[ColIdx_CONFIG_MS_UCL].ToString();
-                        drChartList[_ColIdx_MS_LCL] = drConfig[ColIdx_CONFIG_MS_LCL].ToString();
-                        drChartList[_ColIdx_MR_UCL] = drConfig[ColIdx_CONFIG_MR_UCL].ToString();
-                        drChartList[_ColIdx_MR_LCL] = drConfig[ColIdx_CONFIG_MR_LCL].ToString();
-                        drChartList[_ColIdx_UPPER_TECHNICAL_LIMIT] = drConfig[ColIdx_CONFIG_UPPER_TECHNICAL_LIMIT].ToString();
-                        drChartList[_ColIdx_LOWER_TECHNICAL_LIMIT] = drConfig[ColIdx_CONFIG_LOWER_TECHNICAL_LIMIT].ToString();
-                        drChartList[_ColIdx_TARGET] = drConfig[ColIdx_CONFIG_TARGET].ToString();
-                        drChartList[_ColIdx_CENTER_LINE] = drConfig[ColIdx_CONFIG_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_RAW_CENTER_LINE] = drConfig[ColIdx_CONFIG_RAW_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_STD_CENTER_LINE] = drConfig[ColIdx_CONFIG_STD_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_RANGE_CENTER_LINE] = drConfig[ColIdx_CONFIG_RANGE_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_EWMA_MEAN_CENTER_LINE] = drConfig[ColIdx_CONFIG_EWMA_M_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_EWMA_RANGE_CENTER_LINE] = drConfig[ColIdx_CONFIG_EWMA_R_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_EWMA_STD_CENTER_LINE] = drConfig[ColIdx_CONFIG_EWMA_S_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_MA_CENTER_LINE] = drConfig[ColIdx_CONFIG_MA_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_MS_CENTER_LINE] = drConfig[ColIdx_CONFIG_MS_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_MR_CENTER_LINE] = drConfig[ColIdx_CONFIG_MR_CENTER_LINE].ToString();
-                        drChartList[_ColIdx_STD] = drConfig[ColIdx_CONFIG_STD].ToString();
-                        drChartList[_ColIdx_ZONE_A_UCL] = drConfig[ColIdx_CONFIG_ZONE_A_UCL].ToString();
-                        drChartList[_ColIdx_ZONE_A_LCL] = drConfig[ColIdx_CONFIG_ZONE_A_LCL].ToString();
-                        drChartList[_ColIdx_ZONE_B_UCL] = drConfig[ColIdx_CONFIG_ZONE_B_UCL].ToString();
-                        drChartList[_ColIdx_ZONE_B_LCL] = drConfig[ColIdx_CONFIG_ZONE_B_LCL].ToString();
-                        drChartList[_ColIdx_ZONE_C_UCL] = drConfig[ColIdx_CONFIG_ZONE_C_UCL].ToString();
-                        drChartList[_ColIdx_ZONE_C_LCL] = drConfig[ColIdx_CONFIG_ZONE_C_LCL].ToString();
-                        //added end
-
-                        //RULE LIST
-                        DataRow[] drRuleMsts = dtRuleMst.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, drConfig[ColIdx_CONFIG_RAWID]));
-
-                        if (drRuleMsts != null && drRuleMsts.Length > 0)
-                        {
-                            for (int i = 0; i < drRuleMsts.Length; i++)
-                            {
-                                if (i == 0)
-                                {
-                                    drChartList[_ColIdx_RULE_LIST] = string.Format("RULE{0}", drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO]);
-                                    drChartList[_ColIdx_OCAP_ACTION] = string.Format("[{0},{1}]", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][ColIdx_RULE_OCAP_LIST]);
-                                }
-                                else
-                                {
-                                    if (_bUseComma)
-                                    {
-                                        drChartList[_ColIdx_RULE_LIST] = string.Format("{0},RULE{1}", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO]);
-                                    }
-                                    else
-                                    {
-                                        drChartList[_ColIdx_RULE_LIST] = string.Format("{0};RULE{1}", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO]);
-                                    }
-
-                                    drChartList[_ColIdx_OCAP_ACTION] = string.Format("{0},[RULE{1},{2}]", drChartList[_ColIdx_OCAP_ACTION], drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO], drRuleMsts[i][ColIdx_RULE_OCAP_LIST]);
-                                }
-                            }
-                        }
-
-                        dtSPCModelChartList.Rows.Add(drChartList);
-                    }
-                }
-                catch(Exception ex)
-                {
-
-                }
-                dtSPCModelChartList.AcceptChanges();
-
-                this._dtTableOriginal = dtSPCModelChartList;
-                
-                bsprData.ClearHead();
-                bsprData.UseEdit = true;
-                bsprData.UseHeadColor = true;
-                bsprData.AllowNewRow = false;
-
-                for (int i = 0; i < dtSPCModelChartList.Columns.Count; i++)
-                {
-                    string sColumn = dtSPCModelChartList.Columns[i].ColumnName.ToString();
-                    
-                    if (i == (int)iColIdx.SELECT || i == _ColIdx_ACTIVATION_YN || i == _ColIdx_INTERLOCK_YN || i == _ColIdx_ALARM_SUSPENSION
-                        || i == (int)iColIdx.MODIFY )
-                    {
-                        this.bsprData.AddHead(i, sColumn, sColumn, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.CheckBox, null, null, null, false, true);
-                    }
-                    else if (i == _ColIdx_UPPER_CONTROL)
-                    {
-                        this.bsprData.AddHead(i, "MEAN_UCL", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
-                    }
-                    else if (i == _ColIdx_LOWER_CONTROL)
-                    {                        
-                        this.bsprData.AddHead(i, "MEAN_LCL", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
-                    }
-                    else
-                    {
-                        this.bsprData.AddHead(i, sColumn, sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
-                    }
-                }
-
-                this.bsprData.AddHeadComplete();
-
+                //Bind Dataset to Spread
+                //this.bsprData.DataSet = this.BuildData(dtConfig, dtContext, dtRuleMst);
+                DataTable dtSPCModelChartList = this.BuildData(dtConfig, dtContext, dtRuleMst);               
                 if (TEST_DEFAULT_LOAD_ALL)
                     this.bsprData.DataSet = dtSPCModelChartList;
                 else
                 {
-                    this.bsprData.DataSet = this._dtTableOriginal.Select("MAIN_YN='Y'").CopyToDataTable();
+                    this.bsprData.DataSet = dtSPCModelChartList.Select("MAIN_YN='Y'").CopyToDataTable();
                 }
 
-                this.bsprData.Locked = true;                
-                this.bsprData.ActiveSheet.Columns[(int)iColIdx.SELECT].Locked = false;
-                this.bsprData.ActiveSheet.Columns[_ColIdx_CHART_DESCRIPTION, _ColIdx_LOWER_TECHNICAL_LIMIT].Locked = false;
-                this.bsprData.ActiveSheet.Columns[_ColIdx_ACTIVATION_YN].Locked = false;
-                this.bsprData.ActiveSheet.Columns[_ColIdx_INTERLOCK_YN].Locked = false;
-                if (USE_SUSPENSION_YN)
-                {
-                    this.bsprData.ActiveSheet.Columns[_ColIdx_ALARM_SUSPENSION].Locked = false;
-                }
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_MODEL_RAWID].Visible = false;
-                this.bsprData.ActiveSheet.Columns[(int)iColIdx.PARAM_ALIAS].Visible = true;                                
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_PARAM_TYPE_CD].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_TARGET, this.bsprData.ActiveSheet.Columns.Count - 1].Visible = false;
-
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_VERSION].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_MODE].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_UPPER_CONTROL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_LOWER_CONTROL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_UPPER_TECHNICAL_LIMIT].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_LOWER_TECHNICAL_LIMIT].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_CREATE_BY].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_CREATE_DTTS].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_LAST_UPDATE_BY].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_LAST_UPDATE_DTTS].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_ZONE_A_LCL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_ZONE_A_UCL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_ZONE_B_LCL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_ZONE_B_UCL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_ZONE_C_LCL].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_ZONE_C_UCL].Visible = false;
-
-                //## Adjust column size
-                float preferredColumnWidth = 0;
-
-                for (int cIdx = 0; cIdx < this.bsprData.ActiveSheet.Columns.Count; cIdx++)
-                {
-                    if (!bsprData.ActiveSheet.Columns[cIdx].Visible)
-                    {
-                        continue;
-                    }
-
-                    //test
-                    if (cIdx == (int)iColIdx.EXPAND)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 20;
-                        continue;
-                    }
-
-                    if (cIdx == (int)iColIdx.MODIFY)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 50;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_SELECT)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 50;
-                        continue;
-                    }
-
-                    if(cIdx == _ColIdx_CHART_ID)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 75;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_MAIN_YN || cIdx == _ColIdx_VERSION || cIdx == _ColIdx_MODE)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 60;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_RULE_LIST || cIdx == _ColIdx_OCAP_ACTION || cIdx == _ColIdx_CHART_DESCRIPTION)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 150;
-                        continue;
-                    }
-                    
-                    if (cIdx == _ColIdx_UPPER_SPEC || cIdx == _ColIdx_LOWER_SPEC || 
-                        cIdx == _ColIdx_UPPER_CONTROL || cIdx == _ColIdx_LOWER_CONTROL ||
-                        cIdx == _ColIdx_RAW_UCL || cIdx == _ColIdx_RAW_LCL || 
-                        cIdx == _ColIdx_STD_UCL || cIdx == _ColIdx_STD_LCL || 
-                        cIdx == _ColIdx_RANGE_UCL || cIdx == _ColIdx_RANGE_LCL ||
-                        cIdx == _ColIdx_EWMA_STD_UCL || cIdx == _ColIdx_EWMA_STD_LCL || 
-                        cIdx == _ColIdx_MA_UCL || cIdx == _ColIdx_MA_LCL ||
-                        cIdx == _ColIdx_MS_UCL || cIdx == _ColIdx_MS_LCL ||
-                        cIdx == _ColIdx_MR_UCL || cIdx == _ColIdx_MR_LCL ||
-                        cIdx == _ColIdx_INTERLOCK_YN ||
-                        cIdx == _ColIdx_ACTIVATION_YN)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 90;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_EWMA_MEAN_UCL || cIdx == _ColIdx_EWMA_MEAN_LCL ||
-                        cIdx == _ColIdx_EWMA_RANGE_UCL || cIdx == _ColIdx_EWMA_RANGE_LCL)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 105;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_UPPER_TECHNICAL_LIMIT || cIdx == _ColIdx_LOWER_TECHNICAL_LIMIT)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 140;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_CREATE_BY || cIdx == _ColIdx_LAST_UPDATE_BY)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 100;
-                        continue;
-                    }
-
-                    if (cIdx == _ColIdx_CREATE_DTTS || cIdx == _ColIdx_LAST_UPDATE_DTTS)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 130;
-                        continue;
-                    }
-
-                    preferredColumnWidth = _SpreadUtil.GetPreferredColumnWidth(this.bsprData.ActiveSheet, cIdx);
-
-                    if (preferredColumnWidth > 150)
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = 150;
-                    }
-                    else
-                    {
-                        this.bsprData.ActiveSheet.Columns[cIdx].Width = preferredColumnWidth;
-                    }
-                }
-
-                this.SetPropertyModelInfomation(-1);
-
-                //MAIN은 첫번째 ROW에 배치하고 ROW HIGHLIGHT
-                //if (this.bsprData.GetCellText(0, (int)iColIdx.MAIN_YN).Equals("Y"))
-                //{
-                //    this.bsprData.ActiveSheet.Rows[0].BackColor = Color.LightGreen; //Color.LemonChiffon;
-                //}
-
-                //if (strParamAlias != "")
-                //{
-                //    this.btxtParamAlias.Text = strParamAlias;
-                //}
-
-                //test
-                DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
-                var mainRows = ds.Tables[0].Select("MAIN_YN='Y'", "CHART_ID asc");
-                this.bsprData.ActiveSheet.Rows[0, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
-                foreach (DataRow item in mainRows)
-                {
-                    int iMain = ds.Tables[0].Rows.IndexOf(item);
-                    this.bsprData.ActiveSheet.Rows[iMain].Visible = true;
-                    this.bsprData.ActiveSheet.Rows[iMain].BackColor = Color.LightGreen;
-                    this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.EXPAND].CellType = this.CreateButtonCell(EXPAND_TEXT);
-                }
-
-                //for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
-                //{
-                //    if (this.bsprData.GetCellText(i, (int)iColIdx.MAIN_YN).Equals("Y") == false)
-                //    {
-                //        this.bsprData.ActiveSheet.Rows[i].Visible = false;
-                //    }
-                //    else
-                //    {
-                //        this.bsprData.ActiveSheet.Cells[i, (int)iColIdx.EXPAND].CellType = bctTemp;
-                //    }
-                //}
-
-                this.bsprData.LeaveCellAction();
+                this.SetSpreadColumnProperty();
 
                 stopwatch.Stop();
                 LogHandler.ClientLogWrite(string.Format("Process=[Loading],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
             }
             catch (Exception ex)
             {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+
                 EESProgressBar.CloseProgress(this);
                 if (ex is OperationCanceledException || ex is TimeoutException)
                 {
                     MSGHandler.DisplayMessage(MSGType.Information, ex.Message, null, null, true);
                 }
+                else if (ex.InnerException != null && ex.InnerException.Message.IndexOf("System.OutOfMemoryException") > 0)
+                {
+                    MSGHandler.DisplayMessage(MSGType.Information, "The number of SPC Model is too big !!! Cann't query success! ", null, null, true);
+                }
                 else
                 {
-                    LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
                     MSGHandler.DisplayMessage(MSGType.Error, ex.Message, null, null, true);
                 }
-                
-                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
             finally
             {
-                EESProgressBar.CloseProgress(this);                
+                EESProgressBar.CloseProgress(this);
             }
         }
 
+        private Dictionary<string,int> SetConfigColumnIndex(DataTable dtConfig)
+        {
+            Dictionary<string, int> dictIdx = new Dictionary<string, int>();
+
+            dictIdx.Add(COLUMN.RAWID, dtConfig.Columns.IndexOf(COLUMN.RAWID));
+            dictIdx.Add(COLUMN.MODEL_RAWID, dtConfig.Columns.IndexOf(COLUMN.MODEL_RAWID));
+            dictIdx.Add(COLUMN.MAIN_YN, dtConfig.Columns.IndexOf(COLUMN.MAIN_YN));
+            dictIdx.Add(COLUMN.INTERLOCK_YN, dtConfig.Columns.IndexOf(COLUMN.INTERLOCK_YN));
+            dictIdx.Add(COLUMN.ACTIVATION_YN, dtConfig.Columns.IndexOf(COLUMN.ACTIVATION_YN));
+            dictIdx.Add(COLUMN.PARAM_ALIAS, dtConfig.Columns.IndexOf(COLUMN.PARAM_ALIAS));
+            dictIdx.Add(COLUMN.CHART_DESCRIPTION, dtConfig.Columns.IndexOf(COLUMN.CHART_DESCRIPTION));
+            dictIdx.Add(COLUMN.UPPER_SPEC, dtConfig.Columns.IndexOf(COLUMN.UPPER_SPEC));
+            dictIdx.Add(COLUMN.LOWER_SPEC, dtConfig.Columns.IndexOf(COLUMN.LOWER_SPEC));
+            dictIdx.Add(COLUMN.TARGET, dtConfig.Columns.IndexOf(COLUMN.TARGET));
+            dictIdx.Add(COLUMN.UPPER_CONTROL, dtConfig.Columns.IndexOf(COLUMN.UPPER_CONTROL));
+            dictIdx.Add(COLUMN.LOWER_CONTROL, dtConfig.Columns.IndexOf(COLUMN.LOWER_CONTROL));
+            dictIdx.Add(COLUMN.CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.CENTER_LINE));
+            dictIdx.Add(COLUMN.RAW_UCL, dtConfig.Columns.IndexOf(COLUMN.RAW_UCL));
+            dictIdx.Add(COLUMN.RAW_LCL, dtConfig.Columns.IndexOf(COLUMN.RAW_LCL));
+            dictIdx.Add(COLUMN.RAW_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.RAW_CENTER_LINE));
+            dictIdx.Add(COLUMN.STD_UCL, dtConfig.Columns.IndexOf(COLUMN.STD_UCL));
+            dictIdx.Add(COLUMN.STD_LCL, dtConfig.Columns.IndexOf(COLUMN.STD_LCL));
+            dictIdx.Add(COLUMN.STD_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.STD_CENTER_LINE));
+            dictIdx.Add(COLUMN.RANGE_UCL, dtConfig.Columns.IndexOf(COLUMN.RANGE_UCL));
+            dictIdx.Add(COLUMN.RANGE_LCL, dtConfig.Columns.IndexOf(COLUMN.RANGE_LCL));
+            dictIdx.Add(COLUMN.RANGE_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.RANGE_CENTER_LINE));
+            dictIdx.Add(COLUMN.EWMA_MEAN_UCL, dtConfig.Columns.IndexOf(COLUMN.EWMA_MEAN_UCL));
+            dictIdx.Add(COLUMN.EWMA_MEAN_LCL, dtConfig.Columns.IndexOf(COLUMN.EWMA_MEAN_LCL));
+            dictIdx.Add(COLUMN.EWMA_MEAN_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.EWMA_MEAN_CENTER_LINE));
+            dictIdx.Add(COLUMN.EWMA_RANGE_UCL, dtConfig.Columns.IndexOf(COLUMN.EWMA_RANGE_UCL));
+            dictIdx.Add(COLUMN.EWMA_RANGE_LCL, dtConfig.Columns.IndexOf(COLUMN.EWMA_RANGE_LCL));
+            dictIdx.Add(COLUMN.EWMA_RANGE_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.EWMA_RANGE_CENTER_LINE));
+            dictIdx.Add(COLUMN.EWMA_STD_UCL, dtConfig.Columns.IndexOf(COLUMN.EWMA_STD_UCL));
+            dictIdx.Add(COLUMN.EWMA_STD_LCL, dtConfig.Columns.IndexOf(COLUMN.EWMA_STD_LCL));
+            dictIdx.Add(COLUMN.EWMA_STD_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.EWMA_STD_CENTER_LINE));
+            dictIdx.Add(COLUMN.MA_UCL, dtConfig.Columns.IndexOf(COLUMN.MA_UCL));
+            dictIdx.Add(COLUMN.MA_LCL, dtConfig.Columns.IndexOf(COLUMN.MA_LCL));
+            dictIdx.Add(COLUMN.MA_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.MA_CENTER_LINE));
+            dictIdx.Add(COLUMN.MS_UCL, dtConfig.Columns.IndexOf(COLUMN.MS_UCL));
+            dictIdx.Add(COLUMN.MS_LCL, dtConfig.Columns.IndexOf(COLUMN.MS_LCL));
+            dictIdx.Add(COLUMN.MS_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.MS_CENTER_LINE));
+            dictIdx.Add(COLUMN.MR_UCL, dtConfig.Columns.IndexOf(COLUMN.MR_UCL));
+            dictIdx.Add(COLUMN.MR_LCL, dtConfig.Columns.IndexOf(COLUMN.MR_LCL));
+            dictIdx.Add(COLUMN.MR_CENTER_LINE, dtConfig.Columns.IndexOf(COLUMN.MR_CENTER_LINE));
+            dictIdx.Add(COLUMN.UPPER_TECHNICAL_LIMIT, dtConfig.Columns.IndexOf(COLUMN.UPPER_TECHNICAL_LIMIT));
+            dictIdx.Add(COLUMN.LOWER_TECHNICAL_LIMIT, dtConfig.Columns.IndexOf(COLUMN.LOWER_TECHNICAL_LIMIT));
+
+            return dictIdx;
+        }
+
+        private Dictionary<string, int> SetContextColumnIndex(DataTable dtContext)
+        {
+            Dictionary<string, int> dictIdx = new Dictionary<string, int>();
+
+            dictIdx.Add("CONTEXT_KEY_NAME", dtContext.Columns.IndexOf("CONTEXT_KEY_NAME"));
+            dictIdx.Add(COLUMN.CONTEXT_VALUE, dtContext.Columns.IndexOf(COLUMN.CONTEXT_VALUE));
+
+            return dictIdx;
+        }
+
+        private Dictionary<string, int> SetRuleColumnIndex(DataTable dtRuleMst)
+        {
+            Dictionary<string, int> dictIdx = new Dictionary<string, int>();
+
+            dictIdx.Add(COLUMN.SPC_RULE_NO, dtRuleMst.Columns.IndexOf(COLUMN.SPC_RULE_NO));
+            dictIdx.Add(COLUMN.OCAP_LIST, dtRuleMst.Columns.IndexOf(COLUMN.OCAP_LIST));
+
+            return dictIdx;
+        }
+
+        private DataTable BuildData(DataTable dtConfig, DataTable dtContext, DataTable dtRuleMst)
+        {
+            Dictionary<string, int> dictConfig = this.SetConfigColumnIndex(dtConfig);
+            Dictionary<string, int> dictContext = this.SetContextColumnIndex(dtContext);
+            Dictionary<string, int> dictRule = this.SetRuleColumnIndex(dtRuleMst);
+
+            DataTable dtSPCModelChartList = new DataTable();
+
+            #region [1.Add columns]
+
+            dtSPCModelChartList.Columns.Add(" ");
+            dtSPCModelChartList.Columns.Add(COLUMN.SELECT, typeof(Boolean));
+            dtSPCModelChartList.Columns.Add("MODIFY", typeof(Boolean));            
+            dtSPCModelChartList.Columns.Add(COLUMN.MAIN_YN);
+            dtSPCModelChartList.Columns.Add(COLUMN.INTERLOCK_YN);
+            dtSPCModelChartList.Columns.Add(COLUMN.ACTIVATION_YN);
+            dtSPCModelChartList.Columns.Add(COLUMN.CHART_ID);
+            dtSPCModelChartList.Columns.Add(COLUMN.MODEL_RAWID);
+            dtSPCModelChartList.Columns.Add(COLUMN.PARAM_ALIAS);
+            
+            //CONTEXT COLUMN 
+            DataRow[] drConfigs = dtConfig.Select(COLUMN.MAIN_YN + " = 'Y'", COLUMN.RAWID);
+            if (drConfigs != null && drConfigs.Length > 0)
+            {
+                foreach (DataRow config in drConfigs)
+                {
+                    DataRow[] drMainContexts = dtContext.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, config[COLUMN.RAWID]), COLUMN.KEY_ORDER);
+                    foreach (DataRow drMainContext in drMainContexts)
+                    {
+                        string colName = drMainContext[dictContext["CONTEXT_KEY_NAME"]].ToString();
+                        if (dtSPCModelChartList.Columns.Contains(colName) == false)
+                            dtSPCModelChartList.Columns.Add(colName);
+                    }
+                }
+            }
+
+            //MODEL COLUMN 
+            dtSPCModelChartList.Columns.Add(RULE_LIST);
+            dtSPCModelChartList.Columns.Add(OCAP_ACTION);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.CHART_DESCRIPTION);
+            dtSPCModelChartList.Columns.Add(COLUMN.UPPER_SPEC);
+            dtSPCModelChartList.Columns.Add(COLUMN.LOWER_SPEC);
+            dtSPCModelChartList.Columns.Add(COLUMN.TARGET);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.UPPER_CONTROL);
+            dtSPCModelChartList.Columns.Add(COLUMN.LOWER_CONTROL);
+            dtSPCModelChartList.Columns.Add(COLUMN.CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.RAW_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.RAW_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.RAW_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.STD_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.STD_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.STD_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.RANGE_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.RANGE_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.RANGE_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.MA_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.MA_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.MA_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.MS_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.MS_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.MS_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.MR_UCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.MR_LCL);
+            dtSPCModelChartList.Columns.Add(COLUMN.MR_CENTER_LINE);
+
+            dtSPCModelChartList.Columns.Add(COLUMN.UPPER_TECHNICAL_LIMIT);
+            dtSPCModelChartList.Columns.Add(COLUMN.LOWER_TECHNICAL_LIMIT);
+
+            #endregion
+
+            //get column index
+            this.GetSpreadColumnIndex(dtSPCModelChartList);
+
+            //2.Set row data to datatable by loop
+            try
+            {
+                foreach (DataRow drConfig in dtConfig.Rows)
+                {
+                    DataRow drChartList = dtSPCModelChartList.NewRow();
+
+                    drChartList[_ColIdx_MODEL_RAWID] = drConfig[dictConfig[COLUMN.MODEL_RAWID]].ToString();
+                    drChartList[_ColIdx_CHART_ID] = drConfig[dictConfig[COLUMN.RAWID]].ToString();
+                    drChartList[_ColIdx_PARAM_ALIAS] = drConfig[dictConfig[COLUMN.PARAM_ALIAS]].ToString();
+                    drChartList[_ColIdx_MAIN_YN] = drConfig[dictConfig[COLUMN.MAIN_YN]].ToString();
+                    drChartList[_ColIdx_INTERLOCK_YN] = _ComUtil.NVL(drConfig[dictConfig[COLUMN.INTERLOCK_YN]], "N", true) == "Y" ? true : false;
+                    drChartList[_ColIdx_ACTIVATION_YN] = _ComUtil.NVL(drConfig[dictConfig[COLUMN.ACTIVATION_YN]], "N", true) == "Y" ? true : false;
+
+                    //context columns
+                    DataRow[] drContexts = dtContext.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, drConfig[dictConfig[COLUMN.RAWID]]));
+                    foreach (DataRow drContext in drContexts)
+                    {
+                        int idx = dictContext["CONTEXT_KEY_NAME"];
+                        if (!dtSPCModelChartList.Columns.Contains(drContext[idx].ToString()))
+                        {
+                            dtSPCModelChartList.Columns.Add(drContext[idx].ToString());
+                        }
+
+                        drChartList[drContext[idx].ToString()] = drContext[dictContext[COLUMN.CONTEXT_VALUE]].ToString();
+                    }
+
+                    #region columns
+                    drChartList[_ColIdx_CHART_DESCRIPTION] = drConfig[dictConfig[COLUMN.CHART_DESCRIPTION]].ToString();
+                    drChartList[_ColIdx_UPPER_SPEC] = drConfig[dictConfig[COLUMN.UPPER_SPEC]].ToString();
+                    drChartList[_ColIdx_LOWER_SPEC] = drConfig[dictConfig[COLUMN.LOWER_SPEC]].ToString();
+                    drChartList[_ColIdx_TARGET] = drConfig[dictConfig[COLUMN.TARGET]].ToString();
+                    drChartList[_ColIdx_UPPER_CONTROL] = drConfig[dictConfig[COLUMN.UPPER_CONTROL]].ToString();
+                    drChartList[_ColIdx_LOWER_CONTROL] = drConfig[dictConfig[COLUMN.LOWER_CONTROL]].ToString();
+                    drChartList[_ColIdx_CENTER_LINE] = drConfig[dictConfig[COLUMN.CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_RAW_UCL] = drConfig[dictConfig[COLUMN.RAW_UCL]].ToString();
+                    drChartList[_ColIdx_RAW_LCL] = drConfig[dictConfig[COLUMN.RAW_LCL]].ToString();
+                    drChartList[_ColIdx_RAW_CENTER_LINE] = drConfig[dictConfig[COLUMN.RAW_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_STD_UCL] = drConfig[dictConfig[COLUMN.STD_UCL]].ToString();
+                    drChartList[_ColIdx_STD_LCL] = drConfig[dictConfig[COLUMN.STD_LCL]].ToString();
+                    drChartList[_ColIdx_STD_CENTER_LINE] = drConfig[dictConfig[COLUMN.STD_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_RANGE_UCL] = drConfig[dictConfig[COLUMN.RANGE_UCL]].ToString();
+                    drChartList[_ColIdx_RANGE_LCL] = drConfig[dictConfig[COLUMN.RANGE_LCL]].ToString();
+                    drChartList[_ColIdx_RANGE_CENTER_LINE] = drConfig[dictConfig[COLUMN.RANGE_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_EWMA_MEAN_UCL] = drConfig[dictConfig[COLUMN.EWMA_MEAN_UCL]].ToString();
+                    drChartList[_ColIdx_EWMA_MEAN_LCL] = drConfig[dictConfig[COLUMN.EWMA_MEAN_LCL]].ToString();
+                    drChartList[_ColIdx_EWMA_MEAN_CENTER_LINE] = drConfig[dictConfig[COLUMN.EWMA_MEAN_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_EWMA_RANGE_UCL] = drConfig[dictConfig[COLUMN.EWMA_RANGE_UCL]].ToString();
+                    drChartList[_ColIdx_EWMA_RANGE_LCL] = drConfig[dictConfig[COLUMN.EWMA_RANGE_LCL]].ToString();
+                    drChartList[_ColIdx_EWMA_RANGE_CENTER_LINE] = drConfig[dictConfig[COLUMN.EWMA_RANGE_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_EWMA_STD_UCL] = drConfig[dictConfig[COLUMN.EWMA_STD_UCL]].ToString();
+                    drChartList[_ColIdx_EWMA_STD_LCL] = drConfig[dictConfig[COLUMN.EWMA_STD_LCL]].ToString();
+                    drChartList[_ColIdx_EWMA_STD_CENTER_LINE] = drConfig[dictConfig[COLUMN.EWMA_STD_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_MA_UCL] = drConfig[dictConfig[COLUMN.MA_UCL]].ToString();
+                    drChartList[_ColIdx_MA_LCL] = drConfig[dictConfig[COLUMN.MA_LCL]].ToString();
+                    drChartList[_ColIdx_MA_CENTER_LINE] = drConfig[dictConfig[COLUMN.MA_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_MS_UCL] = drConfig[dictConfig[COLUMN.MS_UCL]].ToString();
+                    drChartList[_ColIdx_MS_LCL] = drConfig[dictConfig[COLUMN.MS_LCL]].ToString();
+                    drChartList[_ColIdx_MS_CENTER_LINE] = drConfig[dictConfig[COLUMN.MS_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_MR_UCL] = drConfig[dictConfig[COLUMN.MR_UCL]].ToString();
+                    drChartList[_ColIdx_MR_LCL] = drConfig[dictConfig[COLUMN.MR_LCL]].ToString();
+                    drChartList[_ColIdx_MR_CENTER_LINE] = drConfig[dictConfig[COLUMN.MR_CENTER_LINE]].ToString();
+                    drChartList[_ColIdx_UPPER_TECHNICAL_LIMIT] = drConfig[dictConfig[COLUMN.UPPER_TECHNICAL_LIMIT]].ToString();
+                    drChartList[_ColIdx_LOWER_TECHNICAL_LIMIT] = drConfig[dictConfig[COLUMN.LOWER_TECHNICAL_LIMIT]].ToString();
+                    #endregion
+
+                    //RULE LIST
+                    DataRow[] drRuleMsts = dtRuleMst.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, drConfig[dictConfig[COLUMN.RAWID]]));
+                    if (drRuleMsts != null && drRuleMsts.Length > 0)
+                    {
+                        for (int i = 0; i < drRuleMsts.Length; i++)
+                        {
+                            if (i == 0)
+                            {
+                                drChartList[_ColIdx_RULE_LIST] = string.Format("RULE{0}", drRuleMsts[i][dictRule[COLUMN.SPC_RULE_NO]]);
+                                drChartList[_ColIdx_OCAP_ACTION] = string.Format("[{0},{1}]", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][dictRule[COLUMN.OCAP_LIST]]);
+                            }
+                            else
+                            {
+                                if (_bUseComma)
+                                {
+                                    drChartList[_ColIdx_RULE_LIST] = string.Format("{0},RULE{1}", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][dictRule[COLUMN.SPC_RULE_NO]]);
+                                }
+                                else
+                                {
+                                    drChartList[_ColIdx_RULE_LIST] = string.Format("{0};RULE{1}", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][dictRule[COLUMN.SPC_RULE_NO]]);
+                                }
+
+                                drChartList[_ColIdx_OCAP_ACTION] = string.Format("{0},[RULE{1},{2}]", drChartList[_ColIdx_OCAP_ACTION], drRuleMsts[i][dictRule[COLUMN.SPC_RULE_NO]], drRuleMsts[i][dictRule[COLUMN.OCAP_LIST]]);
+                            }
+                        }
+                    }
+
+                    dtSPCModelChartList.Rows.Add(drChartList);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+            dtSPCModelChartList.AcceptChanges();
+
+            this._dtTableOriginal = dtSPCModelChartList;
+
+            bsprData.ClearHead();
+            bsprData.UseEdit = true;
+            bsprData.UseHeadColor = true;
+            bsprData.AllowNewRow = false;
+
+            this.AddSpreadHead(dtSPCModelChartList);
+            
+
+            return dtSPCModelChartList;
+        }
+
+        private void GetSpreadColumnIndex(DataTable dtSPCModelChartList)
+        {
+            this._ColIdx_MODEL_RAWID = dtSPCModelChartList.Columns.IndexOf(COLUMN.MODEL_RAWID);
+            this._ColIdx_CHART_ID = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_ID);
+            this._ColIdx_PARAM_ALIAS = dtSPCModelChartList.Columns.IndexOf(COLUMN.PARAM_ALIAS);
+            this._ColIdx_MAIN_YN = dtSPCModelChartList.Columns.IndexOf(COLUMN.MAIN_YN);
+            this._ColIdx_INTERLOCK_YN = dtSPCModelChartList.Columns.IndexOf(COLUMN.INTERLOCK_YN);
+            this._ColIdx_ACTIVATION_YN = dtSPCModelChartList.Columns.IndexOf(COLUMN.ACTIVATION_YN);
+            this._ColIdx_RULE_LIST = dtSPCModelChartList.Columns.IndexOf(RULE_LIST);
+            this._ColIdx_OCAP_ACTION = dtSPCModelChartList.Columns.IndexOf(OCAP_ACTION);
+            this._ColIdx_CHART_DESCRIPTION = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_DESCRIPTION);
+            this._ColIdx_UPPER_SPEC = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_SPEC);
+            this._ColIdx_LOWER_SPEC = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_SPEC);
+            this._ColIdx_TARGET = dtSPCModelChartList.Columns.IndexOf(COLUMN.TARGET);
+            this._ColIdx_UPPER_CONTROL = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_CONTROL);
+            this._ColIdx_LOWER_CONTROL = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_CONTROL);
+            this._ColIdx_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.CENTER_LINE);
+            this._ColIdx_RAW_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RAW_UCL);
+            this._ColIdx_RAW_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RAW_LCL);
+            this._ColIdx_RAW_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.RAW_CENTER_LINE);
+            this._ColIdx_STD_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD_UCL);
+            this._ColIdx_STD_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD_LCL);
+            this._ColIdx_STD_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.STD_CENTER_LINE);
+            this._ColIdx_RANGE_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RANGE_UCL);
+            this._ColIdx_RANGE_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.RANGE_LCL);
+            this._ColIdx_RANGE_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.RANGE_CENTER_LINE);
+            this._ColIdx_EWMA_MEAN_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_MEAN_UCL);
+            this._ColIdx_EWMA_MEAN_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_MEAN_LCL);
+            this._ColIdx_EWMA_MEAN_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_MEAN_CENTER_LINE);
+            this._ColIdx_EWMA_RANGE_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_RANGE_UCL);
+            this._ColIdx_EWMA_RANGE_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_RANGE_LCL);
+            this._ColIdx_EWMA_RANGE_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_RANGE_CENTER_LINE);
+            this._ColIdx_EWMA_STD_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_STD_UCL);
+            this._ColIdx_EWMA_STD_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_STD_LCL);
+            this._ColIdx_EWMA_STD_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.EWMA_STD_CENTER_LINE);
+            this._ColIdx_MA_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MA_UCL);
+            this._ColIdx_MA_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MA_LCL);
+            this._ColIdx_MA_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MA_CENTER_LINE);
+            this._ColIdx_MS_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MS_UCL);
+            this._ColIdx_MS_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MS_LCL);
+            this._ColIdx_MS_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MS_CENTER_LINE);
+            this._ColIdx_MR_UCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_UCL);
+            this._ColIdx_MR_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_LCL);
+            this._ColIdx_MR_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_CENTER_LINE);
+            this._ColIdx_UPPER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_TECHNICAL_LIMIT);
+            this._ColIdx_LOWER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_TECHNICAL_LIMIT); 
+        }
+
+        private void AddSpreadHead(DataTable dtSPCModelChartList)
+        {
+            for (int i = 0; i < dtSPCModelChartList.Columns.Count; i++)
+            {
+                string sColumn = dtSPCModelChartList.Columns[i].ColumnName.ToString();
+
+                if (i == (int)iColIdx.DETAIL || i == (int)iColIdx.SELECT || i == (int)iColIdx.MODIFY || i == _ColIdx_ACTIVATION_YN || i == _ColIdx_INTERLOCK_YN || i == _ColIdx_ALARM_SUSPENSION)
+                {
+                    this.bsprData.AddHead(i, sColumn, sColumn, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.CheckBox, null, null, null, false, true);
+                }
+                else if (i == _ColIdx_UPPER_CONTROL)
+                {
+                    this.bsprData.AddHead(i, "MEAN_UCL", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+                }
+                else if (i == _ColIdx_LOWER_CONTROL)
+                {
+                    this.bsprData.AddHead(i, "MEAN_LCL", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+                }
+                else if (i == _ColIdx_CENTER_LINE)
+                {
+                    this.bsprData.AddHead(i, "MEAN_CENTER", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+                }
+                else
+                {
+                    this.bsprData.AddHead(i, sColumn, sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+                }
+            }
+
+            this.bsprData.AddHeadComplete();
+        }
+
+        private void SetSpreadColumnProperty()
+        {
+            this.bsprData.Locked = true;
+            this.bsprData.ActiveSheet.Columns[(int)iColIdx.SELECT].Locked = false;
+            FarPoint.Win.Spread.CellType.TextCellType txtct = new FarPoint.Win.Spread.CellType.TextCellType();
+            this.bsprData.ActiveSheet.Columns[(int)iColIdx.DETAIL].CellType = txtct;
+
+            //this.bsprData.ActiveSheet.Columns[_ColIdx_CHART_DESCRIPTION, _ColIdx_LOWER_TECHNICAL_LIMIT].Locked = false;
+            //this.bsprData.ActiveSheet.Columns[_ColIdx_ACTIVATION_YN].Locked = false;
+            //this.bsprData.ActiveSheet.Columns[_ColIdx_INTERLOCK_YN].Locked = false;
+            this.bsprData.ActiveSheet.Columns[this._ColIdx_MODEL_RAWID].Visible = false;
+
+            //push column indexs which can edit into the cache 
+            _arrEditableIndex.Clear();
+            this.bsprData.ActiveSheet.Columns[this._ColIdx_INTERLOCK_YN, this._ColIdx_LOWER_TECHNICAL_LIMIT].Locked = false;
+            for (int i = this._ColIdx_INTERLOCK_YN; i <= this._ColIdx_LOWER_TECHNICAL_LIMIT; i++)
+            {
+                if (_arrEditableIndex.Contains(i) == false)
+                {
+                    _arrEditableIndex.Add(i);
+                }
+            }
+
+            //## Adjust column size
+            float preferredColumnWidth = 0;
+            for (int cIdx = 0; cIdx < this.bsprData.ActiveSheet.Columns.Count; cIdx++)
+            {
+                if (!bsprData.ActiveSheet.Columns[cIdx].Visible)
+                {
+                    continue;
+                }
+
+                if (cIdx == (int)iColIdx.DETAIL)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 20;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_SELECT || cIdx == (int)iColIdx.MODIFY)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 50;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_CHART_ID)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 75;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_MAIN_YN || cIdx == _ColIdx_VERSION || cIdx == _ColIdx_MODE)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 60;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_RULE_LIST || cIdx == _ColIdx_OCAP_ACTION || cIdx == _ColIdx_CHART_DESCRIPTION)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 150;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_UPPER_SPEC || cIdx == _ColIdx_LOWER_SPEC ||
+                    cIdx == _ColIdx_UPPER_CONTROL || cIdx == _ColIdx_LOWER_CONTROL ||
+                    cIdx == _ColIdx_RAW_UCL || cIdx == _ColIdx_RAW_LCL ||
+                    cIdx == _ColIdx_STD_UCL || cIdx == _ColIdx_STD_LCL ||
+                    cIdx == _ColIdx_RANGE_UCL || cIdx == _ColIdx_RANGE_LCL ||
+                    cIdx == _ColIdx_EWMA_STD_UCL || cIdx == _ColIdx_EWMA_STD_LCL ||
+                    cIdx == _ColIdx_MA_UCL || cIdx == _ColIdx_MA_LCL ||
+                    cIdx == _ColIdx_MS_UCL || cIdx == _ColIdx_MS_LCL ||
+                    cIdx == _ColIdx_MR_UCL || cIdx == _ColIdx_MR_LCL ||
+                    cIdx == _ColIdx_INTERLOCK_YN ||
+                    cIdx == _ColIdx_ACTIVATION_YN)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 90;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_EWMA_MEAN_UCL || cIdx == _ColIdx_EWMA_MEAN_LCL ||
+                    cIdx == _ColIdx_EWMA_RANGE_UCL || cIdx == _ColIdx_EWMA_RANGE_LCL)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 105;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_UPPER_TECHNICAL_LIMIT || cIdx == _ColIdx_LOWER_TECHNICAL_LIMIT)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 140;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_CREATE_BY || cIdx == _ColIdx_LAST_UPDATE_BY)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 100;
+                    continue;
+                }
+
+                if (cIdx == _ColIdx_CREATE_DTTS || cIdx == _ColIdx_LAST_UPDATE_DTTS)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 130;
+                    continue;
+                }
+
+                if(cIdx == _ColIdx_EWMA_RANGE_CENTER_LINE)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 170;
+                    continue;
+                }
+
+                preferredColumnWidth = _SpreadUtil.GetPreferredColumnWidth(this.bsprData.ActiveSheet, cIdx);
+
+                if (preferredColumnWidth > 150)
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = 150;
+                }
+                else
+                {
+                    this.bsprData.ActiveSheet.Columns[cIdx].Width = preferredColumnWidth;
+                }
+            }
+
+            //this.SetPropertyModelInfomation(-1);
+
+            DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
+            var mainRows = ds.Tables[0].Select("MAIN_YN='Y'", "CHART_ID asc");
+            if (this.bsprData.ActiveSheet.RowCount > 0)
+            {
+                this.bsprData.ActiveSheet.Rows[0, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
+
+            }
+            foreach (DataRow item in mainRows)
+            {
+                int iMain = ds.Tables[0].Rows.IndexOf(item);
+                this.bsprData.ActiveSheet.Rows[iMain].Visible = true;
+                this.bsprData.ActiveSheet.Rows[iMain].BackColor = Color.LightGreen;
+
+                string modelId = this.bsprData.GetCellText(iMain, this._ColIdx_MODEL_RAWID);
+                var subCount = this._dtTableOriginal.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId)).Length;
+                if (subCount > 0)
+                    this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(EXPAND_TEXT);
+            }
+
+            this.bsprData.UseAutoSort = false;
+            this.bsprData.ActiveSheet.ActiveColumn.ResetSortIndicator();
+
+            this.bsprData.LeaveCellAction();
+        }
+
+        private void SetButtonEnable(string name, bool enable)
+        {
+            if (this.bbtnList.Items[name] != null)
+            {
+                this.bbtnList.Items[name].Enabled = enable;
+            }
+        }
         #endregion
 
         private void BsprDataCheckboxSetting()
@@ -2718,6 +1635,18 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this.bsprData.ActiveSheet.Columns[dt.Columns.IndexOf(COLUMN.ALARM_SUSPENSION)].CellType = cbct;
                 this.bsprData.ActiveSheet.Columns[dt.Columns.IndexOf(COLUMN.ALARM_SUSPENSION)].Locked = false;
                 this.bsprData.ActiveSheet.Columns[dt.Columns.IndexOf(COLUMN.ALARM_SUSPENSION)].HorizontalAlignment = FarPoint.Win.Spread.CellHorizontalAlignment.Center;
+            }
+
+            bool hasColumn_SELECT = dt.Columns.Contains(COLUMN.SELECT);
+            if (hasColumn_SELECT)
+            {
+                FarPoint.Win.Spread.CellType.CheckBoxCellType cbct2 = new FarPoint.Win.Spread.CellType.CheckBoxCellType();
+
+                this._ColIdx_SELECT = dt.Columns.IndexOf(COLUMN.SELECT);
+                this.bsprData.ActiveSheet.Columns[_ColIdx_SELECT].CellType = cbct;
+                this.bsprData.ActiveSheet.Columns[_ColIdx_SELECT].Locked = false;
+                this.bsprData.ActiveSheet.Columns[_ColIdx_SELECT].HorizontalAlignment = FarPoint.Win.Spread.CellHorizontalAlignment.Center;
+                
             }
 
             for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
@@ -2790,6 +1719,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
             }
         }
+
         public DataSet GetMultiSPCModelData(LinkedList searchCondition)
         {
             return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelData(searchCondition.GetSerialData());
@@ -2865,63 +1795,681 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             return false;
         }
 
+        private void ClickToExpand(int iRow)
+        {
+            bool isMain = this.bsprData.GetCellText(iRow, (int)iColIdx.MAIN_YN) == Definition.VARIABLE_Y;
+            if (isMain)
+            {
+                FarPoint.Win.Spread.CellType.ButtonCellType buttonCell = (FarPoint.Win.Spread.CellType.ButtonCellType)this.bsprData.ActiveSheet.Cells[iRow, (int)iColIdx.DETAIL].Editor;
+                bool isCollapsed = buttonCell.Text.Equals(EXPAND_TEXT);
+                DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
+
+                EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
+
+                Stopwatch stopwatch = new Stopwatch();
+                stopwatch.Start();
+
+                string modelId = this.bsprData.GetCellText(iRow, this._ColIdx_MODEL_RAWID);
+                var subRows = ds.Tables[0].Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), "CHART_ID asc");
+
+                //测试用
+                if (TEST_DEFAULT_LOAD_ALL == false)
+                {
+                    var oriSubRows = this._dtTableOriginal.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), "CHART_ID asc");
+                    if (isCollapsed)
+                    {
+                        if (subRows.Length == 0 && oriSubRows.Length > 0)
+                        {
+                            ds.Tables[0].Merge(oriSubRows.CopyToDataTable());
+                            ds.AcceptChanges();
+                        }
+                    }
+                }
+
+                int iStart = iRow + 1;
+                int iEnd = iStart;
+
+                DataRow dr = subRows.LastOrDefault();
+                if (dr != null)
+                {
+                    iEnd = ds.Tables[0].Rows.IndexOf(dr);
+                }
+
+                if (iEnd >= iStart && this.bsprData.ActiveSheet.RowCount > iEnd)
+                {
+                    //Batch set visible by row index
+                    this.bsprData.ActiveSheet.Rows[iStart, iEnd].Visible = isCollapsed;
+                    buttonCell.Text = isCollapsed ? COLLAPSE_TEXT : EXPAND_TEXT;
+                }
+                this.bsprData.ActiveSheet.Columns[(int)iColIdx.DETAIL].Width = 20;
+
+                stopwatch.Stop();
+                LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, isCollapsed ? "EXPAND" : "COLLAPSE"));
+                EESProgressBar.CloseProgress(this);
+            }
+        }
+
+        private void InitDetailButtons()
+        {
+            //Init button
+            this.bbtnListRule.Items.Clear();
+            this.bbtnListRule.Items.Add("ADD_PROP");
+            this.bbtnListRule.Items.Add("REMOVE");
+            this.bbtnListRule.Items.Add("RELEASE");
+            this.bbtnListRule.Show();
+            this.bSpreadDetail.ContextMenu = this.bbtnListRule.ContextMenu;
+            base.ApplyAuthory(this.bbtnListRule);
+        }
+
+        private void InitializeDetailSpread()
+        {            
+            //Init head
+            this.bSpreadDetail.ClearHead();
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.SELECT, COLUMN.SELECT, COLUMN.SELECT, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.CheckBox, null, null, null, false, true);
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.MODEL_CONFIG_RAWID, COLUMN.CHART_ID, COLUMN.MODEL_CONFIG_RAWID, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.MODEL_RULE_RAWID, COLUMN.MODEL_RULE_RAWID, COLUMN.MODEL_RULE_RAWID, 0, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, false);
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.SPC_RULE_NO, "SPC RULE NO", "SPC RULE NO", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.OCAP, "OCAP", "OCAP", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.ALARM_LEVEL, "ALARM LEVEL", "ALARM LEVEL", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            this.bSpreadDetail.AddHead((int)iDetailColIdx.RULE_ORDER, "RULE ORDER", "RULE ORDER", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(7, "N", "N", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(8, "M", "M", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(9, "n", "n", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(10, "Trend limit", "Trend limit", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(11, "UCL", "UCL", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(12, "LCL", "LCL", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            //this.bSpreadDetail.AddHead(13, "lambda", "lambda", 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+            
+
+            this.bSpreadDetail.AddHeadComplete();
+            this.bSpreadDetail.UseSpreadEdit = false;
+            this.bSpreadDetail.UseGeneralContextMenu = false;
+            this.bSpreadDetail.Locked = false;
+        }
+
+        private void RefreshDetailSpread(int iRow)
+        {
+            DataSet ds = this.bSpreadDetail.DataSource as DataSet;
+            string sConfigRawID = this.bsprData.ActiveSheet.GetText(iRow, this._ColIdx_CHART_ID);
+            var oldRows = ds.Tables[0].Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawID));
+            //Notice here is before value
+            bool bChecked = this.bsprData.ActiveSheet.GetText(iRow, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
+            if (bChecked == false)
+            {
+                if (oldRows.Length == 0)
+                {
+                    var rows = this._dtRules.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawID));
+                    foreach (DataRow row in rows)
+                    {
+                        DataRow newRow = ds.Tables[0].NewRow();
+                        newRow[(int)iDetailColIdx.MODEL_CONFIG_RAWID] = sConfigRawID;
+                        newRow[(int)iDetailColIdx.MODEL_RULE_RAWID] = row["RAWID"].ToString();
+                        newRow[(int)iDetailColIdx.SPC_RULE_NO] = row["SPC_RULE_NO"].ToString();
+                        newRow[(int)iDetailColIdx.OCAP] = row["OCAP_LIST"].ToString();
+                        newRow[(int)iDetailColIdx.ALARM_LEVEL] = row["ALARM_LEVEL_CD"].ToString();
+                        newRow[(int)iDetailColIdx.RULE_ORDER] = row["RULE_ORDER"].ToString();                        
+
+                        ds.Tables[0].Rows.Add(newRow);
+                    }
+                }
+            }
+            else
+            {
+                foreach (DataRow row in oldRows)
+                {
+                    ds.Tables[0].Rows.Remove(row);
+                }
+            }
+
+            ds.Tables[0].AcceptChanges();
+
+            FarPoint.Win.Spread.CellType.CheckBoxCellType chkCt = new FarPoint.Win.Spread.CellType.CheckBoxCellType();
+            this.bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.SELECT].CellType = chkCt;
+            this.bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.SELECT].Width = 50;
+            this.bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.MODEL_CONFIG_RAWID].Locked = true;
+        }
+
+        #region Events
+        public void bbtnList_ButtonClick(string name)
+        {
+            if (_sLineRawid == null || _sAreaRawid == null || this._sEQPModel == null)
+            {
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SEARCH", null, null);
+                return;
+            }
+
+            if (name.Equals("VALIDATION_FDC"))
+            {
+                //todo
+            }
+            else if (name.Equals(Definition.ButtonKey.SPC_SAVE))
+            {
+                if (bsprData.ActiveSheet.RowCount <= 0) return;
+
+                if (!this._bsprDataValidate)
+                {
+                    this.bsprData.LeaveCellAction();
+                    return;
+                }
+
+                try
+                {
+
+                    string changedItems = string.Empty;
+
+                    DataSet _dsTemp = (DataSet)this.bsprData.DataSource;
+                    DataTable _dtTemp = _dsTemp.Tables[0];
+                    ArrayList arrTempRawID = new ArrayList();
+                    ArrayList arrTempInterlock = new ArrayList();
+                    ArrayList arrTempActivation = new ArrayList();
+                    ArrayList arrTempAlarmSuspension = new ArrayList();
+                    ArrayList arrTempMainYN = new ArrayList();
+
+                    ArrayList arrTempSpecRawID = new ArrayList();
+                    ArrayList arrTempSpecMainYN = new ArrayList();
+
+                    //SPC-676 By Louis
+                    ArrayList arrTempChartDescription = new ArrayList();
+
+                    ArrayList arrTempUPPER_SPEC = new ArrayList();
+                    ArrayList arrTempLOWER_SPEC = new ArrayList();
+                    ArrayList arrTempUPPER_CONTROL = new ArrayList();
+                    ArrayList arrTempLOWER_CONTROL = new ArrayList();
+                    ArrayList arrTempRAW_UCL = new ArrayList();
+                    ArrayList arrTempRAW_LCL = new ArrayList();
+                    ArrayList arrTempSTD_UCL = new ArrayList();
+                    ArrayList arrTempSTD_LCL = new ArrayList();
+                    ArrayList arrTempRANGE_UCL = new ArrayList();
+                    ArrayList arrTempRANGE_LCL = new ArrayList();
+                    ArrayList arrTempEWMA_MEAN_UCL = new ArrayList();
+                    ArrayList arrTempEWMA_MEAN_LCL = new ArrayList();
+                    ArrayList arrTempEWMA_RANGE_UCL = new ArrayList();
+                    ArrayList arrTempEWMA_RANGE_LCL = new ArrayList();
+                    ArrayList arrTempEWMA_STD_UCL = new ArrayList();
+                    ArrayList arrTempEWMA_STD_LCL = new ArrayList();
+                    ArrayList arrTempMA_UCL = new ArrayList();
+                    ArrayList arrTempMA_LCL = new ArrayList();
+                    ArrayList arrTempMS_UCL = new ArrayList();
+                    ArrayList arrTempMS_LCL = new ArrayList();
+                    ArrayList arrTempMR_UCL = new ArrayList();
+                    ArrayList arrTempMR_LCL = new ArrayList();
+                    ArrayList arrTempUPPER_TECHNICAL_LIMIT = new ArrayList();
+                    ArrayList arrTempLOWER_TECHNICAL_LIMIT = new ArrayList();
+                    ArrayList arrTempTARGET = new ArrayList();
+                    ArrayList arrTempCENTER_LINE = new ArrayList();
+                    ArrayList arrTempRAW_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempSTD_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempRANGE_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempEWMA_MEAN_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempEWMA_RANGE_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempEWMA_STD_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempMA_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempMS_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempMR_CENTER_LINE = new ArrayList();
+                    ArrayList arrTempSTD = new ArrayList();
+                    ArrayList arrTempZONE_A_UCL = new ArrayList();
+                    ArrayList arrTempZONE_A_LCL = new ArrayList();
+                    ArrayList arrTempZONE_B_UCL = new ArrayList();
+                    ArrayList arrTempZONE_B_LCL = new ArrayList();
+                    ArrayList arrTempZONE_C_UCL = new ArrayList();
+                    ArrayList arrTempZONE_C_LCL = new ArrayList();
+                    ArrayList arrConfigChangeCnt = new ArrayList();
+                    ArrayList arrSuspensionChangeCnt = new ArrayList();
+                    LinkedList llConfigList = new LinkedList();
+
+                    bool bDescChange = false;
+                    bool bLimitChange = false;
+                    bool bSuspensionChange = false;
+                    bool bConfigChange = false;
+
+                    for (int i = 0; i < this._dtTableOriginal.Rows.Count; i++)
+                    {
+                        //바뀐 경우만 Check
+                        if (_dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
+                            (
+                                (
+                                    (_dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_FALSE || _dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_N) &&
+                                    (_dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_TRUE || _dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_Y)
+                                ) ||
+                                (
+                                    (_dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_FALSE || _dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_N) &&
+                                    (_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_TRUE || _dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_Y)
+                                ) ||
+                                (
+                                    (_dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_Y) &&
+                                    (_dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString() == Definition.VARIABLE_N)
+                                ) ||
+                                (
+                                    (_dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_Y) &&
+                                    (_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_N)
+                                )
+                            )
+                           )
+                        {
+                            bConfigChange = true;
+                            arrConfigChangeCnt.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
+                        }
+                        else
+                        {
+                            bConfigChange = false;
+                        }
+
+                        if (USE_SUSPENSION_YN && _dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
+                            (
+                                (
+                                    (_dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_FALSE || _dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_N) &&
+                                    (_dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_TRUE || _dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_Y)
+                                ) ||
+                                (
+                                    (_dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_Y) &&
+                                    (_dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString() == Definition.VARIABLE_N)
+                                )
+                            )
+                           )
+                        {
+                            bSuspensionChange = true;
+                            arrSuspensionChangeCnt.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
+                        }
+                        else
+                        {
+                            bSuspensionChange = false;
+                        }
+
+
+                        if (bConfigChange || bSuspensionChange)
+                        {
+                            arrTempRawID.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
+                            arrTempInterlock.Add(_dtTemp.Rows[i][COLUMN.INTERLOCK_YN].ToString());
+                            arrTempActivation.Add(_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString());
+                            if (USE_SUSPENSION_YN)
+                            {
+                                arrTempAlarmSuspension.Add(_dtTemp.Rows[i][COLUMN.ALARM_SUSPENSION].ToString());
+                            }
+                            else
+                            {
+                                arrTempAlarmSuspension.Add(false);
+                            }
+                            arrTempMainYN.Add(_dtTemp.Rows[i][COLUMN.MAIN_YN].ToString());
+                        }
+
+                        if (
+                            this._dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
+                            (
+                            //SPC-676 by Louis
+                            this._dtTableOriginal.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() != _dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_SPEC].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_SPEC].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.TARGET].ToString() != _dtTemp.Rows[i][COLUMN.TARGET].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_CONTROL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RAW_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RAW_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MA_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MA_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MS_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MS_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MR_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MR_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString()
+                            )
+                            )
+                        {
+                            arrTempChartDescription.Add(_dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString());
+                            arrTempSpecRawID.Add(_dtTemp.Rows[i][COLUMN.CHART_ID].ToString());
+                            arrTempSpecMainYN.Add(_dtTemp.Rows[i][COLUMN.MAIN_YN].ToString());
+                            arrTempUPPER_SPEC.Add(_dtTemp.Rows[i][COLUMN.UPPER_SPEC].ToString());
+                            arrTempLOWER_SPEC.Add(_dtTemp.Rows[i][COLUMN.LOWER_SPEC].ToString());
+                            arrTempUPPER_CONTROL.Add(_dtTemp.Rows[i][COLUMN.UPPER_CONTROL].ToString());
+                            arrTempLOWER_CONTROL.Add(_dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString());
+                            arrTempRAW_UCL.Add(_dtTemp.Rows[i][COLUMN.RAW_UCL].ToString());
+                            arrTempRAW_LCL.Add(_dtTemp.Rows[i][COLUMN.RAW_LCL].ToString());
+                            arrTempSTD_UCL.Add(_dtTemp.Rows[i][COLUMN.STD_UCL].ToString());
+                            arrTempSTD_LCL.Add(_dtTemp.Rows[i][COLUMN.STD_LCL].ToString());
+                            arrTempRANGE_UCL.Add(_dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString());
+                            arrTempRANGE_LCL.Add(_dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString());
+                            arrTempEWMA_MEAN_UCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString());
+                            arrTempEWMA_MEAN_LCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString());
+                            arrTempEWMA_RANGE_UCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString());
+                            arrTempEWMA_RANGE_LCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString());
+                            arrTempEWMA_STD_UCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString());
+                            arrTempEWMA_STD_LCL.Add(_dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString());
+                            arrTempMA_UCL.Add(_dtTemp.Rows[i][COLUMN.MA_UCL].ToString());
+                            arrTempMA_LCL.Add(_dtTemp.Rows[i][COLUMN.MA_LCL].ToString());
+                            arrTempMS_UCL.Add(_dtTemp.Rows[i][COLUMN.MS_UCL].ToString());
+                            arrTempMS_LCL.Add(_dtTemp.Rows[i][COLUMN.MS_LCL].ToString());
+                            arrTempMR_UCL.Add(_dtTemp.Rows[i][COLUMN.MR_UCL].ToString());
+                            arrTempMR_LCL.Add(_dtTemp.Rows[i][COLUMN.MR_LCL].ToString());
+                            arrTempUPPER_TECHNICAL_LIMIT.Add(_dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString());
+                            arrTempLOWER_TECHNICAL_LIMIT.Add(_dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString());
+                            arrTempTARGET.Add(_dtTemp.Rows[i][COLUMN.TARGET].ToString());
+                            arrTempCENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.CENTER_LINE].ToString());
+                            arrTempRAW_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.RAW_CENTER_LINE].ToString());
+                            arrTempSTD_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.STD_CENTER_LINE].ToString());
+                            arrTempRANGE_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString());
+                            arrTempEWMA_MEAN_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString());
+                            arrTempEWMA_RANGE_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString());
+                            arrTempEWMA_STD_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString());
+                            arrTempMA_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.MA_CENTER_LINE].ToString());
+                            arrTempMS_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.MS_CENTER_LINE].ToString());
+                            arrTempMR_CENTER_LINE.Add(_dtTemp.Rows[i][COLUMN.MR_CENTER_LINE].ToString());
+                            arrTempSTD.Add(_dtTemp.Rows[i][COLUMN.STD].ToString());
+                            arrTempZONE_A_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_A_UCL].ToString());
+                            arrTempZONE_A_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_A_LCL].ToString());
+                            arrTempZONE_B_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_B_UCL].ToString());
+                            arrTempZONE_B_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_B_LCL].ToString());
+                            arrTempZONE_C_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_C_UCL].ToString());
+                            arrTempZONE_C_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_C_LCL].ToString());
+
+                            if (this._dtTableOriginal.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() != _dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString())
+                            {
+                                bDescChange = true;
+                            }
+                            if (this._dtTableOriginal.Rows[i][COLUMN.UPPER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_SPEC].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_SPEC].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_SPEC].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.TARGET].ToString() != _dtTemp.Rows[i][COLUMN.TARGET].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_CONTROL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RAW_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RAW_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MA_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MA_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MS_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MS_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MR_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_UCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MR_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString())
+                            {
+                                bLimitChange = true;
+                            }
+                        }
+
+                    }
+
+                    // SPC-3177                    
+                    if (this.USE_STANDARD_MODEL && (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0))
+                    {
+                        if (!this.isValidByStandardForSave(arrTempRawID, arrTempSpecRawID)) return;
+                    }
+
+                    if (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0)
+                    {
+                        if (arrTempRawID.Count > 0)
+                        {
+                            if (arrSuspensionChangeCnt.Count > 0)
+                            {
+                                changedItems += "AlarmSuspensionConfig,";
+                            }
+                            if (arrConfigChangeCnt.Count > 0)
+                            {
+                                changedItems += "Config,";
+                            }
+
+                            bool isMainActive = true;
+                            for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
+                            {
+                                if ((this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_FALSE || this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_N) &&
+                                    this.bsprData.GetCellText(i, (int)iColIdx.MAIN_YN) == Definition.VARIABLE_Y)
+                                {
+                                    isMainActive = false;
+                                    break;
+                                }
+                            }
+
+                            if (!isMainActive)
+                            {
+                                for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
+                                {
+                                    if (Convert.ToBoolean(this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN)) == true && this.bsprData.GetCellText(i, (int)iColIdx.MAIN_YN) == Definition.VARIABLE_N)
+                                    {
+                                        base.MsgClose();
+                                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SUB_CANT_ACTIVE", null, null);
+                                        return;
+                                    }
+                                }
+                            }
+
+                            LinkedList lnkLst = new LinkedList();
+                            lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempRawID);
+                            lnkLst.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, arrTempInterlock);
+                            lnkLst.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, arrTempActivation);
+                            if (USE_SUSPENSION_YN)
+                            {
+                                lnkLst.Add(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN, arrTempAlarmSuspension);
+                            }
+                            lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempMainYN);
+                            lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+
+                            bool bResult = true;
+
+
+                            //spc-977
+                            //Spec Limit 변경 없이 Activation, Interlock만 변경된 경우도 comment popup이 필요.  
+                            if (arrTempSpecRawID.Count < 1)
+                            {
+                                SPCModelSavePopup popup = new SPCModelSavePopup(ModifyMode.SUB, "");
+                                popup.InitializeControl();
+                                popup.CHANGED_ITEMS = changedItems.Substring(0, changedItems.Length - 1);
+                                DialogResult result = popup.ShowDialog();
+
+                                if (result != DialogResult.Yes)
+                                    return;
+
+                                lnkLst.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
+                                lnkLst.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
+
+                                //spc-977
+                                base.MsgShow(COMMON_MSG.Save_Data);
+
+                                bResult = this._wsSPC.SaveInterlockYN(lnkLst.GetSerialData());
+                            }
+                            else
+                            {
+                                //spc-977
+                                llConfigList = lnkLst;
+                            }
+
+                            if (!bResult)
+                            {
+                                base.MsgClose();
+                                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                                return;
+                            }
+
+                        }
+                        if (arrTempSpecRawID.Count > 0)
+                        {
+                            if (bLimitChange)
+                                changedItems += "Limit,";
+
+                            if (bDescChange)
+                                changedItems += "ETC,";
+
+                            LinkedList lnkLst = new LinkedList();
+                            lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                            lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                            lnkLst.Add(COLUMN.CHART_DESCRIPTION, arrTempChartDescription);
+                            lnkLst.Add(COLUMN.UPPER_SPEC, arrTempUPPER_SPEC);
+                            lnkLst.Add(COLUMN.LOWER_SPEC, arrTempLOWER_SPEC);
+                            lnkLst.Add(COLUMN.UPPER_CONTROL, arrTempUPPER_CONTROL);
+                            lnkLst.Add(COLUMN.LOWER_CONTROL, arrTempLOWER_CONTROL);
+                            lnkLst.Add(COLUMN.RAW_UCL, arrTempRAW_UCL);
+                            lnkLst.Add(COLUMN.RAW_LCL, arrTempRAW_LCL);
+                            lnkLst.Add(COLUMN.STD_UCL, arrTempSTD_UCL);
+                            lnkLst.Add(COLUMN.STD_LCL, arrTempSTD_LCL);
+                            lnkLst.Add(COLUMN.RANGE_UCL, arrTempRANGE_UCL);
+                            lnkLst.Add(COLUMN.RANGE_LCL, arrTempRANGE_LCL);
+                            lnkLst.Add(COLUMN.EWMA_MEAN_UCL, arrTempEWMA_MEAN_UCL);
+                            lnkLst.Add(COLUMN.EWMA_MEAN_LCL, arrTempEWMA_MEAN_LCL);
+                            lnkLst.Add(COLUMN.EWMA_RANGE_UCL, arrTempEWMA_RANGE_UCL);
+                            lnkLst.Add(COLUMN.EWMA_RANGE_LCL, arrTempEWMA_RANGE_LCL);
+                            lnkLst.Add(COLUMN.EWMA_STD_UCL, arrTempEWMA_STD_UCL);
+                            lnkLst.Add(COLUMN.EWMA_STD_LCL, arrTempEWMA_STD_LCL);
+                            lnkLst.Add(COLUMN.MA_UCL, arrTempMA_UCL);
+                            lnkLst.Add(COLUMN.MA_LCL, arrTempMA_LCL);
+                            lnkLst.Add(COLUMN.MS_UCL, arrTempMS_UCL);
+                            lnkLst.Add(COLUMN.MS_LCL, arrTempMS_LCL);
+                            lnkLst.Add(COLUMN.MR_UCL, arrTempMR_UCL);
+                            lnkLst.Add(COLUMN.MR_LCL, arrTempMR_LCL);
+                            lnkLst.Add(COLUMN.UPPER_TECHNICAL_LIMIT, arrTempUPPER_TECHNICAL_LIMIT);
+                            lnkLst.Add(COLUMN.LOWER_TECHNICAL_LIMIT, arrTempLOWER_TECHNICAL_LIMIT);
+                            lnkLst.Add(COLUMN.TARGET, arrTempTARGET);
+                            lnkLst.Add(COLUMN.CENTER_LINE, arrTempCENTER_LINE);
+                            lnkLst.Add(COLUMN.RAW_CENTER_LINE, arrTempRAW_CENTER_LINE);
+                            lnkLst.Add(COLUMN.STD_CENTER_LINE, arrTempSTD_CENTER_LINE);
+                            lnkLst.Add(COLUMN.RANGE_CENTER_LINE, arrTempRANGE_CENTER_LINE);
+                            lnkLst.Add(COLUMN.EWMA_MEAN_CENTER_LINE, arrTempEWMA_MEAN_CENTER_LINE);
+                            lnkLst.Add(COLUMN.EWMA_RANGE_CENTER_LINE, arrTempEWMA_RANGE_CENTER_LINE);
+                            lnkLst.Add(COLUMN.EWMA_STD_CENTER_LINE, arrTempEWMA_STD_CENTER_LINE);
+                            lnkLst.Add(COLUMN.MA_CENTER_LINE, arrTempMA_CENTER_LINE);
+                            lnkLst.Add(COLUMN.MS_CENTER_LINE, arrTempMS_CENTER_LINE);
+                            lnkLst.Add(COLUMN.MR_CENTER_LINE, arrTempMR_CENTER_LINE);
+                            lnkLst.Add(COLUMN.STD, arrTempSTD);
+                            lnkLst.Add(COLUMN.ZONE_A_UCL, arrTempZONE_A_UCL);
+                            lnkLst.Add(COLUMN.ZONE_A_LCL, arrTempZONE_A_LCL);
+                            lnkLst.Add(COLUMN.ZONE_B_UCL, arrTempZONE_B_UCL);
+                            lnkLst.Add(COLUMN.ZONE_B_LCL, arrTempZONE_B_LCL);
+                            lnkLst.Add(COLUMN.ZONE_C_UCL, arrTempZONE_C_UCL);
+                            lnkLst.Add(COLUMN.ZONE_C_LCL, arrTempZONE_C_LCL);
+                            lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+
+
+                            bool bResult = false;
+
+                            //spc-977
+                            SPCModelSavePopup popup = new SPCModelSavePopup(ModifyMode.SUB, "");
+                            popup.InitializeControl();
+                            popup.CHANGED_ITEMS = changedItems.Substring(0, changedItems.Length - 1);
+                            DialogResult result = popup.ShowDialog();
+
+                            if (result != DialogResult.Yes)
+                                return;
+
+                            base.MsgShow(COMMON_MSG.Save_Data);
+
+                            //spc-977 Activation, Interlock y/n 변경이 없고 spec limit 변경만 있는 경우는 앞에서 save message를 보여주지 않으므로 보여주고,
+                            //Limit과 Config가 동시에 변경되는 경우에는 Comment와 Changed Item이 함께 들어가므로 같이 Save함.
+                            if (arrTempRawID.Count > 0)
+                            {
+                                llConfigList.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
+                                llConfigList.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
+                                bResult = this._wsSPC.SaveInterlockYN(llConfigList.GetSerialData());
+                            }
+
+                            lnkLst.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
+                            lnkLst.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
+
+                            bResult = this._wsSPC.SaveSPCModelSpecData(lnkLst.GetSerialData());
+
+                            if (!bResult)
+                            {
+                                base.MsgClose();
+                                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                                return;
+                            }
+                        }
+
+                        LinkedList llRawid = this.CheckRawidDuplicate(arrTempSpecRawID, arrTempRawID);
+
+                        //SPC-977 한꺼번에 VERSION 올림.
+                        bool bVersion = this._wsSPC.SetIncreaseVersion(llRawid.GetSerialData());
+
+                        base.MsgClose();
+                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
+
+                        //this.ConfigListDataBinding();
+                        this.SpreadDataBinding();
+
+                        Panel pnlDumy = new Panel();
+                        pnlDumy.Size = new Size(250, 500);
+                        this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage,
+                                                   "SPC Model Property", pnlDumy, false);
+                    }
+                    else
+                    {
+                        base.MsgClose();
+                        MSGHandler.DisplayMessage(MSGType.Information, this._mlthandler.GetMessage("GENERAL_NO_MODIFIED_DATA"));
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
+                }
+                finally
+                {
+                    base.MsgClose();
+                }
+            }
+            //added end
+            else if (name.Equals(Definition.ButtonKey.SPC_EXPORT))
+            {
+                // JIRA No.SPC-593 [GF]Dara Export Memory Out Issue - 2011.10.05 by ANDREW KO
+                // No.47 on GF Communication Sheet 20110612 V1.21 - 2011.10.05 by ANDREW KO
+                this.bsprData.Export(true);
+            }
+            else if (name.Equals(Definition.ButtonKey.SPC_IMPORT))
+            {
+                if (bsprData.ActiveSheet.RowCount <= 0) return;
+
+                ImportBsprData();
+            }
+        }
+
+        public void bbtnListRule_ButtonClick(string name)
+        {            
+            if (name.Equals("ADD_PROP"))
+            {                
+                this.bSpreadDetail.ActiveSheet.AddRows(this.bSpreadDetail.ActiveSheet.RowCount, 1);
+                //this.bSpreadDetail.ActiveSheet.Cells[this.bSpreadDetail.ActiveSheet.RowCount, (int)iDetailColIdx.MODEL_CONFIG_RAWID].Text = "";
+            }
+            else if (name.Equals("REMOVE"))
+            {
+                var  dictRows = this.bSpreadDetail.GetSelectedCheckRows(0);
+                foreach (var item in dictRows)
+                {
+                    this.bSpreadDetail.ActiveSheet.RemoveRows(item.Key, 1);
+                }
+            }
+            else if (name.Equals("RELEASE"))
+            { 
+            
+            }
+        }
+
         public void bsprData_CellClick(object sender, FarPoint.Win.Spread.CellClickEventArgs e)
         {
             if (!e.ColumnHeader && !e.RowHeader)
             {
-                //test
-                if (e.Column == (int)iColIdx.EXPAND)
+                if (e.Column == (int)iColIdx.DETAIL)
                 {
-                    this.SetPropertyModelInfomation(-1);
-                    if(this.bsprData.GetCellText(e.Row, (int)iColIdx.MAIN_YN).Equals("Y"))
-                    {
-                        FarPoint.Win.Spread.CellType.ButtonCellType buttonCell = (FarPoint.Win.Spread.CellType.ButtonCellType)this.bsprData.ActiveSheet.Cells[e.Row, (int)iColIdx.EXPAND].Editor;
-                        bool isCollapsed = buttonCell.Text.Equals(EXPAND_TEXT);
-                        DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
-
-                        EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
-
-                        string modelId = this.bsprData.GetCellText(e.Row, _ColIdx_MODEL_RAWID);
-                        var subRows = ds.Tables[0].Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), "CHART_ID asc");
-
-                        //测试用
-                        if (TEST_DEFAULT_LOAD_ALL == false)
-                        {
-                            //test
-                            var oriSubRows = this._dtTableOriginal.Copy().Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), "CHART_ID asc");
-                            if (isCollapsed)
-                            {
-                                if (subRows.Length == 0 && oriSubRows.Length > 0)
-                                {
-                                    ds.Tables[0].Merge(oriSubRows.CopyToDataTable());
-                                    ds.AcceptChanges();
-                                }
-                            }
-                        }
-
-                        int iStart = e.Row + 1;
-                        int iEnd = iStart;
-
-                        DataRow dr = subRows.LastOrDefault();
-                        if (dr != null)
-                        {
-                            iEnd = ds.Tables[0].Rows.IndexOf(dr);
-                        }
-
-                        if (iEnd >= iStart && this.bsprData.ActiveSheet.RowCount > iEnd)
-                        {
-                            //Batch set visible by row index
-                            this.bsprData.ActiveSheet.Rows[iStart, iEnd].Visible = isCollapsed;
-                            buttonCell.Text = isCollapsed ? COLLAPSE_TEXT : EXPAND_TEXT;
-                        }
-
-                        this.bsprData.ActiveSheet.Columns[e.Column].Width = 20;                       
-
-                        EESProgressBar.CloseProgress(this);
-                    }
+                    this.ClickToExpand(e.Row);
+                    this.bsprData.LeaveCellAction();
                 }                   
-                else
-                    this.SetPropertyModelInfomation(e.Row);
+                //else
+                //    this.SetPropertyModelInfomation(e.Row);
                 
                 if (e.Button == MouseButtons.Right)
                 {
@@ -2939,6 +2487,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             _valueForActivation.Add(this.bsprData.ActiveSheet.GetText(this._bsprDataSelectedRange.Row + j, this._ColIdx_ACTIVATION_YN));
                         }
                     }
+                }
+                else if (e.Column == (int)iColIdx.SELECT && e.Button == MouseButtons.Left)
+                {
+                    this.RefreshDetailSpread(e.Row);
+                    this.bsprData.LeaveCellAction();
                 }
             }
         }
@@ -3030,6 +2583,20 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this._bsprDataValidate = false;
                 e.View.CancelCellEditing();
                 MSGHandler.DisplayMessage(MSGType.Information, sErrMsg);
+            }
+            else
+            {
+                if (e.Column.Equals(this._ColIdx_RULE_LIST) || e.Column.Equals(this._ColIdx_OCAP_ACTION))
+                {
+                    string sInput = this.bsprData.ActiveSheet.Cells[e.Row, e.Column].Text;
+                    this.bsprData.ActiveSheet.Cells[e.Row, e.Column].Text = sInput.ToUpper();
+                }
+
+                //check the MODIFY checkbox
+                if(_arrEditableIndex.Contains(e.Column))
+                {
+                    this.bsprData.ActiveSheet.Cells[e.Row, (int)iColIdx.MODIFY].Value = true;
+                }
             }
         }
 
@@ -3530,7 +3097,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         }
 
 
-
+        #endregion
 
         #region ::: Generator Property Data
 
@@ -3966,73 +3533,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         }
 
         #endregion
-
-
-
-
-
-        void bbtnCopyModel_Click(object sender, EventArgs e)
-        {
-            if (this._popUp != null)
-            {
-                this._popUp.ShowDialog();
-            }
-        }
-
-        void copyModel_Click(object sender, EventArgs e)
-        {
-            if (this.bsprData.ActiveSheet.RowCount > 0)
-            {
-                this.bsprData.ActiveSheet.ActiveColumnIndex = 1;
-            }
-
-            ArrayList alCheckRowIndex = this.bsprData.GetCheckedList((int)iColIdx.SELECT);
-
-            if (alCheckRowIndex.Count == 0)
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_MODEL", null, null);
-                return;
-            }
-
-            if (alCheckRowIndex.Count > 1)
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ONE_SPC_MODEL", null, null);
-                return;
-            }
-
-            if (this._popUp == null)
-            {
-                this._popUp = new SPCCopySpec();
-                this._popUp.InitializeControl();
-            }
-
-            int selectedRow = (int)alCheckRowIndex[0];
-            string configRawID = this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.CHART_ID].Text;
-            string mainYN = this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.MAIN_YN].Text;
-            this._popUp.AREA = this._sArea;
-
-            this._popUp.SetCopyModelInfo(this._sEQPModel, this._sSPCModelName, mainYN, configRawID, "");
-            DialogResult resultMessage = this._popUp.ShowDialog();
-
-            if (resultMessage == DialogResult.OK)
-            {
-                //spc-1198
-                if (!copyClicked)
-                {
-                    copyClicked = true;
-                    this.bsprData.ContextMenu.MenuItems.Add(this.bsprData.ContextMenu.MenuItems.Count, new MenuItem(_pasteModel, pasteModel_Click));
-                }
-            }
-            //else
-            //{
-            //    if (this._popUp.CONFIG_RAWID.Trim().Length < 1)
-            //    {
-            //        this.bbtnCopyModel.Visible = false;
-            //    }
-            //}
-        }
-
-        //SPC-854 louis you - ContextMenu 추가 ( filter, FilterHide,freeze,unfreeze)
                 
         void filter_Click(object sender, EventArgs e)
         {
@@ -4061,8 +3561,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         int freeze_Count = 0;
         void freeze_Click(object sender, EventArgs e)
         {
-
-
             if (bsprData.ActiveSheet.ColumnCount <= 0)
             {
                 return;
@@ -4205,256 +3703,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         }
 
-        void pasteModel_Click(object sender, EventArgs e)
-        {
-            if (this.bsprData.ActiveSheet.RowCount > 0)
-            {
-                this.bsprData.ActiveSheet.ActiveColumnIndex = 1;
-            }
-
-            if (this._popUp.CONFIG_RAWID.Trim().Length < 1)
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_NO_PASTE_SPC_MODEL", null, null);
-                return;
-            }
-
-            ArrayList alCheckRowIndex = this.bsprData.GetCheckedList((int)iColIdx.SELECT);
-            
-            if (alCheckRowIndex.Count == 0)
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_TARGET_MODEL", null, null);
-                return;
-            }
-
-            if (this._popUp != null)
-            {
-                this._popUp.InitializePopup();
-
-                //SPC-1218, KBLEE, START
-                for (int i = 0; i < alCheckRowIndex.Count; i++)
-                {
-                    int selectedRow = (int)alCheckRowIndex[i];
-
-                    if (this._popUp.CONFIG_RAWID.ToString() == this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.CHART_ID].Text)
-                    {
-                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_TARGET_SAME", null, null);
-                        return;
-                    }
-                }
-
-                for (int i = 0; i < alCheckRowIndex.Count; i++)
-                {
-                    int selectedRow = (int)alCheckRowIndex[i];
-
-                    if (this._popUp.CONTEXT_CONTEXT_INFORMATION == "Y" && this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.MAIN_YN].Text == "N")
-                    {
-                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_COPY_CONTEXT_FOR_ONLY_MAIN", null, null);
-                        return;
-                    }
-                }
-                //SPC-1218, KBLEE, END
-
-                //SPC-855 by Louis ==> SpecLimit Check (raw,mean,master)
-                if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("Y") ||
-                    _popUp.LIMIT_MEAN.ToString().Equals("Y") || _popUp.LIMIT_RAW.ToString().Equals("Y"))
-                {
-                    string[] targetRawid = new string[alCheckRowIndex.Count];
-
-                    for (int i = 0; i < alCheckRowIndex.Count; i++)
-                    {
-                        int selectedRow = (int)alCheckRowIndex[i];
-                        targetRawid[i] = this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.CHART_ID].Text;
-                    }
-
-                    DataSet targetSpecData = _wsSPC.GetTargetConfigSpecData(targetRawid);
-                    DataSet sourceSpecData = _wsSPC.GetSourseConfigSpecData(_popUp.CONFIG_RAWID.ToString());
-
-                    if (targetSpecData != null && sourceSpecData != null)
-                    {
-                        bool CompareResult = true;
-
-                        if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("Y") && _popUp.LIMIT_RAW.ToString().Equals("Y") && _popUp.LIMIT_MEAN.ToString().Equals("Y"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "111");
-                        }
-                        else if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("Y") && _popUp.LIMIT_RAW.ToString().Equals("Y") && _popUp.LIMIT_MEAN.ToString().Equals("N"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "110");
-                        }
-                        else if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("Y") && _popUp.LIMIT_RAW.ToString().Equals("N") && _popUp.LIMIT_MEAN.ToString().Equals("Y"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "101");
-                        }
-                        else if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("Y") && _popUp.LIMIT_RAW.ToString().Equals("N") && _popUp.LIMIT_MEAN.ToString().Equals("N"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "100");
-                        }
-                        else if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("N") && _popUp.LIMIT_RAW.ToString().Equals("Y") && _popUp.LIMIT_MEAN.ToString().Equals("Y"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "011");
-                        }
-                        else if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("N") && _popUp.LIMIT_RAW.ToString().Equals("Y") && _popUp.LIMIT_MEAN.ToString().Equals("N"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "010");
-                        }
-                        else if (_popUp.LIMIT_MASTER_SPEC_LIMIT.ToString().Equals("N") && _popUp.LIMIT_RAW.ToString().Equals("N") && _popUp.LIMIT_MEAN.ToString().Equals("Y"))
-                        {
-                            CompareResult = this.CompareSpecLimit(sourceSpecData, targetSpecData, "001");
-                        }
-
-                        if (!CompareResult)
-                        {
-                            return;
-                        }
-                    }
-                }
-
-
-                StringBuilder sbResult = new StringBuilder();
-                string sourceConfigRawID = this._popUp.CONFIG_RAWID;
-
-                LinkedList llCopyModel = new LinkedList();
-                LinkedList llstTotalConfigInfo = new LinkedList();
-                ArrayList arrTotalConfigList = new ArrayList();
-
-                for (int i = 0; i < alCheckRowIndex.Count; i++)
-                {
-                    int selectedRow = (int)alCheckRowIndex[i];
-                    string targetConfigRawID =
-                        this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.CHART_ID].Text;
-                    string mainYN = this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.MAIN_YN].Text;
-                    bool hasSubConfigs = false;
-
-                    if (this.bsprData.ActiveSheet.RowCount > 1) //SubConfig 존재여부
-                    {
-                        hasSubConfigs = true;
-                    }
-
-                    llCopyModel = this.GetCopyModelList(mainYN, hasSubConfigs, sourceConfigRawID, targetConfigRawID);
-                    arrTotalConfigList.Add(llCopyModel);
-                }
-
-                string changedItems = llCopyModel[COLUMN.CHANGED_ITEMS].ToString();
-                if(String.IsNullOrEmpty(changedItems))
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ITEM", null, null);
-                    return;
-                }
-
-                // SPC-3177                    
-                if (this.USE_STANDARD_MODEL)
-                {
-                    if (!this.isValidByStandardForPaste(arrTotalConfigList)) return;
-                }
-
-                SPCModelSavePopup popup = new SPCModelSavePopup(ModifyMode.COPY, "");
-                popup.InitializeControl();
-                popup.CHANGED_ITEMS = changedItems;
-                DialogResult result = popup.ShowDialog();
-
-                if (result == DialogResult.Yes)
-                {
-                    for (int i = 0; i < alCheckRowIndex.Count; i++)
-                    {
-                        ((LinkedList)arrTotalConfigList[i]).Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
-                        llstTotalConfigInfo.Add(i, arrTotalConfigList[i]);
-                    }
-
-                    DataSet dsResult = _wsSPC.CopyModelInfo(llstTotalConfigInfo.GetSerialData());
-
-                    if (dsResult == null)
-                    {
-                        sbResult.AppendLine("There is no item to paste.");
-                    }
-                    else if (DSUtil.GetResultSucceed(dsResult) == 0)
-                    {
-                        sbResult.AppendLine(MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
-                    }
-
-                    //SPC-1347, KBLEE, START
-                    bool isSameContextExist = false;
-                    bool isContextCopyMode = false;
-
-                    for (int i = 0; i < llstTotalConfigInfo.Count; i++)
-                    {
-                        LinkedList llstTemp = (LinkedList)llstTotalConfigInfo[i];
-
-                        if (llstTemp[Definition.COPY_MODEL.CONTEXT_CONTEXT_INFORMATION].ToString().Equals("Y"))
-                        {
-                            LinkedList llstParam = new LinkedList();
-                            llstParam.Add(Definition.COL_MODEL_CONFIG_RAWID, sourceConfigRawID);
-                            byte[] baParam = llstParam.GetSerialData();
-
-                            DataSet dsSourceContext = _wsSPC.GetSPCContextListByConfigRawId(baParam);
-                            DataTable dtSourceContext = dsSourceContext.Tables[0];
-
-                            llstParam.Clear();
-                            llstParam.Add(Definition.COL_MODEL_CONFIG_RAWID, llstTemp[Definition.COPY_MODEL.TARGET_MODEL_CONFIG_RAWID].ToString());
-                            baParam = llstParam.GetSerialData();
-
-                            DataSet dsTargetContext = _wsSPC.GetSPCContextListByConfigRawId(baParam);
-                            DataTable dtTargetContext = dsTargetContext.Tables[0];
-
-                            for (int j = 0; j < dtSourceContext.Rows.Count; j++)
-                            {
-                                DataRow drSource = dtSourceContext.Rows[j];
-                                string contextValueSource = drSource[Definition.CONTEXT_TYPE_CONTEXT_KEY].ToString();
-
-                                for (int k = 0; k < dtTargetContext.Rows.Count; k++)
-                                {
-                                    DataRow drTarget = dtTargetContext.Rows[k];
-                                    string contextValueTarget = drTarget[Definition.CONTEXT_TYPE_CONTEXT_KEY].ToString();
-
-                                    if (contextValueSource.Equals(contextValueTarget))
-                                    {
-                                        isSameContextExist = true;
-                                        break;
-                                    }
-                                }
-
-                                isContextCopyMode = true;
-
-                                if (isSameContextExist)
-                                {
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (isSameContextExist)
-                        {
-                            break;
-                        }
-                    }
-
-                    if (!isSameContextExist && isContextCopyMode)
-                    {
-                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_NO_SAME_CONTEXT", null, null);
-                    }                 
-                    //SPC-1347, KBLEE, END
-
-                    this.ConfigListDataBinding();
-
-                    Panel pnlDumy = new Panel();
-                    pnlDumy.Size = new Size(250, 500);
-                    this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage,
-                                                "SPC Model Property", pnlDumy, false);
-
-                    this.MsgClose();
-
-                    if (sbResult.Length < 1)
-                    {
-                        MSGHandler.DisplayMessage(MSGType.Information,
-                                                    MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
-                    }
-                    else
-                    {
-                        MSGHandler.DisplayMessage(MSGType.Information, sbResult.ToString());
-                    }
-                }
-            }
-        }
-
+        
         private LinkedList GetCopyModelList(string mainYN, bool hasSubConfigs, string sourceConfigRawID, string targetConfigRawID)
         {
             LinkedList llstConfigurationInfo = new LinkedList();
@@ -5165,132 +4414,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
 
             return llRawid;
-        }
-
-        //SPC-1859 Web Link 정보로 SPC Modeling Page를 Open 하는 기능 추가
-        private void OpenSpcModelingPageCallByECOM(XmlElement request)
-        {
-            string spcModelConfigRawid = request.GetElementsByTagName("MODEL_CONFIG_RAWID")[0].FirstChild.InnerText;
-
-            LinkedList llstCondtion = new LinkedList();
-            llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_MODEL_CONFIG_RAWID, spcModelConfigRawid);
-
-            DataSet ds = _wsSPC.GetSpcModelInfoByKey(llstCondtion.GetSerialData());
-            DataTable dtSpcModelInfo = ds.Tables["SPC_MODEL_INFO"];
-            DataTable dtSpcModelLevel = ds.Tables["SPC_MODEL_LEVEL"];
-            
-            if (dtSpcModelInfo != null && dtSpcModelInfo.Rows.Count > 0)
-            {
-                DataRow dr = ds.Tables[0].Rows[0];
-                string spcModelName = dr[Definition.CONDITION_KEY_SPC_MODEL_NAME].ToString();
-                string spcGroupName = dr[Definition.CONDITION_KEY_GROUP_NAME].ToString();
-                string spcModelRawid = dr[Definition.CONDITION_KEY_MODEL_RAWID].ToString();
-                string eqpModel = dr[Definition.CONDITION_KEY_EQP_MODEL].ToString();
-                string fab = dr[Definition.CONDITION_KEY_FAB].ToString();
-                string site = dr[Definition.CONDITION_KEY_SITE].ToString();
-                string line = dr[Definition.CONDITION_KEY_LINE].ToString();
-                string lineRawid = dr[Definition.CONDITION_KEY_LOCATION_RAWID].ToString();
-                string area = dr[Definition.CONDITION_KEY_AREA].ToString();
-                string areaRawid = dr[Definition.CONDITION_KEY_AREA_RAWID].ToString();
-
-                llstCondtion = new LinkedList();
-
-                //site
-                DataTable siteDT = DataUtil.addDCValue(
-                    DCUtil.MakeDataTableForDCValue(site, site),
-                    new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_SITE},
-                    new string[] {"F", site}
-                );
-                llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_SITE, siteDT);
-
-                //fab
-                DataTable fabDT = DataUtil.addDCValue(
-                    DCUtil.MakeDataTableForDCValue(fab, fab),
-                    new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE},
-                    new string[] {"F", fab, site}
-                );
-                llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_FAB, fabDT);
-
-                //line
-                DataTable lineDT = DataUtil.addDCValue(
-                   DCUtil.MakeDataTableForDCValue(lineRawid, line),
-                   new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE},
-                   new string[] {"F", line, fab, site}
-                );
-                llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_LINE, lineDT);
-
-                //area
-                DataTable areaDT = DataUtil.addDCValue(
-                   DCUtil.MakeDataTableForDCValue(areaRawid, area),
-                   new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_AREA, Definition.CONDITION_SEARCH_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE},
-                   new string[] {"T", area, lineRawid, fab, site}
-                );
-                llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_AREA, areaDT);
-
-                //spc_model_list
-                DataTable spcModelListDT = DataUtil.addDCValue(
-                   DCUtil.MakeDataTableForDCValue("SPC MODEL LIST", "SPC MODEL LIST"),
-                   new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED},
-                   new string[] {"F"}
-                );
-                llstCondtion.Add("SPC MODEL LIST", spcModelListDT);
-
-                //group_name
-                DataTable groupNameDT = DataUtil.addDCValue(
-                   DCUtil.MakeDataTableForDCValue(spcGroupName, spcGroupName),
-                   new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, "SPC MODEL LIST" },
-                   new string[] { "F", "SPC MODEL LIST" }
-                );
-                llstCondtion.Add(Definition.CONDITION_KEY_GROUP_NAME, groupNameDT);
-                
-                //spc_model
-                DataTable spcModelDT = DataUtil.addDCValue(
-                   DCUtil.MakeDataTableForDCValue(spcModelRawid, spcModelName),
-                   new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_LOCATION_RAWID, Definition.CONDITION_KEY_AREA_RAWID, Definition.CONDITION_KEY_GROUP_NAME, "SPC MODEL LIST" },
-                   new string[] { "T", lineRawid, areaRawid, spcGroupName, "SPC MODEL LIST" }
-                );
-                llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_SPCMODEL, spcModelDT);
-
-                string spcModelLevel = dtSpcModelLevel.Rows[0]["CODE"].ToString();
-
-                if (!string.IsNullOrEmpty(spcModelLevel) && spcModelLevel == "EQP_MODEL")
-                {
-                    //area
-                    ((DataTable)llstCondtion[Definition.CONDITION_SEARCH_KEY_AREA]).Rows[0][Definition.CONDITION_SEARCH_KEY_CHECKED] = "F";
-
-                    //eqp_model
-                    DataTable eqpModelDT = DataUtil.addDCValue(
-                       DCUtil.MakeDataTableForDCValue(eqpModel, eqpModel),
-                       new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_EQPMODEL, Definition.CONDITION_SEARCH_KEY_AREA, Definition.CONDITION_SEARCH_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE },
-                       new string[] { "T", eqpModel, areaRawid, lineRawid, fab, site}
-                   );
-                    llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_EQPMODEL, eqpModelDT);
-                }
-
-                this.RefreshConditions(llstCondtion);
-
-                this.PageSearch(llstCondtion);
-
-                DataSet dsSearchSpcModel = ((DataSet)this.bsprData.DataSet).Copy();
-                DataRow[] drSelectModel = dsSearchSpcModel.Tables[0].Select(String.Format("CHART_ID='{0}'", spcModelConfigRawid));
-
-                if (drSelectModel.Length > 0)
-                {
-                    for (int i = 0; i < drSelectModel.Length; i++)
-                    {
-                        int rowIndex = dsSearchSpcModel.Tables[0].Rows.IndexOf(drSelectModel[i]);
-                        this.bsprData.SetCellValue(rowIndex, (int)iColIdx.SELECT, true);
-                    }
-                }
-
-                this.bbtnList_ButtonClick(Definition.ButtonKey.MODIFY_MODEL);
-                this.isCallByECOM = false;
-            }
-            else
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, "GENERAL_NO_DATA", null, null);
-                this.isCallByECOM = false;
-            }
         }
 
         // SPC-3177

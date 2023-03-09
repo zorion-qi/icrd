@@ -28,7 +28,6 @@ namespace eSPCCustomWebService
 
         #endregion
 
-
         [WebMethod]
         public string HelloWorld()
         {
@@ -44,13 +43,13 @@ namespace eSPCCustomWebService
 
         #region Multiple SPC Model
         [WebMethod]
-        public DataTable GetModelMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelMstSpc_Multi(param, useComma);
+                _dt = server.GetModelMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -58,14 +57,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelConfigMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelConfigMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelConfigMstSpc_Multi(param, useComma);
+                _dt = server.GetModelConfigMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -73,14 +73,16 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
+
         [WebMethod]
-        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelConfigOptMstSpc_Multi(param, useComma);
+                _dt = server.GetModelConfigOptMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -88,14 +90,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelContextMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelContextMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelContextMstSpc_Multi(param, useComma);
+                _dt = server.GetModelContextMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -103,14 +106,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelRuleMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelRuleMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelRuleMstSpc_Multi(param, useComma);
+                _dt = server.GetModelRuleMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -118,14 +122,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelRuleOptMstSpc_Multi(param, useComma);
+                _dt = server.GetModelRuleOptMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -133,14 +138,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelSuspensionMstSpc_Multi(param, useComma);
+                _dt = server.GetModelSuspensionMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -148,14 +154,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelAutoCalcMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelAutoCalcMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelAutoCalcMstSpc_Multi(param, useComma);
+                _dt = server.GetModelAutoCalcMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -163,14 +170,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetModelChartUdcMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelChartUdcMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelChartUdcMstSpc_Multi(param, useComma);
+                _dt = server.GetModelChartUdcMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -178,14 +186,15 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
         [WebMethod]
-        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetConfigPmRecalcMstSpc_Multi(param, useComma);
+                _dt = server.GetConfigPmRecalcMstSpc_Multi(param);
             }
             catch (Exception ex)
             {

@@ -94,9 +94,9 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //case "ATTProcessCapabilityData":
                 //    server = new BISTel.eSPC.Data.Server.Report.ATTProcessCapabilityData();
                 //    break;
-                //case "CommonData":
-                //    server = new BISTel.eSPC.Data.Server.Common.CommonData();
-                //    break;
+                case "CommonData":
+                    server = new BISTel.eSPC.Data.Server.Common.CommonData();
+                    break;
                 //case "ConditionData":
                 //    server = new BISTel.eSPC.Data.Server.Common.ConditionData();
                 //    break;
@@ -174,9 +174,9 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //case "ATTProcessCapabilityData":
                 //    server = new BISTel.eSPC.Data.Server.Report.ATTProcessCapabilityData();
                 //    break;
-                //case "CommonData":
-                //    server = new BISTel.eSPC.Data.Server.Common.CommonData();
-                //    break;
+                case "CommonData":
+                    server = new BISTel.eSPC.Data.Server.Common.CommonData();
+                    break;
                 //case "ConditionData":
                 //    server = new BISTel.eSPC.Data.Server.Common.ConditionData();
                 //    break;
@@ -254,9 +254,9 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //case "ATTProcessCapabilityData":
                 //    server = new BISTel.eSPC.Data.Server.Gauss.Report.ATTProcessCapabilityData();
                 //    break;
-                //case "CommonData":
-                //    server = new BISTel.eSPC.Data.Server.Gauss.Common.CommonData();
-                //    break;
+                case "CommonData":
+                    server = new BISTel.eSPC.Data.Server.Gauss.Common.CommonData();
+                    break;
                 //case "ConditionData":
                 //    server = new BISTel.eSPC.Data.Server.Gauss.Common.ConditionData();
                 //    break;

@@ -116,7 +116,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /y /c "$(TargetDir)BISTel.eSPC.Custom.FacadeCallWS.dll" "..\..\..\lib\eescommon\2.x\"
-xcopy /y /c "$(TargetDir)BISTel.eSPC.Custom.FacadeCallWS.XmlSerializers.dll" "..\..\..\lib\eescommon\2.x\"</PostBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
 </Project>

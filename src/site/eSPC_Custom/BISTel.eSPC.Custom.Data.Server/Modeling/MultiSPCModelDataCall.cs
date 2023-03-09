@@ -16,22 +16,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         CommonUtility _ComUtil = new CommonUtility();
         CommonData _commondata = new CommonData();
 
-        public DataTable GetModelMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
-            //LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
                 llstParam.SetSerialData(param);
-
-                //if (llstParam[Definition.VARIABLE_USE_COMMA] is bool)
-                //{
-                //    useComma = (bool)llstParam[Definition.VARIABLE_USE_COMMA];
-                //}
 
                 //#00. MODEL_MST_SPC
                 sb.Append(" SELECT RAWID            ");
@@ -50,9 +44,6 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
                 if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
-                    //sb.Append("   AND RAWID = :vMODEL_RAWID ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
-
                     var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
                     string sCodeList = _commondata.MakeVariablesList(alCodeList);
                     sb.Append(string.Format(" AND RAWID IN ({0}) ", sCodeList));
@@ -76,12 +67,11 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelConfigMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelConfigMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
             LinkedList llstCondition = new LinkedList();
-            DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
@@ -89,225 +79,84 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 llstParam.SetSerialData(param);
 
                 sb.Remove(0, sb.Length);
+                sb.Append("");
+                sb.Append("SELECT   MCMS.RAWID ,");
+                sb.Append("         MCMS.MODEL_RAWID ,");
+                sb.Append("         MCMS.MAIN_YN ,");
+                sb.Append("         MCMS.INTERLOCK_YN ,");
+                sb.Append("         MCMS.ACTIVATION_YN ,");
+                sb.Append("         MCMS.PARAM_ALIAS ,");
+                sb.Append("         MCMS.CHART_DESCRIPTION ,");
+                sb.Append("         TRUNC(MCMS.UPPER_SPEC, 16) AS UPPER_SPEC,");
+                sb.Append("         TRUNC(MCMS.LOWER_SPEC, 16) AS LOWER_SPEC,");
+                sb.Append("         TRUNC(MCMS.TARGET, 16) AS TARGET,");
+                sb.Append("         TRUNC(MCMS.UPPER_CONTROL, 16) AS UPPER_CONTROL,");
+                sb.Append("         TRUNC(MCMS.LOWER_CONTROL, 16) AS LOWER_CONTROL,");
+                sb.Append("         TRUNC(MCMS.CENTER_LINE , 16) AS CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.RAW_UCL, 16) AS RAW_UCL,");
+                sb.Append("         TRUNC(MCMS.RAW_LCL, 16) AS RAW_LCL,");
+                sb.Append("         TRUNC(MCMS.RAW_CENTER_LINE, 16) AS RAW_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.STD_UCL, 16) AS STD_UCL,");
+                sb.Append("         TRUNC(MCMS.STD_LCL, 16) AS STD_LCL,");
+                sb.Append("         TRUNC(MCMS.STD_CENTER_LINE, 16) AS STD_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.RANGE_UCL, 16) AS RANGE_UCL,");
+                sb.Append("         TRUNC(MCMS.RANGE_LCL, 16) AS RANGE_LCL,");
+                sb.Append("         TRUNC(MCMS.RANGE_CENTER_LINE, 16) AS RANGE_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.EWMA_M_UCL, 16) AS EWMA_MEAN_UCL,");
+                sb.Append("         TRUNC(MCMS.EWMA_M_LCL, 16) AS EWMA_MEAN_LCL,");
+                sb.Append("         TRUNC(MCMS.EWMA_M_CENTER_LINE, 16) AS EWMA_MEAN_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.EWMA_R_UCL, 16) AS EWMA_RANGE_UCL,");
+                sb.Append("         TRUNC(MCMS.EWMA_R_LCL, 16) AS EWMA_RANGE_LCL,");
+                sb.Append("         TRUNC(MCMS.EWMA_R_CENTER_LINE, 16) AS EWMA_RANGE_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.EWMA_S_UCL, 16) AS EWMA_STD_UCL,");
+                sb.Append("         TRUNC(MCMS.EWMA_S_LCL, 16) AS EWMA_STD_LCL,");
+                sb.Append("         TRUNC(MCMS.EWMA_S_CENTER_LINE, 16) AS EWMA_STD_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.MA_UCL, 16) AS MA_UCL,");
+                sb.Append("         TRUNC(MCMS.MA_LCL, 16) AS MA_LCL,");
+                sb.Append("         TRUNC(MCMS.MA_CENTER_LINE, 16) AS MA_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.MR_UCL, 16) AS MR_UCL,");
+                sb.Append("         TRUNC(MCMS.MR_LCL, 16) AS MR_LCL,");
+                sb.Append("         TRUNC(MCMS.MR_CENTER_LINE, 16) AS MR_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.MS_UCL, 16) AS MS_UCL,");
+                sb.Append("         TRUNC(MCMS.MS_LCL, 16) AS MS_LCL,");
+                sb.Append("         TRUNC(MCMS.MS_CENTER_LINE, 16) AS MS_CENTER_LINE,");
+                sb.Append("         TRUNC(MCMS.UPPER_TECHNICAL_LIMIT, 16) AS UPPER_TECHNICAL_LIMIT,");
+                sb.Append("         TRUNC(MCMS.LOWER_TECHNICAL_LIMIT, 16) AS LOWER_TECHNICAL_LIMIT,");
+                sb.Append("         MCMS.SAVE_COMMENT");
+                sb.Append(" FROM  MODEL_CONFIG_MST_SPC MCMS");
+                sb.Append("     WHERE  1 = 1");
 
-                sb.Append(" SELECT MCMS.RAWID                                                        ");
-                sb.Append("      , MCMS.MODEL_RAWID                                                  ");
-                sb.Append("      , MCMS.PARAM_TYPE_CD                                                ");
-                sb.Append("      , MCMS.PARAM_ALIAS                                                  ");
-                if (useComma)
-                {
-                    sb.Append("      , REPLACE(MCMS.PARAM_LIST, ';', ',')     AS PARAM_LIST              ");
-                }
-                else
-                {
-                    sb.Append("      , MCMS.PARAM_LIST                                                   ");
-                }
-                sb.Append("      , MCMS.COMPLEX_YN                                                   ");
-                sb.Append("      , MCMS.REF_PARAM                                                    ");
-                if (useComma)
-                {
-                    sb.Append("      , REPLACE(MCMS.REF_PARAM_LIST, ';', ',') AS REF_PARAM_LIST          ");
-                }
-                else
-                {
-                    sb.Append("      , MCMS.REF_PARAM_LIST                                               ");
-                }
-                sb.Append("      , MCMS.MAIN_YN                                                      ");
-                sb.Append("      , MCMS.AUTO_TYPE_CD                                                 ");
-                sb.Append("      , MCMS.AUTO_SUB_YN                                                  ");
-                sb.Append("      , MCMS.USE_EXTERNAL_SPEC_YN                                         ");
-                sb.Append("      , MCMS.INTERLOCK_YN                                                 ");
-                sb.Append("      , CASE WHEN MCMS.RAWID = CNT.MODEL_CONFIG_RAWID                     ");
-                sb.Append("             THEN 'Y'                                                     ");
-                sb.Append("             ELSE 'N'                                                     ");
-                sb.Append("        END AS ALARM_SUSPENSION                                           ");
-                sb.Append("      , TRUNC(MCMS.UPPER_SPEC, 16)    AS UPPER_SPEC                       ");
-                sb.Append("      , TRUNC(MCMS.LOWER_SPEC, 16)    AS LOWER_SPEC                       ");
-                sb.Append("      , TRUNC(MCMS.UPPER_CONTROL, 16) AS UPPER_CONTROL                    ");
-                sb.Append("      , TRUNC(MCMS.LOWER_CONTROL, 16) AS LOWER_CONTROL                    ");
-                sb.Append("      , MCMS.SAMPLE_COUNT                                                 ");
-                sb.Append("      , MCMS.EWMA_LAMBDA                                                  ");
-                sb.Append("      , MCMS.MOVING_COUNT                                                 ");
-                sb.Append("      , TRUNC(MCMS.CENTER_LINE, 16)   AS CENTER_LINE                      ");
-                sb.Append("      , MCMS.DESCRIPTION                                                  ");
-                sb.Append("      , MCMS.CREATE_DTTS                                                  ");
-                sb.Append("      , MCMS.CREATE_BY                                                    ");
-                sb.Append("      , MCMS.LAST_UPDATE_DTTS                                             ");
-                sb.Append("      , MCMS.LAST_UPDATE_BY                                               ");
-                sb.Append("      , MCMS.AUTOCALC_YN                                                  ");
-                sb.Append("      , MCMS.SUB_ALARM_SUSPENSION_YN                                      ");
-                sb.Append("      , TRUNC(MCMS.TARGET, 16)             AS TARGET                      ");
-                sb.Append("      , MCMS.MANAGE_TYPE_CD                                               ");
-                sb.Append("      , TRUNC(MCMS.STD, 16)                AS STD                         ");
-                sb.Append("      , TRUNC(MCMS.RAW_UCL, 16)            AS RAW_UCL                     ");
-                sb.Append("      , TRUNC(MCMS.RAW_LCL, 16)            AS RAW_LCL                     ");
-                sb.Append("      , TRUNC(MCMS.RAW_CENTER_LINE, 16)    AS RAW_CENTER_LINE             ");
-                sb.Append("      , TRUNC(MCMS.STD_UCL, 16)            AS STD_UCL                     ");
-                sb.Append("      , TRUNC(MCMS.STD_LCL, 16)            AS STD_LCL                     ");
-                sb.Append("      , TRUNC(MCMS.STD_CENTER_LINE, 16)    AS STD_CENTER_LINE             ");
-                sb.Append("      , TRUNC(MCMS.RANGE_UCL, 16)          AS RANGE_UCL                   ");
-                sb.Append("      , TRUNC(MCMS.RANGE_LCL, 16)          AS RANGE_LCL                   ");
-                sb.Append("      , TRUNC(MCMS.RANGE_CENTER_LINE, 16)  AS RANGE_CENTER_LINE           ");
-                sb.Append("      , TRUNC(MCMS.EWMA_M_UCL, 16)         AS EWMA_M_UCL                  ");
-                sb.Append("      , TRUNC(MCMS.EWMA_M_LCL, 16)         AS EWMA_M_LCL                  ");
-                sb.Append("      , TRUNC(MCMS.EWMA_M_CENTER_LINE, 16) AS EWMA_M_CENTER_LINE          ");
-                sb.Append("      , TRUNC(MCMS.EWMA_R_UCL, 16)         AS EWMA_R_UCL                  ");
-                sb.Append("      , TRUNC(MCMS.EWMA_R_LCL, 16)         AS EWMA_R_LCL                  ");
-                sb.Append("      , TRUNC(MCMS.EWMA_R_CENTER_LINE, 16) AS EWMA_R_CENTER_LINE          ");
-                sb.Append("      , TRUNC(MCMS.EWMA_S_UCL, 16)         AS EWMA_S_UCL                  ");
-                sb.Append("      , TRUNC(MCMS.EWMA_S_LCL, 16)         AS EWMA_S_LCL                  ");
-                sb.Append("      , TRUNC(MCMS.EWMA_S_CENTER_LINE, 16) AS EWMA_S_CENTER_LINE          ");
-                sb.Append("      , TRUNC(MCMS.MA_UCL, 16)             AS MA_UCL                      ");
-                sb.Append("      , TRUNC(MCMS.MA_LCL, 16)             AS MA_LCL                      ");
-                sb.Append("      , TRUNC(MCMS.MA_CENTER_LINE, 16)     AS MA_CENTER_LINE              ");
-                sb.Append("      , TRUNC(MCMS.MR_UCL, 16)             AS MR_UCL                      ");
-                sb.Append("      , TRUNC(MCMS.MR_LCL, 16)             AS MR_LCL                      ");
-                sb.Append("      , TRUNC(MCMS.MR_CENTER_LINE, 16)     AS MR_CENTER_LINE              ");
-                sb.Append("      , TRUNC(MCMS.MS_UCL, 16)             AS MS_UCL                      ");
-                sb.Append("      , TRUNC(MCMS.MS_LCL, 16)             AS MS_LCL                      ");
-                sb.Append("      , TRUNC(MCMS.MS_CENTER_LINE, 16)     AS MS_CENTER_LINE              ");
-                sb.Append("      , TRUNC(MCMS.ZONE_A_UCL, 16)         AS ZONE_A_UCL                  ");
-                sb.Append("      , TRUNC(MCMS.ZONE_A_LCL, 16)         AS ZONE_A_LCL                  ");
-                sb.Append("      , TRUNC(MCMS.ZONE_B_UCL, 16)         AS ZONE_B_UCL                  ");
-                sb.Append("      , TRUNC(MCMS.ZONE_B_LCL, 16)         AS ZONE_B_LCL                  ");
-                sb.Append("      , TRUNC(MCMS.ZONE_C_UCL, 16)         AS ZONE_C_UCL                  ");
-                sb.Append("      , TRUNC(MCMS.ZONE_C_LCL, 16)         AS ZONE_C_LCL                  ");
-                sb.Append("      , MCMS.ACTIVATION_YN                                                ");
-                sb.Append("      , MCMS.SUB_INTERLOCK_YN                                             ");
-                sb.Append("      , MCMS.INHERIT_MAIN_YN                                              ");
-                sb.Append("      , MCMS.OFFSET_YN                                                    ");
-                sb.Append("      , TRUNC(MCMS.SPEC_USL_OFFSET, 16)   AS SPEC_USL_OFFSET              ");
-                sb.Append("      , TRUNC(MCMS.SPEC_LSL_OFFSET, 16)   AS SPEC_LSL_OFFSET              ");
-                sb.Append("      , TRUNC(MCMS.MEAN_UCL_OFFSET, 16)   AS MEAN_UCL_OFFSET              ");
-                sb.Append("      , TRUNC(MCMS.MEAN_LCL_OFFSET, 16)   AS MEAN_LCL_OFFSET              ");
-                sb.Append("      , TRUNC(MCMS.RAW_UCL_OFFSET, 16)    AS RAW_UCL_OFFSET               ");
-                sb.Append("      , TRUNC(MCMS.RAW_LCL_OFFSET, 16)    AS RAW_LCL_OFFSET               ");
-                sb.Append("      , TRUNC(MCMS.STD_UCL_OFFSET, 16)    AS STD_UCL_OFFSET               ");
-                sb.Append("      , TRUNC(MCMS.STD_LCL_OFFSET, 16)    AS STD_LCL_OFFSET               ");
-                sb.Append("      , TRUNC(MCMS.RANGE_UCL_OFFSET, 16)  AS RANGE_UCL_OFFSET             ");
-                sb.Append("      , TRUNC(MCMS.RANGE_LCL_OFFSET, 16)  AS RANGE_LCL_OFFSET             ");
-                sb.Append("      , TRUNC(MCMS.EWMA_M_UCL_OFFSET, 16) AS EWMA_M_UCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.EWMA_M_LCL_OFFSET, 16) AS EWMA_M_LCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.EWMA_R_UCL_OFFSET, 16) AS EWMA_R_UCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.EWMA_R_LCL_OFFSET, 16) AS EWMA_R_LCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.EWMA_S_UCL_OFFSET, 16) AS EWMA_S_UCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.EWMA_S_LCL_OFFSET, 16) AS EWMA_S_LCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.MA_UCL_OFFSET, 16)     AS MA_UCL_OFFSET                ");
-                sb.Append("      , TRUNC(MCMS.MA_LCL_OFFSET, 16)     AS MA_LCL_OFFSET                ");
-                sb.Append("      , TRUNC(MCMS.MR_UCL_OFFSET, 16)     AS MR_UCL_OFFSET                ");
-                sb.Append("      , TRUNC(MCMS.MR_LCL_OFFSET, 16)     AS MR_LCL_OFFSET                ");
-                sb.Append("      , TRUNC(MCMS.MS_UCL_OFFSET, 16)     AS MS_UCL_OFFSET                ");
-                sb.Append("      , TRUNC(MCMS.MS_LCL_OFFSET, 16)     AS MS_LCL_OFFSET                ");
-                sb.Append("      , TRUNC(MCMS.ZONE_A_UCL_OFFSET, 16) AS ZONE_A_UCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.ZONE_A_LCL_OFFSET, 16) AS ZONE_A_LCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.ZONE_B_UCL_OFFSET, 16) AS ZONE_B_UCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.ZONE_B_LCL_OFFSET, 16) AS ZONE_B_LCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.ZONE_C_UCL_OFFSET, 16) AS ZONE_C_UCL_OFFSET            ");
-                sb.Append("      , TRUNC(MCMS.ZONE_C_LCL_OFFSET, 16) AS ZONE_C_LCL_OFFSET            ");
-                sb.Append("      , MCMS.MISSINGDATA_YN                                               ");
-                sb.Append("      , TRUNC(MCMS.UPPER_HALT, 16)        AS UPPER_HALT                   ");
-                sb.Append("      , TRUNC(MCMS.LOWER_HALT, 16)        AS LOWER_HALT                   ");
-                sb.Append("      , TRUNC(MCMS.UPPER_FILTER, 16)      AS UPPER_FILTER                 ");
-                sb.Append("      , TRUNC(MCMS.LOWER_FILTER, 16)      AS LOWER_FILTER                 ");
-                sb.Append("      , MCMS.SUB_AUTOCALC_YN                                              ");
-                sb.Append("      , TRUNC(MCMS.UPPER_TECHNICAL_LIMIT, 16) AS UPPER_TECHNICAL_LIMIT    ");
-                sb.Append("      , TRUNC(MCMS.LOWER_TECHNICAL_LIMIT, 16) AS LOWER_TECHNICAL_LIMIT    ");
-                sb.Append("      , MCMS.USE_NORM_YN                                                  ");
-                sb.Append("      , MCMS.CHART_MODE_CD                                                ");
-                sb.Append("      , MCMS.VERSION                                                      ");
-                sb.Append("      , MCMS.VALIDATION_SAME_MODULE_YN                                    ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("      , MAIN.SPC_DATA_LEVEL                                               ");
-                }
-                else
-                {
-                    sb.Append("      , MCMS.SPC_DATA_LEVEL                                               ");
-                }
-                sb.Append("      , MCMS.CHART_DESCRIPTION                                            ");
-                sb.Append("      , MCMS.SAVE_COMMENT                                                 ");
-                sb.Append("      , B.NAME   AS PARAM_TYPE                                            ");
-                sb.Append("      , CC.NAME  AS MANAGE_TYPE_NAME                                      ");
-                sb.Append("   FROM MODEL_CONFIG_MST_SPC MCMS                                         ");
-                sb.Append("        LEFT OUTER JOIN (SELECT CODE                                      ");
-                sb.Append("                              , NAME                                      ");
-                sb.Append("                           FROM CODE_MST_PP                               ");
-                sb.Append("                          WHERE CATEGORY = 'SPC_PARAM_TYPE') B            ");
-                sb.Append("            ON MCMS.PARAM_TYPE_CD = B.CODE                                ");
-                sb.Append("        LEFT OUTER JOIN (SELECT CODE                                      ");
-                sb.Append("                              , NAME                                      ");
-                sb.Append("                           FROM CODE_MST_PP                               ");
-                sb.Append("                          WHERE CATEGORY = 'SPC_MANAGE_TYPE') CC          ");
-                sb.Append("            ON MCMS.MANAGE_TYPE_CD = CC.CODE                              ");
-                sb.Append("        LEFT OUTER JOIN (SELECT MSMS.MODEL_CONFIG_RAWID                   ");
-                sb.Append("                              , COUNT(MSMS.MODEL_CONFIG_RAWID) AS CNT     ");
-                sb.Append("                           FROM MODEL_CONFIG_MST_SPC MCMS                 ");
-                sb.Append("                                JOIN MODEL_SUSPENSION_MST_SPC MSMS        ");
-                sb.Append("                                  ON MCMS.RAWID = MSMS.MODEL_CONFIG_RAWID ");
-                sb.Append("                                 AND MSMS.ACTIVATION_YN = 'Y'             ");
-                sb.Append("                           WHERE 1 = 1                                    ");
                 if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
-                    //sb.Append("                            AND MCMS.MODEL_RAWID = :vMODEL_RAWID_1          ");
-                    //llstCondition.Add("vMODEL_RAWID_1", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
-
                     var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
                     string sCodeList = _commondata.MakeVariablesList(alCodeList);
                     sb.Append(string.Format(" AND MCMS.MODEL_RAWID IN ({0}) ", sCodeList));
                 }
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("                            AND MCMS.RAWID       = :vMODEL_CONFIG_RAWID_1   ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID_1", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
-                sb.Append("                         GROUP BY MSMS.MODEL_CONFIG_RAWID                 ");
-                sb.Append("                         HAVING COUNT(MSMS.MODEL_CONFIG_RAWID) > 0) CNT   ");
-                sb.Append("            ON CNT.MODEL_CONFIG_RAWID = MCMS.RAWID                        ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("        INNER JOIN MODEL_CONFIG_MST_SPC MAIN                              ");
-                    sb.Append("            ON MCMS.MODEL_RAWID = MAIN.MODEL_RAWID                        ");
-                    sb.Append("           AND MAIN.MAIN_YN = 'Y'                                         ");
-                }
-                sb.Append("  WHERE 1 = 1                                                             ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
-                {
-                    //sb.Append("    AND MCMS.MODEL_RAWID = :vMODEL_RAWID_2                                  ");
-                    //llstCondition.Add("vMODEL_RAWID_2", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
 
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
-                    sb.Append(string.Format(" AND MCMS.MODEL_RAWID IN ({0}) ", sCodeList));
-                }
+                sb.Append(" ORDER BY MCMS.MODEL_RAWID ,MCMS.MAIN_YN DESC, MCMS.RAWID ");
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("    AND MCMS.RAWID       = :vMODEL_CONFIG_RAWID_2                           ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID_2", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
-                sb.Append(" ORDER BY MCMS.MODEL_RAWID ,MCMS.MAIN_YN DESC, MCMS.RAWID                                   ");
-
-                dsTemp = this.Query(sb.ToString(), llstCondition);
-
+                DataSet dsTemp = this.Query(sb.ToString(), llstCondition);
                 if (base.ErrorMessage.Length > 0)
                 {
                 }
                 else
                 {
-                    dtReturn = dsTemp.Tables[0].Copy();
+                    //dtReturn = dsTemp.Tables[0].Copy();
+                    dtReturn = dsTemp.Tables[0];
                     dtReturn.TableName = TABLE.MODEL_CONFIG_MST_SPC;
                 }
             }
             catch (Exception ex)
             {
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+                throw ex;
             }
 
             return dtReturn;
         }
 
-        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -380,7 +229,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelContextMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelContextMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -396,14 +245,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" SELECT MCMS.RAWID                                                      ");
                 sb.Append("      , MCMS.MODEL_CONFIG_RAWID                                         ");
                 sb.Append("      , MCMS.CONTEXT_KEY                                                ");
-                if (useComma)
-                {
-                    sb.Append("      , REPLACE(MCMS.CONTEXT_VALUE, ';', ',') AS CONTEXT_VALUE          ");
-                }
-                else
-                {
-                    sb.Append("      , MCMS.CONTEXT_VALUE                                              ");
-                }
+                sb.Append("      , MCMS.CONTEXT_VALUE                                              ");                
                 sb.Append("      , MCMS.EXCLUDE_LIST                                               ");
                 sb.Append("      , MCMS.KEY_ORDER                                                  ");
                 sb.Append("      , MCMS.CREATE_DTTS                                                ");
@@ -463,7 +305,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelRuleMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelRuleMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -528,7 +370,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -548,14 +390,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("      , A.CREATE_BY                                                                         ");
                 sb.Append("      , A.LAST_UPDATE_DTTS                                                                  ");
                 sb.Append("      , A.LAST_UPDATE_BY                                                                    ");
-                if (useComma)
-                {
-                    sb.Append("      , REPLACE(A.RULE_OPTION_VALUE, ';', ',') AS RULE_OPTION_VALUE                         ");
-                }
-                else
-                {
-                    sb.Append("      , A.RULE_OPTION_VALUE                                                                 ");
-                }
+
+                sb.Append("      , A.RULE_OPTION_VALUE                                                                 ");
+                
                 sb.Append("      , A.VERSION                                                                           ");
                 sb.Append("      , A.SPC_RULE_NO                                                                       ");
                 sb.Append("      , B.OPTION_NAME                                                                       ");
@@ -625,7 +462,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -683,7 +520,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelAutoCalcMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelAutoCalcMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -818,7 +655,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             return dtReturn;
         }
-        public DataTable GetModelChartUdcMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetModelChartUdcMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -866,7 +703,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param, bool useComma)
+        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             LinkedList llstParam = new LinkedList();
@@ -939,6 +776,5 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             }
             return dtReturn;
         }
-
     }
 }
