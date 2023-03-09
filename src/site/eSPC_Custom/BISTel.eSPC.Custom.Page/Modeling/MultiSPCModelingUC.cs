@@ -29,6 +29,7 @@ using System.Threading;
 using System.Linq;
 using BISTel.eSPC.Page.Modeling;
 using System.Diagnostics;
+using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition.DCControl;
 
 namespace BISTel.eSPC.Custom.Page.Modeling
 {
@@ -207,6 +208,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private ArrayList _arrEditableIndex = new ArrayList();
         #region ::: Properties
 
+        private BTreeView _bTreeComb = null;
+
+        private int mSelectedNodeXCord = -1;
+        private int mSelectedNodeYCord = -1;
+
+        private const string CHECK_ALL = "全选";
+        private const string UNCHECK_ALL = "取消全选";
+        private ToolStripMenuItem _tsmi_check_all = null;
+        private ToolStripMenuItem _tsmi_uncheck_all = null;
+
         #endregion
         //测试用
         private const bool TEST_DEFAULT_LOAD_ALL = false;
@@ -250,216 +261,126 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         public void InitializeCondition()
         {
             //DCBar.
-            if (ComponentCondition.GetInstance().Count > 0)
+            DCBar dcbar = ((DCBar)this.DynaminCondition);
+
+            Control ctrlCombo = dcbar.GetControlByContextID("ESPC_TREE");
+
+            this._bTreeComb = (BTreeView)ctrlCombo;
+
+            //this._bTreeComb.ContextMenu.MenuItems.Clear();
+
+            this._bTreeComb.MouseDown += new MouseEventHandler(_bTreeComb_MouseDown);
+
+            this._bTreeComb.MouseClick += new MouseEventHandler(_bTreeComb_MouseClick);
+
+            this._tsmi_check_all = new ToolStripMenuItem();
+            this._tsmi_check_all.Text = CHECK_ALL;
+            _bTreeComb.AddContextMenu(this._tsmi_check_all);
+            this._tsmi_check_all.Click += new EventHandler(tsmi_check_all_Click);
+
+            this._tsmi_uncheck_all = new ToolStripMenuItem();
+            this._tsmi_uncheck_all.Text = UNCHECK_ALL;
+            _bTreeComb.AddContextMenu(this._tsmi_uncheck_all);
+            this._tsmi_uncheck_all.Click += new EventHandler(tsmi_uncheck_all_Click);
+        }
+
+
+        private void tsmi_check_all_Click(object sender, EventArgs e)
+        {
+            tsmi_Check_Click(sender, e, true);
+        }
+
+        private void tsmi_uncheck_all_Click(object sender, EventArgs e)
+        {
+            tsmi_Check_Click(sender, e, false);
+        }
+
+
+        private void tsmi_Check_Click(object sender, EventArgs e, bool checkedFlag)
+        {
+            TreeNode tn = this._bTreeComb.GetNodeAt(this.mSelectedNodeXCord, this.mSelectedNodeYCord);
+
+            foreach (TreeNode node in tn.Nodes)
             {
-                DataTable dtTemp = new DataTable();
-                dtTemp.Columns.Add(Definition.CONDITION_SEARCH_KEY_VALUEDATA);
-                dtTemp.Columns.Add(Definition.CONDITION_SEARCH_KEY_DISPLAYDATA);
-                dtTemp.Columns.Add(Definition.CONDITION_SEARCH_KEY_CHECKED);
+                node.Checked = checkedFlag;
+            }
 
-                if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_AREA))
+        }
+
+        private void _bTreeComb_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (_bTreeComb.ContextMenuStrip != null && _bTreeComb.ContextMenuStrip.Items.Count > 0)
+            {
+                for (int i = 0; i < _bTreeComb.ContextMenuStrip.Items.Count; i++)
                 {
-                    DataTable _dtArea = dtTemp.Clone();
-                    _dtArea.Columns.Add(Definition.CONDITION_KEY_AREA);
-                    _dtArea.Columns.Add(Definition.CONDITION_SEARCH_KEY_LINE);
-                    _dtArea.Columns.Add(Definition.CONDITION_SEARCH_KEY_FAB);
-                    _dtArea.Columns.Add(Definition.CONDITION_SEARCH_KEY_SITE);
-
-                    string value = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_AREA_RAWID);
-                    string disValue = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_AREA);
-
-                    ArrayList valueList = new ArrayList();
-                    ArrayList disValueList = new ArrayList();
-
-                    foreach (string str in value.Split(','))
+                    string contextText = _bTreeComb.ContextMenuStrip.Items[i].Text.Trim();
+                    if (CHECK_ALL.Equals(contextText) || CHECK_ALL.Equals(contextText))
                     {
-                        if (!valueList.Contains(str))
-                        {
-                            valueList.Add(str);
-                        }
+                        _bTreeComb.ContextMenuStrip.Items[i].Visible = true;
                     }
-                    foreach (string str in disValue.Split(','))
+                    else
                     {
-                        if (!disValueList.Contains(str))
-                        {
-                            disValueList.Add(str);
-                        }
+                        _bTreeComb.ContextMenuStrip.Items[i].Visible = false;
                     }
-
-                    for (int i = 0; i < valueList.Count; i++)
-                    {
-                        DataRow dr = _dtArea.NewRow();
-                        dr[Definition.CONDITION_SEARCH_KEY_VALUEDATA] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_DISPLAYDATA] = disValueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_CHECKED] = "T";
-
-                        if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_EQPMODEL))
-                        {
-                            dr[Definition.CONDITION_KEY_AREA] = disValueList[i];
-                        }
-                        else
-                        {
-                            dr[Definition.CONDITION_KEY_AREA] = valueList[i];
-                        }
-                        dr[Definition.CONDITION_SEARCH_KEY_LINE] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_LINE_RAWID);
-                        dr[Definition.CONDITION_SEARCH_KEY_FAB] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_FAB);
-                        dr[Definition.CONDITION_SEARCH_KEY_SITE] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_SITE);
-                        _dtArea.Rows.Add(dr);
-                    }
-
-                    _llstSearchCondition.Add(Definition.CONDITION_SEARCH_KEY_AREA, _dtArea);
-                }
-
-                if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_EQPMODEL))
-                {
-                    DataTable dtEQPModel = dtTemp.Clone();
-                    dtEQPModel.Columns.Add(Definition.CONDITION_KEY_EQPMODEL);
-                    dtEQPModel.Columns.Add(Definition.CONDITION_SEARCH_KEY_AREA);
-                    dtEQPModel.Columns.Add(Definition.CONDITION_SEARCH_KEY_LINE);
-                    dtEQPModel.Columns.Add(Definition.CONDITION_SEARCH_KEY_FAB);
-                    dtEQPModel.Columns.Add(Definition.CONDITION_SEARCH_KEY_SITE);
-
-                    string value = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_EQPMODEL);
-                    string areaValue = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_EQP_AREA_RAWID);
-
-                    ArrayList valueList = new ArrayList();
-                    ArrayList areaValueList = new ArrayList();
-
-                    foreach (string str in value.Split(','))
-                    {
-                        if (!valueList.Contains(str))
-                        {
-                            valueList.Add(str);
-                        }
-                    }
-                    foreach (string str in areaValue.Split(','))
-                    {
-                        areaValueList.Add(str);
-                    }
-
-                    for (int i = 0; i < valueList.Count; i++)
-                    {
-                        DataRow dr = dtEQPModel.NewRow();
-                        dr[Definition.CONDITION_SEARCH_KEY_VALUEDATA] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_DISPLAYDATA] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_CHECKED] = "T";
-                        dr[Definition.CONDITION_KEY_EQPMODEL] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_AREA] = areaValueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_LINE] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_LINE_RAWID);
-                        dr[Definition.CONDITION_SEARCH_KEY_FAB] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_FAB);
-                        dr[Definition.CONDITION_SEARCH_KEY_SITE] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_SITE);
-                        dtEQPModel.Rows.Add(dr);
-                    }
-                    _llstSearchCondition.Add(Definition.CONDITION_SEARCH_KEY_EQPMODEL, dtEQPModel);
-                }
-
-                if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_FILTER))
-                {
-                    DataTable _dtFilter = new DataTable();
-                    _dtFilter.Columns.Add(Definition.CONDITION_SEARCH_KEY_VALUEDATA);
-                    _dtFilter.Columns.Add(Definition.CONDITION_SEARCH_KEY_DISPLAYDATA);
-
-                    DataRow dr = _dtFilter.NewRow();
-                    dr[Definition.CONDITION_SEARCH_KEY_VALUEDATA] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_FILTER);
-                    dr[Definition.CONDITION_SEARCH_KEY_DISPLAYDATA] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_FILTER);
-                    _dtFilter.Rows.Add(dr);
-
-                    _llstSearchCondition.Add(Definition.CONDITION_KEY_FILTER, _dtFilter);
-                }
-
-                DataTable dtSPCModelList = dtTemp.Clone();
-
-                DataRow row = dtSPCModelList.NewRow();
-                row[Definition.CONDITION_SEARCH_KEY_VALUEDATA] = "SPC MODEL LIST";
-                row[Definition.CONDITION_SEARCH_KEY_DISPLAYDATA] = "SPC MODEL LIST";
-                row[Definition.CONDITION_SEARCH_KEY_CHECKED] = "F";
-
-                dtSPCModelList.Rows.Add(row);
-
-                _llstSearchCondition.Add("SPC MODEL LIST", dtSPCModelList);
-                
-                if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_GROUP_NAME))
-                {
-                    DataTable dtGroup = dtTemp.Clone();
-                    dtGroup.Columns.Add("SPC MODEL LIST");
-
-                    string value = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_GROUP_NAME);
-
-                    ArrayList valueList = new ArrayList();
-
-                    foreach (string str in value.Split(','))
-                    {
-                        valueList.Add(str);
-                    }
-
-                    for (int i = 0; i < valueList.Count; i++)
-                    {
-                        DataRow dr = dtGroup.NewRow();
-                        dr[Definition.CONDITION_SEARCH_KEY_VALUEDATA] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_DISPLAYDATA] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_CHECKED] = "F";
-                        dr["SPC MODEL LIST"] = "SPC MODEL LIST";
-
-                        dtGroup.Rows.Add(dr);
-                    }
-                    _llstSearchCondition.Add(Definition.CONDITION_KEY_GROUP_NAME, dtGroup);
-                }
-
-                if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_SPCMODEL))
-                {
-                    DataTable dtSPCModel = dtTemp.Clone();
-                    dtSPCModel.Columns.Add(Definition.CONDITION_KEY_LOCATION_RAWID);
-                    dtSPCModel.Columns.Add(Definition.CONDITION_KEY_AREA_RAWID);
-                    dtSPCModel.Columns.Add(Definition.CONDITION_KEY_GROUP_NAME);
-                    dtSPCModel.Columns.Add("SPC MODEL LIST");
-
-                    string value = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_MODEL_CONFIG_RAWID);
-                    string disValue = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_SPCMODEL);
-                    string group = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_GROUP_NAME);
-                    string area = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_MODLE_AREA_RAWID);
-
-                    ArrayList valueList = new ArrayList();
-                    ArrayList disValueList = new ArrayList();
-                    ArrayList groupList = new ArrayList();
-                    ArrayList areaList = new ArrayList();
-
-                    foreach (string str in value.Split(','))
-                    {
-                        valueList.Add(str);
-                    }
-                    foreach (string str in disValue.Split(','))
-                    {
-                        disValueList.Add(str);
-                    }
-                    foreach (string str in group.Split(','))
-                    {
-                        groupList.Add(str);
-                    }
-                    foreach (string str in area.Split(','))
-                    {
-                        areaList.Add(str);
-                    }
-
-                    for (int i = 0; i < valueList.Count; i++)
-                    {
-                        DataRow dr = dtSPCModel.NewRow();
-                        dr[Definition.CONDITION_SEARCH_KEY_VALUEDATA] = valueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_DISPLAYDATA] = disValueList[i];
-                        dr[Definition.CONDITION_SEARCH_KEY_CHECKED] = "T";
-                        dr[Definition.CONDITION_KEY_LOCATION_RAWID] = ComponentCondition.GetInstance().GetValue(Definition.CONDITION_SEARCH_KEY_LINE_RAWID);
-                        dr[Definition.CONDITION_KEY_AREA_RAWID] = areaList[i];
-                        dr[Definition.CONDITION_KEY_GROUP_NAME] = groupList[i];
-                        dr["SPC MODEL LIST"] = "SPC MODEL LIST";
-
-                        dtSPCModel.Rows.Add(dr);
-                    }
-
-                    _llstSearchCondition.Add(Definition.CONDITION_SEARCH_KEY_SPCMODEL, dtSPCModel);
                 }
             }
 
-            this.RefreshConditions(this._llstSearchCondition);
+            _bTreeComb_MouseDown(sender, e);
+
         }
+
+        private void _bTreeComb_MouseDown(object sender, MouseEventArgs e)
+        {
+            TreeNode tn = null;
+
+            //modified by hanson(2009.12.14) - 왼쪽, 오른쪽 모두 선택가능
+            this.mSelectedNodeXCord = e.X;
+            this.mSelectedNodeYCord = e.Y;
+
+            //this._tsmi.Visible = false;
+
+            this._tsmi_check_all.Visible = false;
+            this._tsmi_uncheck_all.Visible = false;
+
+            if (e.Button == MouseButtons.Right)
+            {
+                tn = this._bTreeComb.GetNodeAt(this.mSelectedNodeXCord, this.mSelectedNodeYCord);
+            }
+            else
+            {
+                tn = this._bTreeComb.SelectedNode;
+            }
+            //TreeNode tn = this._bTreeComb.SelectedNode;
+
+            if (tn != null && (e.Button.Equals(MouseButtons.Right)))
+            {
+                DCValueOfTree dvt = TreeDCUtil.GetDCValue(tn);
+
+                string sKey = dvt.ContextId;
+                string sValue = dvt.Value;
+                string sName = dvt.Disp;
+
+                if ("SPC MODEL LIST".Equals(sKey) || "GROUP_NAME".Equals(sKey))
+                {
+                    this._tsmi_uncheck_all.Visible = true;
+                }
+
+                if ("GROUP_NAME".Equals(sKey))
+                {
+                    this._tsmi_check_all.Visible = true;
+                }
+
+
+            }
+            else
+            {
+                this._tsmi_check_all.Visible = false;
+                this._tsmi_uncheck_all.Visible = false;
+            }
+        }
+
+
+
 
         LinkedList llstDynamicCondition = new LinkedList();
         public override void PageSearch(LinkedList llCondition)
