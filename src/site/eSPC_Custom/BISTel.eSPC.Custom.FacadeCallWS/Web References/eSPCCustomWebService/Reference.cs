@@ -48,11 +48,9 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback GetModelSuspensionMstSpc_MultiOperationCompleted;
         
-        private System.Threading.SendOrPostCallback GetModelAutoCalcMstSpc_MultiOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback GetModelChartUdcMstSpc_MultiOperationCompleted;
-        
         private System.Threading.SendOrPostCallback GetConfigPmRecalcMstSpc_MultiOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetDataTableBytesOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -120,13 +118,10 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         public event GetModelSuspensionMstSpc_MultiCompletedEventHandler GetModelSuspensionMstSpc_MultiCompleted;
         
         /// <remarks/>
-        public event GetModelAutoCalcMstSpc_MultiCompletedEventHandler GetModelAutoCalcMstSpc_MultiCompleted;
-        
-        /// <remarks/>
-        public event GetModelChartUdcMstSpc_MultiCompletedEventHandler GetModelChartUdcMstSpc_MultiCompleted;
-        
-        /// <remarks/>
         public event GetConfigPmRecalcMstSpc_MultiCompletedEventHandler GetConfigPmRecalcMstSpc_MultiCompleted;
+        
+        /// <remarks/>
+        public event GetDataTableBytesCompletedEventHandler GetDataTableBytesCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/HelloWorld", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -385,64 +380,6 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelAutoCalcMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelAutoCalcMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
-            object[] results = this.Invoke("GetModelAutoCalcMstSpc_Multi", new object[] {
-                        param});
-            return ((System.Data.DataTable)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void GetModelAutoCalcMstSpc_MultiAsync(byte[] param) {
-            this.GetModelAutoCalcMstSpc_MultiAsync(param, null);
-        }
-        
-        /// <remarks/>
-        public void GetModelAutoCalcMstSpc_MultiAsync(byte[] param, object userState) {
-            if ((this.GetModelAutoCalcMstSpc_MultiOperationCompleted == null)) {
-                this.GetModelAutoCalcMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelAutoCalcMstSpc_MultiOperationCompleted);
-            }
-            this.InvokeAsync("GetModelAutoCalcMstSpc_Multi", new object[] {
-                        param}, this.GetModelAutoCalcMstSpc_MultiOperationCompleted, userState);
-        }
-        
-        private void OnGetModelAutoCalcMstSpc_MultiOperationCompleted(object arg) {
-            if ((this.GetModelAutoCalcMstSpc_MultiCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.GetModelAutoCalcMstSpc_MultiCompleted(this, new GetModelAutoCalcMstSpc_MultiCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelChartUdcMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelChartUdcMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
-            object[] results = this.Invoke("GetModelChartUdcMstSpc_Multi", new object[] {
-                        param});
-            return ((System.Data.DataTable)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void GetModelChartUdcMstSpc_MultiAsync(byte[] param) {
-            this.GetModelChartUdcMstSpc_MultiAsync(param, null);
-        }
-        
-        /// <remarks/>
-        public void GetModelChartUdcMstSpc_MultiAsync(byte[] param, object userState) {
-            if ((this.GetModelChartUdcMstSpc_MultiOperationCompleted == null)) {
-                this.GetModelChartUdcMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelChartUdcMstSpc_MultiOperationCompleted);
-            }
-            this.InvokeAsync("GetModelChartUdcMstSpc_Multi", new object[] {
-                        param}, this.GetModelChartUdcMstSpc_MultiOperationCompleted, userState);
-        }
-        
-        private void OnGetModelChartUdcMstSpc_MultiOperationCompleted(object arg) {
-            if ((this.GetModelChartUdcMstSpc_MultiCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.GetModelChartUdcMstSpc_MultiCompleted(this, new GetModelChartUdcMstSpc_MultiCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetConfigPmRecalcMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public System.Data.DataTable GetConfigPmRecalcMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
             object[] results = this.Invoke("GetConfigPmRecalcMstSpc_Multi", new object[] {
@@ -468,6 +405,38 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             if ((this.GetConfigPmRecalcMstSpc_MultiCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetConfigPmRecalcMstSpc_MultiCompleted(this, new GetConfigPmRecalcMstSpc_MultiCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetDataTableBytes", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        [return: System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")]
+        public byte[] GetDataTableBytes(string method, [System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("GetDataTableBytes", new object[] {
+                        method,
+                        param});
+            return ((byte[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetDataTableBytesAsync(string method, byte[] param) {
+            this.GetDataTableBytesAsync(method, param, null);
+        }
+        
+        /// <remarks/>
+        public void GetDataTableBytesAsync(string method, byte[] param, object userState) {
+            if ((this.GetDataTableBytesOperationCompleted == null)) {
+                this.GetDataTableBytesOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetDataTableBytesOperationCompleted);
+            }
+            this.InvokeAsync("GetDataTableBytes", new object[] {
+                        method,
+                        param}, this.GetDataTableBytesOperationCompleted, userState);
+        }
+        
+        private void OnGetDataTableBytesOperationCompleted(object arg) {
+            if ((this.GetDataTableBytesCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetDataTableBytesCompleted(this, new GetDataTableBytesCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -704,58 +673,6 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void GetModelAutoCalcMstSpc_MultiCompletedEventHandler(object sender, GetModelAutoCalcMstSpc_MultiCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class GetModelAutoCalcMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal GetModelAutoCalcMstSpc_MultiCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public System.Data.DataTable Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((System.Data.DataTable)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void GetModelChartUdcMstSpc_MultiCompletedEventHandler(object sender, GetModelChartUdcMstSpc_MultiCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class GetModelChartUdcMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal GetModelChartUdcMstSpc_MultiCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public System.Data.DataTable Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((System.Data.DataTable)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     public delegate void GetConfigPmRecalcMstSpc_MultiCompletedEventHandler(object sender, GetConfigPmRecalcMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
@@ -776,6 +693,32 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((System.Data.DataTable)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void GetDataTableBytesCompletedEventHandler(object sender, GetDataTableBytesCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetDataTableBytesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetDataTableBytesCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public byte[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((byte[])(this.results[0]));
             }
         }
     }

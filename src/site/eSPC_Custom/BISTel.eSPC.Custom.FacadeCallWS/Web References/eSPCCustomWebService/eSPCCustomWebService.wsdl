@@ -22,7 +22,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -44,7 +43,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -66,7 +64,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -88,7 +85,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -110,7 +106,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -132,7 +127,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -154,7 +148,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -172,55 +165,10 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="GetModelAutoCalcMstSpc_Multi">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetModelAutoCalcMstSpc_MultiResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetModelAutoCalcMstSpc_MultiResult">
-              <s:complexType>
-                <s:sequence>
-                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
-                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
-                </s:sequence>
-              </s:complexType>
-            </s:element>
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetModelChartUdcMstSpc_Multi">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetModelChartUdcMstSpc_MultiResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetModelChartUdcMstSpc_MultiResult">
-              <s:complexType>
-                <s:sequence>
-                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
-                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
-                </s:sequence>
-              </s:complexType>
-            </s:element>
-          </s:sequence>
-        </s:complexType>
-      </s:element>
       <s:element name="GetConfigPmRecalcMstSpc_Multi">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-            <s:element minOccurs="1" maxOccurs="1" name="useComma" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -235,6 +183,21 @@
                 </s:sequence>
               </s:complexType>
             </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDataTableBytes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="method" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDataTableBytesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDataTableBytesResult" type="s:base64Binary" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -294,23 +257,17 @@
   <wsdl:message name="GetModelSuspensionMstSpc_MultiSoapOut">
     <wsdl:part name="parameters" element="tns:GetModelSuspensionMstSpc_MultiResponse" />
   </wsdl:message>
-  <wsdl:message name="GetModelAutoCalcMstSpc_MultiSoapIn">
-    <wsdl:part name="parameters" element="tns:GetModelAutoCalcMstSpc_Multi" />
-  </wsdl:message>
-  <wsdl:message name="GetModelAutoCalcMstSpc_MultiSoapOut">
-    <wsdl:part name="parameters" element="tns:GetModelAutoCalcMstSpc_MultiResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetModelChartUdcMstSpc_MultiSoapIn">
-    <wsdl:part name="parameters" element="tns:GetModelChartUdcMstSpc_Multi" />
-  </wsdl:message>
-  <wsdl:message name="GetModelChartUdcMstSpc_MultiSoapOut">
-    <wsdl:part name="parameters" element="tns:GetModelChartUdcMstSpc_MultiResponse" />
-  </wsdl:message>
   <wsdl:message name="GetConfigPmRecalcMstSpc_MultiSoapIn">
     <wsdl:part name="parameters" element="tns:GetConfigPmRecalcMstSpc_Multi" />
   </wsdl:message>
   <wsdl:message name="GetConfigPmRecalcMstSpc_MultiSoapOut">
     <wsdl:part name="parameters" element="tns:GetConfigPmRecalcMstSpc_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDataTableBytesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDataTableBytes" />
+  </wsdl:message>
+  <wsdl:message name="GetDataTableBytesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDataTableBytesResponse" />
   </wsdl:message>
   <wsdl:portType name="eSPCCustomWebServiceSoap">
     <wsdl:operation name="HelloWorld">
@@ -349,17 +306,13 @@
       <wsdl:input message="tns:GetModelSuspensionMstSpc_MultiSoapIn" />
       <wsdl:output message="tns:GetModelSuspensionMstSpc_MultiSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="GetModelAutoCalcMstSpc_Multi">
-      <wsdl:input message="tns:GetModelAutoCalcMstSpc_MultiSoapIn" />
-      <wsdl:output message="tns:GetModelAutoCalcMstSpc_MultiSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetModelChartUdcMstSpc_Multi">
-      <wsdl:input message="tns:GetModelChartUdcMstSpc_MultiSoapIn" />
-      <wsdl:output message="tns:GetModelChartUdcMstSpc_MultiSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="GetConfigPmRecalcMstSpc_Multi">
       <wsdl:input message="tns:GetConfigPmRecalcMstSpc_MultiSoapIn" />
       <wsdl:output message="tns:GetConfigPmRecalcMstSpc_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataTableBytes">
+      <wsdl:input message="tns:GetDataTableBytesSoapIn" />
+      <wsdl:output message="tns:GetDataTableBytesSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="eSPCCustomWebServiceSoap" type="tns:eSPCCustomWebServiceSoap">
@@ -445,26 +398,17 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetModelAutoCalcMstSpc_Multi">
-      <soap:operation soapAction="http://tempuri.org/GetModelAutoCalcMstSpc_Multi" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetModelChartUdcMstSpc_Multi">
-      <soap:operation soapAction="http://tempuri.org/GetModelChartUdcMstSpc_Multi" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="GetConfigPmRecalcMstSpc_Multi">
       <soap:operation soapAction="http://tempuri.org/GetConfigPmRecalcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataTableBytes">
+      <soap:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -556,26 +500,17 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetModelAutoCalcMstSpc_Multi">
-      <soap12:operation soapAction="http://tempuri.org/GetModelAutoCalcMstSpc_Multi" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetModelChartUdcMstSpc_Multi">
-      <soap12:operation soapAction="http://tempuri.org/GetModelChartUdcMstSpc_Multi" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="GetConfigPmRecalcMstSpc_Multi">
       <soap12:operation soapAction="http://tempuri.org/GetConfigPmRecalcMstSpc_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataTableBytes">
+      <soap12:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

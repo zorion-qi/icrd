@@ -49,17 +49,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return _dataCall.GetModelSuspensionMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelAutoCalcMstSpc_Multi(byte[] param)
-        {
-            return _dataCall.GetModelAutoCalcMstSpc_Multi(param);
-        }
-        public virtual DataTable GetModelChartUdcMstSpc_Multi(byte[] param)
-        {
-            return _dataCall.GetModelChartUdcMstSpc_Multi(param);
-        }
         public virtual DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
         {
             return _dataCall.GetConfigPmRecalcMstSpc_Multi(param);
+        }
+
+        public virtual byte[] GetDataTableBytes(string method, byte[] param)
+        {
+            return _dataCall.GetDataTableBytes(method, param);
         }
     }
 }

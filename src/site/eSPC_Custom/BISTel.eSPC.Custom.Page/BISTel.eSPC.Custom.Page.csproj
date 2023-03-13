@@ -95,6 +95,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppInitialize.cs" />
+    <Compile Include="Common\Class\BigDataTableHelper.cs" />
     <Compile Include="Common\Class\CommonPageUtilUsingThread.cs" />
     <Compile Include="Modeling\MultiSPCModelingUC.cs">
       <SubType>UserControl</SubType>

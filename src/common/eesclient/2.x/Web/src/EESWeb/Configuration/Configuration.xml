@@ -1479,7 +1479,8 @@
     <button name="USER_UNLOCK"                    tooltip="User UnLock"                         group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_Unlock.gif" />
 
 
-
+	<button name="BTN_EXPAND"                    tooltip="EXPAND"                             group="Chart"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomIn.gif" />
+	<button name="BTN_COLLAPSE"                  tooltip="COLLAPSE"                             group="Chart"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomOut.gif" />
   </buttonlist>
 
   <styles>

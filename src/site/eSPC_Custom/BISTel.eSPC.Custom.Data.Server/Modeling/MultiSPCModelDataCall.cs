@@ -8,6 +8,10 @@ using BISTel.eSPC.Common;
 using BISTel.eSPC.Data.Server.Gauss.Common;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using System.Collections;
+using System.IO;
+using System.IO.Compression;
+using System.Runtime.Serialization;
+using System.Runtime.Serialization.Formatters.Binary;
 
 namespace BISTel.eSPC.Custom.Data.Server.Modeling
 {
@@ -520,189 +524,6 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelAutoCalcMstSpc_Multi(byte[] param)
-        {
-            StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
-            DataSet dsTemp = null;
-            DataTable dtReturn = new DataTable();
-
-            try
-            {
-                llstParam.SetSerialData(param);
-                sb.Remove(0, sb.Length);
-
-                //SPC-1129 BY STELLA
-                sb.Append(" SELECT RAWID                                                            ");
-                sb.Append("      , MODEL_CONFIG_RAWID                                               ");
-                sb.Append("      , AUTOCALC_PERIOD                                                  ");
-                sb.Append("      , MIN_SAMPLES                                                      ");
-                sb.Append("      , DEFAULT_PERIOD                                                   ");
-                sb.Append("      , MAX_PERIOD                                                       ");
-                sb.Append("      , CONTROL_LIMIT                                                    ");
-                sb.Append("      , CONTROL_THRESHOLD                                                ");
-                sb.Append("      , CREATE_DTTS                                                      ");
-                sb.Append("      , CREATE_BY                                                        ");
-                sb.Append("      , LAST_UPDATE_DTTS                                                 ");
-                sb.Append("      , LAST_UPDATE_BY                                                   ");
-                sb.Append("      , COALESCE(AUTO_CALC_TYPE, 'SCHEDULE') AS AUTO_CALC_TYPE                ");
-                sb.Append("      , CALC_COUNT                                                       ");
-                sb.Append("      , STD_YN                                                           ");
-                sb.Append("      , RAW_CL_YN                                                        ");
-                sb.Append("      , MEAN_CL_YN                                                       ");
-                sb.Append("      , STD_CL_YN                                                        ");
-                sb.Append("      , RANGE_CL_YN                                                      ");
-                sb.Append("      , EWMA_M_CL_YN                                                     ");
-                sb.Append("      , EWMA_R_CL_YN                                                     ");
-                sb.Append("      , EWMA_S_CL_YN                                                     ");
-                sb.Append("      , MA_CL_YN                                                         ");
-                sb.Append("      , COALESCE(MR_CL_YN, 'N') AS MR_CL_YN                                   ");
-                sb.Append("      , MS_CL_YN                                                         ");
-                sb.Append("      , ZONE_YN                                                          ");
-                sb.Append("      , SHIFT_CALC_YN                                                    ");
-                sb.Append("      , WITHOUT_IQR_YN                                                   ");
-                sb.Append("      , SAMPLE_WITHOUT_OOS_YN                                            ");
-                sb.Append("      , VERSION                                                          ");
-                sb.Append("      , SAMPLE_RAW_PERIOD                                                ");
-                sb.Append("      , SAMPLE_RAW_CNT                                                   ");
-                sb.Append("      , SAMPLE_RAW_CALC_CNT                                              ");
-                sb.Append("      , SAMPLE_RAW_INITIAL_CNT                                           ");
-                sb.Append("      , SAMPLE_STATS_PERIOD                                              ");
-                sb.Append("      , SAMPLE_STATS_CNT                                                 ");
-                sb.Append("      , SAMPLE_STATS_CALC_CNT                                            ");
-                sb.Append("      , SAMPLE_STATS_INITIAL_CNT                                         ");
-                sb.Append("      , THRESHOLD_OFF_YN                                                 ");
-                sb.Append("      , INITIAL_CALC_COUNT                                               ");
-                sb.Append("      , COALESCE(RAW_CALC_CNT, 0)    AS RAW_CALC_CNT                          ");
-                sb.Append("      , COALESCE(MEAN_CALC_CNT, 0)   AS MEAN_CALC_CNT                         ");
-                sb.Append("      , COALESCE(STD_CALC_CNT, 0)    AS STD_CALC_CNT                          ");
-                sb.Append("      , COALESCE(RANGE_CALC_CNT, 0)  AS RANGE_CALC_CNT                        ");
-                sb.Append("      , COALESCE(EWMA_M_CALC_CNT, 0) AS EWMA_M_CALC_CNT                       ");
-                sb.Append("      , COALESCE(EWMA_R_CALC_CNT, 0) AS EWMA_R_CALC_CNT                       ");
-                sb.Append("      , COALESCE(EWMA_S_CALC_CNT, 0) AS EWMA_S_CALC_CNT                       ");
-                sb.Append("      , COALESCE(MA_CALC_CNT, 0)     AS MA_CALC_CNT                           ");
-                sb.Append("      , COALESCE(MR_CALC_CNT, 0)     AS MR_CALC_CNT                           ");
-                sb.Append("      , COALESCE(MS_CALC_CNT, 0)     AS MS_CALC_CNT                           ");
-                sb.Append("      , RAW_CALC_VALUE                                                   ");
-                sb.Append("      , MEAN_CALC_VALUE                                                  ");
-                sb.Append("      , STD_CALC_VALUE                                                   ");
-                sb.Append("      , RANGE_CALC_VALUE                                                 ");
-                sb.Append("      , EWMA_M_CALC_VALUE                                                ");
-                sb.Append("      , EWMA_R_CALC_VALUE                                                ");
-                sb.Append("      , EWMA_S_CALC_VALUE                                                ");
-                sb.Append("      , MA_CALC_VALUE                                                    ");
-                sb.Append("      , MR_CALC_VALUE                                                    ");
-                sb.Append("      , MS_CALC_VALUE                                                    ");
-                sb.Append("      , RAW_CALC_OPTION                                                  ");
-                sb.Append("      , MEAN_CALC_OPTION                                                 ");
-                sb.Append("      , STD_CALC_OPTION                                                  ");
-                sb.Append("      , RANGE_CALC_OPTION                                                ");
-                sb.Append("      , EWMA_M_CALC_OPTION                                               ");
-                sb.Append("      , EWMA_R_CALC_OPTION                                               ");
-                sb.Append("      , EWMA_S_CALC_OPTION                                               ");
-                sb.Append("      , MA_CALC_OPTION                                                   ");
-                sb.Append("      , MR_CALC_OPTION                                                   ");
-                sb.Append("      , MS_CALC_OPTION                                                   ");
-                sb.Append("      , RAW_CALC_SIDED                                                   ");
-                sb.Append("      , MEAN_CALC_SIDED                                                  ");
-                sb.Append("      , STD_CALC_SIDED                                                   ");
-                sb.Append("      , RANGE_CALC_SIDED                                                 ");
-                sb.Append("      , EWMA_M_CALC_SIDED                                                ");
-                sb.Append("      , EWMA_R_CALC_SIDED                                                ");
-                sb.Append("      , EWMA_S_CALC_SIDED                                                ");
-                sb.Append("      , MA_CALC_SIDED                                                    ");
-                sb.Append("      , MR_CALC_SIDED                                                    ");
-                sb.Append("      , MS_CALC_SIDED                                                    ");
-                sb.Append("      , COALESCE(USE_GLOBAL_YN, 'Y')             AS USE_GLOBAL_YN             ");
-                sb.Append("      , CONTROL_LIMIT_OPTION                                             ");
-                sb.Append("      , COALESCE(PRE_CL_COMPARISON_SKIP_YN, 'N') AS PRE_CL_COMPARISON_SKIP_YN ");
-                sb.Append("   FROM MODEL_AUTOCALC_MST_SPC                                           ");
-                sb.Append("  WHERE 1 = 1                                                            ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
-                {
-                    sb.Append("    AND MODEL_CONFIG_RAWID IN (SELECT RAWID                              ");
-                    sb.Append("                                 FROM " + TABLE.MODEL_CONFIG_MST_SPC + " ");
-                    //sb.Append("                                WHERE MODEL_RAWID = :vMODEL_RAWID)       ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
-
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
-                    sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
-                }
-
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("    AND MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                        ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
-
-                dsTemp = this.Query(sb.ToString(), llstCondition);
-
-                if (base.ErrorMessage.Length > 0)
-                {
-                }
-                else
-                {
-                    dtReturn = dsTemp.Tables[0].Copy();
-                    dtReturn.TableName = TABLE.MODEL_AUTOCALC_MST_SPC;
-                }
-            }
-            catch (Exception ex)
-            {
-                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-            }
-
-            return dtReturn;
-        }
-        public DataTable GetModelChartUdcMstSpc_Multi(byte[] param)
-        {
-            StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
-            DataSet dsTemp = null;
-            DataTable dtReturn = null;
-
-            try
-            {
-                llstParam.SetSerialData(param);
-                sb.Remove(0, sb.Length);
-
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append(" SELECT CHART_NAME                                ");
-                    sb.Append("      , UDC_01                                    ");
-                    sb.Append("      , UDC_02                                    ");
-                    sb.Append("      , UDC_03                                    ");
-                    sb.Append("      , UDC_04                                    ");
-                    sb.Append("      , UDC_05                                    ");
-                    sb.Append("   FROM MODEL_CHART_UDC_MST_SPC                   ");
-                    sb.Append("  WHERE MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID ");
-
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-
-                    dsTemp = this.Query(sb.ToString(), llstCondition);
-
-                    if (base.ErrorMessage.Length > 0)
-                    {
-                    }
-                    else
-                    {
-                        dtReturn = new DataTable();
-                        dtReturn = dsTemp.Tables[0].Copy();
-                        dtReturn.TableName = TABLE.MODEL_CHART_UDC_MST_SPC;
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-            }
-
-            return dtReturn;
-        }
-
         public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
@@ -775,6 +596,71 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
             return dtReturn;
+        }
+
+        public byte[] GetDataTableBytes(string method, byte[] param)
+        {
+            DataTable dt = new DataTable();
+            switch(method)
+            {
+                case "GetModelMstSpc_Multi":
+                    dt = GetModelMstSpc_Multi(param);
+                    break;
+                case "GetModelConfigMstSpc_Multi":
+                    dt = GetModelConfigMstSpc_Multi(param);
+                    break;
+                case "GetModelConfigOptMstSpc_Multi":
+                    dt = GetModelConfigOptMstSpc_Multi(param);
+                    break;
+                case "GetModelContextMstSpc_Multi":
+                    dt = GetModelContextMstSpc_Multi(param);
+                    break;
+                case "GetModelRuleMstSpc_Multi":
+                    dt = GetModelRuleMstSpc_Multi(param);
+                    break;
+                case "GetModelRuleOptMstSpc_Multi":
+                    dt = GetModelRuleOptMstSpc_Multi(param);
+                    break;
+                case "GetModelSuspensionMstSpc_Multi":
+                    dt = GetModelSuspensionMstSpc_Multi(param);
+                    break;
+                case "GetConfigPmRecalcMstSpc_Multi":
+                    dt = GetConfigPmRecalcMstSpc_Multi(param);
+                    break;
+                default:
+                    break;
+            }
+
+            return GetBinaryFormatDataCompress(dt);
+        }
+
+        private byte[] GetBinaryFormatDataCompress(DataTable dsOriginal)
+        {
+            byte[] binaryDataResult = null;
+            MemoryStream memStream = new MemoryStream();
+            IFormatter brFormatter = new BinaryFormatter();
+            dsOriginal.RemotingFormat = SerializationFormat.Binary;
+            brFormatter.Serialize(memStream, dsOriginal);
+            binaryDataResult = memStream.ToArray();
+            memStream.Close();
+            memStream.Dispose();
+            return Compress(binaryDataResult);
+        }
+
+        private byte[] Compress(byte[] data)
+        {
+            byte[] bData;
+            MemoryStream ms = new MemoryStream();
+            GZipStream stream = new GZipStream(ms, CompressionMode.Compress, true);
+            stream.Write(data, 0, data.Length);
+            stream.Close();
+            stream.Dispose();
+            //必须把stream流关闭才能返回ms流数据,不然数据会不完整
+            //并且解压缩方法stream.Read(buffer, 0, buffer.Length)时会返回0
+            bData = ms.ToArray();
+            ms.Close();
+            ms.Dispose();
+            return bData;
         }
     }
 }

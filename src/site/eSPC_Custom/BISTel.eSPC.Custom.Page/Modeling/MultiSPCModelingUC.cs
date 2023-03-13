@@ -221,6 +221,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #endregion
         //测试用
         private const bool TEST_DEFAULT_LOAD_ALL = false;
+        private const string MAIN_SPREAD_SORT_RULE = "MODEL_RAWID ASC,CHART_ID ASC";
+        private Dictionary<string, bool> _dictExpand = new Dictionary<string, bool>();
+        private ArrayList _arrMainChartIds = new ArrayList();
         #region ::: Constructor
 
         public MultiSPCModelingUC()
@@ -977,6 +980,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.DataSet = dtSPCModelChartList.Select("MAIN_YN='Y'").CopyToDataTable();
                 }
 
+                this.SetMainModelStyle();
+
                 this.SetSpreadColumnProperty();
 
                 stopwatch.Stop();
@@ -1076,6 +1081,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             return dictIdx;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dtConfig"></param>
+        /// <param name="dtContext"></param>
+        /// <param name="dtRuleMst"></param>
+        /// <returns></returns>
         private DataTable BuildData(DataTable dtConfig, DataTable dtContext, DataTable dtRuleMst)
         {
             Dictionary<string, int> dictConfig = this.SetConfigColumnIndex(dtConfig);
@@ -1083,6 +1095,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             Dictionary<string, int> dictRule = this.SetRuleColumnIndex(dtRuleMst);
 
             DataTable dtSPCModelChartList = new DataTable();
+            dtSPCModelChartList.TableName = "MODEL_CHART_LIST";
 
             #region [1.Add columns]
 
@@ -1272,6 +1285,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             dtSPCModelChartList.AcceptChanges();
 
             this._dtTableOriginal = dtSPCModelChartList;
+            //DataSet ds = Common.Class.BigDataTableHelper.SplitDataTableByColumnName(dtSPCModelChartList, "MODEL_RAWID", true);
 
             bsprData.ClearHead();
             bsprData.UseEdit = true;
@@ -1338,7 +1352,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 string sColumn = dtSPCModelChartList.Columns[i].ColumnName.ToString();
 
-                if (i == (int)iColIdx.DETAIL || i == (int)iColIdx.SELECT || i == (int)iColIdx.MODIFY || i == _ColIdx_ACTIVATION_YN || i == _ColIdx_INTERLOCK_YN || i == _ColIdx_ALARM_SUSPENSION)
+                if (i == (int)iColIdx.DETAIL)
+                {
+                    //this.bsprData.AddHead(i, sColumn, sColumn, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.CheckBox, null, null, null, false, true);
+                    this.bsprData.AddHead(i, sColumn, sColumn, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+                }
+                else if (i == (int)iColIdx.SELECT || i == (int)iColIdx.MODIFY || i == _ColIdx_ACTIVATION_YN || i == _ColIdx_INTERLOCK_YN || i == _ColIdx_ALARM_SUSPENSION)
                 {
                     this.bsprData.AddHead(i, sColumn, sColumn, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.CheckBox, null, null, null, false, true);
                 }
@@ -1361,6 +1380,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
 
             this.bsprData.AddHeadComplete();
+
+            //var checkBoxCellType = new FarPoint.Win.Spread.CellType.CheckBoxCellType();
+            //this.bsprData.ActiveSheet.ColumnHeader.Cells[0,(int)iColIdx.DETAIL].CellType = checkBoxCellType;
         }
 
         private void SetSpreadColumnProperty()
@@ -1378,8 +1400,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //push column indexs which can edit into the cache 
             _arrEditableIndex.Clear();
             this.bsprData.ActiveSheet.Columns[this._ColIdx_INTERLOCK_YN, this._ColIdx_LOWER_TECHNICAL_LIMIT].Locked = false;
+            this.bsprData.ActiveSheet.Columns[this._ColIdx_CHART_ID].Locked = true;
             for (int i = this._ColIdx_INTERLOCK_YN; i <= this._ColIdx_LOWER_TECHNICAL_LIMIT; i++)
             {
+                if (i == this._ColIdx_CHART_ID)
+                    continue;
+
                 if (_arrEditableIndex.Contains(i) == false)
                 {
                     _arrEditableIndex.Add(i);
@@ -1486,16 +1512,31 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             //this.SetPropertyModelInfomation(-1);
 
+            this.bsprData.UseAutoSort = false;
+            this.bsprData.ActiveSheet.ActiveColumn.ResetSortIndicator();
+
+            this.bsprData.LeaveCellAction();
+        }
+
+        
+        private void SetMainModelStyle()
+        {
             DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
-            var mainRows = ds.Tables[0].Select("MAIN_YN='Y'", "CHART_ID asc");
+            var mainRows = ds.Tables[0].Select("MAIN_YN='Y'", MAIN_SPREAD_SORT_RULE);
             if (this.bsprData.ActiveSheet.RowCount > 0)
             {
                 this.bsprData.ActiveSheet.Rows[0, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
 
             }
+
+            _dictExpand.Clear();
+            _arrMainChartIds.Clear();
             foreach (DataRow item in mainRows)
             {
                 int iMain = ds.Tables[0].Rows.IndexOf(item);
+                string chartId = this.bsprData.GetCellText(iMain, this._ColIdx_CHART_ID);
+                _dictExpand.Add(chartId, true);
+
                 this.bsprData.ActiveSheet.Rows[iMain].Visible = true;
                 this.bsprData.ActiveSheet.Rows[iMain].BackColor = Color.LightGreen;
 
@@ -1504,13 +1545,32 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 if (subCount > 0)
                     this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(EXPAND_TEXT);
             }
-
-            this.bsprData.UseAutoSort = false;
-            this.bsprData.ActiveSheet.ActiveColumn.ResetSortIndicator();
-
-            this.bsprData.LeaveCellAction();
+            _arrMainChartIds.AddRange(_dictExpand.Keys);
         }
 
+        private void RefreshMainModelStyle()
+        {
+            DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
+            var mainRows = ds.Tables[0].Select("MAIN_YN='Y'", MAIN_SPREAD_SORT_RULE);
+
+            if (this.bsprData.ActiveSheet.RowCount > 0)
+            {
+                this.bsprData.ActiveSheet.Rows[0, this.bsprData.ActiveSheet.RowCount - 1].ResetBackColor();
+                this.bsprData.ActiveSheet.Cells[0, (int)iColIdx.DETAIL, this.bsprData.ActiveSheet.RowCount - 1, (int)iColIdx.DETAIL].ResetCellType();
+
+                foreach (DataRow item in mainRows)
+                {
+                    int iMain = ds.Tables[0].Rows.IndexOf(item);
+                    this.bsprData.ActiveSheet.Rows[iMain].BackColor = Color.LightGreen;
+
+                    string chartId = this.bsprData.GetCellText(iMain, this._ColIdx_CHART_ID);
+                    if(_dictExpand.TryGetValue(chartId,out bool bValue))
+                    {
+                        this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(bValue ? EXPAND_TEXT : COLLAPSE_TEXT);
+                    }
+                }              
+            }
+        }
         private void SetButtonEnable(string name, bool enable)
         {
             if (this.bbtnList.Items[name] != null)
@@ -1643,6 +1703,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         public DataSet GetMultiSPCModelData(LinkedList searchCondition)
         {
+            //return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelDataNew(searchCondition.GetSerialData());
             return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelData(searchCondition.GetSerialData());
         }
 
@@ -1723,7 +1784,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 FarPoint.Win.Spread.CellType.ButtonCellType buttonCell = (FarPoint.Win.Spread.CellType.ButtonCellType)this.bsprData.ActiveSheet.Cells[iRow, (int)iColIdx.DETAIL].Editor;
                 bool isCollapsed = buttonCell.Text.Equals(EXPAND_TEXT);
-                DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
+                DataSet dsOld = (DataSet)this.bsprData.ActiveSheet.DataSource;
+                DataTable dt = dsOld.Tables[0];
 
                 EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
 
@@ -1731,18 +1793,32 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 stopwatch.Start();
 
                 string modelId = this.bsprData.GetCellText(iRow, this._ColIdx_MODEL_RAWID);
-                var subRows = ds.Tables[0].Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), "CHART_ID asc");
+                string chartId = this.bsprData.GetCellText(iRow, this._ColIdx_CHART_ID);
+                if(_dictExpand.ContainsKey(chartId))
+                {
+                    _dictExpand[chartId] = isCollapsed ? false : true;
+                }
+
+                var subRows = dt.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), MAIN_SPREAD_SORT_RULE);
 
                 //测试用
                 if (TEST_DEFAULT_LOAD_ALL == false)
                 {
-                    var oriSubRows = this._dtTableOriginal.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), "CHART_ID asc");
+                    var oriSubRows = this._dtTableOriginal.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId), MAIN_SPREAD_SORT_RULE);
                     if (isCollapsed)
                     {
                         if (subRows.Length == 0 && oriSubRows.Length > 0)
                         {
-                            ds.Tables[0].Merge(oriSubRows.CopyToDataTable());
-                            ds.AcceptChanges();
+                            dsOld.Dispose();
+
+                            dt.Merge(oriSubRows.CopyToDataTable());
+                            DataView dv = dt.DefaultView;
+                            dv.Sort = MAIN_SPREAD_SORT_RULE;
+
+                            DataSet dsNew = new DataSet();
+                            dsNew.Tables.Add(dv.ToTable());
+                            
+                            this.bsprData.ActiveSheet.DataSource = dsNew;
                         }
                     }
                 }
@@ -1753,16 +1829,20 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 DataRow dr = subRows.LastOrDefault();
                 if (dr != null)
                 {
-                    iEnd = ds.Tables[0].Rows.IndexOf(dr);
+                    iEnd = dt.Rows.IndexOf(dr);
                 }
 
                 if (iEnd >= iStart && this.bsprData.ActiveSheet.RowCount > iEnd)
                 {
                     //Batch set visible by row index
                     this.bsprData.ActiveSheet.Rows[iStart, iEnd].Visible = isCollapsed;
-                    buttonCell.Text = isCollapsed ? COLLAPSE_TEXT : EXPAND_TEXT;
+                    //buttonCell.Text = isCollapsed ? COLLAPSE_TEXT : EXPAND_TEXT;
+                    this.RefreshMainModelStyle();
                 }
-                this.bsprData.ActiveSheet.Columns[(int)iColIdx.DETAIL].Width = 20;
+                //this.bsprData.ActiveSheet.Columns[(int)iColIdx.DETAIL].Width = 20;
+                this.SetSpreadColumnProperty();
+
+                this.BsprDataCheckboxSetting();
 
                 stopwatch.Stop();
                 LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, isCollapsed ? "EXPAND" : "COLLAPSE"));
@@ -1850,6 +1930,68 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.MODEL_CONFIG_RAWID].Locked = true;
         }
 
+        private void ExpandExcute(bool bExpand, DataTable dt)
+        {
+            int iStart = -1;
+            int iEnd = 0;
+            foreach (var chartId in _arrMainChartIds)
+            {
+                var row = dt.Select(string.Format("MAIN_YN='Y' AND {0}='{1}'", COLUMN.CHART_ID, chartId), MAIN_SPREAD_SORT_RULE).FirstOrDefault();
+                int mainIdx = dt.Rows.IndexOf(row);
+
+                this.bsprData.ActiveSheet.Rows[mainIdx].BackColor = Color.LightGreen;
+                this.bsprData.ActiveSheet.Cells[mainIdx, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(bExpand ? COLLAPSE_TEXT : EXPAND_TEXT);
+                if (_dictExpand.ContainsKey(chartId.ToString()))
+                {
+                    _dictExpand[chartId.ToString()] = bExpand ? false : true;
+                }
+
+                if (iStart == -1)
+                    iStart = mainIdx;
+                else
+                    iEnd = mainIdx;
+
+                if (iEnd > iStart)
+                {
+                    this.bsprData.ActiveSheet.Rows[iStart + 1, iEnd - 1].Visible = bExpand;
+                    iStart = iEnd;
+                }
+            }
+
+            if (bExpand == false)
+                this.bsprData.ActiveSheet.Rows[iEnd + 1, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
+        }
+
+        private void ExpandAll(bool bExpand)
+        {
+            EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+
+            if (bExpand)
+            {
+                this.bsprData.DataSet = this._dtTableOriginal;
+
+                this.ExpandExcute(true, this._dtTableOriginal);
+            }
+            else
+            {
+                DataSet ds = this.bsprData.ActiveSheet.DataSource as DataSet;
+                if (ds.Tables[0].Select("MAIN_YN='N'").Length == 0)
+                    return;
+
+                this.ExpandExcute(false, ds.Tables[0]);
+            }
+            
+            this.SetSpreadColumnProperty();
+
+            this.BsprDataCheckboxSetting();
+
+            stopwatch.Stop();
+            LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, bExpand ? "EXPAND" : "COLLAPSE"));
+            EESProgressBar.CloseProgress(this);
+        }
+
         #region Events
         public void bbtnList_ButtonClick(string name)
         {
@@ -1859,6 +2001,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 return;
             }
 
+            if (name.Equals("BTN_EXPAND"))
+            {
+                this.ExpandAll(true);
+            }
+            if (name.Equals("BTN_COLLAPSE"))
+            {
+                this.ExpandAll(false);
+            }
             if (name.Equals("VALIDATION_FDC"))
             {
                 //todo
@@ -2380,6 +2530,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
+        
         public void bsprData_CellClick(object sender, FarPoint.Win.Spread.CellClickEventArgs e)
         {
             if (!e.ColumnHeader && !e.RowHeader)
@@ -2388,9 +2539,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     this.ClickToExpand(e.Row);
                     this.bsprData.LeaveCellAction();
+                    this.btxtSPCModelName.Focus();
                 }                   
-                //else
-                //    this.SetPropertyModelInfomation(e.Row);
                 
                 if (e.Button == MouseButtons.Right)
                 {
@@ -2415,6 +2565,38 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.LeaveCellAction();
                 }
             }
+            //else if (e.ColumnHeader)
+            //{
+            //    if (e.Row == 0 && e.Column == (int)iColIdx.DETAIL)
+            //    {
+            //        foreach (var mainChartId in _arrMainChartIds)
+            //        {
+            //            DataSet ds = (DataSet)this.bsprData.ActiveSheet.DataSource;
+            //            DataRow row = ds.Tables[0].Select(string.Format("{0}='{1}'", COLUMN.CHART_ID, mainChartId)).FirstOrDefault();
+            //            int iMain = ds.Tables[0].Rows.IndexOf(row);
+            //            this.ClickToExpand(iMain);
+            //        }
+
+            //        FarPoint.Win.Spread.CellType.ICellType ct = this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
+            //        if (ct is FarPoint.Win.Spread.CellType.CheckBoxCellType)
+            //        {
+            //            FarPoint.Win.Spread.CellType.CheckBoxCellType chkBox = (FarPoint.Win.Spread.CellType.CheckBoxCellType)this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
+
+            //            if (chkBox.ThreeState)
+            //            {
+            //                this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].Value = false;
+            //                chkBox.ThreeState = false;
+            //            }
+            //            else
+            //            {
+            //                this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].Value = true;
+            //                chkBox.ThreeState = true;
+            //            }
+
+
+            //        }
+            //    }
+            //}
         }
 
         public void bsprData_KeyDown(object sender, KeyEventArgs e)

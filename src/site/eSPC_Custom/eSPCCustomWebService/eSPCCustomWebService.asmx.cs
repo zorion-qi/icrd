@@ -154,38 +154,7 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
-
-        [WebMethod]
-        public DataTable GetModelAutoCalcMstSpc_Multi(byte[] param)
-        {
-            DataTable _dt = new DataTable();
-            try
-            {
-                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelAutoCalcMstSpc_Multi(param);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return _dt;
-        }
-
-        [WebMethod]
-        public DataTable GetModelChartUdcMstSpc_Multi(byte[] param)
-        {
-            DataTable _dt = new DataTable();
-            try
-            {
-                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelChartUdcMstSpc_Multi(param);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return _dt;
-        }
+        
 
         [WebMethod]
         public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
@@ -201,6 +170,23 @@ namespace eSPCCustomWebService
                 throw ex;
             }
 
+            return _dt;
+        }
+
+
+        [WebMethod]
+        public byte[] GetDataTableBytes(string method, byte[] param)
+        {
+            byte[] _dt;
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                _dt = server.GetDataTableBytes(method, param);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
             return _dt;
         }
         #endregion

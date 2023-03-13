@@ -28,6 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MultiSPCModelingUC));
+            BISTel.PeakPerformance.Client.BISTelControl.ColumnInfo columnInfo1 = new BISTel.PeakPerformance.Client.BISTelControl.ColumnInfo();
+            FarPoint.Win.Spread.InputMap bSpreadDetail_InputMapWhenFocusedNormal;
+            FarPoint.Win.Spread.InputMap bSpreadDetail_InputMapWhenAncestorOfFocusedNormal;
             BISTel.PeakPerformance.Client.BISTelControl.ColumnInfo columnInfo2 = new BISTel.PeakPerformance.Client.BISTelControl.ColumnInfo();
             FarPoint.Win.Spread.TipAppearance tipAppearance1 = new FarPoint.Win.Spread.TipAppearance();
             FarPoint.Win.Spread.InputMap bsprData_InputMapWhenFocusedNormal;
@@ -36,11 +40,13 @@
             FarPoint.Win.Spread.TipAppearance tipAppearance2 = new FarPoint.Win.Spread.TipAppearance();
             FarPoint.Win.Spread.InputMap bsprTempForImport_InputMapWhenFocusedNormal;
             FarPoint.Win.Spread.InputMap bsprTempForImport_InputMapWhenAncestorOfFocusedNormal;
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MultiSPCModelingUC));
-            BISTel.PeakPerformance.Client.BISTelControl.ColumnInfo columnInfo1 = new BISTel.PeakPerformance.Client.BISTelControl.ColumnInfo();
-            FarPoint.Win.Spread.InputMap bSpreadDetail_InputMapWhenFocusedNormal;
-            FarPoint.Win.Spread.InputMap bSpreadDetail_InputMapWhenAncestorOfFocusedNormal;
             this.pnlSPCBase = new System.Windows.Forms.Panel();
+            this.btpnlRule = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.bSpreadDetail = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
+            this.bSpreadDetail_Sheet = new FarPoint.Win.Spread.SheetView();
+            this.bbtnListRule = new BISTel.PeakPerformance.Client.BISTelControl.BButtonList();
+            this.splitter1 = new System.Windows.Forms.Splitter();
             this.btpnlSPCConfig = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.bsprData = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
@@ -51,19 +57,17 @@
             this.bbtnListTop = new BISTel.PeakPerformance.Client.BISTelControl.BButtonList();
             this.btxtSPCModelName = new BISTel.PeakPerformance.Client.BISTelControl.BTextBox();
             this.blblSPCModelName = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
-            this.btpnlRule = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.bSpreadDetail = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
-            this.bSpreadDetail_Sheet = new FarPoint.Win.Spread.SheetView();
-            this.bbtnListRule = new BISTel.PeakPerformance.Client.BISTelControl.BButtonList();
-            this.splitter1 = new System.Windows.Forms.Splitter();
+            bSpreadDetail_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
             bsprData_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
             bsprData_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
             bsprTempForImport_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
             bsprTempForImport_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
-            bSpreadDetail_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
             this.pnlSPCBase.SuspendLayout();
+            this.btpnlRule.SuspendLayout();
+            this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail_Sheet)).BeginInit();
             this.btpnlSPCConfig.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bsprData)).BeginInit();
@@ -71,10 +75,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bsprTempForImport)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bSpread1_Sheet1)).BeginInit();
             this.bbtnListTop.SuspendLayout();
-            this.btpnlRule.SuspendLayout();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail_Sheet)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlSPCBase
@@ -87,6 +87,315 @@
             this.pnlSPCBase.Name = "pnlSPCBase";
             this.pnlSPCBase.Size = new System.Drawing.Size(759, 657);
             this.pnlSPCBase.TabIndex = 4;
+            // 
+            // btpnlRule
+            // 
+            this.btpnlRule.BssClass = "";
+            this.btpnlRule.Controls.Add(this.panel2);
+            this.btpnlRule.Controls.Add(this.bbtnListRule);
+            this.btpnlRule.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btpnlRule.ImageBottom = null;
+            this.btpnlRule.ImageBottomRight = null;
+            this.btpnlRule.ImageClose = null;
+            this.btpnlRule.ImageLeft = ((System.Drawing.Image)(resources.GetObject("btpnlRule.ImageLeft")));
+            this.btpnlRule.ImageLeftBottom = null;
+            this.btpnlRule.ImageLeftFill = null;
+            this.btpnlRule.ImageMax = null;
+            this.btpnlRule.ImageMiddle = ((System.Drawing.Image)(resources.GetObject("btpnlRule.ImageMiddle")));
+            this.btpnlRule.ImageMin = null;
+            this.btpnlRule.ImagePanelMax = null;
+            this.btpnlRule.ImagePanelMin = null;
+            this.btpnlRule.ImagePanelNormal = null;
+            this.btpnlRule.ImageRight = ((System.Drawing.Image)(resources.GetObject("btpnlRule.ImageRight")));
+            this.btpnlRule.ImageRightFill = null;
+            this.btpnlRule.IsPopupMax = false;
+            this.btpnlRule.IsSelected = false;
+            this.btpnlRule.Key = "";
+            this.btpnlRule.Location = new System.Drawing.Point(0, 430);
+            this.btpnlRule.MaxControlName = "";
+            this.btpnlRule.MaxResizable = false;
+            this.btpnlRule.MaxVisibleStateForMaxNormal = false;
+            this.btpnlRule.Name = "btpnlRule";
+            this.btpnlRule.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
+            this.btpnlRule.PaddingTop = 4;
+            this.btpnlRule.PopMaxHeight = 0;
+            this.btpnlRule.PopMaxWidth = 0;
+            this.btpnlRule.RightPadding = 5;
+            this.btpnlRule.SelectedColor = System.Drawing.Color.Blue;
+            this.btpnlRule.ShowCloseButton = false;
+            this.btpnlRule.ShowMaxNormalButton = false;
+            this.btpnlRule.ShowMinButton = false;
+            this.btpnlRule.Size = new System.Drawing.Size(759, 227);
+            this.btpnlRule.TabIndex = 5;
+            this.btpnlRule.Title = "Rule List&OCAP";
+            this.btpnlRule.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
+            this.btpnlRule.TitleFont = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+            this.btpnlRule.TopPadding = 5;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.bSpreadDetail);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(0, 60);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(759, 167);
+            this.panel2.TabIndex = 7;
+            // 
+            // bSpreadDetail
+            // 
+            this.bSpreadDetail.AccessibleDescription = "";
+            this.bSpreadDetail.AddFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bSpreadDetail.AddFontColor = System.Drawing.Color.Blue;
+            this.bSpreadDetail.AddtionalCodeList = ((System.Collections.SortedList)(resources.GetObject("bSpreadDetail.AddtionalCodeList")));
+            this.bSpreadDetail.AllowNewRow = true;
+            this.bSpreadDetail.AutoClipboard = false;
+            this.bSpreadDetail.AutoGenerateColumns = false;
+            this.bSpreadDetail.BssClass = "";
+            this.bSpreadDetail.ClickPos = new System.Drawing.Point(0, 0);
+            this.bSpreadDetail.ColFronzen = 0;
+            columnInfo1.CheckBoxFields = ((System.Collections.Generic.List<int>)(resources.GetObject("columnInfo1.CheckBoxFields")));
+            columnInfo1.ComboFields = ((System.Collections.Generic.List<int>)(resources.GetObject("columnInfo1.ComboFields")));
+            columnInfo1.DefaultValue = ((System.Collections.Generic.Dictionary<int, string>)(resources.GetObject("columnInfo1.DefaultValue")));
+            columnInfo1.KeyFields = ((System.Collections.ArrayList)(resources.GetObject("columnInfo1.KeyFields")));
+            columnInfo1.MandatoryFields = ((System.Collections.ArrayList)(resources.GetObject("columnInfo1.MandatoryFields")));
+            columnInfo1.SaveTableInfo = ((System.Collections.SortedList)(resources.GetObject("columnInfo1.SaveTableInfo")));
+            columnInfo1.UniqueFields = ((System.Collections.ArrayList)(resources.GetObject("columnInfo1.UniqueFields")));
+            this.bSpreadDetail.columnInformation = columnInfo1;
+            this.bSpreadDetail.ComboEnable = true;
+            this.bSpreadDetail.DataAutoHeadings = false;
+            this.bSpreadDetail.DataSet = null;
+            this.bSpreadDetail.DataSource_V2 = null;
+            this.bSpreadDetail.DateToDateTimeFormat = false;
+            this.bSpreadDetail.DefaultDeleteValue = true;
+            this.bSpreadDetail.DeleteFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Strikeout, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bSpreadDetail.DeleteFontColor = System.Drawing.Color.Gray;
+            this.bSpreadDetail.DisplayColumnHeader = true;
+            this.bSpreadDetail.DisplayRowHeader = true;
+            this.bSpreadDetail.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bSpreadDetail.EditModeReplace = true;
+            this.bSpreadDetail.FilterVisible = false;
+            this.bSpreadDetail.Font = new System.Drawing.Font("宋体", 11F);
+            this.bSpreadDetail.HeadHeight = 18F;
+            this.bSpreadDetail.HorizontalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
+            this.bSpreadDetail.IsCellCopy = false;
+            this.bSpreadDetail.IsEditComboListItem = false;
+            this.bSpreadDetail.IsMultiLanguage = true;
+            this.bSpreadDetail.IsReport = false;
+            this.bSpreadDetail.Key = "";
+            this.bSpreadDetail.Location = new System.Drawing.Point(0, 0);
+            this.bSpreadDetail.ModifyFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bSpreadDetail.ModifyFontColor = System.Drawing.Color.Red;
+            this.bSpreadDetail.Name = "bSpreadDetail";
+            this.bSpreadDetail.RowFronzen = 0;
+            this.bSpreadDetail.RowInsertType = BISTel.PeakPerformance.Client.BISTelControl.InsertType.Current;
+            this.bSpreadDetail.SearchFilterKey = true;
+            this.bSpreadDetail.Sheets.AddRange(new FarPoint.Win.Spread.SheetView[] {
+            this.bSpreadDetail_Sheet});
+            this.bSpreadDetail.Size = new System.Drawing.Size(759, 167);
+            this.bSpreadDetail.Skin = FarPoint.Win.Spread.DefaultSpreadSkins.Default;
+            this.bSpreadDetail.StyleID = null;
+            this.bSpreadDetail.TabIndex = 0;
+            this.bSpreadDetail.TabStripPolicy = FarPoint.Win.Spread.TabStripPolicy.Never;
+            this.bSpreadDetail.UseCheckAll = false;
+            this.bSpreadDetail.UseCommandIcon = false;
+            this.bSpreadDetail.UseFilter = false;
+            this.bSpreadDetail.UseGeneralContextMenu = true;
+            this.bSpreadDetail.UseHeadColor = false;
+            this.bSpreadDetail.UseMultiCheck = true;
+            this.bSpreadDetail.UseOriginalEvent = false;
+            this.bSpreadDetail.UseSpreadEdit = true;
+            this.bSpreadDetail.UseStatusColor = false;
+            this.bSpreadDetail.UseWidthMemory = true;
+            this.bSpreadDetail.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
+            this.bSpreadDetail.WhenDeleteUseModify = false;
+            bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Back, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearCell);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke('='), FarPoint.Win.Spread.SpreadActions.StartEditingFormula);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.C, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.V, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.X, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectRow);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Z, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Undo);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Y, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Redo);
+            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearSelectedCellsData);
+            this.bSpreadDetail.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenFocused, FarPoint.Win.Spread.OperationMode.Normal, bSpreadDetail_InputMapWhenFocusedNormal);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfRows);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfRows);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfColumns);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfColumns);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfRows);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfRows);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfColumns);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfColumns);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToFirstColumn);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToLastColumn);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToFirstCell);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToLastCell);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstColumn);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastColumn);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstCell);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastCell);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectColumn);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectSheet);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Escape, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.CancelEditing);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StopEditing);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.CSEStopEditing);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnWrap);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnWrap);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Oemplus, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.AutoSum);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F3, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.DateTimeNow);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
+            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
+            this.bSpreadDetail.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenAncestorOfFocused, FarPoint.Win.Spread.OperationMode.Normal, bSpreadDetail_InputMapWhenAncestorOfFocusedNormal);
+            this.bSpreadDetail.SetActiveViewport(0, 1, 1);
+            // 
+            // bSpreadDetail_Sheet
+            // 
+            this.bSpreadDetail_Sheet.Reset();
+            this.bSpreadDetail_Sheet.SheetName = "Sheet2";
+            // Formulas and custom names must be loaded with R1C1 reference style
+            this.bSpreadDetail_Sheet.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.R1C1;
+            this.bSpreadDetail_Sheet.ColumnCount = 0;
+            this.bSpreadDetail_Sheet.RowCount = 0;
+            this.bSpreadDetail_Sheet.ActiveColumnIndex = -1;
+            this.bSpreadDetail_Sheet.ActiveRowIndex = -1;
+            this.bSpreadDetail_Sheet.ActiveSkin = new FarPoint.Win.Spread.SheetSkin("CustomSkin1", System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))), FarPoint.Win.Spread.GridLines.Both, System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30))))), System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.White, System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(241)))), ((int)(((byte)(245))))), false, false, false, false, false, true, false, true, "HeaderDefault", "HeaderDefault", "HeaderDefault", "DataAreaDefault", "HeaderDefault");
+            this.bSpreadDetail_Sheet.AutoGenerateColumns = false;
+            this.bSpreadDetail_Sheet.ColumnFooter.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.Locked = false;
+            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.Parent = "HeaderDefault";
+            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bSpreadDetail_Sheet.ColumnFooter.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.ColumnFooter.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bSpreadDetail_Sheet.ColumnFooter.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.BackColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.Locked = false;
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.Parent = "HeaderDefault";
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.ColumnHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.BackColor = System.Drawing.Color.White;
+            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.Locked = false;
+            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.Parent = "HeaderDefault";
+            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.ColumnHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Default.Height = 18F;
+            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Default.Visible = true;
+            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Get(0).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
+            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Get(0).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(123)))), ((int)(((byte)(168)))));
+            this.bSpreadDetail_Sheet.ColumnHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.DataAutoHeadings = false;
+            this.bSpreadDetail_Sheet.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.DefaultStyle.Locked = false;
+            this.bSpreadDetail_Sheet.DefaultStyle.Parent = "DataAreaDefault";
+            this.bSpreadDetail_Sheet.DefaultStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
+            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.Locked = false;
+            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.Parent = "FilterBarDefaultEnhanced";
+            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bSpreadDetail_Sheet.FilterBar.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.FilterBar.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.FilterBarHeaderHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.BackColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.Locked = false;
+            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.Parent = "RowHeaderDefaultEnhanced";
+            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bSpreadDetail_Sheet.FilterBarHeaderVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.GrayAreaBackColor = System.Drawing.Color.White;
+            this.bSpreadDetail_Sheet.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.RowHeader.Columns.Default.Resizable = false;
+            this.bSpreadDetail_Sheet.RowHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.RowHeader.Columns.Get(0).Width = 35F;
+            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.BackColor = System.Drawing.Color.White;
+            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.Locked = false;
+            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.Parent = "HeaderDefault";
+            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.RowHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.RowHeader.Rows.Default.Visible = true;
+            this.bSpreadDetail_Sheet.RowHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.RowHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.Rows.Default.Height = 17F;
+            this.bSpreadDetail_Sheet.Rows.Default.Visible = true;
+            this.bSpreadDetail_Sheet.SelectionPolicy = FarPoint.Win.Spread.Model.SelectionPolicy.MultiRange;
+            this.bSpreadDetail_Sheet.SheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.SheetCornerStyle.BackColor = System.Drawing.Color.White;
+            this.bSpreadDetail_Sheet.SheetCornerStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bSpreadDetail_Sheet.SheetCornerStyle.Locked = false;
+            this.bSpreadDetail_Sheet.SheetCornerStyle.Parent = "HeaderDefault";
+            this.bSpreadDetail_Sheet.SheetCornerStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
+            this.bSpreadDetail_Sheet.SheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Off;
+            this.bSpreadDetail_Sheet.SheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bSpreadDetail_Sheet.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.A1;
+            // 
+            // bbtnListRule
+            // 
+            this.bbtnListRule.BssClass = "";
+            this.bbtnListRule.ButtonHorizontalSpacing = 1;
+            this.bbtnListRule.ButtonMouseOverStyle = System.Windows.Forms.ButtonState.Normal;
+            this.bbtnListRule.Dock = System.Windows.Forms.DockStyle.Top;
+            this.bbtnListRule.HorizontalMarginSpacing = 5;
+            this.bbtnListRule.IsCondition = false;
+            this.bbtnListRule.Location = new System.Drawing.Point(0, 32);
+            this.bbtnListRule.MarginSpace = 5;
+            this.bbtnListRule.Name = "bbtnListRule";
+            this.bbtnListRule.Size = new System.Drawing.Size(759, 28);
+            this.bbtnListRule.TabIndex = 6;
+            this.bbtnListRule.ButtonClick += new BISTel.PeakPerformance.Client.BISTelControl.ButtonList.ImageDelegate(this.bbtnListRule_ButtonClick);
+            // 
+            // splitter1
+            // 
+            this.splitter1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.splitter1.Location = new System.Drawing.Point(0, 427);
+            this.splitter1.Name = "splitter1";
+            this.splitter1.Size = new System.Drawing.Size(759, 3);
+            this.splitter1.TabIndex = 1;
+            this.splitter1.TabStop = false;
             // 
             // btpnlSPCConfig
             // 
@@ -625,7 +934,6 @@
             // 
             this.btxtSPCModelName.BackColor = System.Drawing.SystemColors.Window;
             this.btxtSPCModelName.BssClass = "";
-            this.btxtSPCModelName.Enabled = false;
             this.btxtSPCModelName.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btxtSPCModelName.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.btxtSPCModelName.InputDataType = BISTel.PeakPerformance.Client.BISTelControl.BTextBox.InputType.String;
@@ -651,315 +959,6 @@
             this.blblSPCModelName.Text = "Model Group Name :";
             this.blblSPCModelName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // btpnlRule
-            // 
-            this.btpnlRule.BssClass = "";
-            this.btpnlRule.Controls.Add(this.panel2);
-            this.btpnlRule.Controls.Add(this.bbtnListRule);
-            this.btpnlRule.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btpnlRule.ImageBottom = null;
-            this.btpnlRule.ImageBottomRight = null;
-            this.btpnlRule.ImageClose = null;
-            this.btpnlRule.ImageLeft = ((System.Drawing.Image)(resources.GetObject("btpnlRule.ImageLeft")));
-            this.btpnlRule.ImageLeftBottom = null;
-            this.btpnlRule.ImageLeftFill = null;
-            this.btpnlRule.ImageMax = null;
-            this.btpnlRule.ImageMiddle = ((System.Drawing.Image)(resources.GetObject("btpnlRule.ImageMiddle")));
-            this.btpnlRule.ImageMin = null;
-            this.btpnlRule.ImagePanelMax = null;
-            this.btpnlRule.ImagePanelMin = null;
-            this.btpnlRule.ImagePanelNormal = null;
-            this.btpnlRule.ImageRight = ((System.Drawing.Image)(resources.GetObject("btpnlRule.ImageRight")));
-            this.btpnlRule.ImageRightFill = null;
-            this.btpnlRule.IsPopupMax = false;
-            this.btpnlRule.IsSelected = false;
-            this.btpnlRule.Key = "";
-            this.btpnlRule.Location = new System.Drawing.Point(0, 430);
-            this.btpnlRule.MaxControlName = "";
-            this.btpnlRule.MaxResizable = false;
-            this.btpnlRule.MaxVisibleStateForMaxNormal = false;
-            this.btpnlRule.Name = "btpnlRule";
-            this.btpnlRule.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
-            this.btpnlRule.PaddingTop = 4;
-            this.btpnlRule.PopMaxHeight = 0;
-            this.btpnlRule.PopMaxWidth = 0;
-            this.btpnlRule.RightPadding = 5;
-            this.btpnlRule.SelectedColor = System.Drawing.Color.Blue;
-            this.btpnlRule.ShowCloseButton = false;
-            this.btpnlRule.ShowMaxNormalButton = false;
-            this.btpnlRule.ShowMinButton = false;
-            this.btpnlRule.Size = new System.Drawing.Size(759, 227);
-            this.btpnlRule.TabIndex = 5;
-            this.btpnlRule.Title = "Rule List&OCAP";
-            this.btpnlRule.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
-            this.btpnlRule.TitleFont = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
-            this.btpnlRule.TopPadding = 5;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.bSpreadDetail);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 60);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(759, 167);
-            this.panel2.TabIndex = 7;
-            // 
-            // bSpreadDetail
-            // 
-            this.bSpreadDetail.AccessibleDescription = "";
-            this.bSpreadDetail.AddFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
-            this.bSpreadDetail.AddFontColor = System.Drawing.Color.Blue;
-            this.bSpreadDetail.AddtionalCodeList = ((System.Collections.SortedList)(resources.GetObject("bSpreadDetail.AddtionalCodeList")));
-            this.bSpreadDetail.AllowNewRow = true;
-            this.bSpreadDetail.AutoClipboard = false;
-            this.bSpreadDetail.AutoGenerateColumns = false;
-            this.bSpreadDetail.BssClass = "";
-            this.bSpreadDetail.ClickPos = new System.Drawing.Point(0, 0);
-            this.bSpreadDetail.ColFronzen = 0;
-            columnInfo1.CheckBoxFields = ((System.Collections.Generic.List<int>)(resources.GetObject("columnInfo1.CheckBoxFields")));
-            columnInfo1.ComboFields = ((System.Collections.Generic.List<int>)(resources.GetObject("columnInfo1.ComboFields")));
-            columnInfo1.DefaultValue = ((System.Collections.Generic.Dictionary<int, string>)(resources.GetObject("columnInfo1.DefaultValue")));
-            columnInfo1.KeyFields = ((System.Collections.ArrayList)(resources.GetObject("columnInfo1.KeyFields")));
-            columnInfo1.MandatoryFields = ((System.Collections.ArrayList)(resources.GetObject("columnInfo1.MandatoryFields")));
-            columnInfo1.SaveTableInfo = ((System.Collections.SortedList)(resources.GetObject("columnInfo1.SaveTableInfo")));
-            columnInfo1.UniqueFields = ((System.Collections.ArrayList)(resources.GetObject("columnInfo1.UniqueFields")));
-            this.bSpreadDetail.columnInformation = columnInfo1;
-            this.bSpreadDetail.ComboEnable = true;
-            this.bSpreadDetail.DataAutoHeadings = false;
-            this.bSpreadDetail.DataSet = null;
-            this.bSpreadDetail.DataSource_V2 = null;
-            this.bSpreadDetail.DateToDateTimeFormat = false;
-            this.bSpreadDetail.DefaultDeleteValue = true;
-            this.bSpreadDetail.DeleteFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Strikeout, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
-            this.bSpreadDetail.DeleteFontColor = System.Drawing.Color.Gray;
-            this.bSpreadDetail.DisplayColumnHeader = true;
-            this.bSpreadDetail.DisplayRowHeader = true;
-            this.bSpreadDetail.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.bSpreadDetail.EditModeReplace = true;
-            this.bSpreadDetail.FilterVisible = false;
-            this.bSpreadDetail.Font = new System.Drawing.Font("宋体", 11F);
-            this.bSpreadDetail.HeadHeight = 18F;
-            this.bSpreadDetail.HorizontalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
-            this.bSpreadDetail.IsCellCopy = false;
-            this.bSpreadDetail.IsEditComboListItem = false;
-            this.bSpreadDetail.IsMultiLanguage = true;
-            this.bSpreadDetail.IsReport = false;
-            this.bSpreadDetail.Key = "";
-            this.bSpreadDetail.Location = new System.Drawing.Point(0, 0);
-            this.bSpreadDetail.ModifyFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
-            this.bSpreadDetail.ModifyFontColor = System.Drawing.Color.Red;
-            this.bSpreadDetail.Name = "bSpreadDetail";
-            this.bSpreadDetail.RowFronzen = 0;
-            this.bSpreadDetail.RowInsertType = BISTel.PeakPerformance.Client.BISTelControl.InsertType.Current;
-            this.bSpreadDetail.SearchFilterKey = true;
-            this.bSpreadDetail.Sheets.AddRange(new FarPoint.Win.Spread.SheetView[] {
-            this.bSpreadDetail_Sheet});
-            this.bSpreadDetail.Size = new System.Drawing.Size(759, 167);
-            this.bSpreadDetail.Skin = FarPoint.Win.Spread.DefaultSpreadSkins.Default;
-            this.bSpreadDetail.StyleID = null;
-            this.bSpreadDetail.TabIndex = 0;
-            this.bSpreadDetail.TabStripPolicy = FarPoint.Win.Spread.TabStripPolicy.Never;
-            this.bSpreadDetail.UseCheckAll = false;
-            this.bSpreadDetail.UseCommandIcon = false;
-            this.bSpreadDetail.UseFilter = false;
-            this.bSpreadDetail.UseGeneralContextMenu = true;
-            this.bSpreadDetail.UseHeadColor = false;
-            this.bSpreadDetail.UseMultiCheck = true;
-            this.bSpreadDetail.UseOriginalEvent = false;
-            this.bSpreadDetail.UseSpreadEdit = true;
-            this.bSpreadDetail.UseStatusColor = false;
-            this.bSpreadDetail.UseWidthMemory = true;
-            this.bSpreadDetail.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
-            this.bSpreadDetail.WhenDeleteUseModify = false;
-            bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
-            bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Back, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearCell);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke('='), FarPoint.Win.Spread.SpreadActions.StartEditingFormula);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.C, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.V, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.X, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectRow);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Z, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Undo);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Y, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Redo);
-            bSpreadDetail_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearSelectedCellsData);
-            this.bSpreadDetail.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenFocused, FarPoint.Win.Spread.OperationMode.Normal, bSpreadDetail_InputMapWhenFocusedNormal);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfRows);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfRows);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfColumns);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfColumns);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfRows);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfRows);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfColumns);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfColumns);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToFirstColumn);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToLastColumn);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToFirstCell);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToLastCell);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstColumn);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastColumn);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstCell);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastCell);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectColumn);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectSheet);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Escape, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.CancelEditing);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StopEditing);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.CSEStopEditing);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnWrap);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnWrap);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Oemplus, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.AutoSum);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F3, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.DateTimeNow);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
-            bSpreadDetail_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
-            this.bSpreadDetail.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenAncestorOfFocused, FarPoint.Win.Spread.OperationMode.Normal, bSpreadDetail_InputMapWhenAncestorOfFocusedNormal);
-            this.bSpreadDetail.SetActiveViewport(0, 1, 1);
-            // 
-            // bSpreadDetail_Sheet
-            // 
-            this.bSpreadDetail_Sheet.Reset();
-            this.bSpreadDetail_Sheet.SheetName = "Sheet2";
-            // Formulas and custom names must be loaded with R1C1 reference style
-            this.bSpreadDetail_Sheet.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.R1C1;
-            this.bSpreadDetail_Sheet.ColumnCount = 0;
-            this.bSpreadDetail_Sheet.RowCount = 0;
-            this.bSpreadDetail_Sheet.ActiveColumnIndex = -1;
-            this.bSpreadDetail_Sheet.ActiveRowIndex = -1;
-            this.bSpreadDetail_Sheet.ActiveSkin = new FarPoint.Win.Spread.SheetSkin("CustomSkin1", System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))), FarPoint.Win.Spread.GridLines.Both, System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30))))), System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.White, System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(241)))), ((int)(((byte)(245))))), false, false, false, false, false, true, false, true, "HeaderDefault", "HeaderDefault", "HeaderDefault", "DataAreaDefault", "HeaderDefault");
-            this.bSpreadDetail_Sheet.AutoGenerateColumns = false;
-            this.bSpreadDetail_Sheet.ColumnFooter.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
-            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.BackColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.Locked = false;
-            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.Parent = "HeaderDefault";
-            this.bSpreadDetail_Sheet.ColumnFooter.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
-            this.bSpreadDetail_Sheet.ColumnFooter.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.ColumnFooter.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
-            this.bSpreadDetail_Sheet.ColumnFooter.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.BackColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.ForeColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.Locked = false;
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.Parent = "HeaderDefault";
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
-            this.bSpreadDetail_Sheet.ColumnFooterSheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.ColumnHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.BackColor = System.Drawing.Color.White;
-            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
-            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.Locked = false;
-            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.Parent = "HeaderDefault";
-            this.bSpreadDetail_Sheet.ColumnHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.ColumnHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Default.Height = 18F;
-            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Default.Visible = true;
-            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Get(0).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
-            this.bSpreadDetail_Sheet.ColumnHeader.Rows.Get(0).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(123)))), ((int)(((byte)(168)))));
-            this.bSpreadDetail_Sheet.ColumnHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.DataAutoHeadings = false;
-            this.bSpreadDetail_Sheet.DefaultStyle.BackColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.DefaultStyle.Locked = false;
-            this.bSpreadDetail_Sheet.DefaultStyle.Parent = "DataAreaDefault";
-            this.bSpreadDetail_Sheet.DefaultStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
-            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.BackColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.Locked = false;
-            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.Parent = "FilterBarDefaultEnhanced";
-            this.bSpreadDetail_Sheet.FilterBar.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
-            this.bSpreadDetail_Sheet.FilterBar.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.FilterBar.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.FilterBarHeaderHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.BackColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.ForeColor = System.Drawing.Color.Empty;
-            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.Locked = false;
-            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.Parent = "RowHeaderDefaultEnhanced";
-            this.bSpreadDetail_Sheet.FilterBarHeaderStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
-            this.bSpreadDetail_Sheet.FilterBarHeaderVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.GrayAreaBackColor = System.Drawing.Color.White;
-            this.bSpreadDetail_Sheet.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.RowHeader.Columns.Default.Resizable = false;
-            this.bSpreadDetail_Sheet.RowHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.RowHeader.Columns.Get(0).Width = 35F;
-            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.BackColor = System.Drawing.Color.White;
-            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
-            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.Locked = false;
-            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.Parent = "HeaderDefault";
-            this.bSpreadDetail_Sheet.RowHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.RowHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.RowHeader.Rows.Default.Visible = true;
-            this.bSpreadDetail_Sheet.RowHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.RowHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.Rows.Default.Height = 17F;
-            this.bSpreadDetail_Sheet.Rows.Default.Visible = true;
-            this.bSpreadDetail_Sheet.SelectionPolicy = FarPoint.Win.Spread.Model.SelectionPolicy.MultiRange;
-            this.bSpreadDetail_Sheet.SheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.SheetCornerStyle.BackColor = System.Drawing.Color.White;
-            this.bSpreadDetail_Sheet.SheetCornerStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
-            this.bSpreadDetail_Sheet.SheetCornerStyle.Locked = false;
-            this.bSpreadDetail_Sheet.SheetCornerStyle.Parent = "HeaderDefault";
-            this.bSpreadDetail_Sheet.SheetCornerStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
-            this.bSpreadDetail_Sheet.SheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Off;
-            this.bSpreadDetail_Sheet.SheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
-            this.bSpreadDetail_Sheet.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.A1;
-            // 
-            // bbtnListRule
-            // 
-            this.bbtnListRule.BssClass = "";
-            this.bbtnListRule.ButtonHorizontalSpacing = 1;
-            this.bbtnListRule.ButtonMouseOverStyle = System.Windows.Forms.ButtonState.Normal;
-            this.bbtnListRule.Dock = System.Windows.Forms.DockStyle.Top;
-            this.bbtnListRule.HorizontalMarginSpacing = 5;
-            this.bbtnListRule.IsCondition = false;
-            this.bbtnListRule.Location = new System.Drawing.Point(0, 32);
-            this.bbtnListRule.MarginSpace = 5;
-            this.bbtnListRule.Name = "bbtnListRule";
-            this.bbtnListRule.Size = new System.Drawing.Size(759, 28);
-            this.bbtnListRule.TabIndex = 6;
-            this.bbtnListRule.ButtonClick += new BISTel.PeakPerformance.Client.BISTelControl.ButtonList.ImageDelegate(this.bbtnListRule_ButtonClick);
-            // 
-            // splitter1
-            // 
-            this.splitter1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.splitter1.Location = new System.Drawing.Point(0, 427);
-            this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(759, 3);
-            this.splitter1.TabIndex = 1;
-            this.splitter1.TabStop = false;
-            // 
             // MultiSPCModelingUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -968,6 +967,11 @@
             this.Name = "MultiSPCModelingUC";
             this.Size = new System.Drawing.Size(759, 657);
             this.pnlSPCBase.ResumeLayout(false);
+            this.btpnlRule.ResumeLayout(false);
+            this.btpnlRule.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail_Sheet)).EndInit();
             this.btpnlSPCConfig.ResumeLayout(false);
             this.btpnlSPCConfig.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -977,11 +981,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bSpread1_Sheet1)).EndInit();
             this.bbtnListTop.ResumeLayout(false);
             this.bbtnListTop.PerformLayout();
-            this.btpnlRule.ResumeLayout(false);
-            this.btpnlRule.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bSpreadDetail_Sheet)).EndInit();
             this.ResumeLayout(false);
 
         }
