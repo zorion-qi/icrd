@@ -111,6 +111,18 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BISTel.eSPC.Custom.Business.Server\BISTel.eSPC.Custom.Business.Server.csproj">
+      <Project>{93a2f825-3fb5-4515-9c33-91fd511870fb}</Project>
+      <Name>BISTel.eSPC.Custom.Business.Server</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BISTel.eSPC.Custom.Condition\BISTel.eSPC.Custom.Condition.csproj">
+      <Project>{5d25319e-e407-450c-b3e4-3914cbcc313f}</Project>
+      <Name>BISTel.eSPC.Custom.Condition</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BISTel.eSPC.Custom.Data.Server\BISTel.eSPC.Custom.Data.Server.csproj">
+      <Project>{81ad3a15-6fbf-480a-af50-debe8c5ef3f0}</Project>
+      <Name>BISTel.eSPC.Custom.Data.Server</Name>
+    </ProjectReference>
     <ProjectReference Include="..\BISTel.eSPC.Custom.FacadeCallWS\BISTel.eSPC.Custom.FacadeCallWS.csproj">
       <Project>{b703f22a-e104-4501-9a7a-f375d57d6413}</Project>
       <Name>BISTel.eSPC.Custom.FacadeCallWS</Name>

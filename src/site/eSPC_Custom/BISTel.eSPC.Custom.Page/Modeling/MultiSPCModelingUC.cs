@@ -215,8 +215,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private const string CHECK_ALL = "全选";
         private const string UNCHECK_ALL = "取消全选";
+        private const string CHECK_R = "反选";
         private ToolStripMenuItem _tsmi_check_all = null;
         private ToolStripMenuItem _tsmi_uncheck_all = null;
+        private ToolStripMenuItem _tsmi_check_r = null;
 
         #endregion
         //测试用
@@ -253,10 +255,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
 
-            if (bUseComponent)
-            {
-                this.InitializeCondition();
-            }
+            this.InitializeCondition();
 
             this.InitializePage();
         }
@@ -276,6 +275,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             this._bTreeComb.MouseClick += new MouseEventHandler(_bTreeComb_MouseClick);
 
+            this._tsmi_check_r = new ToolStripMenuItem();
+            this._tsmi_check_r.Text = CHECK_R;
+            _bTreeComb.AddContextMenu(this._tsmi_check_r);
+            this._tsmi_check_r.Click += new EventHandler(tsmi_check_r_Click);
+
             this._tsmi_check_all = new ToolStripMenuItem();
             this._tsmi_check_all.Text = CHECK_ALL;
             _bTreeComb.AddContextMenu(this._tsmi_check_all);
@@ -291,6 +295,15 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private void tsmi_check_all_Click(object sender, EventArgs e)
         {
             tsmi_Check_Click(sender, e, true);
+        }
+
+        private void tsmi_check_r_Click(object sender, EventArgs e)
+        {
+            TreeNode tn = this._bTreeComb.GetNodeAt(this.mSelectedNodeXCord, this.mSelectedNodeYCord);
+            foreach (TreeNode node in tn.Nodes)
+            {
+                node.Checked = !node.Checked;
+            }
         }
 
         private void tsmi_uncheck_all_Click(object sender, EventArgs e)
@@ -316,15 +329,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 for (int i = 0; i < _bTreeComb.ContextMenuStrip.Items.Count; i++)
                 {
-                    string contextText = _bTreeComb.ContextMenuStrip.Items[i].Text.Trim();
-                    if (CHECK_ALL.Equals(contextText) || CHECK_ALL.Equals(contextText))
-                    {
-                        _bTreeComb.ContextMenuStrip.Items[i].Visible = true;
-                    }
-                    else
-                    {
-                        _bTreeComb.ContextMenuStrip.Items[i].Visible = false;
-                    }
+                    _bTreeComb.ContextMenuStrip.Items[i].Visible = false;
                 }
             }
 
@@ -371,6 +376,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 if ("GROUP_NAME".Equals(sKey))
                 {
                     this._tsmi_check_all.Visible = true;
+                    this._tsmi_check_r.Visible = true;
                 }
 
 
@@ -379,6 +385,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 this._tsmi_check_all.Visible = false;
                 this._tsmi_uncheck_all.Visible = false;
+                this._tsmi_check_r.Visible = false;
             }
         }
 

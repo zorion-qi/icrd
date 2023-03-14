@@ -18,6 +18,27 @@
       <s:element name="GetPreConnectionResponse">
         <s:complexType />
       </s:element>
+      <s:element name="GetVirtualGroupList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetVirtualGroupListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetVirtualGroupListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetModelMstSpc_Multi">
         <s:complexType>
           <s:sequence>
@@ -215,6 +236,12 @@
   <wsdl:message name="GetPreConnectionSoapOut">
     <wsdl:part name="parameters" element="tns:GetPreConnectionResponse" />
   </wsdl:message>
+  <wsdl:message name="GetVirtualGroupListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetVirtualGroupList" />
+  </wsdl:message>
+  <wsdl:message name="GetVirtualGroupListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetVirtualGroupListResponse" />
+  </wsdl:message>
   <wsdl:message name="GetModelMstSpc_MultiSoapIn">
     <wsdl:part name="parameters" element="tns:GetModelMstSpc_Multi" />
   </wsdl:message>
@@ -278,6 +305,10 @@
       <wsdl:input message="tns:GetPreConnectionSoapIn" />
       <wsdl:output message="tns:GetPreConnectionSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="GetVirtualGroupList">
+      <wsdl:input message="tns:GetVirtualGroupListSoapIn" />
+      <wsdl:output message="tns:GetVirtualGroupListSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="GetModelMstSpc_Multi">
       <wsdl:input message="tns:GetModelMstSpc_MultiSoapIn" />
       <wsdl:output message="tns:GetModelMstSpc_MultiSoapOut" />
@@ -328,6 +359,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPreConnection">
       <soap:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualGroupList">
+      <soap:operation soapAction="http://tempuri.org/GetVirtualGroupList" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -430,6 +470,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPreConnection">
       <soap12:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualGroupList">
+      <soap12:operation soapAction="http://tempuri.org/GetVirtualGroupList" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
