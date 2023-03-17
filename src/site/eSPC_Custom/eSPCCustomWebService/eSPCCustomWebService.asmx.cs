@@ -41,6 +41,26 @@ namespace eSPCCustomWebService
             server.GetPreConnection();
         }
 
+        #region Multiple SPC Model Condition
+        [WebMethod]
+        public DataSet GetVirtualGroupList(byte[] param)
+        {
+            DataSet _ds = new DataSet();
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                _ds = server.GetVirtualGroupList(param);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return _ds;
+        }
+        #endregion
+
+
+
         #region Multiple SPC Model
         [WebMethod]
         public DataTable GetModelMstSpc_Multi(byte[] param)

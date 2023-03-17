@@ -102,10 +102,18 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="Controls\ComboTree\XSPCModelTreeControl.cs" />
+    <Compile Include="Controls\Tree\XSPCModelTree.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BISTel.eSPC.Custom.FacadeCallWS\BISTel.eSPC.Custom.FacadeCallWS.csproj">
+      <Project>{b703f22a-e104-4501-9a7a-f375d57d6413}</Project>
+      <Name>BISTel.eSPC.Custom.FacadeCallWS</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>copy "$(TargetDir)*.dll*"  "..\..\..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC_Custom"</PostBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
 </Project>

@@ -15,7 +15,7 @@ using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition;
 using BISTel.PeakPerformance.Client.DataHandler;
 
 using BISTel.eSPC.Common;
-using BISTel.eSPC.Condition.Controls.Tree;
+using BISTel.eSPC.Custom.Condition.Controls.Tree;
 using BISTel.eSPC.FacadeCallWS.eSPCWebService;
 using BISTel.eSPC.Condition.Controls;
 
@@ -395,7 +395,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
                 DCValueOfTree dcValue = TreeDCUtil.GetDCValue(e.Node);
                 if (dcValue == null) return;
 
-                XEQPModelTree eqpModelTree = new XEQPModelTree(_btvCondition);
+                eSPC.Condition.Controls.Tree.XEQPModelTree eqpModelTree = new eSPC.Condition.Controls.Tree.XEQPModelTree(_btvCondition);
                 eqpModelTree.LineRawid = _sLineRawid;
                 eqpModelTree.AreaRawid = _sAreaRawid;
                 eqpModelTree.IsShowCheck = false;

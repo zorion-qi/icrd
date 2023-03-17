@@ -34,6 +34,8 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback GetPreConnectionOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetVirtualGroupListOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetModelMstSpc_MultiOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetModelConfigMstSpc_MultiOperationCompleted;
@@ -95,6 +97,9 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         public event GetPreConnectionCompletedEventHandler GetPreConnectionCompleted;
+        
+        /// <remarks/>
+        public event GetVirtualGroupListCompletedEventHandler GetVirtualGroupListCompleted;
         
         /// <remarks/>
         public event GetModelMstSpc_MultiCompletedEventHandler GetModelMstSpc_MultiCompleted;
@@ -173,6 +178,35 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             if ((this.GetPreConnectionCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetPreConnectionCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetVirtualGroupList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetVirtualGroupList([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("GetVirtualGroupList", new object[] {
+                        param});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetVirtualGroupListAsync(byte[] param) {
+            this.GetVirtualGroupListAsync(param, null);
+        }
+        
+        /// <remarks/>
+        public void GetVirtualGroupListAsync(byte[] param, object userState) {
+            if ((this.GetVirtualGroupListOperationCompleted == null)) {
+                this.GetVirtualGroupListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetVirtualGroupListOperationCompleted);
+            }
+            this.InvokeAsync("GetVirtualGroupList", new object[] {
+                        param}, this.GetVirtualGroupListOperationCompleted, userState);
+        }
+        
+        private void OnGetVirtualGroupListOperationCompleted(object arg) {
+            if ((this.GetVirtualGroupListCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetVirtualGroupListCompleted(this, new GetVirtualGroupListCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -488,6 +522,32 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     public delegate void GetPreConnectionCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void GetVirtualGroupListCompletedEventHandler(object sender, GetVirtualGroupListCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetVirtualGroupListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetVirtualGroupListCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
