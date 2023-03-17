@@ -14,6 +14,21 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         MultiSPCModelDataCall _dataCall = new MultiSPCModelDataCall();
         CommonData _commondata = new CommonData();
 
+        public virtual DataSet GetVirtualGroupList(byte[] param)
+        {
+            return _dataCall.GetVirtualGroupList(param);
+        }
+
+        public virtual DataSet GetRuleNoList(byte[] param)
+        {
+            return _dataCall.GetRuleNoList(param);
+        }
+
+        public virtual DataSet GetRuleInfo(byte[] param)
+        {
+            return _dataCall.GetRuleInfo(param);
+        }
+
         public virtual DataTable GetModelMstSpc_Multi(byte[] param)
         {
             return _dataCall.GetModelMstSpc_Multi(param);

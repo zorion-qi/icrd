@@ -36,6 +36,10 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback GetVirtualGroupListOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetRuleNoListOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetRuleInfoOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetModelMstSpc_MultiOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetModelConfigMstSpc_MultiOperationCompleted;
@@ -100,6 +104,12 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         public event GetVirtualGroupListCompletedEventHandler GetVirtualGroupListCompleted;
+        
+        /// <remarks/>
+        public event GetRuleNoListCompletedEventHandler GetRuleNoListCompleted;
+        
+        /// <remarks/>
+        public event GetRuleInfoCompletedEventHandler GetRuleInfoCompleted;
         
         /// <remarks/>
         public event GetModelMstSpc_MultiCompletedEventHandler GetModelMstSpc_MultiCompleted;
@@ -207,6 +217,64 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             if ((this.GetVirtualGroupListCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetVirtualGroupListCompleted(this, new GetVirtualGroupListCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetRuleNoList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetRuleNoList([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("GetRuleNoList", new object[] {
+                        param});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetRuleNoListAsync(byte[] param) {
+            this.GetRuleNoListAsync(param, null);
+        }
+        
+        /// <remarks/>
+        public void GetRuleNoListAsync(byte[] param, object userState) {
+            if ((this.GetRuleNoListOperationCompleted == null)) {
+                this.GetRuleNoListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetRuleNoListOperationCompleted);
+            }
+            this.InvokeAsync("GetRuleNoList", new object[] {
+                        param}, this.GetRuleNoListOperationCompleted, userState);
+        }
+        
+        private void OnGetRuleNoListOperationCompleted(object arg) {
+            if ((this.GetRuleNoListCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetRuleNoListCompleted(this, new GetRuleNoListCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetRuleInfo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetRuleInfo([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("GetRuleInfo", new object[] {
+                        param});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetRuleInfoAsync(byte[] param) {
+            this.GetRuleInfoAsync(param, null);
+        }
+        
+        /// <remarks/>
+        public void GetRuleInfoAsync(byte[] param, object userState) {
+            if ((this.GetRuleInfoOperationCompleted == null)) {
+                this.GetRuleInfoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetRuleInfoOperationCompleted);
+            }
+            this.InvokeAsync("GetRuleInfo", new object[] {
+                        param}, this.GetRuleInfoOperationCompleted, userState);
+        }
+        
+        private void OnGetRuleInfoOperationCompleted(object arg) {
+            if ((this.GetRuleInfoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetRuleInfoCompleted(this, new GetRuleInfoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -536,6 +604,58 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         private object[] results;
         
         internal GetVirtualGroupListCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void GetRuleNoListCompletedEventHandler(object sender, GetRuleNoListCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetRuleNoListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetRuleNoListCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void GetRuleInfoCompletedEventHandler(object sender, GetRuleInfoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetRuleInfoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetRuleInfoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }

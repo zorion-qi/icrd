@@ -20,6 +20,138 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         CommonUtility _ComUtil = new CommonUtility();
         CommonData _commondata = new CommonData();
 
+        public DataSet GetVirtualGroupList(byte[] param)
+        {
+            StringBuilder sb = new StringBuilder();
+            LinkedList llstParam = new LinkedList();
+            DataSet ds = null;
+
+            try
+            {
+                llstParam.SetSerialData(param);
+                LinkedList whereFieldData = new LinkedList();
+                //#00. MODEL_MST_SPC
+                sb.Append(" with Model_Info as (                                                                                         ");
+                sb.Append(" 	SELECT DISTINCT                                                                                          ");
+                sb.Append("   MMS.RAWID                                                                                                  ");
+                sb.Append("   ,MMS.SPC_MODEL_NAME                                                                                        ");
+                sb.Append("   ,MMS.LOCATION_RAWID                                                                                        ");
+                sb.Append("   ,MMS.AREA_RAWID                                                                                            ");
+                sb.Append("   ,MMS.DESCRIPTION                                                                                           ");
+                sb.Append("   ,MMS.EQP_MODEL                                                                                             ");
+                sb.Append("   ,MMS.GROUP_RAWID                                                                                           ");
+                sb.Append("   ,MCMS.CHART_MODE_CD                                                                                        ");
+                sb.Append("   ,MCMS.CHART_MODE                                                                                           ");
+                sb.Append("   ,MODEL_CONFIG_RAWID                                                                                        ");
+                sb.Append(" FROM                                                                                                         ");
+                sb.Append("   MODEL_MST_SPC MMS                                                                                          ");
+                sb.Append("   ,(                                                                                                         ");
+                sb.Append("   SELECT                                                                                                     ");
+                sb.Append("     MODEL_RAWID                                                                                              ");
+                sb.Append("     ,COALESCE(CHART_MODE_CD, 'NOT DEFINED') AS CHART_MODE_CD                                                 ");
+                sb.Append("     ,COALESCE(NAME, 'NOT DEFINED') AS CHART_MODE                                                             ");
+                sb.Append("     ,PARAM_TYPE_CD                                                                                           ");
+                sb.Append("     ,A.RAWID AS MODEL_CONFIG_RAWID                                                                           ");
+                sb.Append("   FROM                                                                                                       ");
+                sb.Append("     MODEL_CONFIG_MST_SPC A                                                                                   ");
+                sb.Append("   LEFT OUTER JOIN                                                                                            ");
+                sb.Append("     CODE_MST_PP B                                                                                            ");
+                sb.Append("   ON                                                                                                         ");
+                sb.Append("     B.CODE = A.CHART_MODE_CD                                                                                 ");
+                sb.Append("     AND B.CATEGORY = 'SPC_CHART_MODE'                                                                        ");
+                sb.Append("   WHERE                                                                                                      ");
+                sb.Append("     A.MAIN_YN = 'Y') MCMS                                                                                    ");
+                sb.Append(" WHERE                                                                                                        ");
+                sb.Append("   MMS.RAWID = MCMS.MODEL_RAWID                                                                               ");
+                sb.Append("    AND MMS.LOCATION_RAWID = :vLINE_RAWID                          ");
+
+                whereFieldData.Add("vLINE_RAWID", llstParam[Definition.CONDITION_KEY_LINE_RAWID].ToString());
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    sb.AppendFormat(" AND MMS.AREA_RAWID In ({0}) ", llstParam[Definition.CONDITION_KEY_AREA_RAWID].ToString());
+                }
+
+                sb.Append("   AND MCMS.PARAM_TYPE_CD NOT IN ( 'MET' )                                                                    ");
+                sb.Append(" )                                                                                                            ");
+                sb.Append(" select listagg(CONTEXT_KEY,',') WITHIN GROUP (order by context.CONTEXT_KEY) as Group_name,Model_Info.RAWID,  ");
+                sb.Append(" Model_Info.MODEL_CONFIG_RAWID from MODEL_CONTEXT_MST_SPC context join Model_Info                             ");
+                sb.Append(" on context.model_config_rawid=Model_Info.MODEL_CONFIG_RAWID                                                  ");
+                sb.Append(" group by Model_Info.RAWID,Model_Info.MODEL_CONFIG_RAWID                                                      ");
+                sb.Append(" order by Group_name                                                                                          ");
+
+                ds = base.Query(sb.ToString(), whereFieldData);
+            }
+            catch (Exception ex)
+            {
+                BISTel.PeakPerformance.Client.CommonLibrary.LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            return ds;
+        }
+
+        public DataSet GetRuleNoList(byte[] param)
+        {
+            StringBuilder sb = new StringBuilder();
+            LinkedList llstParam = new LinkedList();
+            DataSet ds = null;
+
+            try
+            {
+                llstParam.SetSerialData(param);
+                LinkedList whereFieldData = new LinkedList();
+                sb.Append(" SELECT                                                    ");
+                sb.Append(" 	A.RAWID                                               ");
+                sb.Append(" 	,A.SPC_RULE_NO || '. ' || A.DESCRIPTION AS SPC_RULE   ");
+                sb.Append(" 	,A.SPC_RULE_NO                                        ");
+                sb.Append(" 	,A.DESCRIPTION                                        ");
+                sb.Append(" FROM                                                      ");
+                sb.Append(" 	RULE_MST_SPC A                                        ");
+                sb.Append(" ORDER BY                                                  ");
+                sb.Append(" 	A.SPC_RULE_NO                                         ");
+                ds = base.Query(sb.ToString(), whereFieldData);
+            }
+            catch (Exception ex)
+            {
+                BISTel.PeakPerformance.Client.CommonLibrary.LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            return ds;
+        }
+
+        public DataSet GetRuleInfo(byte[] param)
+        {
+            StringBuilder sb = new StringBuilder();
+            LinkedList llstParam = new LinkedList();
+            DataSet ds = null;
+
+            try
+            {
+                llstParam.SetSerialData(param);
+                LinkedList whereFieldData = new LinkedList();
+                sb.Append(" SELECT                       ");
+                sb.Append(" 	B.RAWID                  ");
+                sb.Append(" 	,B.RULE_RAWID            ");
+                sb.Append(" 	,B.RULE_OPTION_NO        ");
+                sb.Append(" 	,B.OPTION_NAME           ");
+                sb.Append(" 	,B.DESCRIPTION           ");
+                sb.Append(" 	,A.SPC_RULE_NO           ");
+                sb.Append(" 	,'' AS RULE_OPTION_VALUE ");
+                sb.Append(" FROM                         ");
+                sb.Append(" 	RULE_MST_SPC A           ");
+                sb.Append(" INNER JOIN                   ");
+                sb.Append(" 	RULE_OPT_MST_SPC B       ");
+                sb.Append(" ON                           ");
+                sb.Append(" 	B.RULE_RAWID = A.RAWID   ");
+                ds = base.Query(sb.ToString(), whereFieldData);
+            }
+            catch (Exception ex)
+            {
+                BISTel.PeakPerformance.Client.CommonLibrary.LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            return ds;
+        }
+
         public DataTable GetModelMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();

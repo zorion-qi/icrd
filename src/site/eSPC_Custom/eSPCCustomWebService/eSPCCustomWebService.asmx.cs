@@ -59,7 +59,39 @@ namespace eSPCCustomWebService
         }
         #endregion
 
+        #region Multiple SPC Model-> Rule List& Ocap
+        [WebMethod]
+        public DataSet GetRuleNoList(byte[] param)
+        {
+            DataSet _ds = new DataSet();
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                _ds = server.GetRuleNoList(param);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return _ds;
+        }
 
+        [WebMethod]
+        public DataSet GetRuleInfo(byte[] param)
+        {
+            DataSet _ds = new DataSet();
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                _ds = server.GetRuleInfo(param);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return _ds;
+        }
+        #endregion
 
         #region Multiple SPC Model
         [WebMethod]
