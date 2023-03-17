@@ -21,19 +21,29 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
     public class CommonPageUtilUsingThread
     {
         private static CommonUtility _ComUtil = new CommonUtility();
+        private static eSPCCustomWebService _ws = null;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="param"></param>
         /// <returns></returns>
-        public static DataSet GetMultiSPCModelData(byte[] param)
+        public static DataSet GetMultiSPCModelData(eSPCCustomWebService ws, byte[] param)
         {
             DataSet dsReturn = new DataSet();
             List<Task<DataTable>> lstTask = new List<Task<DataTable>>();
 
             try
             {
+                if (_ws == null)
+                {
+                    if (ws != null)
+                        _ws = ws;
+                    else
+                        _ws = new WebServiceController<eSPCCustomWebService>().Create();
+                }
+                _ws.Timeout = 300000;
+
                 GetModelMstSpc_Multi(dsReturn, param, lstTask);
                 GetModelConfigMstSpc_Multi(dsReturn, param, lstTask);
                 GetModelConfigOptMstSpc_Multi(dsReturn, param, lstTask);
@@ -77,37 +87,37 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
 
         public static void GetModelMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => ws.GetModelMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            Task<DataTable> task = Task.Run(() => _ws.GetModelMstSpc_Multi(param));
             lstTask.Add(task);
         }
 
         public static void GetModelConfigMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            ws.Timeout = 300000;
-            Task<DataTable> task = Task.Run(() => ws.GetModelConfigMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            //ws.Timeout = 300000;
+            Task<DataTable> task = Task.Run(() => _ws.GetModelConfigMstSpc_Multi(param));
             lstTask.Add(task);
         }
 
         public static void GetModelConfigOptMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => ws.GetModelConfigOptMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            Task<DataTable> task = Task.Run(() => _ws.GetModelConfigOptMstSpc_Multi(param));
             lstTask.Add(task);
         }
 
         public static void GetModelContextMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => ws.GetModelContextMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            Task<DataTable> task = Task.Run(() => _ws.GetModelContextMstSpc_Multi(param));
             lstTask.Add(task);
         }
 
         public static void GetModelRuleMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => ws.GetModelRuleMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            Task<DataTable> task = Task.Run(() => _ws.GetModelRuleMstSpc_Multi(param));
             lstTask.Add(task);
         }
 
@@ -120,15 +130,15 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
 
         public static void GetModelSuspensionMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => ws.GetModelSuspensionMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            Task<DataTable> task = Task.Run(() => _ws.GetModelSuspensionMstSpc_Multi(param));
             lstTask.Add(task);
         }
 
         public static void GetConfigPmRecalcMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => ws.GetConfigPmRecalcMstSpc_Multi(param));
+            //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            Task<DataTable> task = Task.Run(() => _ws.GetConfigPmRecalcMstSpc_Multi(param));
             lstTask.Add(task);
         }
 

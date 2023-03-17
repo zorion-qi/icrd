@@ -604,7 +604,7 @@
     <code name="SPC_CPK_SUM_SQUARED">SUM SQUARED(CPK)</code>
 		<code name="SPC_MODEL_CONFIG_RAWID">CHART ID</code>
     <code name="SPC_RULE_GROUP">SPC RULE GROUP</code>
-    <code name="ACTIVATION_YN">ACTIVATION(Y/N)</code>
+    <code name="ACTIVATION_YN">ACTIVATION_YN</code>
     <code name="AUTO_PERIOD">AUTO PERIOD(min.)</code>
     <code name="AUTO_RESET_YN">AUTO RESET(Y/N)</code>
     <code name="AUTO_RESET_SAMPLE_COUNT">NORMAL DATA COUNT for AUTO RESET</code>

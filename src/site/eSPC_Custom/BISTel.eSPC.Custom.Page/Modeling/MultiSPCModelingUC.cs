@@ -30,6 +30,7 @@ using System.Linq;
 using BISTel.eSPC.Page.Modeling;
 using System.Diagnostics;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition.DCControl;
+using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Page.Modeling
 {
@@ -39,6 +40,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #region ::: Field
 
         eSPCWebService _wsSPC = null;
+        eSPCCustomWebService _wsSPCCustom = null;
 
         Initialization _Initialization;
         MultiLanguageHandler _mlthandler;
@@ -224,6 +226,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private const string MAIN_SPREAD_SORT_RULE = "MODEL_RAWID ASC,CHART_ID ASC";
         private Dictionary<string, bool> _dictExpand = new Dictionary<string, bool>();
         private ArrayList _arrMainChartIds = new ArrayList();
+        private ArrayList _arrAllChartIds = new ArrayList();
         #region ::: Constructor
 
         public MultiSPCModelingUC()
@@ -523,7 +526,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         }
         public void InitializePage()
         {
-            this._wsSPC = new WebServiceController<eSPCWebService>().Create();
+            if (this._wsSPC == null)
+                this._wsSPC = new WebServiceController<eSPCWebService>().Create();
+            if (this._wsSPCCustom == null)
+                this._wsSPCCustom = new WebServiceController<eSPCCustomWebService>().Create();
+
             this._mlthandler = MultiLanguageHandler.getInstance();
             this._lang = MultiLanguageHandler.getInstance();
 
@@ -681,8 +688,93 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
 
         #endregion
+        private void OpenExcelImport()
+        {
+            this.ExpandAll(true);
 
+            Popup.ImportSPCModel importPopup = new Popup.ImportSPCModel();
+            //importPopup.ClientSize.Width
+            importPopup.URL = this.URL;
+            importPopup.SessionData = this.sessionData;
+            importPopup.basePageUCtrl = this;
+            importPopup.ParentColumns = this.bsprData.ActiveSheet.Columns;
+            importPopup.ParentChartIds = this._arrAllChartIds;
+            importPopup.ModelGroupName = this._sSPCGroupName;
+            importPopup.ExcelImporter = this.GetExcelImporter();
+            importPopup.InitializePopup();
+            importPopup.ShowDialog(this);
+            if (importPopup.DialogResult == DialogResult.OK)
+            {
+                //todo
+            }
+        }
         
+        private Common.IExcelImporter GetExcelImporter()
+        {
+            Common.IExcelImporter importer = new Common.IExcelImporter();
+            importer.OriginalBSpread = this.bsprData;
+
+            importer.UniqueKeyColumn.Add(COLUMN.CHART_ID, this._ColIdx_CHART_ID);
+
+            Common.IExcelImporter.DetailColumnInformaion dciTemp = new Common.IExcelImporter.DetailColumnInformaion();
+            int idxChartDes = -1;
+            
+            for (int i = 0; i < this.bsprData.ActiveSheet.ColumnCount; i++)
+            {
+                string colName = this.bsprData.ActiveSheet.Columns[i].Label;
+
+                importer.DuplicateCheckColum.Add(colName, i);
+
+                if (colName.Equals(COLUMN.CHART_DESCRIPTION))
+                {
+                    idxChartDes = i;
+                }
+
+                dciTemp.InitDetailColumnInformation();
+                dciTemp.ColumnName = colName;
+                dciTemp.ColumnIndex = i;
+                if (colName.Equals(COLUMN.MAIN_YN))
+                {
+                    dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.String;
+                    dciTemp.NullCheck = true;
+
+                    ArrayList arrValues = new ArrayList();
+                    arrValues.Add(Definition.YES);
+                    arrValues.Add(Definition.NO);
+                    dciTemp.InputList = arrValues;
+                    dciTemp.SplitInputList = ',';
+                }
+                else if (colName.Equals(COLUMN.INTERLOCK_YN) || colName.Equals(COLUMN.ACTIVATION_YN))
+                {
+                    dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.CheckBox;
+                    dciTemp.NullCheck = true;
+
+                    ArrayList arrValues = new ArrayList();
+                    arrValues.Add(Definition.VARIABLE_TRUE);
+                    arrValues.Add(Definition.VARIABLE_FALSE);
+                    dciTemp.InputList = arrValues;
+                    dciTemp.SplitInputList = ',';
+                }
+                else
+                {
+                    if (idxChartDes > 0 && i > idxChartDes)
+                    {
+                        dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.Double;
+                        dciTemp.NullCheck = false;
+                    }
+                    else
+                    {
+                        dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.String;
+                        dciTemp.NullCheck = false;
+                    }
+                }
+
+                importer.ColumnInformation.Add(dciTemp);
+            }
+
+            return importer;
+        }
+
         /// <summary>
         /// Import data of bsprData spread from a excel file
         /// </summary>
@@ -972,7 +1064,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 //Bind Dataset to Spread
                 //this.bsprData.DataSet = this.BuildData(dtConfig, dtContext, dtRuleMst);
-                DataTable dtSPCModelChartList = this.BuildData(dtConfig, dtContext, dtRuleMst);               
+                DataTable dtSPCModelChartList = this.BuildData(dtConfig, dtContext, dtRuleMst);
+                
+                this._arrAllChartIds.Clear();
+                this._arrAllChartIds = new ArrayList(dtSPCModelChartList.AsEnumerable().ToList().Select(o => o.Field<string>(COLUMN.CHART_ID)).ToArray());
+
                 if (TEST_DEFAULT_LOAD_ALL)
                     this.bsprData.DataSet = dtSPCModelChartList;
                 else
@@ -1704,7 +1800,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         public DataSet GetMultiSPCModelData(LinkedList searchCondition)
         {
             //return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelDataNew(searchCondition.GetSerialData());
-            return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelData(searchCondition.GetSerialData());
+            return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelData(this._wsSPCCustom, searchCondition.GetSerialData());
         }
 
         private string CheckActivation(int indexRow)
@@ -2499,13 +2595,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 // JIRA No.SPC-593 [GF]Dara Export Memory Out Issue - 2011.10.05 by ANDREW KO
                 // No.47 on GF Communication Sheet 20110612 V1.21 - 2011.10.05 by ANDREW KO
-                this.bsprData.Export(true);
+                this.bsprData.Export(false);
             }
             else if (name.Equals(Definition.ButtonKey.SPC_IMPORT))
             {
                 if (bsprData.ActiveSheet.RowCount <= 0) return;
 
-                ImportBsprData();
+                //ImportBsprData();
+                this.OpenExcelImport();
             }
         }
 
