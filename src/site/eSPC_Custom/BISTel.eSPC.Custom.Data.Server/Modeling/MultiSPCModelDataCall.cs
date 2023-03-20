@@ -730,6 +730,317 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
+        public bool SaveSPCModelSpecData(byte[] param, bool isATT)
+        {
+            bool bReturn = true;
+
+            ArrayList arrTempSpecRawID = new ArrayList();
+            ArrayList arrTempSpecMainYN = new ArrayList();
+
+            //SPC-676 by Louis
+            ArrayList arrTempChartDescription = new ArrayList();
+
+            if (isATT)
+            {
+                ArrayList arrTempPN_UPPERSPEC = new ArrayList();
+                ArrayList arrTempPN_LOWERSPEC = new ArrayList();
+                ArrayList arrTempC_UPPERSPEC = new ArrayList();
+                ArrayList arrTempC_LOWERSPEC = new ArrayList();
+                ArrayList arrTempPN_UCL = new ArrayList();
+                ArrayList arrTempPN_LCL = new ArrayList();
+                ArrayList arrTempP_UCL = new ArrayList();
+                ArrayList arrTempP_LCL = new ArrayList();
+                ArrayList arrTempC_UCL = new ArrayList();
+                ArrayList arrTempC_LCL = new ArrayList();
+                ArrayList arrTempU_UCL = new ArrayList();
+                ArrayList arrTempU_LCL = new ArrayList();
+                ArrayList arrTempPN_TARGET = new ArrayList();
+                ArrayList arrTempC_TARGET = new ArrayList();
+                ArrayList arrTempPN_CENTER_LINE = new ArrayList();
+                ArrayList arrTempP_CENTER_LINE = new ArrayList();
+                ArrayList arrTempC_CENTER_LINE = new ArrayList();
+                ArrayList arrTempU_CENTER_LINE = new ArrayList();
+
+                string sWhereQuery = "WHERE RAWID = :vRAWID";
+
+                LinkedList llstFieldData = new LinkedList();
+                LinkedList llstWhereData = new LinkedList();
+                string sUserID = "";
+
+                base.BeginTrans();
+
+                try
+                {
+                    LinkedList llstParam = new LinkedList();
+                    llstParam.SetSerialData(param);
+                    sUserID = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
+
+                    arrTempChartDescription = (ArrayList)llstParam[COLUMN.CHART_DESCRIPTION];
+                    arrTempSpecRawID = (ArrayList)llstParam[COLUMN.RAWID];
+                    arrTempSpecMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
+                    arrTempPN_UPPERSPEC = (ArrayList)llstParam[COLUMN.PN_UPPERSPEC];
+                    arrTempPN_LOWERSPEC = (ArrayList)llstParam[COLUMN.PN_LOWERSPEC];
+                    arrTempC_UPPERSPEC = (ArrayList)llstParam[COLUMN.C_UPPERSPEC];
+                    arrTempC_LOWERSPEC = (ArrayList)llstParam[COLUMN.C_LOWERSPEC];
+                    arrTempPN_UCL = (ArrayList)llstParam[COLUMN.PN_UCL];
+                    arrTempPN_LCL = (ArrayList)llstParam[COLUMN.PN_LCL];
+                    arrTempP_UCL = (ArrayList)llstParam[COLUMN.P_UCL];
+                    arrTempP_LCL = (ArrayList)llstParam[COLUMN.P_LCL];
+                    arrTempC_UCL = (ArrayList)llstParam[COLUMN.C_UCL];
+                    arrTempC_LCL = (ArrayList)llstParam[COLUMN.C_LCL];
+                    arrTempU_UCL = (ArrayList)llstParam[COLUMN.U_UCL];
+                    arrTempU_LCL = (ArrayList)llstParam[COLUMN.U_LCL];
+                    arrTempPN_TARGET = (ArrayList)llstParam[COLUMN.PN_TARGET];
+                    arrTempC_TARGET = (ArrayList)llstParam[COLUMN.C_TARGET];
+                    arrTempPN_CENTER_LINE = (ArrayList)llstParam[COLUMN.PN_CENTER_LINE];
+                    arrTempP_CENTER_LINE = (ArrayList)llstParam[COLUMN.P_CENTER_LINE];
+                    arrTempC_CENTER_LINE = (ArrayList)llstParam[COLUMN.C_CENTER_LINE];
+                    arrTempU_CENTER_LINE = (ArrayList)llstParam[COLUMN.U_CENTER_LINE];
+
+                    for (int i = 0; i < arrTempSpecRawID.Count; i++)
+                    {
+                        llstFieldData.Clear();
+
+                        llstFieldData.Add(COLUMN.RAWID, arrTempSpecRawID[i].ToString());
+                        llstFieldData.Add(COLUMN.MAIN_YN, arrTempSpecMainYN[i].ToString());
+
+                        //SPC-676 by Louis
+                        llstFieldData.Add(COLUMN.CHART_DESCRIPTION, arrTempChartDescription[i].ToString());
+
+                        llstFieldData.Add(COLUMN.PN_UPPERSPEC, arrTempPN_UPPERSPEC[i].ToString());
+                        llstFieldData.Add(COLUMN.PN_LOWERSPEC, arrTempPN_LOWERSPEC[i].ToString());
+                        llstFieldData.Add(COLUMN.C_UPPERSPEC, arrTempC_UPPERSPEC[i].ToString());
+                        llstFieldData.Add(COLUMN.C_LOWERSPEC, arrTempC_LOWERSPEC[i].ToString());
+                        llstFieldData.Add(COLUMN.PN_UCL, arrTempPN_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.PN_LCL, arrTempPN_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.P_UCL, arrTempP_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.P_LCL, arrTempP_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.C_UCL, arrTempC_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.C_LCL, arrTempC_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.U_UCL, arrTempU_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.U_LCL, arrTempU_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.PN_TARGET, arrTempPN_TARGET[i].ToString());
+                        llstFieldData.Add(COLUMN.C_TARGET, arrTempC_TARGET[i].ToString());
+                        llstFieldData.Add(COLUMN.PN_CENTER_LINE, arrTempPN_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.P_CENTER_LINE, arrTempP_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.C_CENTER_LINE, arrTempC_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.U_CENTER_LINE, arrTempU_CENTER_LINE[i].ToString());
+
+                        llstFieldData.Add(COLUMN.LAST_UPDATE_BY, sUserID);
+                        llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
+
+                        llstWhereData.Clear();
+                        llstWhereData.Add("vRAWID", arrTempSpecRawID[i].ToString());
+
+                        base.Update(TABLE.MODEL_CONFIG_ATT_MST_SPC, llstFieldData, sWhereQuery, llstWhereData);
+
+                        foreach (string query in _commondata.GetIncreaseATTVersionQuery(arrTempSpecRawID[i].ToString()))
+                        {
+                            this.Query(query);
+                        }
+
+                        if (base.ErrorMessage.Length > 0)
+                        {
+                            bReturn = false;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    base.RollBack();
+                    bReturn = false;
+                    LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+                }
+            }
+            else
+            {
+                ArrayList arrTempUPPER_SPEC = new ArrayList();
+                ArrayList arrTempLOWER_SPEC = new ArrayList();
+                ArrayList arrTempUPPER_CONTROL = new ArrayList();
+                ArrayList arrTempLOWER_CONTROL = new ArrayList();
+                ArrayList arrTempRAW_UCL = new ArrayList();
+                ArrayList arrTempRAW_LCL = new ArrayList();
+                ArrayList arrTempSTD_UCL = new ArrayList();
+                ArrayList arrTempSTD_LCL = new ArrayList();
+                ArrayList arrTempRANGE_UCL = new ArrayList();
+                ArrayList arrTempRANGE_LCL = new ArrayList();
+                ArrayList arrTempEWMA_MEAN_UCL = new ArrayList();
+                ArrayList arrTempEWMA_MEAN_LCL = new ArrayList();
+                ArrayList arrTempEWMA_RANGE_UCL = new ArrayList();
+                ArrayList arrTempEWMA_RANGE_LCL = new ArrayList();
+                ArrayList arrTempEWMA_STD_UCL = new ArrayList();
+                ArrayList arrTempEWMA_STD_LCL = new ArrayList();
+                ArrayList arrTempMA_UCL = new ArrayList();
+                ArrayList arrTempMA_LCL = new ArrayList();
+                ArrayList arrTempMS_UCL = new ArrayList();
+                ArrayList arrTempMS_LCL = new ArrayList();
+                ArrayList arrTempMR_UCL = new ArrayList();
+                ArrayList arrTempMR_LCL = new ArrayList();
+                ArrayList arrTempUPPER_TECHNICAL_LIMIT = new ArrayList();
+                ArrayList arrTempLOWER_TECHNICAL_LIMIT = new ArrayList();
+                ArrayList arrTempTARGET = new ArrayList();
+                ArrayList arrTempCENTER_LINE = new ArrayList();
+                ArrayList arrTempRAW_CENTER_LINE = new ArrayList();
+                ArrayList arrTempSTD_CENTER_LINE = new ArrayList();
+                ArrayList arrTempRANGE_CENTER_LINE = new ArrayList();
+                ArrayList arrTempEWMA_MEAN_CENTER_LINE = new ArrayList();
+                ArrayList arrTempEWMA_RANGE_CENTER_LINE = new ArrayList();
+                ArrayList arrTempEWMA_STD_CENTER_LINE = new ArrayList();
+                ArrayList arrTempMA_CENTER_LINE = new ArrayList();
+                ArrayList arrTempMS_CENTER_LINE = new ArrayList();
+                ArrayList arrTempMR_CENTER_LINE = new ArrayList();
+                ArrayList arrTempSTD = new ArrayList();
+                ArrayList arrTempZONE_A_UCL = new ArrayList();
+                ArrayList arrTempZONE_A_LCL = new ArrayList();
+                ArrayList arrTempZONE_B_UCL = new ArrayList();
+                ArrayList arrTempZONE_B_LCL = new ArrayList();
+                ArrayList arrTempZONE_C_UCL = new ArrayList();
+                ArrayList arrTempZONE_C_LCL = new ArrayList();
+
+                string sWhereQuery = "WHERE RAWID = :vRAWID";
+
+                LinkedList llstFieldData = new LinkedList();
+                LinkedList llstWhereData = new LinkedList();
+                string sUserID = "";
+                string comment = "";    //spc-977 by stella
+
+                base.BeginTrans();
+
+                try
+                {
+                    LinkedList llstParam = new LinkedList();
+                    llstParam.SetSerialData(param);
+                    sUserID = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
+                    comment = llstParam[COLUMN.SAVE_COMMENT].ToString();     //spc-977 by stella
+
+                    arrTempChartDescription = (ArrayList)llstParam[COLUMN.CHART_DESCRIPTION];
+                    arrTempSpecRawID = (ArrayList)llstParam[COLUMN.RAWID];
+                    arrTempSpecMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
+                    arrTempUPPER_SPEC = (ArrayList)llstParam[COLUMN.UPPER_SPEC];
+                    arrTempLOWER_SPEC = (ArrayList)llstParam[COLUMN.LOWER_SPEC];
+                    arrTempUPPER_CONTROL = (ArrayList)llstParam[COLUMN.UPPER_CONTROL];
+                    arrTempLOWER_CONTROL = (ArrayList)llstParam[COLUMN.LOWER_CONTROL];
+                    arrTempRAW_UCL = (ArrayList)llstParam[COLUMN.RAW_UCL];
+                    arrTempRAW_LCL = (ArrayList)llstParam[COLUMN.RAW_LCL];
+                    arrTempSTD_UCL = (ArrayList)llstParam[COLUMN.STD_UCL];
+                    arrTempSTD_LCL = (ArrayList)llstParam[COLUMN.STD_LCL];
+                    arrTempRANGE_UCL = (ArrayList)llstParam[COLUMN.RANGE_UCL];
+                    arrTempRANGE_LCL = (ArrayList)llstParam[COLUMN.RANGE_LCL];
+                    arrTempEWMA_MEAN_UCL = (ArrayList)llstParam[COLUMN.EWMA_MEAN_UCL];
+                    arrTempEWMA_MEAN_LCL = (ArrayList)llstParam[COLUMN.EWMA_MEAN_LCL];
+                    arrTempEWMA_RANGE_UCL = (ArrayList)llstParam[COLUMN.EWMA_RANGE_UCL];
+                    arrTempEWMA_RANGE_LCL = (ArrayList)llstParam[COLUMN.EWMA_RANGE_LCL];
+                    arrTempEWMA_STD_UCL = (ArrayList)llstParam[COLUMN.EWMA_STD_UCL];
+                    arrTempEWMA_STD_LCL = (ArrayList)llstParam[COLUMN.EWMA_STD_LCL];
+                    arrTempMA_UCL = (ArrayList)llstParam[COLUMN.MA_UCL];
+                    arrTempMA_LCL = (ArrayList)llstParam[COLUMN.MA_LCL];
+                    arrTempMS_UCL = (ArrayList)llstParam[COLUMN.MS_UCL];
+                    arrTempMS_LCL = (ArrayList)llstParam[COLUMN.MS_LCL];
+                    arrTempMR_UCL = (ArrayList)llstParam[COLUMN.MR_UCL];
+                    arrTempMR_LCL = (ArrayList)llstParam[COLUMN.MR_LCL];
+                    arrTempUPPER_TECHNICAL_LIMIT = (ArrayList)llstParam[COLUMN.UPPER_TECHNICAL_LIMIT];
+                    arrTempLOWER_TECHNICAL_LIMIT = (ArrayList)llstParam[COLUMN.LOWER_TECHNICAL_LIMIT];
+                    arrTempTARGET = (ArrayList)llstParam[COLUMN.TARGET];
+                    arrTempCENTER_LINE = (ArrayList)llstParam[COLUMN.CENTER_LINE];
+                    arrTempRAW_CENTER_LINE = (ArrayList)llstParam[COLUMN.RAW_CENTER_LINE];
+                    arrTempSTD_CENTER_LINE = (ArrayList)llstParam[COLUMN.STD_CENTER_LINE];
+                    arrTempRANGE_CENTER_LINE = (ArrayList)llstParam[COLUMN.RANGE_CENTER_LINE];
+                    arrTempEWMA_MEAN_CENTER_LINE = (ArrayList)llstParam[COLUMN.EWMA_MEAN_CENTER_LINE];
+                    arrTempEWMA_RANGE_CENTER_LINE = (ArrayList)llstParam[COLUMN.EWMA_RANGE_CENTER_LINE];
+                    arrTempEWMA_STD_CENTER_LINE = (ArrayList)llstParam[COLUMN.EWMA_STD_CENTER_LINE];
+                    arrTempMA_CENTER_LINE = (ArrayList)llstParam[COLUMN.MA_CENTER_LINE];
+                    arrTempMS_CENTER_LINE = (ArrayList)llstParam[COLUMN.MS_CENTER_LINE];
+                    arrTempMR_CENTER_LINE = (ArrayList)llstParam[COLUMN.MR_CENTER_LINE];
+                    arrTempSTD = (ArrayList)llstParam[COLUMN.STD];
+                    arrTempZONE_A_UCL = (ArrayList)llstParam[COLUMN.ZONE_A_UCL];
+                    arrTempZONE_A_LCL = (ArrayList)llstParam[COLUMN.ZONE_A_LCL];
+                    arrTempZONE_B_UCL = (ArrayList)llstParam[COLUMN.ZONE_B_UCL];
+                    arrTempZONE_B_LCL = (ArrayList)llstParam[COLUMN.ZONE_B_LCL];
+                    arrTempZONE_C_UCL = (ArrayList)llstParam[COLUMN.ZONE_C_UCL];
+                    arrTempZONE_C_LCL = (ArrayList)llstParam[COLUMN.ZONE_C_LCL];
+
+                    for (int i = 0; i < arrTempSpecRawID.Count; i++)
+                    {
+                        llstFieldData.Clear();
+
+                        llstFieldData.Add(COLUMN.RAWID, arrTempSpecRawID[i].ToString());
+                        llstFieldData.Add(COLUMN.MAIN_YN, arrTempSpecMainYN[i].ToString());
+
+                        //SPC-676 by Louis
+                        llstFieldData.Add(COLUMN.CHART_DESCRIPTION, arrTempChartDescription[i].ToString());
+
+                        llstFieldData.Add(COLUMN.UPPER_SPEC, arrTempUPPER_SPEC[i].ToString());
+                        llstFieldData.Add(COLUMN.LOWER_SPEC, arrTempLOWER_SPEC[i].ToString());
+                        llstFieldData.Add(COLUMN.UPPER_CONTROL, arrTempUPPER_CONTROL[i].ToString());
+                        llstFieldData.Add(COLUMN.LOWER_CONTROL, arrTempLOWER_CONTROL[i].ToString());
+                        llstFieldData.Add(COLUMN.RAW_UCL, arrTempRAW_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.RAW_LCL, arrTempRAW_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.STD_UCL, arrTempSTD_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.STD_LCL, arrTempSTD_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.RANGE_UCL, arrTempRANGE_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.RANGE_LCL, arrTempRANGE_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_M_UCL, arrTempEWMA_MEAN_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_M_LCL, arrTempEWMA_MEAN_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_R_UCL, arrTempEWMA_RANGE_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_R_LCL, arrTempEWMA_RANGE_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_S_UCL, arrTempEWMA_STD_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_S_LCL, arrTempEWMA_STD_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.MA_UCL, arrTempMA_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.MA_LCL, arrTempMA_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.MS_UCL, arrTempMS_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.MS_LCL, arrTempMS_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.MR_UCL, arrTempMR_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.MR_LCL, arrTempMR_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.UPPER_TECHNICAL_LIMIT, arrTempUPPER_TECHNICAL_LIMIT[i].ToString());
+                        llstFieldData.Add(COLUMN.LOWER_TECHNICAL_LIMIT, arrTempLOWER_TECHNICAL_LIMIT[i].ToString());
+                        llstFieldData.Add(COLUMN.TARGET, arrTempTARGET[i].ToString());
+                        llstFieldData.Add(COLUMN.CENTER_LINE, arrTempCENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.RAW_CENTER_LINE, arrTempRAW_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.STD_CENTER_LINE, arrTempSTD_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.RANGE_CENTER_LINE, arrTempRANGE_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_M_CENTER_LINE, arrTempEWMA_MEAN_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_R_CENTER_LINE, arrTempEWMA_RANGE_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.EWMA_S_CENTER_LINE, arrTempEWMA_STD_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.MA_CENTER_LINE, arrTempMA_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.MS_CENTER_LINE, arrTempMS_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.MR_CENTER_LINE, arrTempMR_CENTER_LINE[i].ToString());
+                        llstFieldData.Add(COLUMN.STD, arrTempSTD[i].ToString());
+                        llstFieldData.Add(COLUMN.ZONE_A_UCL, arrTempZONE_A_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.ZONE_A_LCL, arrTempZONE_A_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.ZONE_B_UCL, arrTempZONE_B_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.ZONE_B_LCL, arrTempZONE_B_LCL[i].ToString());
+                        llstFieldData.Add(COLUMN.ZONE_C_UCL, arrTempZONE_C_UCL[i].ToString());
+                        llstFieldData.Add(COLUMN.ZONE_C_LCL, arrTempZONE_C_LCL[i].ToString());
+
+                        llstFieldData.Add(COLUMN.SAVE_COMMENT, comment);         //spc-977 by stella
+                        llstFieldData.Add(COLUMN.CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
+                        llstFieldData.Add(COLUMN.LAST_UPDATE_BY, sUserID);
+                        llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
+
+                        llstWhereData.Clear();
+                        llstWhereData.Add("vRAWID", arrTempSpecRawID[i].ToString());
+
+                        base.Update(Definition.TableName.MODEL_CONFIG_MST_SPC, llstFieldData, sWhereQuery, llstWhereData);
+
+                        if (base.ErrorMessage.Length > 0)
+                        {
+                            bReturn = false;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    base.RollBack();
+                    bReturn = false;
+                    LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+                }
+            }
+
+            base.Commit();
+
+            return bReturn;
+        }
+
         public byte[] GetDataTableBytes(string method, byte[] param)
         {
             DataTable dt = new DataTable();

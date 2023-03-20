@@ -31,6 +31,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BISTel.eSPC.Business.Server">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Business.Server.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.eSPC.Common">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Common.dll</HintPath>
     </Reference>

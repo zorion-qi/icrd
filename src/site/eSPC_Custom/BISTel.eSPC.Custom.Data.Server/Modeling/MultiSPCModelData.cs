@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 using System.Data;
 using BISTel.eSPC.Common;
 using BISTel.eSPC.Data.Server.Gauss.Common;
+using BISTel.PeakPerformance.Client.CommonLibrary;
+using System.Collections;
+using BISTel.eSPC.Data.Server.Gauss.Modeling;
 
 namespace BISTel.eSPC.Custom.Data.Server.Modeling
 {
@@ -13,6 +16,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
     {
         MultiSPCModelDataCall _dataCall = new MultiSPCModelDataCall();
         CommonData _commondata = new CommonData();
+
+        bool _isATT = false;
 
         public virtual DataSet GetVirtualGroupList(byte[] param)
         {
@@ -72,6 +77,87 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         public virtual byte[] GetDataTableBytes(string method, byte[] param)
         {
             return _dataCall.GetDataTableBytes(method, param);
+        }
+
+        public bool SaveSPCModelSpecData(byte[] param)
+        {
+
+            bool bResult = true;
+
+            string sMainConfigRawID = "";
+            string sSubConfigRawID = "";
+
+
+            try
+            {
+                bResult = _dataCall.SaveSPCModelSpecData(param, _isATT);
+                if (bResult)
+                {
+                    LinkedList llstParam = new LinkedList();
+                    llstParam.SetSerialData(param);
+
+                    ArrayList arrRawID = new ArrayList();
+                    ArrayList arrMainYN = new ArrayList();
+
+                    if (llstParam.Contains(COLUMN.RAWID))
+                    {
+                        arrRawID = (ArrayList)llstParam[COLUMN.RAWID];
+                    }
+                    if (llstParam.Contains(COLUMN.MAIN_YN))
+                    {
+                        arrMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
+                    }
+
+                    if (arrRawID.Count == arrMainYN.Count)
+                    {
+                        for (int i = 0; i < arrMainYN.Count; i++)
+                        {
+                            if (arrMainYN[i].ToString() == Definition.VARIABLE_Y)
+                            {
+                                sMainConfigRawID += ";" + arrRawID[i].ToString();
+                            }
+                            else
+                            {
+                                sSubConfigRawID += ";" + arrRawID[i].ToString();
+                            }
+                        }
+                    }
+
+                    if (sMainConfigRawID.Length > 0)
+                    {
+                        sMainConfigRawID = sMainConfigRawID.Substring(1);
+                        LinkedList llstCondition = new LinkedList();
+                        llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sMainConfigRawID);
+                        llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_Y);
+                        llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                        llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
+                        llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
+
+                        Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
+                        msgBussiness.SetSPCModel(llstCondition.GetSerialData());
+                    }
+
+                    if (sSubConfigRawID.Length > 0)
+                    {
+                        sSubConfigRawID = sSubConfigRawID.Substring(1);
+                        LinkedList llstCondition = new LinkedList();
+                        llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sSubConfigRawID);
+                        llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_N);
+                        llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                        llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
+                        llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
+
+                        Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
+                        msgBussiness.SetSPCModel(llstCondition.GetSerialData());
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return bResult;
         }
     }
 }
