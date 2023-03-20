@@ -1274,6 +1274,7 @@
     <Content Include="Images\Skin2\0_Container\MyMenu\EC_EQP_MODELING.png" />
     <Content Include="Images\Skin2\0_Container\MyMenu\EC_MODELING.png" />
     <Content Include="Images\Skin2\0_Container\MyMenu\MODEL_RECIPES.png" />
+    <Content Include="Images\Skin2\0_Container\MyMenu\MULTI_SPC_MODELING.png" />
     <Content Include="Images\Skin2\0_Container\MyMenu\PROCESS_RECIPE_COMPARE.png" />
     <Content Include="Images\Skin2\0_Container\MyMenu\PROCESS_RECIPE_EDITOR.png" />
     <Content Include="Images\Skin2\0_Container\MyMenu\RM_MODEL.png" />

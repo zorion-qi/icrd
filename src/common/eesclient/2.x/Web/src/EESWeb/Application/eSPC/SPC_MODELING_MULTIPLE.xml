@@ -1,37 +1,38 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Settings>
-	<page key="MULTI_SPC_MODELING" sourcename="MULTI_SPC_MODELING" pagename="Multiple SPC Model Modification">
-		<Buttons>
+	<page key="MULTI_SPC_MODELING" sourcename="MULTI_SPC_MODELING" pagename="Multiple SPC Model Modeling">
+		<Buttons>	
 			<button index="0">
-				<ButtonKey>BTN_EXPAND</ButtonKey>
+				<ButtonKey>BTN_EXPAND_ALL</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
 			<button index="1">
-				<ButtonKey>BTN_COLLAPSE</ButtonKey>
+				<ButtonKey>BTN_COLLAPSE_ALL</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
-			</button>
+			</button>		
 			<button index="2">
-				<ButtonKey>VALIDATION_FDC</ButtonKey>
+				<ButtonKey>BTN_VALIDATION</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
 			<button index="3">
-				<ButtonKey>SPC_SAVE</ButtonKey>
+				<ButtonKey>BTN_SPC_SAVE</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
 			<button index="4">
-				<ButtonKey>SPC_IMPORT</ButtonKey>
+				<ButtonKey>BTN_SPC_EXPORT</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>true</UserContextMenu>
 			</button>
 			<button index="5">
-				<ButtonKey>SPC_EXPORT</ButtonKey>
+				<ButtonKey>BTN_SPC_IMPORT</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>true</UserContextMenu>
 			</button>
+			
 		</Buttons>
 		<Header>
 			<Column index="0">

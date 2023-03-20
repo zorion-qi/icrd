@@ -56,6 +56,8 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback GetConfigPmRecalcMstSpc_MultiOperationCompleted;
         
+        private System.Threading.SendOrPostCallback SaveSPCModelSpecDataOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetDataTableBytesOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
@@ -134,6 +136,9 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         public event GetConfigPmRecalcMstSpc_MultiCompletedEventHandler GetConfigPmRecalcMstSpc_MultiCompleted;
+        
+        /// <remarks/>
+        public event SaveSPCModelSpecDataCompletedEventHandler SaveSPCModelSpecDataCompleted;
         
         /// <remarks/>
         public event GetDataTableBytesCompletedEventHandler GetDataTableBytesCompleted;
@@ -511,6 +516,35 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SaveSPCModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool SaveSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("SaveSPCModelSpecData", new object[] {
+                        param});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void SaveSPCModelSpecDataAsync(byte[] param) {
+            this.SaveSPCModelSpecDataAsync(param, null);
+        }
+        
+        /// <remarks/>
+        public void SaveSPCModelSpecDataAsync(byte[] param, object userState) {
+            if ((this.SaveSPCModelSpecDataOperationCompleted == null)) {
+                this.SaveSPCModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSaveSPCModelSpecDataOperationCompleted);
+            }
+            this.InvokeAsync("SaveSPCModelSpecData", new object[] {
+                        param}, this.SaveSPCModelSpecDataOperationCompleted, userState);
+        }
+        
+        private void OnSaveSPCModelSpecDataOperationCompleted(object arg) {
+            if ((this.SaveSPCModelSpecDataCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.SaveSPCModelSpecDataCompleted(this, new SaveSPCModelSpecDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetDataTableBytes", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")]
         public byte[] GetDataTableBytes(string method, [System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
@@ -873,6 +907,32 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((System.Data.DataTable)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void SaveSPCModelSpecDataCompletedEventHandler(object sender, SaveSPCModelSpecDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class SaveSPCModelSpecDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal SaveSPCModelSpecDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
             }
         }
     }
