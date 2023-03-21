@@ -37,11 +37,11 @@ namespace BISTel.eSPC.Custom.Page.Popup
             get;
         }
 
-        public Columns ParentColumns
-        {
-            set { _parentColumns = value; }
-            get { return _parentColumns; }
-        }
+        //public Columns ParentColumns
+        //{
+        //    set { _parentColumns = value; }
+        //    get { return _parentColumns; }
+        //}
 
         public string ModelGroupName
         {
@@ -69,7 +69,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
         private int _ColIdx_ACTIVATION_YN = -1;
         private int _ColIdx_CHART_ID = -1;
 
-        private Columns _parentColumns = null;
+        //private Columns _parentColumns = null;
         private string _modelgroupName = string.Empty;
         private ArrayList _parentChartIds = null;
 
@@ -186,13 +186,13 @@ namespace BISTel.eSPC.Custom.Page.Popup
 
             //this.bSpreadData.AddHead(0, "GROUP_NAME", "GROUP_NAME", 90, 20, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
             int i = 0;
-            foreach (Column col in this._parentColumns)
+            foreach (var col in this._IExcelImporter.ColumnInformation)
             {
-                string colName = col.Label;
+                string colName = col.ColumnName;
                 //if (colName.Trim().Equals(COLUMN.MODEL_RAWID))
                 //    continue;
 
-                int colWidth = (int)col.Width;
+                int colWidth = (int)col.ColumnWidth;
                 bool colVisible = true;
                 var colType = ColumnType.Null;
                 if (colName.Trim().Equals("") || colName.Trim().Equals(COLUMN.MODEL_RAWID))
@@ -217,7 +217,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             for (int i = 0; i < this.bSpreadData.ActiveSheet.ColumnCount; i++)
             {
                 Column col = this.bSpreadData.ActiveSheet.Columns[i];
-                if (col.Label.Trim().Equals("")|| col.Label.Trim().Equals(COLUMN.MODEL_RAWID))
+                if (col.Label.Trim().Equals("") || col.Label.Trim().Equals(COLUMN.MODEL_RAWID))
                 {
                     col.Visible = false;
                 }
@@ -233,7 +233,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
                     col.CellType = cbct;
                     col.HorizontalAlignment = FarPoint.Win.Spread.CellHorizontalAlignment.Center;
                 }
-                else if(col.Label.Trim().Equals(COLUMN.ACTIVATION_YN))
+                else if (col.Label.Trim().Equals(COLUMN.ACTIVATION_YN))
                 {
                     this._ColIdx_ACTIVATION_YN = i;
                     col.CellType = cbct;

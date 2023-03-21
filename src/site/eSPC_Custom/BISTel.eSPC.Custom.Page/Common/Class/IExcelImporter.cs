@@ -36,6 +36,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             public double? MAX; // If value is null, Max is not checked.
             public ArrayList InputList; //If value is null, InputList is not checked.
             public char? SplitInputList;
+            public float ColumnWidth;
 
             public void InitDetailColumnInformation()
             {
@@ -48,6 +49,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                 this.MAX = null;
                 this.InputList = null;
                 this.SplitInputList = null;
+                this.ColumnWidth = 0;
             }            
         }
 

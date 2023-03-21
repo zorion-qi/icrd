@@ -230,8 +230,8 @@
     </extention>
 
     <!--app Dummy Page. It is used when EES conduct login-->
-    <appDummyPage enabled="false" eCOMMON="true" eFDC="true" eSPC="true" eDCP="true" eR2R="true" eRMS ="false" eCOM="false"
-                  eMET="false" eMPA="false" ePPM="false" eVMS="false" />
+    <appDummyPage enabled="true" eCOMMON="true" eFDC="true" eSPC="true" eDCP="true" eR2R="true" eRMS ="false" eCOM="false"
+                  eMET="false" eMPA="false" ePPM="false" eVMS="false" eSPC_Custom="true" />
     
     <!-- POSTGRESQL-->
     <!--<webbiz>
@@ -1478,9 +1478,16 @@
     <!-- Administrator Button -->
     <button name="USER_UNLOCK"                    tooltip="User UnLock"                         group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_Unlock.gif" />
 
-
-	<button name="BTN_EXPAND"                    tooltip="EXPAND"                             group="Chart"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomIn.gif" />
-	<button name="BTN_COLLAPSE"                  tooltip="COLLAPSE"                             group="Chart"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomOut.gif" />
+	<button name="BTN_EXPAND_ALL"                    tooltip="Expand All"                          group="Edit"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomIn.gif" />
+	<button name="BTN_COLLAPSE_ALL"                  tooltip="Collapse All"                        group="Edit"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomOut.gif" />
+	<button name="BTN_VALIDATION"                    tooltip="Validation"                          group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_CheckOut.gif" />
+	<button name="BTN_SPC_SAVE"                      tooltip="Save"                                group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_Save.gif" />
+    <button name="BTN_SPC_EXPORT"                    tooltip="Export"                              group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_ExportExcel.gif" />
+    <button name="BTN_SPC_IMPORT"                    tooltip="Import"                              group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_ImportExcel.gif" />
+	
+	<button name="BTN_ADD"                       	 tooltip="Add"                                 group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_AddPop.gif" />
+	<button name="BTN_REMOVE"		                 tooltip="Remove"                              group="Edit"		      path="/images/Skin2/6_1 Element_Function Button/images/FNC_DeleteRow.gif" />
+	<button name="BTN_APPLY"                         tooltip="Apply"                               group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_Release.gif"/>
   </buttonlist>
 
   <styles>
