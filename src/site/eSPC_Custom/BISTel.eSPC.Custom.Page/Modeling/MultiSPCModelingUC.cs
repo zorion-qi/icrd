@@ -58,6 +58,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         #region column_index
         private int _ColIdx_SELECT = 0;
+        private int _ColIdx_MODIFY_YN = -1;
         private int _ColIdx_MAIN_YN = -1;
         int _ColIdx_MODEL_RAWID = 0;
         int _ColIdx_CHART_ID = 0;
@@ -213,6 +214,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private const string RULE_LIST = "RULE_LIST";
         private const string OCAP_ACTION = "OCAP";
         private const string MODE = "MODE";
+        private const string MODIFY = "MODIFY";
         SPCCopySpec _popUp = null;
 
 
@@ -403,6 +405,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         }
 
+        #region Condition 右键菜单
         private void tsmi_check_all_Click(object sender, EventArgs e)
         {
             tsmi_Check_Click(sender, e, true);
@@ -500,7 +503,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-
+        #endregion
 
 
         LinkedList llstDynamicCondition = new LinkedList();
@@ -1150,6 +1153,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this.initRuleListColumnList();
                 this.InitializeBSpread(this.bSpreadDetail, _ruleListColumns, true);
                 this.bSpreadDetail.ClearData();
+                this.bSpreadDetail.Controls.Clear();
 
                 EESProgressBar.ShowProgress(this, this._lang.GetMessage(Definition.LOADING_DATA), true);
 
@@ -1515,6 +1519,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private void GetSpreadColumnIndex(DataTable dtSPCModelChartList)
         {
+            this._ColIdx_MODIFY_YN = dtSPCModelChartList.Columns.IndexOf(MODIFY);
             this._ColIdx_MODEL_RAWID = dtSPCModelChartList.Columns.IndexOf(COLUMN.MODEL_RAWID);
             this._ColIdx_CHART_ID = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_ID);
             this._ColIdx_PARAM_ALIAS = dtSPCModelChartList.Columns.IndexOf(COLUMN.PARAM_ALIAS);
@@ -1595,6 +1600,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
 
             this.bsprData.AddHeadComplete();
+            this.bsprData.UseHeadColor = true;
 
             //var checkBoxCellType = new FarPoint.Win.Spread.CellType.CheckBoxCellType();
             //this.bsprData.ActiveSheet.ColumnHeader.Cells[0,(int)iColIdx.DETAIL].CellType = checkBoxCellType;
@@ -2125,7 +2131,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _ruleListColumns[1] = "CHART_ID#CHART_ID#false#90#NULL#NULL";
             _ruleListColumns[2] = "MODEL_RULE_RAWID#MODEL_RULE_RAWID#NULL#90#false#NULL";
             _ruleListColumns[3] = "SPC_RULE_NO#SPC RULE NO#false#90#NULL#NULL";
-            _ruleListColumns[4] = "OCAP#OCAP#false#140#NULL#NULL";
+            _ruleListColumns[4] = "OCAP#OCAP#false#170#NULL#NULL";
             _ruleListColumns[5] = "ALARM_LEVEL#ALARM LEVEL#false#90#NULL#NULL";
             _ruleListColumns[6] = "RULE_ORDER#RULE ORDER#false#90#NULL#NULL";
             _ruleListColumns[7] = "N1#N#false#90#NULL#NULL";
@@ -2230,17 +2236,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 string ruleNo = bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.SPC_RULE_NO].Text;
                 FarPoint.Win.Spread.CellType.ComboBoxCellType ruleNoCellType = SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.SPC_RULE_NO], _ruleNos, _ruleNos, ruleNo);
-                ruleNoCellType.EditorValueChanged += new EventHandler(ruleNoComboBoxList_TextChanged);
+                //ruleNoCellType.EditorValueChanged += new EventHandler(ruleNoComboBoxList_TextChanged);
 
 
                 EditorNotifyEventArgs e = new EditorNotifyEventArgs(null, null, i, (int)iDetailColIdx.SPC_RULE_NO);
                 bSpreadDetail_ComboSelChange(ruleNo, e);
 
-
-                if (this.bSpreadDetail.ActiveSheet.GetControl(string.Format("{0}_{1}", sConfigRawIDTemp, ruleNo)) != null)
-                    this.bSpreadDetail.ActiveSheet.RemoveControl(string.Format("{0}_{1}", sConfigRawIDTemp, ruleNo));
+                var uuidN = Guid.NewGuid().ToString("N"); // e0a953c3ee6040eaa9fae2b667060e09   
+                if (this.bSpreadDetail.ActiveSheet.GetControl(uuidN) != null)
+                    this.bSpreadDetail.ActiveSheet.RemoveControl(uuidN);
                 SpreadStyleUtil.SpreadComboCheckBoxList ocapComboCheckBoxList = new SpreadStyleUtil.SpreadComboCheckBoxList();
-                ocapComboCheckBoxList.Name = string.Format("{0}_{1}", sConfigRawIDTemp, ruleNo);
+                ocapComboCheckBoxList.Name = uuidN;
                 ocapComboCheckBoxList.DataSource = items;
                 ocapComboCheckBoxList.Dock = DockStyle.Fill;
                 ocapComboCheckBoxList.ValueMember = "CODE";
@@ -2248,8 +2254,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ocapComboCheckBoxList.DataSource = this._dsOcap.Copy();
                 ocapComboCheckBoxList.Text = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Text.Replace(";",",");
                 ocapComboCheckBoxList.TextChanged += new EventHandler(ocapComboCheckBoxList_TextChanged);
+                ocapComboCheckBoxList.Width = (int)bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.OCAP].Width;
                 ocapComboCheckBoxList.Tag = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP];
                 this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, i, (int)iDetailColIdx.OCAP);
+                bSpreadDetail.ActiveSheet.Rows[i].Tag = uuidN;
 
                 string alarmLevel=bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL].Text;
                 SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL], _alarmLevels, _alarmLevels, alarmLevel);
@@ -2258,8 +2266,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             foreach(int rowindex in removeIndex)
             {
-                string ruleNo = bSpreadDetail.ActiveSheet.Cells[rowindex, (int)iDetailColIdx.SPC_RULE_NO].Text;
-                bSpreadDetail.ActiveSheet.RemoveControl(string.Format("{0}_{1}", sConfigRawID, ruleNo));
+                var uuidN = bSpreadDetail.ActiveSheet.Rows[rowindex].Tag;
+                bSpreadDetail.ActiveSheet.RemoveControl(uuidN.ToString());
                 bSpreadDetail.ActiveSheet.RemoveRows(rowindex, 1);
             }
 
@@ -2269,14 +2277,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             BCheckCombo cbo = sender as BCheckCombo;           
             ((FarPoint.Win.Spread.Cell)cbo.Tag).Text= cbo.Text.Trim().Replace(",", ";");
-        }
-
-        private void ruleNoComboBoxList_TextChanged(object sender, EventArgs e)
-        {
-            //this.bSpreadDetail.LeaveCellAction();
-            //this.bSpreadDetail.ActiveSheet.Cells[0, 0].CanFocus = false;
-            //this.bSpreadDetail.ActiveSheet.Cells[0, 0].ResetCanFocus();
-            //this.bsprData.Focus();
         }
 
         private void ExpandExcute(bool bExpand, DataTable dt)
@@ -2638,15 +2638,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         {
                             bLimitChange = true;
                         }
-                        //}
 
                     }
 
-                    // SPC-3177                    
-                    if (this.USE_STANDARD_MODEL && (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0))
-                    {
-                        if (!this.isValidByStandardForSave(arrTempRawID, arrTempSpecRawID)) return;
-                    }
 
                     if (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0)
                     {
@@ -2879,12 +2873,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             StringBuilder returnMsg = new StringBuilder();
 
+            bool isModify = false;
+
             for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
             {
-                string modifyYN = bsprData.ActiveSheet.Cells[i, 2].Value.ToString();
+                var modifyYN = bsprData.ActiveSheet.Cells[i, this._ColIdx_MODIFY_YN].Value;
 
-                if (!"TRUE".Equals(modifyYN.ToUpper()))
+                if (modifyYN == null || !"TRUE".Equals(modifyYN.ToString().ToUpper()))
                     continue;
+
+                isModify = true;
+
                 StringBuilder rowValidationResult = new StringBuilder();
 
                 #region check rule list & ocap
@@ -2895,10 +2894,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 string[] ocapActions = ocapActionStr.Split(new string[] { "],[" }, System.StringSplitOptions.RemoveEmptyEntries);
 
                 if (ruleList.Length != ocapActions.Length)
+                {
                     rowValidationResult.Append("Rule List 和 OCAP 数量不一致！！");
+                    continue;
+                }
 
                 if (!ocapActionStr.StartsWith("[") || !ocapActionStr.EndsWith("]"))
+                {
                     rowValidationResult.Append("OCAP 格式不正确，！！");
+                    continue;
+                }
 
                 for (int j = 0; j < ruleList.Length; j++)
                 {
@@ -2926,7 +2931,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     string[] ocapInfo = ocapActions[j].Split(',');
 
                     if (!rule.Equals(ocapInfo[0]))
+                    {
                         rowValidationResult.Append("Rule List 和 OCAP 不匹配，请检查！！");
+                        continue;
+                    }
 
                     string[] ocapArray = ocapInfo[1].Split(';');
 
@@ -2998,6 +3006,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             }
 
+            if (!isModify)
+            {
+                returnMsg.Append("没有修改数据！");
+            }
+
             return returnMsg.ToString();
         }
 
@@ -3056,16 +3069,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 string[] items = (string[])_selectChartIdArray.ToArray(typeof(string));
 
                 SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.MODEL_CONFIG_RAWID], items, items, items[items.Length - 1]);
-                //this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.MODEL_CONFIG_RAWID].Locked = false;
 
                 string ruleNo = bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.SPC_RULE_NO].Text;
                 FarPoint.Win.Spread.CellType.ComboBoxCellType ruleNoCellType = SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.SPC_RULE_NO], _ruleNos, _ruleNos, ruleNo);
-                ruleNoCellType.EditorValueChanged += new EventHandler(ruleNoComboBoxList_TextChanged);
 
-                if (this.bSpreadDetail.ActiveSheet.GetControl("ocapId_" + rowcount) != null)
-                    this.bSpreadDetail.ActiveSheet.RemoveControl("ocapId_" + rowcount);
+                var uuidN = Guid.NewGuid().ToString("N"); // e0a953c3ee6040eaa9fae2b667060e09   
+                if (this.bSpreadDetail.ActiveSheet.GetControl(uuidN) != null)
+                    this.bSpreadDetail.ActiveSheet.RemoveControl(uuidN);
+
+
                 SpreadStyleUtil.SpreadComboCheckBoxList ocapComboCheckBoxList = new SpreadStyleUtil.SpreadComboCheckBoxList();
-                ocapComboCheckBoxList.Name = "ocapId_" + rowcount;
+                ocapComboCheckBoxList.Name = uuidN;
                 ocapComboCheckBoxList.DataSource = items;
                 ocapComboCheckBoxList.Dock = DockStyle.Fill;
                 ocapComboCheckBoxList.ValueMember = "CODE";
@@ -3073,12 +3087,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ocapComboCheckBoxList.DataSource = this._dsOcap.Copy();
                 ocapComboCheckBoxList.Text = this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.OCAP].Text.Replace(";", ",");
                 ocapComboCheckBoxList.TextChanged += new EventHandler(ocapComboCheckBoxList_TextChanged);
+                ocapComboCheckBoxList.Width = (int)bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.OCAP].Width;
                 ocapComboCheckBoxList.Tag = this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.OCAP];
                 this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, rowcount, (int)iDetailColIdx.OCAP);
                 string alarmLevel = bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.ALARM_LEVEL].Text;
                 SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.ALARM_LEVEL], _alarmLevels, _alarmLevels, alarmLevel);
-                //this.bSpreadDetail.ActiveSheet.Rows[rowcount].Locked = false;
-
+                bSpreadDetail.ActiveSheet.Rows[rowcount].Tag = uuidN;
+                EditorNotifyEventArgs e = new EditorNotifyEventArgs(null, null, rowcount, (int)iDetailColIdx.SPC_RULE_NO);
+                bSpreadDetail_ComboSelChange(_ruleNos[0], e);
             }
             else if (name.Equals("REMOVE"))
             {
@@ -3086,7 +3102,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     var chk = bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.SELECT].Value;
                     if (chk != null && "TRUE".Equals(chk.ToString().ToUpper()))
+                    {
+                        var uuidN = bSpreadDetail.ActiveSheet.Rows[i].Tag.ToString();
+                        bSpreadDetail.ActiveSheet.RemoveControl(uuidN.ToString());
                         bSpreadDetail.ActiveSheet.RemoveRows(i, 1);
+                    }
                 }
             }
             else if (name.Equals("RELEASE"))
@@ -3116,6 +3136,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 string ruleNo = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.SPC_RULE_NO].Value.ToString();
                 string ocap = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Value.ToString();
 
+                DataRow ruleRow = this._dtRules.NewRow();
+
+
                 string ruleOcapInfo = "@";
                 if (modelRuleOcapInfo.Contains(modelConfigRawid))
                 {
@@ -3143,6 +3166,22 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 MSGHandler.DisplayMessage(MSGType.Information, validationMsg.ToString());
                 return;
             }
+
+            //清除原来的Rule List & Ocap
+            foreach (string chartid in _selectChartIdArray)
+            {
+                var rows = this._dtRules.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, chartid));
+                foreach (DataRow row in rows)
+                {
+                    this._dtRuleOpt.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_RULE_RAWID, row["RAWID"])).ToList().ForEach((x) => { _dtRuleOpt.Rows.Remove(x); });
+                }
+
+                rows.ToList().ForEach((d) => { _dtRules.Rows.Remove(d); });
+            }
+
+            //保存修改之后的Rule List & Ocap
+
+
 
             for (int i=0;i< modelRuleOcapInfo.Count; i++)
             {
@@ -3796,440 +3835,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         #endregion
 
-        #region ::: Generator Property Data
-
-        private void SetPropertyModelInfomation(int iRowIdx)
-        {
-            try
-            {
-                if (this.bsprData.ActiveSheet.RowCount == 0 || iRowIdx < 0)
-                {
-                    Panel pnlDumy = new Panel();
-                    pnlDumy.Size = new Size(250, 500);
-                    this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", pnlDumy, false);
-                    return;
-                }
-
-                string sConfigRawID = this.bsprData.GetCellText(iRowIdx, (int)iColIdx.CHART_ID);
-
-
-                DataTable dtConfig = _dsSPCModeData.Tables[TABLE.MODEL_CONFIG_MST_SPC];
-                DataTable dtContext = _dsSPCModeData.Tables[TABLE.MODEL_CONTEXT_MST_SPC];
-                DataTable dtRule = _dsSPCModeData.Tables[TABLE.MODEL_RULE_MST_SPC];
-                DataTable dtRuleOpt = _dsSPCModeData.Tables[TABLE.MODEL_RULE_OPT_MST_SPC];
-
-                DataRow[] drConfigs = dtConfig.Select(string.Format("{0} = '{1}'", COLUMN.RAWID, sConfigRawID));
-                DataRow drConfig = drConfigs[0];
-                DataRow[] drContexts = dtContext.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawID));
-                DataRow[] drRules = dtRule.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawID));
-
-
-                //# Category Name 정의
-                string sCategoryContext = "1.Context";
-                string sCategoryParameter = "2.Parameter";
-                string sCategoryMasterOption = "3.Master Option";
-                string sCategoryAppliedRule = "4.Applied Rule List";
-
-
-                //#01.SPCModelInfo Class 생성
-                DynamicCodeGenerator dynamicCodeGen = new DynamicCodeGenerator("BISTel.eSPC.Page.Modeling", "SPCModelInfo");
-
-                dynamicCodeGen.AddReference("System.dll");
-
-                dynamicCodeGen.AddImports("System");
-                dynamicCodeGen.AddImports("System.ComponentModel");
-                dynamicCodeGen.AddImports("System.Globalization");
-
-
-                //#02. Expandable Converter Class 생성 후 SPCModelInfo.cs 파일의 Namespace내에 붙임
-                DynamicCodeGenerator dcGenExConverter = new DynamicCodeGenerator("BISTel.eSPC.Page.Modeling", "ExpandableConverter", "ExpandableObjectConverter");
-
-                CodeParameterDeclarationExpression exParam1 = new CodeParameterDeclarationExpression(typeof(ITypeDescriptorContext), "context");
-                CodeParameterDeclarationExpression exParam2 = new CodeParameterDeclarationExpression(typeof(CultureInfo), "culture");
-                CodeParameterDeclarationExpression exParam3 = new CodeParameterDeclarationExpression(typeof(object), "value");
-                CodeParameterDeclarationExpression exParam4 = new CodeParameterDeclarationExpression(typeof(Type), "destinationType");
-
-                dcGenExConverter.AddMethod(MemberAttributes.Public | MemberAttributes.Override, "ConvertTo", typeof(object), "return null;", exParam1, exParam2, exParam3, exParam4);
-
-                dynamicCodeGen.AddClass(dcGenExConverter.GetClass());
-
-
-                //#03.Context Property 생성
-                string sVariableType = string.Empty;
-                string sVariableName = string.Empty;
-                string sVariableValue = string.Empty;
-                string sPropertyName = string.Empty;
-                string sPropertyDisplayName = string.Empty;
-                string sPropertyDescription = string.Empty;
-
-                int iContextIdx = 1;
-
-                foreach (DataRow drContext in drContexts)
-                {
-                    sPropertyName = drContext[COLUMN.CONTEXT_KEY].ToString();
-                    //sPropertyDisplayName = string.Format("{0}.{1}", iContextIdx, drContext[COLUMN.CONTEXT_KEY]);
-                    sPropertyDisplayName = drContext["CONTEXT_KEY_NAME"].ToString();
-
-                    sVariableName = string.Format("_{0}", drContext[COLUMN.CONTEXT_KEY]);
-                    sVariableValue = drContext[COLUMN.CONTEXT_VALUE].ToString();
-
-                    dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                    dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryContext, "", true);
-
-                    iContextIdx++;
-                }
-
-
-                //#04. Parameter Property 생성
-                //Param Name
-                sVariableName = string.Format("_{0}", COLUMN.PARAM_ALIAS);
-                sVariableValue = drConfig[COLUMN.PARAM_ALIAS].ToString();
-                sPropertyName = COLUMN.PARAM_ALIAS;
-                sPropertyDisplayName = "Parameter Alias";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryParameter, "", true);
-
-                //Param Type
-                sVariableName = string.Format("_{0}", COLUMN.PARAM_TYPE_CD);
-                sVariableValue = drConfig[COLUMN.PARAM_TYPE].ToString();
-                sPropertyName = COLUMN.PARAM_TYPE_CD;
-                sPropertyDisplayName = "Parameter Type";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryParameter, "", true);
-
-                //Complex
-                sVariableName = string.Format("_{0}", COLUMN.COMPLEX_YN);
-                sVariableValue = drConfig[COLUMN.COMPLEX_YN].ToString();
-                sPropertyName = COLUMN.COMPLEX_YN;
-                sPropertyDisplayName = "Complex Type";
-
-                if (sVariableValue.Equals("Y"))
-                    dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(Boolean), new CodeSnippetExpression("true"));
-                else
-                    dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(Boolean), new CodeSnippetExpression("false"));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(Boolean), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryParameter, "", true);
-
-                //#05. Master Option
-                //Upper Spec
-                sVariableName = string.Format("_{0}", COLUMN.UPPER_SPEC);
-                sVariableValue = drConfig[COLUMN.UPPER_SPEC].ToString();
-                sPropertyName = COLUMN.UPPER_SPEC;
-                sPropertyDisplayName = "Upper Spec";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Lower Spec
-                sVariableName = string.Format("_{0}", COLUMN.LOWER_SPEC);
-                sVariableValue = drConfig[COLUMN.LOWER_SPEC].ToString();
-                sPropertyName = COLUMN.LOWER_SPEC;
-                sPropertyDisplayName = "Lower Spec";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Center Line
-                sVariableName = string.Format("_{0}", COLUMN.CENTER_LINE);
-                sVariableValue = drConfig[COLUMN.CENTER_LINE].ToString();
-                sPropertyName = COLUMN.CENTER_LINE;
-                sPropertyDisplayName = "Center Line";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Lambda
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_LAMBDA);
-                sVariableValue = drConfig[COLUMN.EWMA_LAMBDA].ToString();
-                sPropertyName = COLUMN.EWMA_LAMBDA;
-                sPropertyDisplayName = "Lambda";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Moving Count
-                sVariableName = string.Format("_{0}", COLUMN.MOVING_COUNT);
-                sVariableValue = drConfig[COLUMN.MOVING_COUNT].ToString();
-                sPropertyName = COLUMN.MOVING_COUNT;
-                sPropertyDisplayName = "Moving Count";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Upper Control
-                sVariableName = string.Format("_{0}", COLUMN.UPPER_CONTROL);
-                sVariableValue = drConfig[COLUMN.UPPER_CONTROL].ToString();
-                sPropertyName = COLUMN.UPPER_CONTROL;
-                sPropertyDisplayName = "Mean UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Lower Control
-                sVariableName = string.Format("_{0}", COLUMN.LOWER_CONTROL);
-                sVariableValue = drConfig[COLUMN.LOWER_CONTROL].ToString();
-                sPropertyName = COLUMN.LOWER_CONTROL;
-                sPropertyDisplayName = "Mean LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Raw UCL
-                sVariableName = string.Format("_{0}", COLUMN.RAW_UCL);
-                sVariableValue = drConfig[COLUMN.RAW_UCL].ToString();
-                sPropertyName = COLUMN.RAW_UCL;
-                sPropertyDisplayName = "Raw UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Raw LCL
-                sVariableName = string.Format("_{0}", COLUMN.RAW_LCL);
-                sVariableValue = drConfig[COLUMN.RAW_LCL].ToString();
-                sPropertyName = COLUMN.RAW_LCL;
-                sPropertyDisplayName = "Raw LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //STD UCL
-                sVariableName = string.Format("_{0}", COLUMN.STD_UCL);
-                sVariableValue = drConfig[COLUMN.STD_UCL].ToString();
-                sPropertyName = COLUMN.STD_UCL;
-                sPropertyDisplayName = "STD UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //STD LCL
-                sVariableName = string.Format("_{0}", COLUMN.STD_LCL);
-                sVariableValue = drConfig[COLUMN.STD_LCL].ToString();
-                sPropertyName = COLUMN.STD_LCL;
-                sPropertyDisplayName = "STD LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Range UCL
-                sVariableName = string.Format("_{0}", COLUMN.RANGE_UCL);
-                sVariableValue = drConfig[COLUMN.RANGE_UCL].ToString();
-                sPropertyName = COLUMN.RANGE_UCL;
-                sPropertyDisplayName = "Range UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //Range LCL
-                sVariableName = string.Format("_{0}", COLUMN.RANGE_LCL);
-                sVariableValue = drConfig[COLUMN.RANGE_LCL].ToString();
-                sPropertyName = COLUMN.RANGE_LCL;
-                sPropertyDisplayName = "Range LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //EWMA(Mean) UCL
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_M_UCL);
-                sVariableValue = drConfig[COLUMN.EWMA_M_UCL].ToString();
-                sPropertyName = COLUMN.EWMA_M_UCL;
-                sPropertyDisplayName = "EWMA(Mean) UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //EWMA(Mean) LCL
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_M_LCL);
-                sVariableValue = drConfig[COLUMN.EWMA_M_LCL].ToString();
-                sPropertyName = COLUMN.EWMA_M_LCL;
-                sPropertyDisplayName = "EWMA(Mean) LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //EWMA(Range) UCL
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_R_UCL);
-                sVariableValue = drConfig[COLUMN.EWMA_R_UCL].ToString();
-                sPropertyName = COLUMN.EWMA_R_UCL;
-                sPropertyDisplayName = "EWMA(Range) UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //EWMA(Range) LCL
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_R_LCL);
-                sVariableValue = drConfig[COLUMN.EWMA_R_LCL].ToString();
-                sPropertyName = COLUMN.EWMA_R_LCL;
-                sPropertyDisplayName = "EWMA(Range) LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //EWMA(STD) UCL
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_S_UCL);
-                sVariableValue = drConfig[COLUMN.EWMA_S_UCL].ToString();
-                sPropertyName = COLUMN.EWMA_S_UCL;
-                sPropertyDisplayName = "EWMA(STD) UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //EWMA(STD) LCL
-                sVariableName = string.Format("_{0}", COLUMN.EWMA_S_LCL);
-                sVariableValue = drConfig[COLUMN.EWMA_S_LCL].ToString();
-                sPropertyName = COLUMN.EWMA_S_LCL;
-                sPropertyDisplayName = "EWMA(STD) LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //MA UCL
-                sVariableName = string.Format("_{0}", COLUMN.MA_UCL);
-                sVariableValue = drConfig[COLUMN.MA_UCL].ToString();
-                sPropertyName = COLUMN.MA_UCL;
-                sPropertyDisplayName = "MA UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //MA LCL
-                sVariableName = string.Format("_{0}", COLUMN.MA_LCL);
-                sVariableValue = drConfig[COLUMN.MA_LCL].ToString();
-                sPropertyName = COLUMN.MA_LCL;
-                sPropertyDisplayName = "MA LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //MS UCL
-                sVariableName = string.Format("_{0}", COLUMN.MS_UCL);
-                sVariableValue = drConfig[COLUMN.MS_UCL].ToString();
-                sPropertyName = COLUMN.MS_UCL;
-                sPropertyDisplayName = "MS UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //MS LCL
-                sVariableName = string.Format("_{0}", COLUMN.MS_LCL);
-                sVariableValue = drConfig[COLUMN.MS_LCL].ToString();
-                sPropertyName = COLUMN.MS_LCL;
-                sPropertyDisplayName = "MS LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //MR UCL
-                sVariableName = string.Format("_{0}", COLUMN.MR_UCL);
-                sVariableValue = drConfig[COLUMN.MR_UCL].ToString();
-                sPropertyName = COLUMN.MR_UCL;
-                sPropertyDisplayName = "MR UCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //MS LCL
-                sVariableName = string.Format("_{0}", COLUMN.MR_LCL);
-                sVariableValue = drConfig[COLUMN.MR_LCL].ToString();
-                sPropertyName = COLUMN.MR_LCL;
-                sPropertyDisplayName = "MR LCL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-
-                //UPPER_TECHNICAL_LIMIT
-                sVariableName = string.Format("_{0}", COLUMN.UPPER_TECHNICAL_LIMIT);
-                sVariableValue = drConfig[COLUMN.UPPER_TECHNICAL_LIMIT].ToString();
-                sPropertyName = COLUMN.UPPER_TECHNICAL_LIMIT;
-                sPropertyDisplayName = "UTL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-
-                //LOWER_TECHNICAL_LIMIT
-                sVariableName = string.Format("_{0}", COLUMN.LOWER_TECHNICAL_LIMIT);
-                sVariableValue = drConfig[COLUMN.LOWER_TECHNICAL_LIMIT].ToString();
-                sPropertyName = COLUMN.LOWER_TECHNICAL_LIMIT;
-                sPropertyDisplayName = "LTL";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-
-                //STD
-                sVariableName = string.Format("_{0}", COLUMN.STD);
-                sVariableValue = drConfig[COLUMN.STD].ToString();
-                sPropertyName = COLUMN.STD;
-                sPropertyDisplayName = "STD";
-
-                dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                dynamicCodeGen.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryMasterOption, "", true);
-
-                //#06. Rule Property
-                foreach (DataRow drRule in drRules)
-                {
-                    //Rule Property
-                    sVariableType = string.Format("RuleClass{0}", drRule[COLUMN.SPC_RULE_NO]);
-                    sVariableName = string.Format("_RuleClass{0}", drRule[COLUMN.SPC_RULE_NO]);
-                    sVariableValue = drRule[COLUMN.SPC_RULE_NO].ToString();
-                    sPropertyName = string.Format("Rule{0}", drRule[COLUMN.SPC_RULE_NO]);
-                    sPropertyDisplayName = string.Format("Rule{0}", drRule[COLUMN.SPC_RULE_NO]);
-                    sPropertyDescription = drRule[COLUMN.DESCRIPTION].ToString();
-
-                    dynamicCodeGen.AddMember(MemberAttributes.Private, sVariableName, sVariableType, new CodeSnippetExpression(string.Format("new {0}()", sVariableType)));
-                    dynamicCodeGen.AddProperty(MemberAttributes.Public, sVariableType, sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, sCategoryAppliedRule, sPropertyDescription, true);
-
-
-                    DataRow[] drRuleOpts = dtRuleOpt.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_RULE_RAWID, drRule[COLUMN.RAWID]), COLUMN.RULE_OPTION_NO);
-
-                    //Rule Class
-                    DynamicCodeGenerator dcGenRuleClass = new DynamicCodeGenerator("BISTel.eSPC.Page.Modeling", sVariableType);
-                    dcGenRuleClass.AddClassAttribute("TypeConverter", new CodeSnippetExpression("typeof(ExpandableConverter)"));
-
-                    foreach (DataRow drRuleOpt in drRuleOpts)
-                    {
-                        sVariableName = string.Format("_RuleOption{0}", drRuleOpt[COLUMN.RULE_OPTION_NO]);
-                        sVariableValue = drRuleOpt[COLUMN.RULE_OPTION_VALUE].ToString();
-                        sPropertyName = string.Format("RuleOption{0}", drRuleOpt[COLUMN.RULE_OPTION_NO]);
-                        sPropertyDisplayName = drRuleOpt[COLUMN.OPTION_NAME].ToString();
-                        sPropertyDescription = drRuleOpt[COLUMN.DESCRIPTION].ToString();
-
-                        dcGenRuleClass.AddMember(MemberAttributes.Private, sVariableName, typeof(string), new CodePrimitiveExpression(sVariableValue));
-                        dcGenRuleClass.AddProperty(MemberAttributes.Public, typeof(string), sPropertyName, sPropertyDisplayName, DynamicCodeGenerator.PropertyType.GET, sVariableName, "", sPropertyDescription, true);
-                    }
-
-                    dynamicCodeGen.AddClass(dcGenRuleClass.GetClass());
-                }
-
-                dynamicCodeGen.GeneratorCode();
-                //dynamicCodeGen.Code
-                object ob = dynamicCodeGen.GetInstance();
-
-                PropertyGrid propertyGrid = new PropertyGrid();
-                propertyGrid.CategoryForeColor = Color.Green;
-                propertyGrid.ToolbarVisible = false;
-                //propertyGrid.HelpVisible = false;
-                propertyGrid.PropertySort = PropertySort.Categorized;
-                propertyGrid.Size = new Size(250, 500);
-                propertyGrid.SelectedObject = ob;
-                propertyGrid.ExpandAllGridItems();
-
-                //this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", propertyGrid, false);
-
-                this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", propertyGrid, true, new Rectangle(Screen.PrimaryScreen.WorkingArea.Width - 250, 100, 250, 500), EESConstants.InformationDock.Right, EESConstants.InformationDock.Left);                
-            }
-            catch (Exception ex)
-            {
-                Panel pnlDumy = new Panel();
-                pnlDumy.Size = new Size(250, 500);
-                this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", pnlDumy, false);
-                BISTel.PeakPerformance.Client.CommonLibrary.LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-            }
-        }
-
-        #endregion
                 
         void filter_Click(object sender, EventArgs e)
         {
@@ -4398,521 +4003,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _arrColPMReCalc.Add(Definition.COPY_MODEL.PM_MEAN_SAMPLE_COUNT);
             }
 
-        }
-
-        
-        private LinkedList GetCopyModelList(string mainYN, bool hasSubConfigs, string sourceConfigRawID, string targetConfigRawID)
-        {
-            LinkedList llstConfigurationInfo = new LinkedList();
-            #region setting configuration info.
-
-            llstConfigurationInfo.Add(Definition.DynamicCondition_Condition_key.USER_ID,
-                                      this.sessionData.UserRawID);
-
-            llstConfigurationInfo.Add(Definition.CONDITION_KEY_MAIN_YN, mainYN);
-            llstConfigurationInfo.Add(Definition.CONDITION_KEY_HAS_SUBCONFIG, hasSubConfigs);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.SOURCE_MODEL_CONFIG_RAWID, sourceConfigRawID);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.TARGET_MODEL_CONFIG_RAWID, targetConfigRawID);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_INTERLOCK,
-                                      this._popUp.CONTEXT_INTERLOCK);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_USE_EXTERNAL_SPEC_LIMIT,
-                                      this._popUp.CONTEXT_USE_EXTERNAL_SPEC_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_AUTO_CALCULATION,
-                                      this._popUp.CONTEXT_AUTO_CALCULATION);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_AUTO_GENERATE_SUB_CHART,
-                                      this._popUp.CONTEXT_AUTO_GENERATE_SUB_CHART);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_ACTIVE, this._popUp.CONTEXT_ACTIVE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_MODE, this._popUp.CONTEXT_MODE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_SAMPLE_COUNT,
-                                      this._popUp.CONTEXT_SAMPLE_COUNT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_MANAGE_TYPE,
-                                      this._popUp.CONTEXT_MANAGE_TYPE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_AUTO_SETTING,
-                                      this._popUp.CONTEXT_AUTO_SETTING);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_GENERATE_SUB_CHART_WITH_INTERLOCK,
-                                      this._popUp.CONTEXT_GENERATE_SUB_CHART_WITH_INTERLOCK);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_GENERATE_SUB_CHART_WITH_AUTO_CALCULATION,
-                                      this._popUp.CONTEXT_GENERATE_SUB_CHART_WITH_AUTO_CALCULATION);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_INHERIT_THE_SPEC_OF_MAIN,
-                                      this._popUp.CONTEXT_INHERIT_THE_SPEC_OF_MAIN);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_USE_NORMALIZATION_VALUE,
-                                      this._popUp.CONTEXT_USE_NORMALIZATION_VALUE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_CONTEXT_INFORMATION,
-                                      this._popUp.CONTEXT_CONTEXT_INFORMATION); //SPC-1218, KBLEE
-
-            //SPC-676 by Louis
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.CONTEXT_CHART_DESCRIPTION, this._popUp.CONTEXT_CHART_DESCRIPTION);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MASTER_SPEC_LIMIT,
-                                      this._popUp.LIMIT_MASTER_SPEC_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_RAW, this._popUp.LIMIT_RAW);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MEAN, this._popUp.LIMIT_MEAN);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_STD, this._popUp.LIMIT_STD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_RANGE, this._popUp.LIMIT_RANGE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_EWMA_MEAN, this._popUp.LIMIT_EWMA_MEAN);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_EWMA_STD, this._popUp.LIMIT_EWMA_STD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_EWMA_RANGE, this._popUp.LIMIT_EWMA_RANGE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MA, this._popUp.LIMIT_MA);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MS, this._popUp.LIMIT_MS);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MR, this._popUp.LIMIT_MR);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_TECHNICAL_LIMIT, this._popUp.LIMIT_TECHNICAL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MOVING_OPTIONS,
-                                      this._popUp.LIMIT_MOVING_OPTIONS);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_MEAN_OPTIONS,
-                                      this._popUp.LIMIT_MEAN_OPTIONS);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_ZONE_A, this._popUp.LIMIT_ZONE_A);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_ZONE_B, this._popUp.LIMIT_ZONE_B);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_ZONE_C, this._popUp.LIMIT_ZONE_C);
-
-            if(USE_SUSPENSION_YN)
-            {
-                llstConfigurationInfo.Add(Definition.COPY_MODEL.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION, 
-                    this._popUp.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION);
-            }
-           
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.RULE_RULE_SELECTION,
-                                      this._popUp.RULE_RULE_SELECTION);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_PARAMETER_CATEGORY,
-                                      this._popUp.OPTION_PARAMETER_CATEGORY);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_CALCULATE_PPK,
-                                      this._popUp.OPTION_CALCULATE_PPK);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_PRIORITY, this._popUp.OPTION_PRIORITY);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_SAMPLE_COUNTS,
-                                      this._popUp.OPTION_SAMPLE_COUNTS);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_DAYS, this._popUp.OPTION_DAYS);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_DEFAULT_CHART_TO_SHOW,
-                                      this._popUp.OPTION_DEFAULT_CHART_TO_SHOW);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_CHART_UDC,
-                                      this._popUp.OPTION_CHART_UDC);//2015-03-12 dkshin CHART UDC COLUMN 추가 관련 Data History
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_AUTO_CALC_TYPE, this._popUp.AUTO_AUTO_CALC_TYPE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_RAW_PERIOD, this._popUp.AUTO_SAMPLE_RAW_PERIOD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_RAW_CNT, this._popUp.AUTO_SAMPLE_RAW_CNT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_RAW_CALC_CNT, this._popUp.AUTO_SAMPLE_RAW_CALC_CNT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_STATS_PERIOD, this._popUp.AUTO_SAMPLE_STATS_PERIOD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_STATS_CNT, this._popUp.AUTO_SAMPLE_STATS_CNT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_STATS_CALC_CNT, this._popUp.AUTO_SAMPLE_STATS_CALC_CNT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_WITHOUT_OOS_YN, this._popUp.AUTO_SAMPLE_WITHOUT_OOS_YN);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_AUTO_CALCULATION_PERIOD,
-                                      this._popUp.AUTO_AUTO_CALCULATION_PERIOD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_AUTO_CALCULATION_COUNT,
-                                      this._popUp.AUTO_AUTO_CALCULATION_COUNT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_MINIMUM_SAMPLES_TO_USE,
-                                      this._popUp.AUTO_MINIMUM_SAMPLES_TO_USE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_DEFAULT_PERIOD,
-                                      this._popUp.AUTO_DEFAULT_PERIOD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_MAXIMUM_PERIOD_TO_USE,
-                                      this._popUp.AUTO_MAXIMUM_PERIOD_TO_USE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_CONTROL_LIMIT_TO_USE,
-                                      this._popUp.AUTO_CONTROL_LIMIT_TO_USE);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_CONTROL_LIMIT_THREASHOLD,
-                                      this._popUp.AUTO_CONTROL_LIMIT_THREASHOLD);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_CALCULATION_WITH_SHIFT_COMPENSATION,
-                                      this._popUp.AUTO_CALCULATION_WITH_SHIFT_COMPENSATION);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_CALCULATION_WITHOUT_IQR_FILTER,
-                                      this._popUp.AUTO_CALCULATION_WITHOUT_IQR_FILTER);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_RAW_CONTROL_LIMIT,
-                                      this._popUp.AUTO_RAW_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_MEAN_CONTROL_LIMIT,
-                                      this._popUp.AUTO_MEAN_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_STD_CONTROL_LIMIT,
-                                      this._popUp.AUTO_STD_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_RANGE_CONTROL_LIMIT,
-                                      this._popUp.AUTO_RANGE_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_EWMA_MEAN_CONTROL_LIMIT,
-                                      this._popUp.AUTO_EWMA_MEAN_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_EWMA_STD_CONTROL_LIMIT,
-                                      this._popUp.AUTO_EWMA_STD_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_EWMA_RANGE_CONTROL_LIMIT,
-                                      this._popUp.AUTO_EWMA_RANGE_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_MA_CONTROL_LIMIT,
-                                      this._popUp.AUTO_MA_CONTROL_LIMIT);
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_MS_CONTROL_LIMIT,
-                                      this._popUp.AUTO_MS_CONTROL_LIMIT);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_CALCULATION_THRESHOLD_OFF_YN,
-                                      this._popUp.AUTO_THRESHOLD_FUNTION);
-
-            //spc-1155 by stella
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_MR_CONTROL_LIMIT,
-                                      this._popUp.AUTO_MR_CONTROL_LIMIT);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_USE_GLOBAL_YN,
-                                      this._popUp.USE_GLOBAL_YN);
-
-            llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_PRE_CL_COMPARISON_SKIP_YN,
-                                      this._popUp.PRE_CL_COMPARISON_SKIP_YN);
-            if (USE_PM_RE_CALC)
-            {
-                llstConfigurationInfo.Add(Definition.COPY_MODEL.PM_USE_RECALCULATION,
-                                      this._popUp.PM_USE_PM_RE_CALC);
-
-                llstConfigurationInfo.Add(Definition.COPY_MODEL.PM_RAW_SAMPLE_COUNT,
-                                          this._popUp.PM_RAW_SAMPLE_COUNT);
-
-                llstConfigurationInfo.Add(Definition.COPY_MODEL.PM_MEAN_SAMPLE_COUNT,
-                                          this._popUp.PM_MEAN_SAMPLE_COUNT);
-            }
-
-            llstConfigurationInfo.Add(COLUMN.CHANGED_ITEMS, this.CompareCopyModel(llstConfigurationInfo));
-
-            #endregion
-
-            return llstConfigurationInfo;
-        }
-
-        private string CompareCopyModel(LinkedList llstConfigurationInfo)
-        {
-            string key = string.Empty;
-            string changedItems = string.Empty;
-
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (_arrColConfig.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "Config,";
-                    break;
-                }
-            }
-
-            //SPC-1218, KBLEE, START
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (_arrColContext.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "Context,";
-                    break;
-                }
-            }
-            //SPC-1218, KBLEE, END
-
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (_arrColOption.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "Option,";
-                    break;
-                }
-            }
-
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (_arrColAutoCalc.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "AutoCalc,";
-                    break;
-                }
-
-            }
-
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (_arrColLimit.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "Limit,";
-                    break;
-                }
-            }
-
-            //spc-1361
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (_arrColRule.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "Rule,";
-                    break;
-                }
-            }
-
-            if(USE_SUSPENSION_YN)
-            {
-                //AlarmSuspension
-                for (int i = 0; i < llstConfigurationInfo.Count; i++)
-                {
-                    key = llstConfigurationInfo.GetKey(i).ToString();
-
-                    if (_arrColSuspension.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                    {
-                        changedItems += "AlarmSuspensionConfig,";
-                    }
-                }
-            }
-
-            if (USE_PM_RE_CALC)
-            {
-                for (int i = 0; i < llstConfigurationInfo.Count; i++)
-                {
-                    key = llstConfigurationInfo.GetKey(i).ToString();
-
-                    if (_arrColPMReCalc.Contains(key) && llstConfigurationInfo[key].ToString() == Definition.YES)
-                    {
-                        changedItems += "PM ReCalc,";
-                        break;
-                    }
-                }
-            }
-
-            for (int i = 0; i < llstConfigurationInfo.Count; i++)
-            {
-                key = llstConfigurationInfo.GetKey(i).ToString();
-
-                if (key == Definition.COPY_MODEL.CONTEXT_CHART_DESCRIPTION && llstConfigurationInfo[key].ToString() == Definition.YES)
-                {
-                    changedItems += "ETC,";
-                    break;
-                }
-            }
-
-            changedItems = changedItems.Length==0 ? changedItems : changedItems.Substring(0, changedItems.Length - 1);
-            return changedItems;
-        }
-
-        public void bbtnCopyModel_Click_1(object sender, EventArgs e)
-        {
-            if (this._popUp != null)
-            {
-                this._popUp.ShowDialog();
-            }
-        }
-
-        //SPC-855 by Louis
-        private bool CompareSpecLimit(DataSet SourceData, DataSet TargetData, string comparetype)
-        {
-            string sourceUSL = "";
-            string sourceLSL = "";
-            string sourceRawUCL = "";
-            string sourceRawLCL = "";
-            string sourceUpperControl = "";
-            string sourceLowerControl = "";
-            string sourceRawid = "";
-            string targetUSL = "";
-            string targetLSL = "";
-            string targetRawUCL = "";
-            string targetRawLCL = "";
-            string targetUpperControl = "";
-            string targetLowerControl = "";
-            string targetRawid = "";
-
-            if (SourceData != null && SourceData.Tables.Count > 0 && SourceData.Tables[0].Rows.Count > 0)
-            {
-                DataRow drSource = SourceData.Tables[0].Rows[0];
-
-                sourceUSL = drSource[COLUMN.UPPER_SPEC].ToString();
-                sourceLSL = drSource[COLUMN.LOWER_SPEC].ToString();
-                sourceRawUCL = drSource[COLUMN.RAW_UCL].ToString();
-                sourceRawLCL = drSource[COLUMN.RAW_LCL].ToString();
-                sourceUpperControl = drSource[COLUMN.UPPER_CONTROL].ToString();
-                sourceLowerControl = drSource[COLUMN.LOWER_CONTROL].ToString();
-                sourceRawid = drSource[COLUMN.RAWID].ToString();
-            }
-
-            if (TargetData != null && TargetData.Tables.Count > 0 && TargetData.Tables[0].Rows.Count > 0)
-            {
-                DataRow drTarget = TargetData.Tables[0].Rows[0];
-
-                if (comparetype == "111")
-                {
-                    targetUSL = sourceUSL;
-                    targetLSL = sourceLSL;
-                    targetRawUCL = sourceRawUCL;
-                    targetRawLCL = sourceRawLCL;
-                    targetUpperControl = sourceUpperControl;
-                    targetLowerControl = sourceLowerControl;
-                    targetRawid = sourceRawid;
-                }
-                else if (comparetype == "110")
-                {
-                    targetUSL = sourceUSL;
-                    targetLSL = sourceLSL;
-                    targetRawUCL = sourceRawUCL;
-                    targetRawLCL = sourceRawLCL;
-                    targetUpperControl = drTarget[COLUMN.UPPER_CONTROL].ToString();
-                    targetLowerControl = drTarget[COLUMN.LOWER_CONTROL].ToString();
-                    targetRawid = drTarget[COLUMN.RAWID].ToString();
-                }
-                else if (comparetype == "101")
-                {
-                    targetUSL = sourceUSL;
-                    targetLSL = sourceLSL;
-                    targetRawUCL = drTarget[COLUMN.RAW_UCL].ToString();
-                    targetRawLCL = drTarget[COLUMN.RAW_LCL].ToString();
-                    targetUpperControl = sourceUpperControl;
-                    targetLowerControl = sourceLowerControl;
-                    targetRawid = drTarget[COLUMN.RAWID].ToString();
-                }
-                else if (comparetype == "100")
-                {
-                    targetUSL = sourceUSL;
-                    targetLSL = sourceLSL;
-                    targetRawUCL = drTarget[COLUMN.RAW_UCL].ToString();
-                    targetRawLCL = drTarget[COLUMN.RAW_LCL].ToString();
-                    targetUpperControl = drTarget[COLUMN.UPPER_CONTROL].ToString();
-                    targetLowerControl = drTarget[COLUMN.LOWER_CONTROL].ToString();
-                    targetRawid = drTarget[COLUMN.RAWID].ToString();
-                }
-                else if (comparetype == "011")
-                {
-                    targetUSL = drTarget[COLUMN.UPPER_SPEC].ToString();
-                    targetLSL = drTarget[COLUMN.LOWER_SPEC].ToString();
-                    targetRawUCL = sourceRawUCL;
-                    targetRawLCL = sourceRawLCL;
-                    targetUpperControl = sourceUpperControl;
-                    targetLowerControl = sourceLowerControl;
-                    targetRawid = drTarget[COLUMN.RAWID].ToString();
-                }
-                else if (comparetype == "010")
-                {
-                    targetUSL = drTarget[COLUMN.UPPER_SPEC].ToString();
-                    targetLSL = drTarget[COLUMN.LOWER_SPEC].ToString();
-                    targetRawUCL = sourceRawUCL;
-                    targetRawLCL = sourceRawLCL;
-                    targetUpperControl = drTarget[COLUMN.UPPER_CONTROL].ToString();
-                    targetLowerControl = drTarget[COLUMN.LOWER_CONTROL].ToString();
-                    targetRawid = drTarget[COLUMN.RAWID].ToString();
-                }
-                else if (comparetype == "001")
-                {
-                    targetUSL = drTarget[COLUMN.UPPER_SPEC].ToString();
-                    targetLSL = drTarget[COLUMN.LOWER_SPEC].ToString();
-                    targetRawUCL = drTarget[COLUMN.RAW_UCL].ToString();
-                    targetRawLCL = drTarget[COLUMN.RAW_LCL].ToString();
-                    targetUpperControl = sourceUpperControl;
-                    targetLowerControl = sourceLowerControl;
-                    targetRawid = drTarget[COLUMN.RAWID].ToString();
-                }
-            }
-
-            return CheckSpecLimit(targetUSL, targetLSL, targetRawUCL, targetRawLCL, targetUpperControl, targetLowerControl, targetRawid);
-        }
-
-        private bool CheckSpecLimit(string targetUSL, string targetLSL, string targetRawUCL, string targetRawLCL, string targetUpperControl, string targetLowerControl, string targetRawid)
-        {
-            double dUpper = 0;
-            double dLower = 0;
-
-            #region usl & ucl(raw,mean)
-
-            if (!string.IsNullOrEmpty(targetUSL) && !string.IsNullOrEmpty(targetUpperControl))
-            {
-                dUpper = double.Parse(targetUSL);
-                dLower = double.Parse(targetUpperControl);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_USL_SMALLER_MEAN_UCL", new string[]{targetRawid, "USL", "MEAN UCL"}, null);
-                    return false;
-                }
-            }
-
-            if (!string.IsNullOrEmpty(targetUSL) && !string.IsNullOrEmpty(targetRawUCL))
-            {
-                dUpper = double.Parse(targetUSL);
-                dLower = double.Parse(targetRawUCL);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "USL", "RAW UCL" }, null);
-                    return false;
-                }
-            }
-
-            #endregion
-
-            #region lsl & lcl(raw,mean)
-
-            if (!string.IsNullOrEmpty(targetLSL) && !string.IsNullOrEmpty(targetLowerControl))
-            {
-                dUpper = double.Parse(targetLowerControl);
-                dLower = double.Parse(targetLSL);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "MEAN LCL", "LSL" }, null);
-                    return false;
-                }
-            }
-
-            if (!string.IsNullOrEmpty(targetLSL) && !string.IsNullOrEmpty(targetRawLCL))
-            {
-                dUpper = double.Parse(targetRawLCL);
-                dLower = double.Parse(targetLSL);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "RAW LCL", "LSL" }, null);
-                    return false;
-                }
-            }
-            #endregion
-
-            #region lsl & ucl(raw,mean)
-            if (!string.IsNullOrEmpty(targetLSL) && !string.IsNullOrEmpty(targetUpperControl))
-            {
-                dUpper = double.Parse(targetUpperControl);
-                dLower = double.Parse(targetLSL);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "MEAN UCL", "LSL" }, null);
-                    return false;
-                }
-            }
-
-            if (!string.IsNullOrEmpty(targetLSL) && !string.IsNullOrEmpty(targetRawUCL))
-            {
-                dUpper = double.Parse(targetRawUCL);
-                dLower = double.Parse(targetLSL);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "RAW UCL", "LSL" }, null);
-                    return false;
-                }
-            }
-            #endregion
-
-            #region usl & lcl(raw,mean)
-            if (!string.IsNullOrEmpty(targetUSL) && !string.IsNullOrEmpty(targetLowerControl))
-            {
-                dUpper = double.Parse(targetUSL);
-                dLower = double.Parse(targetLowerControl);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "USL", "MEAN LCL" }, null);
-                    return false;
-                }
-            }
-
-            if (!string.IsNullOrEmpty(targetUSL) && !string.IsNullOrEmpty(targetRawLCL))
-            {
-                dUpper = double.Parse(targetUSL);
-                dLower = double.Parse(targetRawLCL);
-
-                if (dUpper < dLower)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_VALIDATION", new string[] { targetRawid, "USL", "MEAN LCL" }, null);
-                    return false;
-                }
-            }
-            #endregion
-
-            return true;
         }
 
         public void setComponentCondition(LinkedList llCondition)
@@ -5118,145 +4208,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         }
 
-        // SPC-3177
-        private bool isValidByStandardForSave(ArrayList arrTempRawID, ArrayList arrTempSpecRawID)
-        {
-            // target model table
-            DataSet _dsTemp = (DataSet)this.bsprData.DataSource;
-            EnumerableRowCollection<DataRow> targetDataRows = _dsTemp.Tables[0].AsEnumerable().Where(r => arrTempRawID.Contains(r.Field<string>(Definition.CONDITION_KEY_CHART_ID)) || arrTempSpecRawID.Contains(r.Field<string>(Definition.CONDITION_KEY_CHART_ID)));
-            DataTable dtModel = targetDataRows.CopyToDataTable();
-
-            return isValidByStandard(dtModel);
-        }
-
-        private bool isValidByStandardForPaste(ArrayList arrTotalConfigList)
-        {
-            string sourceConfigRawID = null;
-            string[] targetConfigRawIDs = new string[arrTotalConfigList.Count];
-            bool chgSpecLimit = false, chgContext = false;
-            for (int i = 0; i < arrTotalConfigList.Count; i++)
-            {
-                LinkedList llCopyModel = (LinkedList)arrTotalConfigList[i];
-                if (i == 0)
-                {
-                    sourceConfigRawID = llCopyModel[Definition.COPY_MODEL.SOURCE_MODEL_CONFIG_RAWID].ToString();
-                    chgSpecLimit = "Y".Equals(llCopyModel[Definition.COPY_MODEL.LIMIT_MASTER_SPEC_LIMIT].ToString());
-                    chgContext = "Y".Equals(llCopyModel[Definition.COPY_MODEL.CONTEXT_CONTEXT_INFORMATION].ToString());
-                }
-
-                targetConfigRawIDs[i] = llCopyModel[Definition.COPY_MODEL.TARGET_MODEL_CONFIG_RAWID].ToString();
-            }
-
-            // target model table
-            DataSet _dsTemp = (DataSet)this.bsprData.DataSource;
-            EnumerableRowCollection<DataRow> targetDataRows = _dsTemp.Tables[0].AsEnumerable().Where(r => targetConfigRawIDs.Contains(r.Field<string>(Definition.CONDITION_KEY_CHART_ID)));
-            DataTable dtModel = targetDataRows.CopyToDataTable();
-
-            // set changed value - spec limit
-            if (chgSpecLimit && sourceConfigRawID != null)
-            {
-                DataSet sourceSpecData = _wsSPC.GetSourseConfigSpecData(sourceConfigRawID);
-
-                if (sourceSpecData != null && sourceSpecData.Tables.Count > 0 && sourceSpecData.Tables[0].Rows.Count > 0)
-                {
-                    string srcUSL = sourceSpecData.Tables[0].Rows[0][COLUMN.UPPER_SPEC].ToString();
-                    string srcLSL = sourceSpecData.Tables[0].Rows[0][COLUMN.LOWER_SPEC].ToString();
-
-                    foreach (DataRow dr in dtModel.Rows)
-                    {
-                        dr[Definition.COL_USL] = srcUSL;
-                        dr[Definition.COL_LSL] = srcLSL;
-                    }
-                }
-            }
-
-            // set changed value - context
-            if (chgContext && sourceConfigRawID != null)
-            {
-                LinkedList llstData = new LinkedList();
-                llstData.Add(COLUMN.MODEL_CONFIG_RAWID, sourceConfigRawID);
-                DataSet sourceContextData = _wsSPC.GetSPCModelContextInfo(llstData.GetSerialData());
-
-                if (sourceContextData != null && sourceContextData.Tables.Count > 0 && sourceContextData.Tables[0].Rows.Count > 0)
-                {
-                    object srcModuleId = null, srcProductId = null, srcRecipeId = null, srcStepId = null;
-                    bool srcHasModuleId = false, srcHasProductId = false, srcHasRecipeId = false, srcHasStepId = false;
-                    foreach (DataRow dr in sourceContextData.Tables[0].Rows)
-                    {
-                        if (Definition.CONDITION_KEY_MODULE_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
-                        {
-                            srcHasModuleId = true;
-                            srcModuleId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        } else if (Definition.CONDITION_KEY_PRODUCT_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
-                        {
-                            srcHasProductId = true;
-                            srcProductId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        } else if (Definition.CONDITION_KEY_RECIPE_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
-                        {
-                            srcHasRecipeId = true;
-                            srcRecipeId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        } else if (Definition.CONDITION_KEY_STEP_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
-                        {
-                            srcHasStepId = true;
-                            srcStepId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        }
-                    }
-
-                    string[] columnNames = (from dc in dtModel.Columns.Cast<DataColumn>() select dc.ColumnName).ToArray();
-                    foreach (DataRow dr in dtModel.Rows)
-                    {
-                        if (columnNames.Contains(Definition.CONDITION_KEY_MODULE_ID) && srcHasModuleId) dr[Definition.CONDITION_KEY_MODULE_ID] = srcModuleId;
-                        if (columnNames.Contains(Definition.CONDITION_KEY_PRODUCT_ID) && srcHasProductId) dr[Definition.CONDITION_KEY_PRODUCT_ID] = srcProductId;
-                        if (columnNames.Contains(Definition.CONDITION_KEY_RECIPE_ID) && srcHasRecipeId) dr[Definition.CONDITION_KEY_RECIPE_ID] = srcRecipeId;
-                        if (columnNames.Contains(Definition.CONDITION_KEY_STEP_ID) && srcHasStepId) dr[Definition.CONDITION_KEY_STEP_ID] = srcStepId;
-                    }
-                }
-            }
-
-            return isValidByStandard(dtModel);
-        }
-
-        private bool isValidByStandard(DataTable dtModel)
-        {
-            bool isValid = true;
-
-            // set data
-            dtModel.TableName = Definition.CONDITION_KEY_MODEL;
-
-            dtModel.Columns[COLUMN.CHART_ID].ColumnName = COLUMN.MODEL_CONFIG_RAWID;
-            dtModel.Columns.Add(Definition.CONDITION_KEY_EQP_MODEL);
-
-            foreach (DataRow r in dtModel.Rows)
-            {
-                r[Definition.CONDITION_KEY_EQP_MODEL] = this._sEQPModel;
-            }
-
-            dtModel.AcceptChanges();
-
-            // validation
-            LinkedList lnkLst = new LinkedList();
-            lnkLst.Add(Definition.CONDITION_KEY_MODEL, dtModel);
-
-            EESProgressBar.ShowProgress(this, "ANALYZING DATA", false);
-            DataSet dsResult = _wsSPC.FindAndValidationStandardModel(lnkLst.GetSerialData());
-            EESProgressBar.CloseProgress(this);
-
-            DataTable dtResult = dsResult.Tables[Definition.CONDITION_KEY_RESULT];
-            EnumerableRowCollection<DataRow> drInvalid = dtResult.AsEnumerable().Where(r => r.Field<string>(Definition.CONDITION_KEY_RESULT) == Definition.VALID_STATE.INVALID);
-            isValid = (drInvalid.Count() < 1);
-
-            // show result
-            if (!isValid)
-            {
-                BISTel.eSPC.Page.Modeling.Popup.StandardInvalidPopup popup = new BISTel.eSPC.Page.Modeling.Popup.StandardInvalidPopup();
-                popup.data = drInvalid.CopyToDataTable();
-                popup.InitializePopup();
-                popup.ShowDialog(this);
-            }
-
-            return isValid;
-        }
-
         private void bsprData_ButtonClicked(object sender, EditorNotifyEventArgs e)
         {
             try
@@ -5294,7 +4245,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         bSpreadDetail.ActiveSheet.Cells[e.Row, i].BackColor = Color.Transparent;
 
-                        if (i == (int)iDetailColIdx.ALARM_LEVEL || i == (int)iDetailColIdx.SPC_RULE_NO || i == (int)iDetailColIdx.OCAP || i == (int)iDetailColIdx.RULE_ORDER)
+                        if (i == (int)iDetailColIdx.SELECT || i == (int)iDetailColIdx.ALARM_LEVEL || i == (int)iDetailColIdx.SPC_RULE_NO || i == (int)iDetailColIdx.OCAP || i == (int)iDetailColIdx.RULE_ORDER)
                             bSpreadDetail.ActiveSheet.Cells[e.Row, i].Locked = false;
                         else
                         {
