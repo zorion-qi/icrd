@@ -17,8 +17,6 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         MultiSPCModelDataCall _dataCall = new MultiSPCModelDataCall();
         CommonData _commondata = new CommonData();
 
-        bool _isATT = false;
-
         public virtual DataSet GetVirtualGroupList(byte[] param)
         {
             return _dataCall.GetVirtualGroupList(param);
@@ -90,7 +88,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             try
             {
-                bResult = _dataCall.SaveSPCModelSpecData(param, _isATT);
+                bResult = _dataCall.SaveSPCModelSpecData(param);
                 if (bResult)
                 {
                     LinkedList llstParam = new LinkedList();

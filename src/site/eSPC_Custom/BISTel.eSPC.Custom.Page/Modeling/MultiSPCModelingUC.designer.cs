@@ -90,7 +90,7 @@
             // 
             // btpnlRule
             // 
-            this.btpnlRule.BssClass = "TitlePanel";
+            this.btpnlRule.BssClass = "";
             this.btpnlRule.Controls.Add(this.panel2);
             this.btpnlRule.Controls.Add(this.bbtnListRule);
             this.btpnlRule.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -127,7 +127,7 @@
             this.btpnlRule.ShowMinButton = false;
             this.btpnlRule.Size = new System.Drawing.Size(759, 227);
             this.btpnlRule.TabIndex = 5;
-            this.btpnlRule.Title = "Rule List&OCAP";
+            this.btpnlRule.Title = "Rule List & OCAP";
             this.btpnlRule.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
             this.btpnlRule.TitleFont = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
             this.btpnlRule.TopPadding = 5;
@@ -208,7 +208,6 @@
             this.bSpreadDetail.UseWidthMemory = true;
             this.bSpreadDetail.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
             this.bSpreadDetail.WhenDeleteUseModify = false;
-            this.bSpreadDetail.Change += new FarPoint.Win.Spread.ChangeEventHandler(this.bSpreadDetail_Change);
             this.bSpreadDetail.ComboSelChange += new FarPoint.Win.Spread.EditorNotifyEventHandler(this.bSpreadDetail_ComboSelChange);
             bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
             bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
