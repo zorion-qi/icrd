@@ -90,7 +90,7 @@
             // 
             // btpnlRule
             // 
-            this.btpnlRule.BssClass = "";
+            this.btpnlRule.BssClass = "TitlePanel";
             this.btpnlRule.Controls.Add(this.panel2);
             this.btpnlRule.Controls.Add(this.bbtnListRule);
             this.btpnlRule.Dock = System.Windows.Forms.DockStyle.Fill;
