@@ -229,26 +229,28 @@ namespace eSPCCustomWebService
         [WebMethod]
         public bool SaveSPCModelSpecData(byte[] param)
         {
-            //bool bResult = false;
-            //try
-            //{
-            //    BISTel.eSPC.Business.Server.Modeling.SPCModelBusiness spcModelBusiness = new BISTel.eSPC.Business.Server.Modeling.SPCModelBusiness();
-
-            //    bResult = spcModelBusiness.SaveSPCModelSpecData(param);
-            //}
-            //catch (Exception ex)
-            //{
-            //    EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
-            //    return false;
-            //}
-
-            //return bResult;
-
             bool bResult = false;
             try
             {
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 bResult = server.SaveSPCModelSpecData(param);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+                return false;
+            }
+            return bResult;
+        }
+
+        [WebMethod]
+        public bool RefreshSPCModelSpecData(byte[] param)
+        {
+            bool bResult = false;
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                bResult = server.RefreshSPCModelSpecData(param);
             }
             catch (Exception ex)
             {
