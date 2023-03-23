@@ -11,23 +11,28 @@
 				<ButtonKey>BTN_COLLAPSE_ALL</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
-			</button>		
+			</button>
 			<button index="2">
+				<ButtonKey>BTN_MULTI_REFRESH</ButtonKey>
+				<ButtonVisible>true</ButtonVisible>
+				<UserContextMenu>false</UserContextMenu>
+			</button>			
+			<button index="3">
 				<ButtonKey>BTN_VALIDATION</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
-			<button index="3">
+			<button index="4">
 				<ButtonKey>BTN_SPC_SAVE</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>false</UserContextMenu>
 			</button>
-			<button index="4">
+			<button index="5">
 				<ButtonKey>BTN_SPC_EXPORT</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>true</UserContextMenu>
 			</button>
-			<button index="5">
+			<button index="6">
 				<ButtonKey>BTN_SPC_IMPORT</ButtonKey>
 				<ButtonVisible>true</ButtonVisible>
 				<UserContextMenu>true</UserContextMenu>

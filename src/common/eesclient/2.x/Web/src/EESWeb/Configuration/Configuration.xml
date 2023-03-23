@@ -205,7 +205,7 @@
     <!-- if debug=true, display trace information on exception form. -->
     <exception_form enabled="true" debug="false"/>
     <!-- dbconfig dbType = ORACLE (default) | MSSQL | GAUSS -->
-    <dbconfig dbType="GAUSS" useCustom="false" filefullpath="D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\common\eesclient\2.x\Web\src\EESWeb\Configuration\DBInfo_Linux_Gauss.config.txt" dummy="c:\Program Files\BISTel\EES\Configuration\dummy.txt" />
+    <dbconfig dbType="GAUSS" useCustom="false" filefullpath="D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\Web\src\EESWeb\Configuration\DBInfo_Linux_Gauss.config.txt" dummy="c:\Program Files\BISTel\EES\Configuration\dummy.txt" />
     <!-- linux: http://192.168.7.205/EES/Configuration/DBInfo.config.txt -->
     <!-- filefullpathx86="C:\Program Files (x86)\BISTel\EES\Configuration\DBInfo.config" -->
     <globalization useglobalization="false" datetimeformat="yyyy-MM-dd HH:mm:ss.fff" numberseparator="."></globalization>
@@ -1482,6 +1482,7 @@
 	<button name="BTN_COLLAPSE_ALL"                  tooltip="Collapse All"                        group="Edit"         path="/images/Skin2/6_1 Element_Function Button/images/FNC_ZoomOut.gif" />
 	<button name="BTN_VALIDATION"                    tooltip="Validation"                          group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_CheckOut.gif" />
 	<button name="BTN_SPC_SAVE"                      tooltip="Save"                                group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_Save.gif" />
+  <button name="BTN_MULTI_REFRESH"                   tooltip="Multi Refresh"                        group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_MultiUpload.gif" />
     <button name="BTN_SPC_EXPORT"                    tooltip="Export"                              group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_ExportExcel.gif" />
     <button name="BTN_SPC_IMPORT"                    tooltip="Import"                              group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_ImportExcel.gif" />
 	
