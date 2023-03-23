@@ -43,7 +43,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         eSPCWebService _wsSPC = null;
         eSPCCustomWebService _wsSPCCustom = null;
 
-        public BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
+        //public BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
 
         Initialization _Initialization;
         MultiLanguageHandler _mlthandler;
@@ -371,7 +371,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             //rule no
             llstData.Clear();
-            _dsRuleNo = _wsCustomSPC.GetRuleNoList(llstData.GetSerialData());
+            _dsRuleNo = _wsSPCCustom.GetRuleNoList(llstData.GetSerialData());
             if (!DataUtil.IsNullOrEmptyDataSet(_dsRuleNo))
             {
                 _ruleNos = new string[_dsRuleNo.Tables[0].Rows.Count];
@@ -382,7 +382,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
 
             //rule info
-            _dsRuleInfo = _wsCustomSPC.GetRuleInfo(llstData.GetSerialData());
+            _dsRuleInfo = _wsSPCCustom.GetRuleInfo(llstData.GetSerialData());
             if (!DataUtil.IsNullOrEmptyDataSet(_dsRuleInfo))
             {
                 _ruleInfoLink = new LinkedList();
@@ -626,7 +626,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
             }
 
-            setComponentCondition(llCondition);
+            //setComponentCondition(llCondition);
 
             //this.ConfigListDataBinding();
             this.SpreadDataBinding();
@@ -651,8 +651,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         }
         public void InitializePage()
         {
-            this._wsSPC = new WebServiceController<eSPCWebService>().Create();
-            this._wsCustomSPC = new WebServiceController<BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService>().Create();
+            //this._wsSPC = new WebServiceController<eSPCWebService>().Create();
+            //this._wsCustomSPC = new WebServiceController<BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService>().Create();
             if (this._wsSPC == null)
                 this._wsSPC = new WebServiceController<eSPCWebService>().Create();
             if (this._wsSPCCustom == null)
@@ -2391,7 +2391,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (name.Equals("BTN_VALIDATION"))
             {
                 //todo
-                string validationResult=Validation();
+                string validationResult = Validation();
                 if (validationResult.Length > 0)
                 {
                     MSGHandler.DisplayMessage(MSGType.Information, validationResult, null, null);
@@ -2426,6 +2426,35 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 //ImportBsprData();
                 this.OpenExcelImport();
+            }
+            else if (name.Equals("BTN_MULTI_REFRESH"))
+            {
+                if (bsprData.ActiveSheet.RowCount <= 0) return;
+
+                ArrayList arrTempSpecRawID = new ArrayList();
+                ArrayList arrTempSpecMainYN = new ArrayList();
+                for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
+                {
+                    var selectYN = bsprData.ActiveSheet.Cells[i, this._ColIdx_SELECT].Value;
+
+                    if (selectYN == null || !"TRUE".Equals(selectYN.ToString().ToUpper()))
+                        continue;
+
+                    arrTempSpecRawID.Add(bsprData.ActiveSheet.Cells[i, this._ColIdx_CHART_ID].Value);
+                    arrTempSpecMainYN.Add(bsprData.ActiveSheet.Cells[i, this._ColIdx_MAIN_YN].Value);
+                }
+                LinkedList lnkLst = new LinkedList();
+                lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                lnkLst.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                bool bResult=_wsSPCCustom.RefreshSPCModelSpecData(lnkLst.GetSerialData());
+                if (!bResult)
+                {
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("SPC Model 刷新失败！"));
+                    return;
+                }
             }
         }
 
@@ -3077,7 +3106,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         lnkLst.Add(TABLE.MODEL_RULE_OPT_MST_SPC, dtRuleOpt);
 
 
-                        bResult = this._wsCustomSPC.SaveSPCModelSpecData(lnkLst.GetSerialData());
+                        bResult = this._wsSPCCustom.SaveSPCModelSpecData(lnkLst.GetSerialData());
 
                         if (!bResult)
                         {
