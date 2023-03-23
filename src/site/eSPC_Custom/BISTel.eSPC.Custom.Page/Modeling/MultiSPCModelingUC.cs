@@ -2295,11 +2295,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private void ExpandExcute(bool bExpand, DataTable dt)
         {
-            int iStart = -1;
+            int iStart = 0;
             int iEnd = 0;
             foreach (var chartId in _arrMainChartIds)
             {
                 var row = dt.Select(string.Format("MAIN_YN='Y' AND {0}='{1}'", COLUMN.CHART_ID, chartId), MAIN_SPREAD_SORT_RULE).FirstOrDefault();
+                string modeId = row[COLUMN.MODEL_RAWID].ToString();
                 int mainIdx = dt.Rows.IndexOf(row);
 
                 this.bsprData.ActiveSheet.Rows[mainIdx].BackColor = Color.LightGreen;
@@ -2309,20 +2310,29 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     _dictExpand[chartId.ToString()] = bExpand ? false : true;
                 }
 
-                if (iStart == -1)
-                    iStart = mainIdx;
-                else
-                    iEnd = mainIdx;
+                //if (iStart == -1)
+                //    iStart = mainIdx;
+                //else
+                //    iEnd = mainIdx;
 
-                if (iEnd > iStart)
-                {
-                    this.bsprData.ActiveSheet.Rows[iStart + 1, iEnd - 1].Visible = bExpand;
-                    iStart = iEnd;
-                }
+                //if (iEnd >= iStart + 2)
+                //{
+                //    this.bsprData.ActiveSheet.Rows[iStart + 1, iEnd - 1].Visible = bExpand;
+                //    iStart = iEnd;
+                //}
+                
+                int iSubCount = dt.Select(string.Format("MAIN_YN='N' AND {0}='{1}'", COLUMN.MODEL_RAWID, modeId), MAIN_SPREAD_SORT_RULE).Length;
+                if (iSubCount == 0)
+                    continue;
+
+                iStart = mainIdx + 1;
+                iEnd = mainIdx + iSubCount;
+                if (iEnd >= iStart)
+                    this.bsprData.ActiveSheet.Rows[iStart, iEnd].Visible = bExpand;
             }
 
-            if (bExpand == false)
-                this.bsprData.ActiveSheet.Rows[iEnd + 1, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
+            //if (bExpand == false && iEnd <= this.bsprData.ActiveSheet.RowCount - 2)
+            //    this.bsprData.ActiveSheet.Rows[iEnd + 1, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
         }
 
         private void ExpandAll(bool bExpand)
@@ -2341,7 +2351,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 DataSet ds = this.bsprData.ActiveSheet.DataSource as DataSet;
                 if (ds.Tables[0].Select("MAIN_YN='N'").Length == 0)
+                {
+                    stopwatch.Stop();
+                    LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, bExpand ? "EXPAND" : "COLLAPSE"));
+                    EESProgressBar.CloseProgress(this);
+
                     return;
+                }
 
                 this.ExpandExcute(false, ds.Tables[0]);
             }
@@ -3447,8 +3463,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         }
 
                         this.CopyToRuleDetail(selectedRange);
-
-                        this.bsprData.ActiveSheet.Cells[selectedRange.Row, (int)iColIdx.MODIFY, selectedRange.Row + selectedRange.RowCount - 1, (int)iColIdx.MODIFY].Value = true;
+                        if (_copyRange != null)
+                            this.bsprData.ActiveSheet.Cells[selectedRange.Row, (int)iColIdx.MODIFY, selectedRange.Row + _copyRange.RowCount - 1, (int)iColIdx.MODIFY].Value = true;
                         this.SetButtonEnable("BTN_SPC_SAVE", false);
 
                     }
