@@ -43,17 +43,17 @@ namespace BISTel.eSPC.Custom.Page.Popup
         //    get { return _parentColumns; }
         //}
 
-        public string ModelGroupName
-        {
-            set { _modelgroupName = value; }
-            get { return _modelgroupName; }
-        }
+        //public string ModelGroupName
+        //{
+        //    set { _modelgroupName = value; }
+        //    get { return _modelgroupName; }
+        //}
 
-        public ArrayList ParentChartIds
-        {
-            set { _parentChartIds = value; }
-            get { return _parentChartIds; }
-        }
+        //public ArrayList ParentChartIds
+        //{
+        //    set { _parentChartIds = value; }
+        //    get { return _parentChartIds; }
+        //}
 
         public IExcelImporter ExcelImporter
         {
@@ -70,8 +70,8 @@ namespace BISTel.eSPC.Custom.Page.Popup
         private int _ColIdx_CHART_ID = -1;
 
         //private Columns _parentColumns = null;
-        private string _modelgroupName = string.Empty;
-        private ArrayList _parentChartIds = null;
+        //private string _modelgroupName = string.Empty;
+        //private ArrayList _parentChartIds = null;
 
         private IExcelImporter _IExcelImporter;
         private ArrayList _alNewList = new ArrayList();
