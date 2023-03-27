@@ -3305,6 +3305,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         bResult = this._wsSPCCustom.SaveSPCModelSpecData(lnkLst.GetSerialData());
 
+                        if (bResult)
+                        {
+                            LinkedList lnkLstRefresh = new LinkedList();
+                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                            bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                        }
+
                         if (!bResult)
                         {
                             base.MsgClose();
@@ -3582,6 +3590,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (e.Button == MouseButtons.Left && e.Column == (int)iColIdx.SELECT)
             {
                 var selectRange = this.bsprData.ActiveSheet.GetSelection(0);
+                if (selectRange == null)
+                    return;
                 bool bChecked = Convert.ToBoolean(this.bsprData.GetCellValue(e.Row, e.Column)) == true;
                 ArrayList selectCheckedIds = new ArrayList(), selectUnCheckedIds = new ArrayList();
                 for (int j = 0; j < selectRange.RowCount; j++)
@@ -3594,7 +3604,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     if (!bCheckedTemp && !selectUnCheckedIds.Contains(sConfigRawID))
                         selectUnCheckedIds.Add(sConfigRawID);
 
-                    if (selectRange.Row + j != e.Row)
+                    //if (selectRange.Row + j != e.Row)
                         this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
                 }
                 ArrayList[] senderInfo = new ArrayList[] { selectCheckedIds, selectUnCheckedIds };
@@ -4684,6 +4694,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             try
             {
+                base.MsgShow("Loading...");
+
                 if (e.Column == (int)iColIdx.DETAIL)
                 {
                     //this.ClickToExpand(e.Row);
@@ -4707,7 +4719,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         senderInfo = (ArrayList[])sender;
                     }
 
-
                     this.RefreshDetailSpread(senderInfo);
                     this.bsprData.LeaveCellAction();
                 }
@@ -4727,10 +4738,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             string sConfigRawID = this.bsprData.ActiveSheet.GetText(row, this._ColIdx_CHART_ID);
             bool bCheckedTemp = this.bsprData.ActiveSheet.GetText(row, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
             if (bCheckedTemp && !selectCheckedIds.Contains(sConfigRawID))
-                selectCheckedIds.Add(sConfigRawID);
+                selectUnCheckedIds.Add(sConfigRawID);
 
             if (!bCheckedTemp && !selectUnCheckedIds.Contains(sConfigRawID))
-                selectUnCheckedIds.Add(sConfigRawID);
+                selectCheckedIds.Add(sConfigRawID);
         }
 
 
