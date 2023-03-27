@@ -268,7 +268,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #endregion
         //测试用
         private const bool TEST_DEFAULT_LOAD_ALL = false;
-        private const string MAIN_SPREAD_SORT_RULE = "MODEL_RAWID ASC,CHART_ID ASC";
+        private const string MAIN_SPREAD_SORT_RULE = "MODEL_RAWID ASC,MAIN_YN DESC,CHART_ID ASC";
         private Dictionary<string, bool> _dictExpand = new Dictionary<string, bool>();
         private ArrayList _arrMainChartIds = new ArrayList();
         //private ArrayList _arrAllChartIds = new ArrayList();
@@ -1206,6 +1206,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 this.SetSpreadColumnProperty();
 
+                //set width
+                int iLength = this._dtTableOriginal.Rows.Count.ToString().Length;
+                this.bsprData.ActiveSheet.RowHeader.Columns[0].Width = 30 + iLength * 8;
+
                 stopwatch.Stop();
                 LogHandler.ClientLogWrite(string.Format("Process=[Loading],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
             }
@@ -1319,14 +1323,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             DataTable dtSPCModelChartList = new DataTable();
             dtSPCModelChartList.TableName = "MODEL_CHART_LIST";
+            DataColumn idColumn = new DataColumn(COLUMN.CHART_ID, typeof(long));            
 
             #region [1.Add columns]
 
             dtSPCModelChartList.Columns.Add(" ");
             dtSPCModelChartList.Columns.Add(COLUMN.SELECT, typeof(Boolean));
-            dtSPCModelChartList.Columns.Add("MODIFY", typeof(Boolean));                       
-            dtSPCModelChartList.Columns.Add(COLUMN.CHART_ID);
-            dtSPCModelChartList.Columns.Add(COLUMN.MODEL_RAWID);
+            dtSPCModelChartList.Columns.Add("MODIFY", typeof(Boolean));
+            //dtSPCModelChartList.Columns.Add(COLUMN.CHART_ID, typeof(long));
+            dtSPCModelChartList.Columns.Add(idColumn);
+            dtSPCModelChartList.PrimaryKey = new DataColumn[] { idColumn };
+            dtSPCModelChartList.Columns.Add(COLUMN.MODEL_RAWID, typeof(long));
             dtSPCModelChartList.Columns.Add(COLUMN.PARAM_ALIAS);
             dtSPCModelChartList.Columns.Add(COLUMN.MAIN_YN);          
             
@@ -1751,7 +1758,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bsprData.UseAutoSort = false;
             this.bsprData.ActiveSheet.ActiveColumn.ResetSortIndicator();
 
-            this.bsprData.LeaveCellAction();
+            this.bsprData.LeaveCellAction();            
         }
 
         private void SetMainModelStyle()
@@ -1862,7 +1869,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this.bsprData.ActiveSheet.Columns[_ColIdx_SELECT].CellType = cbct;
                 this.bsprData.ActiveSheet.Columns[_ColIdx_SELECT].Locked = false;
                 this.bsprData.ActiveSheet.Columns[_ColIdx_SELECT].HorizontalAlignment = FarPoint.Win.Spread.CellHorizontalAlignment.Center;
-                
+
             }
 
             for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
@@ -2106,6 +2113,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 bool isCollapsed = buttonCell.Text.Equals(EXPAND_TEXT);
                 DataSet dsOld = (DataSet)this.bsprData.ActiveSheet.DataSource;
                 DataTable dt = dsOld.Tables[0];
+                //dt.Columns[this._ColIdx_CHART_ID].DataType = typeof(int);
+                //dt.Columns[this._ColIdx_MODEL_RAWID].DataType = typeof(int);
 
                 EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
 
@@ -2467,12 +2476,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private void ExpandAllNew(bool bExpand)
         {
             EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
+
             Stopwatch stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            if (bExpand)
+            int iRowCount = this.bsprData.ActiveSheet.RowCount;
+            if (bExpand && iRowCount < this._dtTableOriginal.Rows.Count)
             {
-                this.bsprData.DataSet = this._dtTableOriginal;
+                //this.bsprData.DataSet = this._dtTableOriginal;
+                DataSet dsOld = (DataSet)this.bsprData.ActiveSheet.DataSource;
+                DataTable dt = dsOld.Tables[0];
+                if (dt.PrimaryKey.Length == 0)
+                {
+                    var keys = new DataColumn[1];
+                    keys[0] = dt.Columns[this._ColIdx_CHART_ID];
+                    dt.PrimaryKey = keys;
+                }
+
+                dt.Merge(this._dtTableOriginal, true);
+                //dt.AcceptChanges();
+
+                DataView dv = dt.DefaultView;
+                dv.Sort = MAIN_SPREAD_SORT_RULE;
+
+                DataSet dsNew = new DataSet();
+                dsNew.Tables.Add(dv.ToTable());
+
+                this.bsprData.ActiveSheet.DataSource = dsNew;
             }
 
             this.RefreshMainModelCache("", bExpand);
@@ -2485,6 +2515,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             stopwatch.Stop();
             LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, bExpand ? "EXPAND" : "COLLAPSE"));
+
             EESProgressBar.CloseProgress(this);
         }
 
@@ -3577,15 +3608,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (e.Button == MouseButtons.Left && e.Column == (int)iColIdx.SELECT)
             {
                 var selectRange = this.bsprData.ActiveSheet.GetSelection(0);
-                bool bChecked = Convert.ToBoolean(this.bsprData.GetCellValue(e.Row, e.Column)) == true;
-                for (int j = 0; j < selectRange.RowCount; j++)
+                if (selectRange != null)
                 {
-                    EditorNotifyEventArgs args = new EditorNotifyEventArgs(null, null, selectRange.Row + j, e.Column);
-                    this.bsprData_ButtonClicked(null, args);
-                    if (selectRange.Row + j != e.Row)
-                        this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
+                    bool bChecked = Convert.ToBoolean(this.bsprData.GetCellValue(e.Row, e.Column)) == true;
+                    for (int j = 0; j < selectRange.RowCount; j++)
+                    {
+                        EditorNotifyEventArgs args = new EditorNotifyEventArgs(null, null, selectRange.Row + j, e.Column);
+                        this.bsprData_ButtonClicked(null, args);
+                        if (selectRange.Row + j != e.Row)
+                            this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
+                    }
                 }
-
             }
         }
 
