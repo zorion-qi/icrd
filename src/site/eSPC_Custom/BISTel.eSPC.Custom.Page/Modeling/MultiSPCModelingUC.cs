@@ -258,7 +258,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private string[] _ruleListColumns, _ruleNos, _Ocaps, _alarmLevels;
         private bool _selectChartIdChanged = false;
         private ArrayList _selectChartIdArray;
-        private LinkedList _ruleInfoLink,_ruleOptInfoLink,_selectChartRowInfo;
+        private LinkedList _ruleInfoLink,_ruleOptInfoLink;
         private DataSet _dsOcap, _dsAlarmLevel, _dsRuleNo, _dsRuleInfo;
         private const string _lockColume = "'Center line','LCL','UCL','USL','LSL','UTL','LTL','zone A','zone B','zone C','lambda'";
         private const string _unlockColumeSC = "'60','61','62','63'";
@@ -803,7 +803,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this._dtRuleOpt = new DataTable();
 
             _selectChartIdArray = new ArrayList();
-            _selectChartRowInfo = new LinkedList();
+            //_selectChartRowInfo = new LinkedList();
         }
 
 
@@ -2264,19 +2264,24 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         }
 
 
-        private void RefreshDetailSpread(int iRow)
+        private void RefreshDetailSpread(ArrayList[] senderInfo)
         {
-            DataSet ds = this.bSpreadDetail.DataSource as DataSet;
-            string sConfigRawID = this.bsprData.ActiveSheet.GetText(iRow, this._ColIdx_CHART_ID);
-            bool bChecked = this.bsprData.ActiveSheet.GetText(iRow, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
+            //DataSet ds = this.bSpreadDetail.DataSource as DataSet;
+            //string sConfigRawID = this.bsprData.ActiveSheet.GetText(iRow, this._ColIdx_CHART_ID);
+            //bool bChecked = this.bsprData.ActiveSheet.GetText(iRow, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
 
-            if (!bChecked)
+            //if (!bChecked)
+            foreach(string sConfigRawID in senderInfo[1])
             {
                 if (!_selectChartIdArray.Contains(sConfigRawID))
                 {
                     _selectChartIdChanged = true;
                     _selectChartIdArray.Add(sConfigRawID);
-                    _selectChartRowInfo.Add(sConfigRawID, iRow);
+                    //_selectChartRowInfo.Add(sConfigRawID, iRow);
+                }
+                else
+                {
+                    continue;
                 }
 
                 string ruleRowsIndex = string.Empty;
@@ -2323,13 +2328,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                 }
             }
-            else
+            //else
+            foreach (string sConfigRawID in senderInfo[0])
             {
                 if (_selectChartIdArray.Contains(sConfigRawID))
                 {
                     _selectChartIdChanged = true;
                     _selectChartIdArray.Remove(sConfigRawID);
-                    _selectChartRowInfo.Remove(sConfigRawID);
+                    //_selectChartRowInfo.Remove(sConfigRawID);
                 }
             }
 
@@ -2339,12 +2345,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 string sConfigRawIDTemp = this.bSpreadDetail.ActiveSheet.GetText(i, (int)iDetailColIdx.MODEL_CONFIG_RAWID);
 
-                if (bChecked)
+                if (senderInfo[0].Contains(sConfigRawIDTemp))
                 {
-                    if (sConfigRawID.Equals(sConfigRawIDTemp))
-                    {
-                        removeIndex.Push(i);
-                    }
+                    removeIndex.Push(i);
                 }
 
                 string[] items = (string[])_selectChartIdArray.ToArray(typeof(string));
@@ -3333,6 +3336,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         bResult = this._wsSPCCustom.SaveSPCModelSpecData(lnkLst.GetSerialData());
 
+                        if (bResult)
+                        {
+                            LinkedList lnkLstRefresh = new LinkedList();
+                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                            bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                        }
+
                         if (!bResult)
                         {
                             base.MsgClose();
@@ -3560,7 +3571,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 string modelConfigRawid = modelRuleOcapInfo.GetKey(i).ToString();
                 string[] ruleOcapInfo = modelRuleOcapInfo[modelConfigRawid].ToString().Split('@');
 
-                int rowIndex=(int)_selectChartRowInfo[modelConfigRawid];
+                //int rowIndex = _lstMainModel.FirstOrDefault(o => o.RawId == modelConfigRawid).RowIndex;
+                DataRow row = this._dtTableOriginal.Select().FirstOrDefault(o => modelConfigRawid.Equals(o[COLUMN.CHART_ID]));
+                int rowIndex = this._dtTableOriginal.Rows.IndexOf(row);
                 bsprData.ActiveSheet.Cells[rowIndex, this._ColIdx_RULE_LIST].Value = ruleOcapInfo[0].Substring(1);
                 bsprData.ActiveSheet.Cells[rowIndex, this._ColIdx_OCAP_ACTION].Value = ruleOcapInfo[1].Substring(1);
 
@@ -3608,17 +3621,27 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (e.Button == MouseButtons.Left && e.Column == (int)iColIdx.SELECT)
             {
                 var selectRange = this.bsprData.ActiveSheet.GetSelection(0);
-                if (selectRange != null)
+                if (selectRange == null)
+                    return;
+                bool bChecked = Convert.ToBoolean(this.bsprData.GetCellValue(e.Row, e.Column)) == true;
+                ArrayList selectCheckedIds = new ArrayList(), selectUnCheckedIds = new ArrayList();
+                for (int j = 0; j < selectRange.RowCount; j++)
                 {
-                    bool bChecked = Convert.ToBoolean(this.bsprData.GetCellValue(e.Row, e.Column)) == true;
-                    for (int j = 0; j < selectRange.RowCount; j++)
-                    {
-                        EditorNotifyEventArgs args = new EditorNotifyEventArgs(null, null, selectRange.Row + j, e.Column);
-                        this.bsprData_ButtonClicked(null, args);
-                        if (selectRange.Row + j != e.Row)
-                            this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
-                    }
+                    string sConfigRawID = this.bsprData.ActiveSheet.GetText(selectRange.Row + j, this._ColIdx_CHART_ID);
+                    bool bCheckedTemp = this.bsprData.ActiveSheet.GetText(selectRange.Row + j, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
+                    if (bCheckedTemp && !selectCheckedIds.Contains(sConfigRawID))
+                        selectCheckedIds.Add(sConfigRawID);
+
+                    if (!bCheckedTemp && !selectUnCheckedIds.Contains(sConfigRawID))
+                        selectUnCheckedIds.Add(sConfigRawID);
+
+                    //if (selectRange.Row + j != e.Row)
+                        this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
                 }
+                ArrayList[] senderInfo = new ArrayList[] { selectCheckedIds, selectUnCheckedIds };
+                EditorNotifyEventArgs args = new EditorNotifyEventArgs(null, null, -1, e.Column);
+                this.bsprData_ButtonClicked(senderInfo, args);
+
             }
         }
 
@@ -4702,6 +4725,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             try
             {
+                base.MsgShow("Loading...");
+
                 if (e.Column == (int)iColIdx.DETAIL)
                 {
                     //this.ClickToExpand(e.Row);
@@ -4711,7 +4736,21 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
                 else if (e.Column == (int)iColIdx.SELECT)
                 {
-                    this.RefreshDetailSpread(e.Row);
+                    ArrayList[] senderInfo = null;
+                    if (e.Row != -1)
+                    {
+                        ArrayList selectCheckedIds = new ArrayList(), selectUnCheckedIds = new ArrayList();
+
+                        GetBsprDataModelCheckInfo(e.Row, ref selectCheckedIds, ref selectUnCheckedIds);
+
+                        senderInfo = new ArrayList[] { selectCheckedIds, selectUnCheckedIds };
+                    }
+                    else
+                    {
+                        senderInfo = (ArrayList[])sender;
+                    }
+
+                    this.RefreshDetailSpread(senderInfo);
                     this.bsprData.LeaveCellAction();
                 }
             }
@@ -4723,6 +4762,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 EESProgressBar.CloseProgress(this);
             }
+        }
+
+        private void GetBsprDataModelCheckInfo(int row, ref ArrayList selectCheckedIds, ref ArrayList selectUnCheckedIds)
+        {
+            string sConfigRawID = this.bsprData.ActiveSheet.GetText(row, this._ColIdx_CHART_ID);
+            bool bCheckedTemp = this.bsprData.ActiveSheet.GetText(row, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
+            if (bCheckedTemp && !selectCheckedIds.Contains(sConfigRawID))
+                selectUnCheckedIds.Add(sConfigRawID);
+
+            if (!bCheckedTemp && !selectUnCheckedIds.Contains(sConfigRawID))
+                selectCheckedIds.Add(sConfigRawID);
         }
 
 

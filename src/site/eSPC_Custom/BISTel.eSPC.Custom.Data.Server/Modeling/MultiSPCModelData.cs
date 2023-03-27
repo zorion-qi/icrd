@@ -89,9 +89,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             try
             {
                 bResult = _dataCall.SaveSPCModelSpecData(param);
-                if (bResult)
-                {
-                    bResult = RefreshSPCModelSpecData(param);
+                //if (bResult)
+                //{
+                //    bResult = RefreshSPCModelSpecData(param);
                     //LinkedList llstParam = new LinkedList();
                     //llstParam.SetSerialData(param);
 
@@ -149,7 +149,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     //    Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
                     //    msgBussiness.SetSPCModel(llstCondition.GetSerialData());
                     //}
-                }
+                //}
             }
             catch (Exception ex)
             {
