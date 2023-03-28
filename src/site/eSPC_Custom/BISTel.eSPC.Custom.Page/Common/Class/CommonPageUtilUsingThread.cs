@@ -42,7 +42,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
                     else
                         _ws = new WebServiceController<eSPCCustomWebService>().Create();
                 }
-                _ws.Timeout = 300000;
+                //_ws.Timeout = 300000;
 
                 GetModelMstSpc_Multi(dsReturn, param, lstTask);
                 GetModelConfigMstSpc_Multi(dsReturn, param, lstTask);

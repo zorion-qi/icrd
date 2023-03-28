@@ -124,7 +124,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         //SPC-676 ChartDesc
         private int _ColIdx_CHART_DESCRIPTION = 0;
-
+        //new column for OCAP
+        private int _ColIdx_OCAP_FULL_INFO = 0;
         #endregion
 
 
@@ -274,6 +275,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         //private ArrayList _arrAllChartIds = new ArrayList();
         private CellRange _copyRange = null;
         private List<SPCMainModelCache> _lstMainModel = new List<SPCMainModelCache>();
+        private const int WEBSERVICE_TIMEOUT = 300000;
         #region ::: Constructor
 
         public MultiSPCModelingUC()
@@ -363,10 +365,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _dsAlarmLevel = _wsSPC.GetCodeData(llstData.GetSerialData());
             if (!DataUtil.IsNullOrEmptyDataSet(_dsAlarmLevel))
             {
-                _alarmLevels = new string[_dsAlarmLevel.Tables[0].Rows.Count];
-                for (int i=0;i< _dsAlarmLevel.Tables[0].Rows.Count; i++)
+                _alarmLevels = new string[_dsAlarmLevel.Tables[0].Rows.Count + 1];
+                _alarmLevels[0] = "";
+                for (int i = 0; i < _dsAlarmLevel.Tables[0].Rows.Count; i++)
                 {
-                    _alarmLevels[i] = _dsAlarmLevel.Tables[0].Rows[i]["CODE"].ToString();
+                    _alarmLevels[i + 1] = _dsAlarmLevel.Tables[0].Rows[i]["CODE"].ToString();
                 }
             }
 
@@ -630,6 +633,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //setComponentCondition(llCondition);
 
             //this.ConfigListDataBinding();
+
+            this.ReleaseDataCaches();
             this.SpreadDataBinding();
         }
 
@@ -659,6 +664,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this._wsSPC = new WebServiceController<eSPCWebService>().Create();
             if (this._wsSPCCustom == null)
                 this._wsSPCCustom = new WebServiceController<eSPCCustomWebService>().Create();
+
+            this._wsSPC.Timeout = WEBSERVICE_TIMEOUT;
+            this._wsSPCCustom.Timeout = WEBSERVICE_TIMEOUT;
 
             this._mlthandler = MultiLanguageHandler.getInstance();
             this._lang = MultiLanguageHandler.getInstance();
@@ -810,7 +818,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #endregion
         private void OpenExcelImport()
         {
-            //this.ExpandAll(true);
+            //this.ExpandAllNew(true);
 
             Popup.ImportSPCModel importPopup = new Popup.ImportSPCModel();
             //importPopup.ClientSize.Width
@@ -825,7 +833,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             importPopup.ShowDialog(this);
             if (importPopup.DialogResult == DialogResult.OK)
             {
-                //todo
+                this.UpdateRulesByExcel();
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_IMPORT", null, null);
             }
         }
         
@@ -1210,6 +1219,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 int iLength = this._dtTableOriginal.Rows.Count.ToString().Length;
                 this.bsprData.ActiveSheet.RowHeader.Columns[0].Width = 30 + iLength * 8;
 
+                this.SetButtonEnable("BTN_SPC_SAVE", false);
+
                 stopwatch.Stop();
                 LogHandler.ClientLogWrite(string.Format("Process=[Loading],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
             }
@@ -1360,6 +1371,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             dtSPCModelChartList.Columns.Add(RULE_LIST);
             dtSPCModelChartList.Columns.Add(OCAP_ACTION);
             //dtSPCModelChartList.Columns.Add(COLUMN.ALARM_LEVEL_CD);
+            dtSPCModelChartList.Columns.Add("OCAP_INFO");
 
             dtSPCModelChartList.Columns.Add(COLUMN.CHART_DESCRIPTION);
             dtSPCModelChartList.Columns.Add(COLUMN.UPPER_SPEC);
@@ -1507,6 +1519,29 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                 drChartList[_ColIdx_OCAP_ACTION] = string.Format("{0},[RULE{1},{2}]", drChartList[_ColIdx_OCAP_ACTION], drRuleMsts[i][dictRule[COLUMN.SPC_RULE_NO]], drRuleMsts[i][dictRule[COLUMN.OCAP_LIST]]);
                             }
                         }
+
+                        var arrRuleRawId = drRuleMsts.Select(o => o[COLUMN.RAWID].ToString()).ToArray();
+                        if (arrRuleRawId != null && arrRuleRawId.Length > 0)
+                        {
+                            StringBuilder sb = new StringBuilder();
+                            foreach (var item in arrRuleRawId)
+                            {
+                                if (sb.Length > 0)
+                                {
+                                    sb.AppendFormat("OR {0}='{1}'", COLUMN.MODEL_RULE_RAWID, item);
+                                }
+                                else
+                                {
+                                    sb.AppendFormat("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, item);
+                                }
+                            }
+
+                            if (sb.Length > 0)
+                            {
+                                DataRow[] drRuleOptions = this._dtRuleOpt.Select(sb.ToString());
+                                drChartList[_ColIdx_OCAP_FULL_INFO] = this.GetOCAPFullInfo(drRuleMsts, drRuleOptions);
+                            }
+                        }
                     }
 
                     dtSPCModelChartList.Rows.Add(drChartList);
@@ -1544,6 +1579,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this._ColIdx_RULE_LIST = dtSPCModelChartList.Columns.IndexOf(RULE_LIST);
             this._ColIdx_OCAP_ACTION = dtSPCModelChartList.Columns.IndexOf(OCAP_ACTION);
             //this._ColIdx_ALARM_LEVEL_CD = dtSPCModelChartList.Columns.IndexOf(COLUMN.ALARM_LEVEL_CD);
+            this._ColIdx_OCAP_FULL_INFO = dtSPCModelChartList.Columns.IndexOf("OCAP_INFO");
             this._ColIdx_CHART_DESCRIPTION = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_DESCRIPTION);
             this._ColIdx_UPPER_SPEC = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_SPEC);
             this._ColIdx_LOWER_SPEC = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_SPEC);
@@ -1638,6 +1674,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //this.bsprData.ActiveSheet.Columns[_ColIdx_INTERLOCK_YN].Locked = false;
             this.bsprData.ActiveSheet.Columns[this._ColIdx_MODEL_RAWID].Visible = false;
             //this.bsprData.ActiveSheet.Columns[this._ColIdx_ALARM_LEVEL_CD].Visible = false;
+            this.bsprData.ActiveSheet.Columns[this._ColIdx_OCAP_FULL_INFO].Visible = false;
 
             //push column indexs which can edit into the cache 
             _arrEditableIndex.Clear();
@@ -1735,7 +1772,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     continue;
                 }
 
-                if(cIdx == _ColIdx_EWMA_RANGE_CENTER_LINE)
+                if(cIdx == _ColIdx_EWMA_RANGE_CENTER_LINE || cIdx == _ColIdx_OCAP_FULL_INFO)
                 {
                     this.bsprData.ActiveSheet.Columns[cIdx].Width = 170;
                     continue;
@@ -2185,8 +2222,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             //Init button
             this.bbtnListRule.Items.Clear();
-            this.bbtnListRule.Items.Add("ADD_PROP");
-            this.bbtnListRule.Items.Add("REMOVE");
+            this.bbtnListRule.Items.Add("BTN_ADD_NEW");
+            this.bbtnListRule.Items.Add("BTN_REMOVE");
             this.bbtnListRule.Items.Add("BTN_APPLY");
             this.bbtnListRule.Show();
             this.bSpreadDetail.ContextMenu = this.bbtnListRule.ContextMenu;
@@ -2644,9 +2681,22 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //added end
             else if (name.Equals("BTN_SPC_EXPORT"))
             {
+                this.MsgClose();
+                EESProgressBar.ShowProgress(this, "Excel exporting...", false);
+                Stopwatch stopwatch = new Stopwatch();
+                stopwatch.Start();
+
                 // JIRA No.SPC-593 [GF]Dara Export Memory Out Issue - 2011.10.05 by ANDREW KO
                 // No.47 on GF Communication Sheet 20110612 V1.21 - 2011.10.05 by ANDREW KO
+
+                this.bsprData.ActiveSheet.Columns[this._ColIdx_OCAP_ACTION].Visible = false;
+                this.bsprData.ActiveSheet.Columns[this._ColIdx_OCAP_FULL_INFO].Visible = true;
                 this.bsprData.Export(false);
+                this.bsprData.ActiveSheet.Columns[this._ColIdx_OCAP_ACTION].Visible = true;
+                this.bsprData.ActiveSheet.Columns[this._ColIdx_OCAP_FULL_INFO].Visible = false;
+
+                LogHandler.ClientLogWrite(string.Format("Process=[Excel Exporting],SPC Model Count=[{0}],Take Time=[{1}]ms", this.bsprData.ActiveSheet.RowCount, stopwatch.ElapsedMilliseconds));
+                EESProgressBar.CloseProgress(this);
             }
             else if (name.Equals("BTN_SPC_IMPORT"))
             {
@@ -2694,6 +2744,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
             {
+                bool rowValidationFlag = true;
                 var modifyYN = bsprData.ActiveSheet.Cells[i, this._ColIdx_MODIFY_YN].Value;
 
                 if (modifyYN == null || !"TRUE".Equals(modifyYN.ToString().ToUpper()))
@@ -2704,8 +2755,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 StringBuilder rowValidationResult = new StringBuilder();
 
                 #region check rule list & ocap
-                string ruleListStr = bsprData.ActiveSheet.Cells[i,this._ColIdx_RULE_LIST].Value.ToString();
-                string ocapActionStr = bsprData.ActiveSheet.Cells[i,this._ColIdx_OCAP_ACTION].Value.ToString();
+                string ruleListStr = string.Empty;
+                if (bsprData.ActiveSheet.Cells[i, this._ColIdx_RULE_LIST].Value != null)
+                    ruleListStr = bsprData.ActiveSheet.Cells[i, this._ColIdx_RULE_LIST].Value.ToString();
+
+                string ocapActionStr = string.Empty;
+                if (bsprData.ActiveSheet.Cells[i, this._ColIdx_OCAP_ACTION].Value != null)
+                    ocapActionStr = bsprData.ActiveSheet.Cells[i, this._ColIdx_OCAP_ACTION].Value.ToString();
 
                 string[] ruleList = ruleListStr.Split(';');
                 string[] ocapActions = ocapActionStr.Split(new string[] { "],[" }, System.StringSplitOptions.RemoveEmptyEntries);
@@ -2713,16 +2769,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 if (ruleList.Length != ocapActions.Length)
                 {
                     rowValidationResult.Append("Rule List 和 OCAP 数量不一致！！");
-                    continue;
+                    rowValidationFlag = false;
                 }
 
-                if (!ocapActionStr.StartsWith("[") || !ocapActionStr.EndsWith("]"))
+                if (rowValidationFlag&&(!ocapActionStr.StartsWith("[") || !ocapActionStr.EndsWith("]")))
                 {
-                    rowValidationResult.Append("OCAP 格式不正确，！！");
-                    continue;
+                    rowValidationResult.Append("OCAP 格式不正确！！");
+                    rowValidationFlag=false;
                 }
 
-                for (int j = 0; j < ruleList.Length; j++)
+                for (int j = 0; rowValidationFlag&& j < ruleList.Length; j++)
                 {
                     string rule = ruleList[j], ruleNo = ruleList[j];
                     if (rule.Contains("RULE"))
@@ -2758,7 +2814,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     foreach(string ocap in ocapArray)
                     {
                         if(!_Ocaps.Contains(ocap))
-                            rowValidationResult.Append(string.Format("Ocap {0} 不存在，请检查！！", ocap));
+                            rowValidationResult.Append(string.Format("OCAP {0} 不存在，请检查！！", ocap));
                     }
                 }
 
@@ -3341,7 +3397,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             LinkedList lnkLstRefresh = new LinkedList();
                             lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
                             lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
-                            bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+
+                            //DEBUG时不发送message
+                            #if (DEBUG)
+                                LogHandler.ClientLogWrite(string.Format("SaveSPCModelSpecData-RESULT={0}", bResult));
+                            #else
+                                LinkedList lnkLstRefresh = new LinkedList();
+                                lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                                lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                                bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                            #endif
+
                         }
 
                         if (!bResult)
@@ -3388,7 +3454,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         public void bbtnListRule_ButtonClick(string name)
         {
-            if (name.Equals("BTN_ADD"))
+            if (name.Equals("BTN_ADD_NEW"))
             {
                 if (_selectChartIdArray.Count <= 0)
                 {
@@ -3471,7 +3537,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 var modelConfigRawid = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.MODEL_CONFIG_RAWID].Value.ToString();
                 var ruleNo = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.SPC_RULE_NO].Value.ToString();
-                var ocap = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Value.ToString();
+
+                string ocap = string.Empty;
+                if (this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Value != null)
+                    ocap = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Value.ToString();
+
                 var ruleOrder = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.RULE_ORDER].Value;
                 var alarmLevel = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL].Value;
 
@@ -3539,6 +3609,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 return;
             }
 
+            if (_selectChartIdArray == null)
+                return;
+
             //清除原来的Rule List & Ocap
             foreach (string chartid in _selectChartIdArray)
             {
@@ -3565,15 +3638,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _dtRuleOpt.ImportRow(row);
             }
 
-
+            DataTable dt = this.bsprData.GetDataSource().Tables[0];
             for (int i=0;i< modelRuleOcapInfo.Count; i++)
             {
                 string modelConfigRawid = modelRuleOcapInfo.GetKey(i).ToString();
                 string[] ruleOcapInfo = modelRuleOcapInfo[modelConfigRawid].ToString().Split('@');
 
                 //int rowIndex = _lstMainModel.FirstOrDefault(o => o.RawId == modelConfigRawid).RowIndex;
-                DataRow row = this._dtTableOriginal.Select().FirstOrDefault(o => modelConfigRawid.Equals(o[COLUMN.CHART_ID]));
-                int rowIndex = this._dtTableOriginal.Rows.IndexOf(row);
+
+                DataRow row = dt.Select().FirstOrDefault(o => modelConfigRawid.Equals(o[COLUMN.CHART_ID].ToString()));
+                int rowIndex = dt.Rows.IndexOf(row);
                 bsprData.ActiveSheet.Cells[rowIndex, this._ColIdx_RULE_LIST].Value = ruleOcapInfo[0].Substring(1);
                 bsprData.ActiveSheet.Cells[rowIndex, this._ColIdx_OCAP_ACTION].Value = ruleOcapInfo[1].Substring(1);
 
@@ -4786,11 +4860,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         bSpreadDetail.ActiveSheet.Cells[e.Row, i].BackColor = Color.Transparent;
 
-                        if (i == (int)iDetailColIdx.SELECT || i == (int)iDetailColIdx.ALARM_LEVEL || i == (int)iDetailColIdx.SPC_RULE_NO || i == (int)iDetailColIdx.OCAP || i == (int)iDetailColIdx.RULE_ORDER)
+                        if (i == (int)iDetailColIdx.SELECT || i == (int)iDetailColIdx.MODEL_CONFIG_RAWID 
+                            || i == (int)iDetailColIdx.ALARM_LEVEL || i == (int)iDetailColIdx.SPC_RULE_NO 
+                            || i == (int)iDetailColIdx.OCAP || i == (int)iDetailColIdx.RULE_ORDER)
                             bSpreadDetail.ActiveSheet.Cells[e.Row, i].Locked = false;
                         else
                         {
-                            if (e.EditingControl != null && i != (int)iDetailColIdx.MODEL_CONFIG_RAWID)
+                            if (e.EditingControl != null)
                                 bSpreadDetail.ActiveSheet.Cells[e.Row, i].Value = "";
                             bSpreadDetail.ActiveSheet.Cells[e.Row, i].Locked = true;
                         }
@@ -4847,6 +4923,272 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this.bSpreadDetail.LeaveCellAction();
                 EESProgressBar.CloseProgress(this);
             }
+        }
+
+        private void ReleaseDataCaches()
+        {
+            try
+            {
+                if (this._dtTableOriginal != null)
+                {
+                    MemoryTool.DataTableRelease(ref this._dtTableOriginal);
+                }
+                this._dtTableOriginal = new DataTable();
+
+                if (this._dtRules != null)
+                {
+                    MemoryTool.DataTableRelease(ref this._dtRules);
+                }
+                this._dtRules = new DataTable();
+
+                if (this._dtRuleOpt != null)
+                {
+                    MemoryTool.DataTableRelease(ref this._dtRuleOpt);
+                }
+                this._dtRuleOpt = new DataTable();
+
+
+                if (this._dsSPCModeData != null)
+                {
+                    MemoryTool.DataSetRelease(ref this._dsSPCModeData);
+                }
+                this._dsSPCModeData = new DataSet();
+            }
+            catch(Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+        }
+
+        private const string TEMPLATE_OF_OCAP = "[RULE{0},{1}{2}{3}]";
+        private const string TEMPLATE_OF_OPTION = "{0}:{1}";
+        private string GetOCAPFullInfo(DataRow[] rules, DataRow[] options)
+        {
+            if (rules == null || rules.Length == 0)
+                return null;
+
+            StringBuilder sbOCAP = new StringBuilder();
+
+            foreach (DataRow rule in rules)
+            {
+                if (sbOCAP.Length > 0)
+                    sbOCAP.Append(",");               
+
+                string sOrderAndLevel = string.Empty;
+                if (rule[COLUMN.ALARM_LEVEL_CD] != DBNull.Value)
+                {
+                    //sOrderAndLevel = rule[COLUMN.ALARM_LEVEL_CD].ToString();
+                    sOrderAndLevel = string.Format(TEMPLATE_OF_OPTION, "ALARM_LEVEL", rule[COLUMN.ALARM_LEVEL_CD].ToString());
+                }
+
+                if (rule[COLUMN.RULE_ORDER] != DBNull.Value)
+                {
+                    //sOrderAndLevel += string.IsNullOrEmpty(sOrderAndLevel) ? rule[COLUMN.RULE_ORDER].ToString() : "," + rule[COLUMN.RULE_ORDER];
+                    if (string.IsNullOrEmpty(sOrderAndLevel))
+                        sOrderAndLevel += string.Format(TEMPLATE_OF_OPTION, "RULE_ORDER", rule[COLUMN.RULE_ORDER].ToString());
+                    else
+                        sOrderAndLevel += "," + string.Format(TEMPLATE_OF_OPTION, "RULE_ORDER", rule[COLUMN.RULE_ORDER].ToString());
+                }
+
+                string ruleRawId = string.Empty;
+                bool iSNew = false;
+                if (rule[COLUMN.RAWID] == DBNull.Value)
+                {
+                    iSNew = true;
+                    ruleRawId = rule["RULE_RAW_ID"].ToString();
+                }
+                else
+                {
+                    ruleRawId = rule[COLUMN.RAWID].ToString();
+                }
+
+                string sOption = string.Empty;
+                foreach (DataRow option in options)
+                {
+                    string mId = string.Empty;
+                    if (iSNew)
+                        mId = option["RULE_RAW_ID"].ToString();
+                    else
+                        mId = option[COLUMN.MODEL_RULE_RAWID].ToString();
+
+                    if (mId != ruleRawId)
+                        continue;
+
+                    if (option[COLUMN.RULE_OPTION_VALUE] != DBNull.Value)
+                    {
+                        sOption += (string.IsNullOrEmpty(sOption) ? "" : ",") + string.Format(TEMPLATE_OF_OPTION, option[COLUMN.OPTION_NAME].ToString(), option[COLUMN.RULE_OPTION_VALUE].ToString());
+                    }
+                }
+
+                sbOCAP.AppendFormat(TEMPLATE_OF_OCAP, 
+                    rule[COLUMN.SPC_RULE_NO].ToString(), 
+                    rule[COLUMN.OCAP_LIST].ToString(), 
+                    (string.IsNullOrEmpty(sOrderAndLevel) ? "" : ",") + sOrderAndLevel, 
+                    (string.IsNullOrEmpty(sOption) ? "" : ",") + sOption);
+            }
+
+            return sbOCAP.ToString();
+        }
+
+        private LinkedList GetRuleListByOCAPInfo(string ocapInfo)
+        {
+            //[RULE37,MA;AL,RULE_ORDER:1,ALARM_LEVEL:S,m:1;n:2]
+            LinkedList llRules = new LinkedList();
+            if (string.IsNullOrEmpty(ocapInfo) == false)
+            {
+                var arrOcapInfos = ocapInfo.Split(new string[] { "],[" }, System.StringSplitOptions.RemoveEmptyEntries);
+                if (arrOcapInfos != null && arrOcapInfos.Length > 0)
+                {
+                    for (int i = 0; i < arrOcapInfos.Length; i++)
+                    {
+                        string info = arrOcapInfos[i].Replace("[", "").Replace("]", "");
+                        var arrOptions = info.Split(',');
+                        if (arrOptions != null && arrOptions.Length > 0)
+                        {
+                            string ruleName = arrOptions[0];
+                            Dictionary<string, string> dict = new Dictionary<string, string>();
+                            if (string.IsNullOrEmpty(ruleName) == false && ruleName.Contains("RULE"))
+                            {
+                                dict.Add(COLUMN.SPC_RULE_NO, ruleName.Replace("RULE", ""));
+                                if (arrOptions.Length > 1)
+                                    dict.Add(COLUMN.OCAP_LIST, arrOptions[1]);
+
+                                if (arrOptions.Length > 2)
+                                {
+                                    for (int j = 2; j < arrOptions.Length; j++)
+                                    {
+                                        string sValue = arrOptions[j];
+                                        var arrValue = sValue.Split(':');
+                                        if (arrValue != null && arrValue.Length == 2)
+                                        {
+                                            dict.Add(arrValue[0], arrValue[1]);
+                                        }
+                                    }
+                                }
+                            }
+                            llRules.Add(ruleName, dict);
+                        }
+                    }
+                }
+            }
+
+            return llRules;
+        }
+
+        private void UpdateRulesByExcel()
+        {
+            DataSet ds = this.bsprData.GetDataSource();
+            DataTable dt = ds.Tables[0];
+            DataRow[] drModify = dt.Select("MODIFY='true' OR MODIFY='True' OR MODIFY='TRUE'");
+            if (drModify != null && drModify.Length > 0)
+            {
+                foreach (DataRow row in drModify)
+                {
+                    string sConfigRawId = row[COLUMN.CHART_ID].ToString();
+                    DataRow oriRow = this._dtTableOriginal.Select(string.Format("{0}='{1}'", COLUMN.CHART_ID, sConfigRawId)).FirstOrDefault();
+                    if (oriRow == null)
+                        continue;
+
+                    if (oriRow[RULE_LIST].ToString().Equals(row[RULE_LIST].ToString()) 
+                        && oriRow[OCAP_ACTION].ToString().Equals(row[OCAP_ACTION].ToString()) 
+                        && oriRow["OCAP_INFO"].ToString().Equals(row["OCAP_INFO"].ToString()))
+                        continue;
+
+                    string newRules = row[RULE_LIST].ToString();
+                    string newOcapInfos = row["OCAP_INFO"].ToString();
+                    var arrNewRules = newRules.Split(';');
+                    var llRules = this.GetRuleListByOCAPInfo(newOcapInfos);
+
+                    if (arrNewRules != null && arrNewRules.Length > 0 
+                        && llRules != null && llRules.Count > 0 
+                        && arrNewRules.Length == llRules.Count)
+                    {
+                        //remove old rules and options
+                        this._dtRules.Select(string.Format("{0}='{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawId)).ToList().ForEach((x) =>
+                        {
+                            this._dtRuleOpt.Select(string.Format("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, x["RAWID"])).ToList().ForEach((y) =>
+                            {
+                                this._dtRuleOpt.Rows.Remove(y);
+                            });
+                            this._dtRules.Rows.Remove(x);
+                        });
+
+                        if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
+                        {
+                            this._dtRuleOpt.Columns.Add("RULE_RAW_ID", typeof(string));
+                        }
+
+                        if (this._dtRules.Columns.Contains("RULE_RAW_ID") == false)
+                        {
+                            this._dtRules.Columns.Add("RULE_RAW_ID", typeof(string));
+                        }
+
+                        //add new rules and options
+                        for (int i = 0; i < arrNewRules.Length; i++)
+                        {
+                            string key = arrNewRules[i];                            
+                            if (llRules[key] != null)
+                            {
+                                string newRuleId = Guid.NewGuid().ToString();
+                                DataRow drRule = this._dtRules.NewRow();
+                                drRule["RULE_RAW_ID"] = newRuleId;
+                                drRule[COLUMN.MODEL_CONFIG_RAWID] = sConfigRawId;
+                                drRule[COLUMN.USE_MAIN_SPEC_YN] = "Y";
+
+                                Dictionary<string, string> dict = (Dictionary<string, string>)llRules[key];
+                                string sSpcRuleNo = string.Empty;
+                                if (dict.TryGetValue(COLUMN.SPC_RULE_NO, out sSpcRuleNo))
+                                {
+                                    drRule[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
+                                    dict.Remove(COLUMN.SPC_RULE_NO);
+                                }
+
+                                if (dict.TryGetValue(COLUMN.OCAP_LIST, out string sOcapList))
+                                {
+                                    drRule[COLUMN.OCAP_LIST] = sOcapList;
+                                    dict.Remove(COLUMN.OCAP_LIST);
+                                }
+
+                                if (dict.TryGetValue("RULE_ORDER", out string sRuleOrder))
+                                {
+                                    drRule[COLUMN.RULE_ORDER] = sRuleOrder;
+                                    dict.Remove("RULE_ORDER");
+                                }
+
+                                if (dict.TryGetValue("ALARM_LEVEL", out string sAlarmLevel))
+                                {
+                                    drRule[COLUMN.ALARM_LEVEL_CD] = sAlarmLevel;
+                                    dict.Remove("ALARM_LEVEL");
+                                }
+
+                                if (string.IsNullOrEmpty(sSpcRuleNo) == false)
+                                {
+                                    foreach (var item in dict.Keys)
+                                    {
+                                        string tValue = dict[item];
+                                        string[] optInfo = _ruleOptInfoLink[string.Format("{0}_{1}", sSpcRuleNo, item)].ToString().Split('_');
+
+                                        DataRow drOpt = this._dtRuleOpt.NewRow();
+                                        drOpt["RULE_RAW_ID"] = newRuleId;
+                                        drOpt[COLUMN.RULE_OPTION_NO] = optInfo[0];
+                                        drOpt[COLUMN.RULE_OPTION_VALUE] = tValue;
+                                        drOpt[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
+                                        drOpt[COLUMN.OPTION_NAME] = optInfo[1];
+                                        drOpt[COLUMN.DESCRIPTION] = optInfo[2];
+                                        this._dtRuleOpt.Rows.Add(drOpt);
+                                    }
+                                }
+
+                                this._dtRules.Rows.Add(drRule);
+                            }
+                        }
+
+                        //accept changes to datatable
+                        this._dtRuleOpt.AcceptChanges();
+                        this._dtRules.AcceptChanges();
+                    }
+                }
+            }           
         }
     }
 

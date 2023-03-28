@@ -195,7 +195,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
                 int colWidth = (int)col.ColumnWidth;
                 bool colVisible = true;
                 var colType = ColumnType.Null;
-                if (colName.Trim().Equals("") || colName.Trim().Equals(COLUMN.MODEL_RAWID))
+                if (colName.Trim().Equals("") || colName.Trim().Equals(COLUMN.MODEL_RAWID) || colName.Trim().Equals("OCAP"))
                     colVisible = false;
                 else if(colName.Trim().Equals(COLUMN.SELECT) || colName.Trim().Equals("MODIFY"))
                 {
@@ -500,14 +500,14 @@ namespace BISTel.eSPC.Custom.Page.Popup
                     {
                         string sInputNumber = dNumber.ToString("0.##########", CultureInfo.CreateSpecificCulture("en-GB"));
 
-                        if (sInputNumber.Contains("."))
-                        {
-                            string[] sTemp = sInputNumber.Split('.');
-                            if (sTemp[1].Length % 2 != 0)
-                            {
-                                sInputNumber += "0";
-                            }
-                        }
+                        //if (sInputNumber.Contains("."))
+                        //{
+                        //    string[] sTemp = sInputNumber.Split('.');
+                        //    if (sTemp[1].Length % 2 != 0)
+                        //    {
+                        //        sInputNumber += "0";
+                        //    }
+                        //}
                         this.bSpreadData.ActiveSheet.SetText(rowIndex, dci.ColumnIndex, sInputNumber);
                         sText = sInputNumber;
 
@@ -1023,22 +1023,27 @@ namespace BISTel.eSPC.Custom.Page.Popup
                 if (this.bSpreadData.ActiveSheet == null)
                     this.bSpreadData.Sheets.AddRange(new FarPoint.Win.Spread.SheetView[] { this.bSpreadData_Sheet1 });
             }
-            finally
-            {
-                MsgClose();
-                //this.bSpreadData.Locked = true;
-                //this._validatePass = false;
-            }
+            //finally
+            //{
+            //    MsgClose();
+            //    //this.bSpreadData.Locked = true;
+            //    //this._validatePass = false;
+            //}
 
             if(!importResult)
             {
                 this.bbtnValidate.Enabled = false;
                 this.bbtnEdit.Enabled = false;
                 this.bbtnImport.Enabled = false;
+
+                MsgClose();
+
                 return;
             }
 
             this.SetColumnStyle();
+
+            MsgClose();
         }
 
         private void bbtnValidate_Click(object sender, EventArgs e)
@@ -1272,6 +1277,8 @@ namespace BISTel.eSPC.Custom.Page.Popup
             dsOriginal.Dispose();
             dsImport.Dispose();
             this._IExcelImporter.OriginalBSpread.Refresh();
+
+            this.DialogResult = DialogResult.OK;
             this.ClosePopup();
         }
 
