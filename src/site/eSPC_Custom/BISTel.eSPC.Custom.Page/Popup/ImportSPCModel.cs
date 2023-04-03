@@ -89,13 +89,13 @@ namespace BISTel.eSPC.Custom.Page.Popup
         eSPCWebService _wsSPC;
         private bool _bUseProhibitedWords = false;
         private const int AUTO_COLUMN_COUNT = 2;
-        private const string MSG_KEY_INFO_IMPORT_SETTING_ERROR = "The import settings are incorrect at the application page.";
-        private const string MSG_KEY_INFO_CANNOT_ENTER_NULL = "Cannot enter a null value.";
-        private const string MSG_KEY_INFO_OUT_OF_RANGE = "Out of range.";
-        private const string MSG_KEY_INFO_VALUE_IS_NOT_AVALIABLE = "This value is not available.";
-        private const string MSG_KEY_INFO_LAGER_DEFINED_COLUMNSIZE = "The value is larger than defined column size.";
-        private const string MSG_KEY_INFO_DUPLICATE_UNIQUE_KEY = "The unique key value is duplicated.";
-        private const string MSG_KEY_INFO_NORM_MGMT_MSG1 = "Please select one or more items.";
+        private const string MSG_KEY_INFO_IMPORT_SETTING_ERROR = "导入的Excel格式有误！！";//"The import settings are incorrect at the application page.";
+        private const string MSG_KEY_INFO_CANNOT_ENTER_NULL = "不允许输入空值！！";//"Cannot enter a null value.";
+        private const string MSG_KEY_INFO_OUT_OF_RANGE = "输入值超出了范围！！";//"Out of range.";
+        private const string MSG_KEY_INFO_VALUE_IS_NOT_AVALIABLE = "输入值不可用！！";//"This value is not available.";
+        private const string MSG_KEY_INFO_LAGER_DEFINED_COLUMNSIZE = "输入值超过了长度限制！！";//"The value is larger than defined column size.";
+        private const string MSG_KEY_INFO_DUPLICATE_UNIQUE_KEY = "唯一键值重复！！";//"The unique key value is duplicated.";
+        private const string MSG_KEY_INFO_NORM_MGMT_MSG1 = "请至少选择一条记录！！";//"Please select one or more items.";
 
         #endregion
 

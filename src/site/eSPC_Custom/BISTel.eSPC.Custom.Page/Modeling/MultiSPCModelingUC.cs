@@ -1219,6 +1219,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 int iLength = this._dtTableOriginal.Rows.Count.ToString().Length;
                 this.bsprData.ActiveSheet.RowHeader.Columns[0].Width = 30 + iLength * 8;
 
+                if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                    this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
+
                 this.SetButtonEnable("BTN_SPC_SAVE", false);
 
                 stopwatch.Stop();
@@ -1806,8 +1809,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 this.bsprData.ActiveSheet.Rows[0, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
 
-            }
-
+            }            
             _dictExpand.Clear();
             _arrMainChartIds.Clear();
             foreach (DataRow item in mainRows)
@@ -2143,6 +2145,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private void ClickToExpandNew(int iRow)
         {
+            if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
+
             bool isMain = this.bsprData.GetCellText(iRow, (int)_ColIdx_MAIN_YN) == Definition.VARIABLE_Y;
             if (isMain)
             {
@@ -2215,6 +2220,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.ActiveSheet.Rows[main.RowIndex].BackColor = Color.LightGreen;
                     this.bsprData.ActiveSheet.Cells[main.RowIndex, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(main.IsCollapsed ? EXPAND_TEXT : COLLAPSE_TEXT);
                 }
+
+                if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                    this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
             }
         }
 
@@ -2655,11 +2663,27 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
             if (name.Equals("BTN_VALIDATION"))
             {
-                //todo
-                string validationResult = Validation();
-                if (validationResult.Length > 0)
+                //string validationResult = Validation();
+                var dictValidationResult = Validation();
+                if (dictValidationResult.Count > 0)
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, validationResult, null, null);
+                    //MSGHandler.DisplayMessage(MSGType.Information, validationResult, null, null);
+                    if (dictValidationResult.TryGetValue(-1, out string sMsg))
+                    {
+                        MSGHandler.DisplayMessage(MSGType.Information, sMsg, null, null);
+                    }
+                    else
+                    {
+                        for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
+                        {
+                            if (dictValidationResult.TryGetValue(i + 1, out string sNote))
+                            {
+                                this.bsprData.ActiveSheet.Cells[i, _ColIdx_CHART_ID].Note = sNote;
+                            }
+                        }
+                        MSGHandler.DisplayMessage(MSGType.Information, "数据校验不成功，请查看详细错误信息！！", null, null);
+                    }
+
                     return;
                 }
 
@@ -2713,7 +2737,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ArrayList arrTempSpecMainYN = new ArrayList();
                 for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
                 {
-                    var selectYN = bsprData.ActiveSheet.Cells[i, this._ColIdx_SELECT].Value;
+                    var selectYN = bsprData.ActiveSheet.Cells[i, (int)iColIdx.SELECT].Value;
 
                     if (selectYN == null || !"TRUE".Equals(selectYN.ToString().ToUpper()))
                         continue;
@@ -2736,11 +2760,15 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-        private string Validation()
+        private Dictionary<int,string> Validation()
         {
+            Dictionary<int, string> dictMsg = new Dictionary<int, string>();
             StringBuilder returnMsg = new StringBuilder();
 
             bool isModify = false;
+
+            if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
 
             for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
             {
@@ -2872,19 +2900,32 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 #endregion
                 if (rowValidationResult.Length > 0)
                 {
-                    rowValidationResult.Insert(0, string.Format("第{0}行，数据验证失败：", i + 1));
-                    rowValidationResult.Append("\n");
-                    returnMsg.Append(rowValidationResult);
+                    //rowValidationResult.Insert(0, string.Format("第{0}行，数据验证失败：", i + 1));
+                    //rowValidationResult.Append("\n");
+                    //returnMsg.Append(rowValidationResult);
+
+                    if (dictMsg.ContainsKey(i + 1) == false)
+                        dictMsg.Add(i + 1, rowValidationResult.ToString());
+                    else
+                    {
+                        if (dictMsg.TryGetValue(i + 1, out string sMsg))
+                        {
+                            dictMsg[i + 1] = sMsg + "\n" + rowValidationResult.ToString();
+                        }
+                    }
                 }
 
             }
 
             if (!isModify)
             {
-                returnMsg.Append("没有修改数据！");
+                //returnMsg.Append("没有修改数据！");
+                dictMsg.Clear();
+                dictMsg.Add(-1, "没有修改数据！");
             }
 
-            return returnMsg.ToString();
+            //return returnMsg.ToString();
+            return dictMsg;
         }
 
         private string ValidationSpec(Object uslObj, Object lslObj, Object targetObj, Object specInfo)
@@ -3394,19 +3435,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (bResult)
                         {
-                            LinkedList lnkLstRefresh = new LinkedList();
-                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
-                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                            //LinkedList lnkLstRefresh = new LinkedList();
+                            //lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                            //lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
 
-                            //DEBUG时不发送message
-                            #if (DEBUG)
-                                LogHandler.ClientLogWrite(string.Format("SaveSPCModelSpecData-RESULT={0}", bResult));
-                            #else
+                            ////DEBUG时不发送message
+                            //#if (DEBUG)
+                            //    LogHandler.ClientLogWrite(string.Format("SaveSPCModelSpecData-RESULT={0}", bResult));
+                            //#else
                                 LinkedList lnkLstRefresh = new LinkedList();
                                 lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
                                 lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
                                 bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
-                            #endif
+                            //#endif
 
                         }
 
@@ -3653,6 +3694,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 this.bsprData.ActiveSheet.Cells[rowIndex, (int)iColIdx.MODIFY].Value = true;
             }
+
+            if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
+
             this.SetButtonEnable("BTN_SPC_SAVE", false);
         }
 
@@ -3844,7 +3889,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             this.bsprData.ActiveSheet.Cells[selectedRange.Row, (int)iColIdx.MODIFY, selectedRange.Row + _copyRange.RowCount - 1, (int)iColIdx.MODIFY].Value = true;
                             
                         }
-                            
+
+                        if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                            this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
+
                         this.SetButtonEnable("BTN_SPC_SAVE", false);
 
                     }
@@ -3924,6 +3972,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     this.bsprData.ActiveSheet.Cells[e.Row, (int)iColIdx.MODIFY].Value = true;
                 }
+
+                if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
+                    this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
+
                 SetButtonEnable("BTN_SPC_SAVE", false);
             }
         }
