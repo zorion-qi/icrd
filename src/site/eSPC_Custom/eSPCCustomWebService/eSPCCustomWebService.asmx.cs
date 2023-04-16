@@ -275,6 +275,22 @@ namespace eSPCCustomWebService
             }
             return _dt;
         }
+
+        [WebMethod]
+        public int GetSpcMultipeMaxImportCount()
+        {
+            int iResult = 1000;
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                iResult = server.GetSpcMultipeMaxImportCount();
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return iResult;
+        }
         #endregion
     }
 }

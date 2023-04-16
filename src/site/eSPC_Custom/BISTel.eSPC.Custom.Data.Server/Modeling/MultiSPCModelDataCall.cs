@@ -532,7 +532,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("      , A.VERSION                                                                           ");
                 sb.Append("      , A.SPC_RULE_NO                                                                       ");
                 sb.Append("      , B.OPTION_NAME                                                                       ");
-                sb.Append("      , B.DESCRIPTION                                                                       ");
+                sb.Append("      , B.DESCRIPTION  , A.MODEL_CONFIG_RAWID                                                                     ");
                 sb.Append("   FROM (SELECT MRO.RAWID                                                                   ");
                 sb.Append("              , MRO.MODEL_RULE_RAWID                                                        ");
                 sb.Append("              , MRO.RULE_OPTION_NO                                                          ");
@@ -542,10 +542,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("              , MRO.LAST_UPDATE_BY                                                          ");
                 sb.Append("              , MRO.RULE_OPTION_VALUE                                                       ");
                 sb.Append("              , MRO.VERSION                                                                 ");
-                sb.Append("              , MRM.SPC_RULE_NO                                                             ");
+                sb.Append("              , MRM.SPC_RULE_NO  , MRM.MODEL_CONFIG_RAWID                                                           ");
                 sb.Append("           FROM " + TABLE.MODEL_RULE_OPT_MST_SPC + " MRO                                                  ");
                 sb.Append("                RIGHT OUTER JOIN (SELECT MRM.RAWID                                          ");
-                sb.Append("                                       , MRM.SPC_RULE_NO                                    ");
+                sb.Append("                                       , MRM.SPC_RULE_NO , MRM.MODEL_CONFIG_RAWID                                    ");
                 sb.Append("                                    FROM " + TABLE.MODEL_RULE_MST_SPC + " MRM                             ");
                 sb.Append("                                         JOIN " + TABLE.MODEL_CONFIG_MST_SPC + " MCM                      ");
                 sb.Append("                                           ON MRM.MODEL_CONFIG_RAWID = MCM.RAWID            ");
@@ -1089,6 +1089,36 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             ms.Close();
             ms.Dispose();
             return bData;
+        }
+
+        public int GetSpcMultipeMaxImportCount()
+        {
+            int iCount = 1000;
+            StringBuilder sb = new StringBuilder();
+
+            try
+            {
+
+                sb.Append(" SELECT  CODE FROM CODE_MST_PP WHERE CATEGORY = 'SPC_MAX_IMPORT_COUNT' ; ");
+
+                DataSet dsReturn = this.Query(sb.ToString(), null);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                }
+                else
+                {
+                    if (dsReturn != null && dsReturn.Tables.Count > 0)
+                    {
+                        int.TryParse(dsReturn.Tables[0].Rows[0][0].ToString(), out iCount);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+            return iCount;
         }
     }
 }

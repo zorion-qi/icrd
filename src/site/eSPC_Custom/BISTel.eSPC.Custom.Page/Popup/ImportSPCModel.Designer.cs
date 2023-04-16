@@ -40,6 +40,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnEdit = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
             this.bbtnValidate = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
             this.bbtnOpen = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
+            this.labFootTips = new System.Windows.Forms.Label();
             this.bTitlePanel1 = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
             this.pnlSpreadBase = new System.Windows.Forms.Panel();
             this.bSpreadData = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
@@ -90,26 +91,26 @@ namespace BISTel.eSPC.Custom.Page.Popup
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.ColumnCount = 8;
+            this.tableLayoutPanel1.ColumnCount = 7;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
-            this.tableLayoutPanel1.Controls.Add(this.bbtnImport, 6, 0);
-            this.tableLayoutPanel1.Controls.Add(this.bbtnCancel, 7, 0);
-            this.tableLayoutPanel1.Controls.Add(this.bbtnEdit, 5, 0);
-            this.tableLayoutPanel1.Controls.Add(this.bbtnValidate, 4, 0);
-            this.tableLayoutPanel1.Controls.Add(this.bbtnOpen, 3, 0);
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel1.Controls.Add(this.bbtnImport, 5, 0);
+            this.tableLayoutPanel1.Controls.Add(this.bbtnCancel, 6, 0);
+            this.tableLayoutPanel1.Controls.Add(this.bbtnEdit, 4, 0);
+            this.tableLayoutPanel1.Controls.Add(this.bbtnValidate, 3, 0);
+            this.tableLayoutPanel1.Controls.Add(this.bbtnOpen, 2, 0);
+            this.tableLayoutPanel1.Controls.Add(this.labFootTips, 0, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(878, 28);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
@@ -123,7 +124,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnImport.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnImport.IsMultiLanguage = true;
             this.bbtnImport.Key = "";
-            this.bbtnImport.Location = new System.Drawing.Point(657, 3);
+            this.bbtnImport.Location = new System.Drawing.Point(658, 3);
             this.bbtnImport.Name = "bbtnImport";
             this.bbtnImport.Size = new System.Drawing.Size(103, 22);
             this.bbtnImport.TabIndex = 3;
@@ -142,9 +143,9 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnCancel.IsMultiLanguage = true;
             this.bbtnCancel.Key = "";
-            this.bbtnCancel.Location = new System.Drawing.Point(766, 3);
+            this.bbtnCancel.Location = new System.Drawing.Point(767, 3);
             this.bbtnCancel.Name = "bbtnCancel";
-            this.bbtnCancel.Size = new System.Drawing.Size(109, 22);
+            this.bbtnCancel.Size = new System.Drawing.Size(108, 22);
             this.bbtnCancel.TabIndex = 4;
             this.bbtnCancel.Text = "Cancel";
             this.bbtnCancel.ToolTipText = "";
@@ -161,7 +162,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnEdit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnEdit.IsMultiLanguage = true;
             this.bbtnEdit.Key = "";
-            this.bbtnEdit.Location = new System.Drawing.Point(548, 3);
+            this.bbtnEdit.Location = new System.Drawing.Point(549, 3);
             this.bbtnEdit.Name = "bbtnEdit";
             this.bbtnEdit.Size = new System.Drawing.Size(103, 22);
             this.bbtnEdit.TabIndex = 2;
@@ -180,7 +181,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnValidate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnValidate.IsMultiLanguage = true;
             this.bbtnValidate.Key = "";
-            this.bbtnValidate.Location = new System.Drawing.Point(439, 3);
+            this.bbtnValidate.Location = new System.Drawing.Point(440, 3);
             this.bbtnValidate.Name = "bbtnValidate";
             this.bbtnValidate.Size = new System.Drawing.Size(103, 22);
             this.bbtnValidate.TabIndex = 1;
@@ -199,7 +200,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnOpen.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnOpen.IsMultiLanguage = true;
             this.bbtnOpen.Key = "";
-            this.bbtnOpen.Location = new System.Drawing.Point(330, 3);
+            this.bbtnOpen.Location = new System.Drawing.Point(331, 3);
             this.bbtnOpen.Name = "bbtnOpen";
             this.bbtnOpen.Size = new System.Drawing.Size(103, 22);
             this.bbtnOpen.TabIndex = 0;
@@ -207,6 +208,18 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.bbtnOpen.ToolTipText = "";
             this.bbtnOpen.UseVisualStyleBackColor = true;
             this.bbtnOpen.Click += new System.EventHandler(this.bbtnOpen_Click);
+            // 
+            // labFootTips
+            // 
+            this.labFootTips.AutoSize = true;
+            this.labFootTips.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.labFootTips.ForeColor = System.Drawing.Color.Red;
+            this.labFootTips.Location = new System.Drawing.Point(3, 12);
+            this.labFootTips.Name = "labFootTips";
+            this.labFootTips.Padding = new System.Windows.Forms.Padding(0, 0, 0, 3);
+            this.labFootTips.Size = new System.Drawing.Size(213, 16);
+            this.labFootTips.TabIndex = 5;
+            this.labFootTips.Text = "请最多选择100条导入！";
             // 
             // bTitlePanel1
             // 
@@ -565,6 +578,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.pnlContentsArea.ResumeLayout(false);
             this.bapButton.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
             this.bTitlePanel1.ResumeLayout(false);
             this.bTitlePanel1.PerformLayout();
             this.pnlSpreadBase.ResumeLayout(false);
@@ -597,5 +611,6 @@ namespace BISTel.eSPC.Custom.Page.Popup
         private System.Windows.Forms.CheckBox checkBoxError;
         private System.Windows.Forms.CheckBox checkBoxDuplicate;
         public PeakPerformance.Client.BISTelControl.BSpread bSpreadData;
+        private System.Windows.Forms.Label labFootTips;
     }
 }

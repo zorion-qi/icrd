@@ -18,6 +18,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BISTel.eSPC.Custom.Page.Modeling;
+using System.Diagnostics;
 
 namespace BISTel.eSPC.Custom.Page.Popup
 {
@@ -36,24 +38,6 @@ namespace BISTel.eSPC.Custom.Page.Popup
             set;
             get;
         }
-
-        //public Columns ParentColumns
-        //{
-        //    set { _parentColumns = value; }
-        //    get { return _parentColumns; }
-        //}
-
-        //public string ModelGroupName
-        //{
-        //    set { _modelgroupName = value; }
-        //    get { return _modelgroupName; }
-        //}
-
-        //public ArrayList ParentChartIds
-        //{
-        //    set { _parentChartIds = value; }
-        //    get { return _parentChartIds; }
-        //}
 
         public IExcelImporter ExcelImporter
         {
@@ -96,7 +80,8 @@ namespace BISTel.eSPC.Custom.Page.Popup
         private const string MSG_KEY_INFO_LAGER_DEFINED_COLUMNSIZE = "输入值超过了长度限制！！";//"The value is larger than defined column size.";
         private const string MSG_KEY_INFO_DUPLICATE_UNIQUE_KEY = "唯一键值重复！！";//"The unique key value is duplicated.";
         private const string MSG_KEY_INFO_NORM_MGMT_MSG1 = "请至少选择一条记录！！";//"Please select one or more items.";
-
+        private const string MSG_KEY_INFO_NORM_MGMT_MSG2 = "请最多选择{0}条导入！！！";
+        private int _maxLimitCount = 3000;
         #endregion
 
         public ImportSPCModel()
@@ -108,7 +93,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
         {
             this.Title = "Import Excel Popup";
             //this._validatePass = false;
-
+            MsgShow("Loading...");
             this._mlthandler = MultiLanguageHandler.getInstance();
 
             if (this._wsSPC == null)
@@ -126,6 +111,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             this.InitializeConfig();
 
             this.InitializeSpread();
+            MsgClose();
         }
 
         #region Private
@@ -146,7 +132,10 @@ namespace BISTel.eSPC.Custom.Page.Popup
                             this._bUseProhibitedWords = true;
                         }                        
                     }                   
-                }                
+                }
+
+                this._maxLimitCount = this._wsCustomSPC.GetSpcMultipeMaxImportCount();
+                this.labFootTips.Text = string.Format("请最多选择{0}条！", this._maxLimitCount);
             }
             catch (Exception ex)
             {
@@ -208,6 +197,12 @@ namespace BISTel.eSPC.Custom.Page.Popup
             }
 
             this.bSpreadData.AddHeadComplete();
+
+            DataSet dsOriginal = (DataSet)this._IExcelImporter.OriginalBSpread.DataSet;
+            DataTable dt = dsOriginal.Tables[0].Clone();
+            DataSet ds = new DataSet();
+            ds.Tables.Add(dt);
+            this.bSpreadData.DataSet = ds;
         }
 
         private void SetColumnStyle()
@@ -311,10 +306,14 @@ namespace BISTel.eSPC.Custom.Page.Popup
 
         private void SelectAll(bool Check)
         {
+            DataSet dsImport = (DataSet)this.bSpreadData.DataSet;
             for (int i = 0; i < this.bSpreadData.ActiveSheet.RowCount; i++)
             {
                 if (!this.bSpreadData.ActiveSheet.Cells[i, 0].Locked && this.bSpreadData.ActiveSheet.Rows[i].Visible)
+                {
                     this.bSpreadData.ActiveSheet.Cells[i, 0].Value = Check;
+                    dsImport.Tables[0].Rows[i]["MODIFY"] = Check;
+                }
 
             }
             if (Check)
@@ -390,6 +389,10 @@ namespace BISTel.eSPC.Custom.Page.Popup
                         ValidateCheckBoxType(dciTemp);
                     }
                 }
+                else if ((dciTemp.ColumnName == "MEAN_UCL" || dciTemp.ColumnName == "MEAN_LCL" || dciTemp.ColumnName == "MEAN_CENTER") && dciTemp.ImportColumnType == IExcelImporter.ImportColumnType.Double)
+                {
+                    ValidateDoubleType(dciTemp);
+                }
                 else
                 {
                     MsgClose();
@@ -405,7 +408,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             string sText = string.Empty;
             bool bDouble = false;
             bool bInteger = false;
-            int iNumber = 0;
+            long iNumber = 0;
             double dTempData;
 
             string CannotEnterNullError = MSGHandler.GetMessage(MSG_KEY_INFO_CANNOT_ENTER_NULL);
@@ -435,10 +438,11 @@ namespace BISTel.eSPC.Custom.Page.Popup
                 else
                 {
                     bDouble = double.TryParse(sText, out dTempData);
-                    bInteger = int.TryParse(dTempData.ToString(), out iNumber);
+                    bInteger = long.TryParse(dTempData.ToString(), out iNumber);
                     if (bDouble && bInteger)
                     {
-                        this.bSpreadData.ActiveSheet.Cells[rowIndex, dci.ColumnIndex].ResetText();
+                        if (dci.NullCheck == false)
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, dci.ColumnIndex].ResetText();
                         this.bSpreadData.ActiveSheet.SetText(rowIndex, dci.ColumnIndex, iNumber.ToString());
                         sText = iNumber.ToString();
                         if (dci.MIN != null && iNumber < dci.MIN)
@@ -988,6 +992,8 @@ namespace BISTel.eSPC.Custom.Page.Popup
             MsgShow("Open File...");
             // import data from excel
             bool importResult = true;
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
             try
             {
                 this._htCellNoteList.Clear();
@@ -999,7 +1005,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
                     this.bSpreadData.ActiveSheet.Columns[0].Remove();
                 }
 
-                //importResult = this.bSpreadData.OpenExcelFile(true);
+                //importResult = this.bSpreadData.OpenExcelFile(true);                
                 importResult = this.bSpreadData.Import(true);
                 if (importResult)
                 {
@@ -1030,7 +1036,9 @@ namespace BISTel.eSPC.Custom.Page.Popup
             //    //this._validatePass = false;
             //}
 
-            if(!importResult)
+            LogHandler.ClientLogWrite(string.Format("Process=[Excel Open],Row Count=[{0}],Take Time=[{1}]ms", this.bSpreadData.ActiveSheet.RowCount, stopwatch.ElapsedMilliseconds));
+
+            if (!importResult)
             {
                 this.bbtnValidate.Enabled = false;
                 this.bbtnEdit.Enabled = false;
@@ -1049,76 +1057,95 @@ namespace BISTel.eSPC.Custom.Page.Popup
         private void bbtnValidate_Click(object sender, EventArgs e)
         {
             MsgShow("Validating...");
-            this.ClearValidateList();
-            if (this.bSpreadData.ActiveSheet.Columns[1].Label == "RESULT")
+
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+
+            try
             {
-                this.bSpreadData.ActiveSheet.Columns[0].Remove();
-                this.bSpreadData.ActiveSheet.Columns[0].Remove();
-                this._htErrorList.Clear();
-                this.RemoveAllNote();
-            }
 
-            bool isOK = false;
-
-            this.ColumnCheck();
-            this.UniqueCheck();
-            this.DuplicateCheck();
-
-            this.AllCellLock(true);
-
-            this.AddColumnsAfterValidate();
-
-            for (int rowIndex = 0; rowIndex < this.bSpreadData.ActiveSheet.RowCount; rowIndex++)
-            {
-                if (this._htErrorList.ContainsKey(rowIndex.ToString()))
+                this.ClearValidateList();
+                if (this.bSpreadData.ActiveSheet.Columns[1].Label == "RESULT")
                 {
-                    this.bSpreadData.ActiveSheet.SetText(rowIndex, 1, this._htErrorList[rowIndex.ToString()].ToString());
-                    if (this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].Text == "DUPLICATE")
+                    this.bSpreadData.ActiveSheet.Columns[0].Remove();
+                    this.bSpreadData.ActiveSheet.Columns[0].Remove();
+                    this._htErrorList.Clear();
+                    this.RemoveAllNote();
+                }
+
+                bool isOK = false;
+
+                this.ColumnCheck();
+                this.UniqueCheck();
+                this.DuplicateCheck();
+
+                
+                this.AllCellLock(true);
+
+                this.AddColumnsAfterValidate();
+
+                DataSet dsImport = (DataSet)this.bSpreadData.DataSet;
+                for (int rowIndex = 0; rowIndex < this.bSpreadData.ActiveSheet.RowCount; rowIndex++)
+                {
+                    if (this._htErrorList.ContainsKey(rowIndex.ToString()))
                     {
-                        this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(222, 137, 28);
-                        this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = true;
-                        this._alDuplicateList.Add(rowIndex);
+                        this.bSpreadData.ActiveSheet.SetText(rowIndex, 1, this._htErrorList[rowIndex.ToString()].ToString());
+                        if (this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].Text == "DUPLICATE")
+                        {
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(222, 137, 28);
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = true;
+                            this._alDuplicateList.Add(rowIndex);
+                        }
+                        else if (this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].Text == "MODIFY")
+                        {
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(29, 114, 221);
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = false;
+                            isOK = true;
+                            this._alModifyList.Add(rowIndex);
+
+   
+                            this.BuildOCAPShort(dsImport.Tables[0], rowIndex);
+                        }
+                        else if (this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].Text == "ERROR")
+                        {
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(255, 36, 36);
+                            this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = true;
+                            this._alErrorList.Add(rowIndex);
+                        }
                     }
-                    else if (this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].Text == "MODIFY")
+                    else
                     {
-                        this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(29, 114, 221);
+                        this.bSpreadData.ActiveSheet.SetText(rowIndex, 1, "NEW");
+                        this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(143, 31, 79);
+
                         this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = false;
                         isOK = true;
-                        this._alModifyList.Add(rowIndex);
+                        this._alNewList.Add(rowIndex);
+                    }
+                }
 
-                    }
-                    else if (this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].Text == "ERROR")
-                    {
-                        this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(255, 36, 36);
-                        this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = true;
-                        this._alErrorList.Add(rowIndex);
-                    }
+                //this._validatePass = true;
+                this.bbtnEdit.Enabled = true;
+                this.RefreshSpread();
+                this.bSpreadData.Locked = true;
+                MsgClose();
+                CommonUtility.FormActivate(this);
+                if (isOK)
+                {
+                    this.bbtnImport.Enabled = true;
                 }
                 else
                 {
-                    this.bSpreadData.ActiveSheet.SetText(rowIndex, 1, "NEW");
-                    this.bSpreadData.ActiveSheet.Cells[rowIndex, 1].BackColor = Color.FromArgb(143, 31, 79);
-
-                    this.bSpreadData.ActiveSheet.Cells[rowIndex, 0].Locked = false;
-                    isOK = true;
-                    this._alNewList.Add(rowIndex);
+                    this.bbtnImport.Enabled = false;
                 }
             }
+            catch(Exception ex)
+            {
+                MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Error, "SPC_ERROR_VALIDATION", null, ex);
+            }
 
-            //this._validatePass = true;
-            this.bbtnEdit.Enabled = true;
-            this.RefreshSpread();
-            this.bSpreadData.Locked = true;
-            MsgClose();
-            CommonUtility.FormActivate(this);
-            if (isOK)
-            {
-                this.bbtnImport.Enabled = true;
-            }
-            else
-            {
-                this.bbtnImport.Enabled = false;
-            }
+            LogHandler.ClientLogWrite(string.Format("Process=[Excel Validate],Row Count=[{0}],Take Time=[{1}]ms", this.bSpreadData.ActiveSheet.RowCount, stopwatch.ElapsedMilliseconds));
         }
 
         private void bbtnEdit_Click(object sender, EventArgs e)
@@ -1136,6 +1163,88 @@ namespace BISTel.eSPC.Custom.Page.Popup
             //this._validatePass = false;
         }
 
+        private void bbtnImport_Click(object sender, EventArgs e)
+        {
+            MsgShow("Import Data...");
+
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+            int iCount = 0;
+            try
+            {
+                ArrayList alSelectRows = GetSelectRowIndex(this.bSpreadData, 0);
+                if (alSelectRows.Count == 0)
+                {
+                    MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage(MSG_KEY_INFO_NORM_MGMT_MSG1));
+                    CommonUtility.FormActivate(this);
+                    return;
+                }
+                if(alSelectRows.Count > this._maxLimitCount)
+                {
+                    MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage(string.Format(MSG_KEY_INFO_NORM_MGMT_MSG2, this._maxLimitCount)));
+                    CommonUtility.FormActivate(this);
+                    return;
+                }
+
+                DataSet dsOriginal = (DataSet)this._IExcelImporter.OriginalBSpread.DataSet;
+                DataSet dsImport = (DataSet)this.bSpreadData.DataSet;
+                dsImport.AcceptChanges();
+                dsOriginal.EnforceConstraints = false;
+                dsImport.EnforceConstraints = false;
+
+                if (this.bSpreadData.ActiveSheet.Columns[1].Label.ToString() == "RESULT")
+                {
+                    var arrUniqueCols = new string[this._IExcelImporter.UniqueKeyColumn.Count];
+                    this._IExcelImporter.UniqueKeyColumn.Keys.CopyTo(arrUniqueCols, 0);
+                    DataTable dtDist = dsImport.Tables[0].Copy().DefaultView.ToTable("DistinctByUniqueKey", true, arrUniqueCols);
+                    if (dtDist.Rows.Count < dsImport.Tables[0].Rows.Count)
+                    {
+                        MsgClose();
+                        MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage(MSG_KEY_INFO_IMPORT_SETTING_ERROR));
+                        CommonUtility.FormActivate(this);
+                        dsOriginal.Dispose();
+                        dsImport.Dispose();
+                        dtDist.Dispose();
+                        return;
+                    }
+
+                    DataTable dtModify = dsImport.Tables[0].Select("MODIFY='True'").CopyToDataTable();
+                    dtModify.PrimaryKey = new DataColumn[] { dtModify.Columns[COLUMN.CHART_ID] };
+                    iCount = dtModify.Rows.Count;
+
+                    DataTable dt = dsOriginal.Tables[0];
+                    dt.PrimaryKey = new DataColumn[] { dt.Columns[COLUMN.CHART_ID] };
+
+                    dt.Merge(dtModify);
+                    DataView dv = dt.DefaultView;
+                    dv.Sort = "MODEL_RAWID ASC,MAIN_YN DESC,CHART_ID ASC";
+
+                    DataSet dsNew = new DataSet();
+                    dsNew.Tables.Add(dv.ToTable());
+
+                    this._IExcelImporter.OriginalBSpread.ActiveSheet.DataSource = dsNew;
+                }
+
+                MsgClose();
+                CommonUtility.FormActivate(this);
+                dsOriginal.Dispose();
+                dsImport.Dispose();
+                this._IExcelImporter.OriginalBSpread.Refresh();
+
+                this.ClosePopup();
+            }
+            catch (Exception ex)
+            {
+                MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Error, "SPC_ERROR_VALIDATION", null, ex);
+            }
+            LogHandler.ClientLogWrite(string.Format("Process=[Excel Import],Row Count=[{0}],Take Time=[{1}]ms", iCount, stopwatch.ElapsedMilliseconds));
+        }
+
+
+        /*
         private void bbtnImport_Click(object sender, EventArgs e)
         {
             MsgShow("Import Data...");
@@ -1169,16 +1278,24 @@ namespace BISTel.eSPC.Custom.Page.Popup
                 ColumnLocation = AUTO_COLUMN_COUNT;
             }
 
+            var parentPUC = (MultiSPCModelingUC)this.basePageUCtrl;
             for (int i = 0; i < alSelectRows.Count; i++)
             {
-                if (this.bSpreadData.ActiveSheet.GetText((int)alSelectRows[i], 1) == "NEW")
+                //string sConfigRawId = dsImport.Tables[0].Rows[i]["CHART_ID"].ToString();
+                string editType = this.bSpreadData.ActiveSheet.GetText((int)alSelectRows[i], 1);
+                //if (editType != "MODIFY")
+                //{
+                //    this.RemoveRuleAndOptionCache(sConfigRawId);
+                //}
+
+                if (editType == "NEW")
                 {
                     MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Warning, "Can not create a new SPC Model");
                     CommonUtility.FormActivate(this);
                     return;
                 }
-                else if (this.bSpreadData.ActiveSheet.GetText((int)alSelectRows[i], 1) == "MODIFY")
+                else if (editType == "MODIFY")
                 {
                     StringBuilder sbExpression = new StringBuilder();
                     int modifyRow = 0;
@@ -1269,8 +1386,22 @@ namespace BISTel.eSPC.Custom.Page.Popup
                     }
                     drTemps[modifyRow]["MODIFY"] = "True";
                     //this._ImportModifyRowCount++;
+
+                    //remove old rules&rule options
+                    //parentPUC._dtRules.Select(string.Format("{0}='{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawId)).ToList().ForEach((x) =>
+                    //{
+                    //    parentPUC._dtRuleOpt.Select(string.Format("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, x["RAWID"])).ToList().ForEach((y) =>
+                    //    {
+                    //        parentPUC._dtRuleOpt.Rows.Remove(y);
+                    //    });
+                    //    parentPUC._dtRules.Rows.Remove(x);
+                    //});
                 }
             }
+
+            //merge new rules&rule options
+            //parentPUC._dtRules.Merge(this._ruleData);
+            //parentPUC._dtRuleOpt.Merge(this._ruleOptionData);
 
             MsgClose();
             CommonUtility.FormActivate(this);
@@ -1278,9 +1409,10 @@ namespace BISTel.eSPC.Custom.Page.Popup
             dsImport.Dispose();
             this._IExcelImporter.OriginalBSpread.Refresh();
 
-            this.DialogResult = DialogResult.OK;
+            //this.DialogResult = DialogResult.OK;
             this.ClosePopup();
         }
+        */
 
         private void bbtnCancel_Click(object sender, EventArgs e)
         {
@@ -1346,22 +1478,123 @@ namespace BISTel.eSPC.Custom.Page.Popup
 
         private void bSpreadData_CellClick(object sender, CellClickEventArgs e)
         {
-            if (this.bSpreadData.ActiveSheet.Columns[e.Column].Label.ToString() == "IMPORT" && e.ColumnHeader)
+            if (e.Column == 0)
             {
-                FarPoint.Win.Spread.CellType.ICellType ct = this.bSpreadData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
-                if (ct is FarPoint.Win.Spread.CellType.CheckBoxCellType)
+                if (e.ColumnHeader)
                 {
-                    string sValue = this.bSpreadData.ActiveSheet.ColumnHeader.Cells[0, 0].Value.ToString();
-                    if ((sValue.ToUpper().Equals(Definition.VARIABLE_TRUE)))
+                    FarPoint.Win.Spread.CellType.ICellType ct = this.bSpreadData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
+                    if (ct is FarPoint.Win.Spread.CellType.CheckBoxCellType)
                     {
-                        this.SelectAll(false);
+                        string sValue = this.bSpreadData.ActiveSheet.ColumnHeader.Cells[0, 0].Value.ToString();
+                        if ((sValue.ToUpper().Equals(Definition.VARIABLE_TRUE)))
+                        {
+                            this.SelectAll(false);
+                        }
+                        else
+                        {
+                            this.SelectAll(true);
+                        }
                     }
-                    else
+                }
+                else if (e.Button == MouseButtons.Left)
+                {
+                    string sModify = this.bSpreadData.ActiveSheet.GetText(e.Row, e.Column + 1);
+                    if (sModify == "MODIFY")
                     {
-                        this.SelectAll(true);
+                        DataSet dsImport = (DataSet)this.bSpreadData.DataSet;
+                        string sValue = string.Empty;
+                        if (this.bSpreadData.ActiveSheet.Cells[e.Row, e.Column].Value != null)
+                            sValue = this.bSpreadData.ActiveSheet.Cells[e.Row, e.Column].Value.ToString();
+                        dsImport.Tables[0].Rows[e.Row]["MODIFY"] = sValue.ToUpper().Equals(Definition.VARIABLE_TRUE) ? false : true;
                     }
                 }
             }
+        }
+
+        private void BuildOCAPShort(DataTable dt,int rowIndex)
+        {
+            DataRow row = dt.Rows[rowIndex];
+            if (row != null)
+            {              
+                string newOcapInfos = row["OCAP_INFO"].ToString();
+
+                if (string.IsNullOrEmpty(newOcapInfos) == false)
+                {
+                    StringBuilder sbOcap = new StringBuilder();
+
+                    var arrOcapInfos = newOcapInfos.Split(new string[] { "],[" }, System.StringSplitOptions.RemoveEmptyEntries);
+                    if (arrOcapInfos != null && arrOcapInfos.Length > 0)
+                    {
+                        for (int i = 0; i < arrOcapInfos.Length; i++)
+                        {
+                            string info = arrOcapInfos[i].Replace("[", "").Replace("]", "");
+                            int iFirst = info.IndexOf(',');
+                            if (iFirst < 0)
+                                continue;
+
+                            int iSecond = info.Substring(iFirst + 1, info.Length - iFirst - 1).IndexOf(',');
+                            if (iSecond < 0)
+                                continue;
+
+                            if (i == 0)
+                            {
+                                sbOcap.AppendFormat("[{0}]", info.Substring(0, iFirst + iSecond + 1));
+                            }
+                            else
+                            {
+                                sbOcap.AppendFormat(",[{0}]", info.Substring(0, iFirst + iSecond + 1));
+                            }
+                        }
+                    }
+                    row["OCAP"] = sbOcap.ToString();
+                }
+
+            }         
+        }
+
+        private LinkedList GetRuleListByOCAPInfo(string ocapInfo)
+        {
+            //[RULE37,MA;AL,RULE_ORDER:1,ALARM_LEVEL:S,m:1;n:2]
+            LinkedList llRules = new LinkedList();
+            if (string.IsNullOrEmpty(ocapInfo) == false)
+            {
+                var arrOcapInfos = ocapInfo.Split(new string[] { "],[" }, System.StringSplitOptions.RemoveEmptyEntries);
+                if (arrOcapInfos != null && arrOcapInfos.Length > 0)
+                {
+                    for (int i = 0; i < arrOcapInfos.Length; i++)
+                    {
+                        string info = arrOcapInfos[i].Replace("[", "").Replace("]", "");
+                        var arrOptions = info.Split(',');
+                        if (arrOptions != null && arrOptions.Length > 0)
+                        {
+                            string ruleName = arrOptions[0];
+                            Dictionary<string, string> dict = new Dictionary<string, string>();
+                            if (string.IsNullOrEmpty(ruleName) == false && ruleName.Contains("RULE"))
+                            {
+                                dict.Add(COLUMN.SPC_RULE_NO, ruleName.Replace("RULE", ""));
+                                if (arrOptions.Length > 1)
+                                    dict.Add(COLUMN.OCAP_LIST, arrOptions[1]);
+
+                                if (arrOptions.Length > 2)
+                                {
+                                    for (int j = 2; j < arrOptions.Length; j++)
+                                    {
+                                        string sValue = arrOptions[j];
+                                        var arrValue = sValue.Split(':');
+                                        if (arrValue != null && arrValue.Length == 2)
+                                        {
+                                            dict.Add(arrValue[0], arrValue[1]);
+                                        }
+                                    }
+                                }
+                            }
+                            llRules.Add(ruleName, dict);
+                        }
+                    }
+                }
+            }
+
+            return llRules;
         }
         #endregion
     }

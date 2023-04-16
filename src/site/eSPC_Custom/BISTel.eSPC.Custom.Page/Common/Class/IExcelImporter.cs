@@ -20,7 +20,6 @@ namespace BISTel.eSPC.Custom.Page.Common
         public Hashtable DuplicateCheckColum = new Hashtable();//Duplicate Key Column Information, Key = Column DataField,Value = Column Index.
 
         public List<DetailColumnInformaion> ColumnInformation = new List<DetailColumnInformaion>();
-
         #endregion
 
         private const string MSG_KEY_INFO_COLUMNS_DO_NOT_MATCH = "Columns do not match.";
@@ -96,9 +95,10 @@ namespace BISTel.eSPC.Custom.Page.Common
                     }
                     else
                     {
-                        MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage(MSG_KEY_INFO_COLUMNS_DO_NOT_MATCH));
+                        //MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage(MSG_KEY_INFO_COLUMNS_DO_NOT_MATCH));                        
                         htReturn.Clear();
                         return htReturn;
+                        throw new Exception(MSGHandler.GetMessage(MSG_KEY_INFO_COLUMNS_DO_NOT_MATCH));
                     }
                 }
                 if (htReturn.ContainsKey(sbKey.ToString()))

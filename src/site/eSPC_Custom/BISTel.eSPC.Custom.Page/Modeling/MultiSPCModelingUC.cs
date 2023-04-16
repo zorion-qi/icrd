@@ -130,7 +130,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
 
         private string _sSite = string.Empty;
-        private string _sFab  = string.Empty; //SPC-929
+        private string _sFab = string.Empty; //SPC-929
         private string _sLineRawid;
         private string _sLine;
         private string _sAreaRawid;
@@ -155,7 +155,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private bool _importcompleted = true;
 
         ArrayList _arrColConfig;
-        ArrayList _arrColContext; 
+        ArrayList _arrColContext;
         ArrayList _arrColOption;
         ArrayList _arrColAutoCalc;
         ArrayList _arrColRule;
@@ -225,7 +225,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         MenuItem freeze;
         MenuItem unfreeze;
         MenuItem filter;
-       
+
         private bool filterClicked = false;
 
         SpreadFilter _sfilter;
@@ -237,7 +237,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private const string EXPAND_TEXT = "+";
         private const string COLLAPSE_TEXT = " -";
         private ArrayList _arrSPCModelRawId = new ArrayList();
-        private DataTable _dtRules = new DataTable(), _dtRuleOpt = new DataTable();
+        public DataTable _dtRules = new DataTable(), _dtRuleOpt = new DataTable();
         //private bool bValidate = false;
         private ArrayList _arrEditableIndex = new ArrayList();
         #region ::: Properties
@@ -259,7 +259,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private string[] _ruleListColumns, _ruleNos, _Ocaps, _alarmLevels;
         private bool _selectChartIdChanged = false;
         private ArrayList _selectChartIdArray;
-        private LinkedList _ruleInfoLink,_ruleOptInfoLink;
+        private LinkedList _ruleInfoLink, _ruleOptInfoLink;
         private DataSet _dsOcap, _dsAlarmLevel, _dsRuleNo, _dsRuleInfo;
         private const string _lockColume = "'Center line','LCL','UCL','USL','LSL','UTL','LTL','zone A','zone B','zone C','lambda'";
         private const string _unlockColumeSC = "'60','61','62','63'";
@@ -276,6 +276,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private CellRange _copyRange = null;
         private List<SPCMainModelCache> _lstMainModel = new List<SPCMainModelCache>();
         private const int WEBSERVICE_TIMEOUT = 300000;
+        private const string TEMPLATE_OF_OCAP = "[RULE{0},{1}{2}{3}]";
+        private const string TEMPLATE_OF_OPTION = "{0}:{1}";
+        private bool _allDataLoaded = false;
+        private List<RowIndexData> lstRuleRowIndexs = new List<RowIndexData>();
+        private List<RowIndexData> lstRuleOptionRowIndexs = new List<RowIndexData>();
         #region ::: Constructor
 
         public MultiSPCModelingUC()
@@ -291,16 +296,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             BISTel.PeakPerformance.Client.CommonLibrary.GlobalDefinition.IsDeveloping = true;
 
-            this.KeyOfPage = this.GetType().FullName; 
+            this.KeyOfPage = this.GetType().FullName;
 
             bool bUseComponent = false;
 
             try
             {
                 bUseComponent = Configuration.GetConfig("configuration/general/componentcondition").GetAttribute("isuse", false);
-                
+
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
@@ -395,7 +400,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     string optionName = _dsRuleInfo.Tables[0].Rows[i]["OPTION_NAME"].ToString();
                     string spcRuleNo = _dsRuleInfo.Tables[0].Rows[i]["SPC_RULE_NO"].ToString();
-                    string optionNo= _dsRuleInfo.Tables[0].Rows[i]["RULE_OPTION_NO"].ToString();
+                    string optionNo = _dsRuleInfo.Tables[0].Rows[i]["RULE_OPTION_NO"].ToString();
                     string optionDesc = _dsRuleInfo.Tables[0].Rows[i]["DESCRIPTION"].ToString();
 
                     string optionNames = string.Empty;
@@ -412,7 +417,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 }
             }
-            
+
 
         }
 
@@ -530,12 +535,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _sSite = dtSite.Rows[0][Definition.CONDITION_SEARCH_KEY_DISPLAYDATA].ToString();
             }
 
-            DataTable dtFab = (DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_FAB];            
+            DataTable dtFab = (DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_FAB];
             if (dtFab != null)
             {
-                _sFab = dtFab.Rows[0][Definition.CONDITION_SEARCH_KEY_DISPLAYDATA].ToString();                
+                _sFab = dtFab.Rows[0][Definition.CONDITION_SEARCH_KEY_DISPLAYDATA].ToString();
             }
-            
+
             //DataTable dt = ((DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL]);
             //while (dt != null && dt.Rows.Count > 1)
             //{
@@ -544,7 +549,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             if (!llCondition.Contains(Definition.CONDITION_SEARCH_KEY_AREA))
             {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_AREA",null, null);
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_AREA", null, null);
                 return;
             }
 
@@ -607,7 +612,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         this._sSPCModelRawid = dtSPCModel.Rows[0][DCUtil.VALUE_FIELD].ToString();
                         this._sSPCModelName = dtSPCModel.Rows[0][DCUtil.DISPLAY_FIELD].ToString();
                         this._sEQPModel = dtEQPModel.Rows[0][DCUtil.VALUE_FIELD].ToString();
-                    }                    
+                    }
                 }
             }
             else
@@ -679,11 +684,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.InitializeCode();
             this.InitializeDataButton();
             this.InitializeBSpread();
-            
+
             this.InitializeLayout();
         }
 
-        
+
         public void InitializeLayout()
         {
             //this.bbtnCopyModel.Visible = false;
@@ -712,7 +717,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 freeze = new MenuItem("Freeze");
                 freeze.Click += new EventHandler(freeze_Click);
-                this.bsprData.ContextMenu.MenuItems.Add(freeze);                
+                this.bsprData.ContextMenu.MenuItems.Add(freeze);
             }
         }
 
@@ -818,26 +823,35 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #endregion
         private void OpenExcelImport()
         {
-            //this.ExpandAllNew(true);
+            //if (_allDataLoaded == false)
+            //{
+            //    this.JustLoadAllData();
+            //    _allDataLoaded = true;
+            //}
 
-            Popup.ImportSPCModel importPopup = new Popup.ImportSPCModel();
-            //importPopup.ClientSize.Width
-            importPopup.URL = this.URL;
-            importPopup.SessionData = this.sessionData;
-            importPopup.basePageUCtrl = this;
-            //importPopup.ParentColumns = this.bsprData.ActiveSheet.Columns;
-            //importPopup.ParentChartIds = this._arrAllChartIds;
-            //importPopup.ModelGroupName = this._sSPCGroupName;
-            importPopup.ExcelImporter = this.GetExcelImporter();
+            Popup.ImportSPCModel importPopup = this.PrepeareDataForImport();
             importPopup.InitializePopup();
             importPopup.ShowDialog(this);
             if (importPopup.DialogResult == DialogResult.OK)
             {
-                this.UpdateRulesByExcel();
+                this.SetSpreadColumnProperty();
+                this.BsprDataCheckboxSetting();
                 MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_IMPORT", null, null);
             }
         }
-        
+
+
+        private Popup.ImportSPCModel PrepeareDataForImport()
+        {
+            Popup.ImportSPCModel importPopup = new Popup.ImportSPCModel();
+            importPopup.URL = this.URL;
+            importPopup.SessionData = this.sessionData;
+            importPopup.basePageUCtrl = this;
+            importPopup.ExcelImporter = this.GetExcelImporter();
+
+            return importPopup;
+        }
+
         private Common.IExcelImporter GetExcelImporter()
         {
             Common.IExcelImporter importer = new Common.IExcelImporter();
@@ -847,7 +861,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             Common.IExcelImporter.DetailColumnInformaion dciTemp = new Common.IExcelImporter.DetailColumnInformaion();
             int idxChartDes = -1;
-            
+
             for (int i = 0; i < this.bsprData.ActiveSheet.ColumnCount; i++)
             {
                 string colName = this.bsprData.ActiveSheet.Columns[i].Label;
@@ -863,7 +877,23 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dciTemp.ColumnName = colName;
                 dciTemp.ColumnIndex = i;
                 dciTemp.ColumnWidth = this.bsprData.ActiveSheet.Columns[i].Width;
-                if (colName.Equals(COLUMN.MAIN_YN))
+                if (colName.Equals(COLUMN.SELECT) || colName.Equals("MODIFY"))
+                {
+                    dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.CheckBox;
+                    dciTemp.NullCheck = false;
+
+                    ArrayList arrValues = new ArrayList();
+                    arrValues.Add(Definition.VARIABLE_TRUE);
+                    arrValues.Add(Definition.VARIABLE_FALSE);
+                    dciTemp.InputList = arrValues;
+                    dciTemp.SplitInputList = ',';
+                }
+                else if (colName.Equals(COLUMN.CHART_ID) || colName.Equals(COLUMN.MODEL_RAWID))
+                {
+                    dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.Int;
+                    dciTemp.NullCheck = true;
+                }
+                else if (colName.Equals(COLUMN.MAIN_YN))
                 {
                     dciTemp.ImportColumnType = Common.IExcelImporter.ImportColumnType.String;
                     dciTemp.NullCheck = true;
@@ -956,7 +986,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
             if (!IsFound)
             {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_ID_NOT_EXIST", new string[]{rawId}, null);
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_ID_NOT_EXIST", new string[] { rawId }, null);
                 return;
             }
 
@@ -1047,7 +1077,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     rowIndexOfSpread = FindRowIndexOfSheet(row, this.bsprTempForImport.ActiveSheet, this.bsprData.ActiveSheet);
                     if (-1 == rowIndexOfSpread)
                     {
-                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_RAWID_NOT_EXIST", new string[]{rawId}, null);
+                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_RAWID_NOT_EXIST", new string[] { rawId }, null);
                         return;
                     }
 
@@ -1148,7 +1178,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private void SpreadDataBinding()
         {
             try
-            {                
+            {
                 DataTable dt = ((DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL]);
                 while (dt != null && dt.Rows.Count > 1)
                 {
@@ -1175,22 +1205,28 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _dsSPCModeData = (DataSet)ach.SendWait(this, "GetMultiSPCModelData", new object[] { _llstSearchCondition }, Timeout.Infinite);
 
                 stopwatch.Stop();
-                
+
                 EESProgressBar.CloseProgress(this);
 
                 if (!DSUtil.CheckRowCount(_dsSPCModeData, TABLE.MODEL_MST_SPC))
                 {
                     MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_ALREADY_ELIMINATED", new string[] { _sSPCModelName }, null);
                     return;
-                }               
+                }
 
                 DataTable dtConfig = _dsSPCModeData.Tables[TABLE.MODEL_CONFIG_MST_SPC];
                 DataTable dtContext = _dsSPCModeData.Tables[TABLE.MODEL_CONTEXT_MST_SPC];
                 DataTable dtRuleMst = _dsSPCModeData.Tables[TABLE.MODEL_RULE_MST_SPC];
                 this._dtRuleOpt = _dsSPCModeData.Tables[TABLE.MODEL_RULE_OPT_MST_SPC];
                 this._dtRules = dtRuleMst;
+                //this._dtRules.PrimaryKey = new DataColumn[] { this._dtRules.Columns[COLUMN.MODEL_CONFIG_RAWID], this._dtRules.Columns[COLUMN.SPC_RULE_NO] };
+                //this._dtRuleOpt.PrimaryKey = new DataColumn[] { this._dtRuleOpt.Columns[COLUMN.MODEL_CONFIG_RAWID], this._dtRuleOpt.Columns[COLUMN.MODEL_RULE_RAWID], this._dtRuleOpt.Columns[COLUMN.RULE_OPTION_NO] };
 
                 LogHandler.ClientLogWrite(string.Format("Process=[Searching],SPC Model Count=[{0}],Take Time=[{1}]ms", dtConfig.Rows.Count, stopwatch.ElapsedMilliseconds));
+
+                //Test
+                this.InitRuleRowIndexs();
+
                 stopwatch.Reset();
                 stopwatch.Restart();
                 EESProgressBar.ShowProgress(this, MSGHandler.GetMessage("PROCESS_LOADING_PAGE_DATA"), false);
@@ -1198,15 +1234,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 //Bind Dataset to Spread
                 //this.bsprData.DataSet = this.BuildData(dtConfig, dtContext, dtRuleMst);
                 DataTable dtSPCModelChartList = this.BuildData(dtConfig, dtContext, dtRuleMst);
-                
+
                 //this._arrAllChartIds.Clear();
                 //this._arrAllChartIds = new ArrayList(dtSPCModelChartList.AsEnumerable().ToList().Select(o => o.Field<string>(COLUMN.CHART_ID)).ToArray());
 
                 if (TEST_DEFAULT_LOAD_ALL)
+                {
                     this.bsprData.DataSet = dtSPCModelChartList;
+                    _allDataLoaded = true;
+                }
                 else
                 {
                     this.bsprData.DataSet = dtSPCModelChartList.Select("MAIN_YN='Y'").CopyToDataTable();
+                    _allDataLoaded = false;
                 }
 
                 this.InitMainModelCache();
@@ -1251,7 +1291,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-        private Dictionary<string,int> SetConfigColumnIndex(DataTable dtConfig)
+        private Dictionary<string, int> SetConfigColumnIndex(DataTable dtConfig)
         {
             Dictionary<string, int> dictIdx = new Dictionary<string, int>();
 
@@ -1337,7 +1377,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             DataTable dtSPCModelChartList = new DataTable();
             dtSPCModelChartList.TableName = "MODEL_CHART_LIST";
-            DataColumn idColumn = new DataColumn(COLUMN.CHART_ID, typeof(long));            
+            DataColumn idColumn = new DataColumn(COLUMN.CHART_ID, typeof(long));
 
             #region [1.Add columns]
 
@@ -1349,8 +1389,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             dtSPCModelChartList.PrimaryKey = new DataColumn[] { idColumn };
             dtSPCModelChartList.Columns.Add(COLUMN.MODEL_RAWID, typeof(long));
             dtSPCModelChartList.Columns.Add(COLUMN.PARAM_ALIAS);
-            dtSPCModelChartList.Columns.Add(COLUMN.MAIN_YN);          
-            
+            dtSPCModelChartList.Columns.Add(COLUMN.MAIN_YN);
+
             //CONTEXT COLUMN 
             DataRow[] drConfigs = dtConfig.Select(COLUMN.MAIN_YN + " = 'Y'", COLUMN.RAWID);
             if (drConfigs != null && drConfigs.Length > 0)
@@ -1366,7 +1406,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                 }
             }
-            
+
             dtSPCModelChartList.Columns.Add(COLUMN.INTERLOCK_YN);
             dtSPCModelChartList.Columns.Add(COLUMN.ACTIVATION_YN);
 
@@ -1499,6 +1539,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     DataRow[] drRuleMsts = dtRuleMst.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, drConfig[dictConfig[COLUMN.RAWID]]));
                     if (drRuleMsts != null && drRuleMsts.Length > 0)
                     {
+                        StringBuilder sbOCAP = new StringBuilder();
                         for (int i = 0; i < drRuleMsts.Length; i++)
                         {
                             if (i == 0)
@@ -1521,30 +1562,61 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                                 drChartList[_ColIdx_OCAP_ACTION] = string.Format("{0},[RULE{1},{2}]", drChartList[_ColIdx_OCAP_ACTION], drRuleMsts[i][dictRule[COLUMN.SPC_RULE_NO]], drRuleMsts[i][dictRule[COLUMN.OCAP_LIST]]);
                             }
-                        }
 
-                        var arrRuleRawId = drRuleMsts.Select(o => o[COLUMN.RAWID].ToString()).ToArray();
-                        if (arrRuleRawId != null && arrRuleRawId.Length > 0)
-                        {
-                            StringBuilder sb = new StringBuilder();
-                            foreach (var item in arrRuleRawId)
+                            if (sbOCAP.Length > 0)
+                                sbOCAP.Append(",");
+                            string sOrderAndLevel = string.Empty;
+                            if (drRuleMsts[i][COLUMN.ALARM_LEVEL_CD] != DBNull.Value)
                             {
-                                if (sb.Length > 0)
-                                {
-                                    sb.AppendFormat("OR {0}='{1}'", COLUMN.MODEL_RULE_RAWID, item);
-                                }
+                                sOrderAndLevel = string.Format(TEMPLATE_OF_OPTION, "ALARM_LEVEL", drRuleMsts[i][COLUMN.ALARM_LEVEL_CD].ToString());
+                            }
+
+                            if (drRuleMsts[i][COLUMN.RULE_ORDER] != DBNull.Value)
+                            {
+                                if (string.IsNullOrEmpty(sOrderAndLevel))
+                                    sOrderAndLevel += string.Format(TEMPLATE_OF_OPTION, "RULE_ORDER", drRuleMsts[i][COLUMN.RULE_ORDER].ToString());
                                 else
+                                    sOrderAndLevel += "," + string.Format(TEMPLATE_OF_OPTION, "RULE_ORDER", drRuleMsts[i][COLUMN.RULE_ORDER].ToString());
+                            }
+                            string ruleRawId = string.Empty;
+                            bool iSNew = false;
+                            if (drRuleMsts[i][COLUMN.RAWID] == DBNull.Value)
+                            {
+                                iSNew = true;
+                                ruleRawId = drRuleMsts[i]["RULE_RAW_ID"].ToString();
+                            }
+                            else
+                            {
+                                ruleRawId = drRuleMsts[i][COLUMN.RAWID].ToString();
+                            }
+
+                            string sOption = string.Empty;
+                            DataRow[] drRuleOptions = this._dtRuleOpt.Select(string.Format("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, drRuleMsts[i][COLUMN.RAWID]));
+                            foreach (DataRow option in drRuleOptions)
+                            {
+                                string mId = string.Empty;
+                                if (iSNew)
+                                    mId = option["RULE_RAW_ID"].ToString();
+                                else
+                                    mId = option[COLUMN.MODEL_RULE_RAWID].ToString();
+
+                                if (mId != ruleRawId)
+                                    continue;
+
+                                if (option[COLUMN.RULE_OPTION_VALUE] != DBNull.Value)
                                 {
-                                    sb.AppendFormat("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, item);
+                                    sOption += (string.IsNullOrEmpty(sOption) ? "" : ",") + string.Format(TEMPLATE_OF_OPTION, option[COLUMN.OPTION_NAME].ToString(), option[COLUMN.RULE_OPTION_VALUE].ToString());
                                 }
                             }
 
-                            if (sb.Length > 0)
-                            {
-                                DataRow[] drRuleOptions = this._dtRuleOpt.Select(sb.ToString());
-                                drChartList[_ColIdx_OCAP_FULL_INFO] = this.GetOCAPFullInfo(drRuleMsts, drRuleOptions);
-                            }
+                            sbOCAP.AppendFormat(TEMPLATE_OF_OCAP,
+                                drRuleMsts[i][COLUMN.SPC_RULE_NO].ToString(),
+                                drRuleMsts[i][COLUMN.OCAP_LIST].ToString(),
+                                (string.IsNullOrEmpty(sOrderAndLevel) ? "" : ",") + sOrderAndLevel,
+                                (string.IsNullOrEmpty(sOption) ? "" : ",") + sOption);
                         }
+
+                        drChartList[_ColIdx_OCAP_FULL_INFO] = sbOCAP.ToString();
                     }
 
                     dtSPCModelChartList.Rows.Add(drChartList);
@@ -1565,7 +1637,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             bsprData.AllowNewRow = false;
 
             this.AddSpreadHead(dtSPCModelChartList);
-            
+
 
             return dtSPCModelChartList;
         }
@@ -1618,7 +1690,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this._ColIdx_MR_LCL = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_LCL);
             this._ColIdx_MR_CENTER_LINE = dtSPCModelChartList.Columns.IndexOf(COLUMN.MR_CENTER_LINE);
             this._ColIdx_UPPER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.UPPER_TECHNICAL_LIMIT);
-            this._ColIdx_LOWER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_TECHNICAL_LIMIT); 
+            this._ColIdx_LOWER_TECHNICAL_LIMIT = dtSPCModelChartList.Columns.IndexOf(COLUMN.LOWER_TECHNICAL_LIMIT);
         }
 
         private void AddSpreadHead(DataTable dtSPCModelChartList)
@@ -1775,7 +1847,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     continue;
                 }
 
-                if(cIdx == _ColIdx_EWMA_RANGE_CENTER_LINE || cIdx == _ColIdx_OCAP_FULL_INFO)
+                if (cIdx == _ColIdx_EWMA_RANGE_CENTER_LINE || cIdx == _ColIdx_OCAP_FULL_INFO)
                 {
                     this.bsprData.ActiveSheet.Columns[cIdx].Width = 170;
                     continue;
@@ -1798,7 +1870,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bsprData.UseAutoSort = false;
             this.bsprData.ActiveSheet.ActiveColumn.ResetSortIndicator();
 
-            this.bsprData.LeaveCellAction();            
+            this.bsprData.LeaveCellAction();
         }
 
         private void SetMainModelStyle()
@@ -1809,7 +1881,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 this.bsprData.ActiveSheet.Rows[0, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
 
-            }            
+            }
             _dictExpand.Clear();
             _arrMainChartIds.Clear();
             foreach (DataRow item in mainRows)
@@ -1845,11 +1917,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.ActiveSheet.Rows[iMain].BackColor = Color.LightGreen;
 
                     string chartId = this.bsprData.GetCellText(iMain, this._ColIdx_CHART_ID);
-                    if(_dictExpand.TryGetValue(chartId,out bool bValue))
+                    if (_dictExpand.TryGetValue(chartId, out bool bValue))
                     {
                         this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(bValue ? EXPAND_TEXT : COLLAPSE_TEXT);
                     }
-                }              
+                }
             }
         }
         private void SetButtonEnable(string name, bool enable)
@@ -2075,7 +2147,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 string modelId = this.bsprData.GetCellText(iRow, this._ColIdx_MODEL_RAWID);
                 string chartId = this.bsprData.GetCellText(iRow, this._ColIdx_CHART_ID);
-                if(_dictExpand.ContainsKey(chartId))
+                if (_dictExpand.ContainsKey(chartId))
                 {
                     _dictExpand[chartId] = isCollapsed ? false : true;
                 }
@@ -2193,7 +2265,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                 }
 
-                this.RefreshMainModelCache(chartId, isCollapsed);               
+                this.RefreshMainModelCache(chartId, isCollapsed);
 
                 this.RefreshMainModelStyleNew();
 
@@ -2204,6 +2276,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 stopwatch.Stop();
                 LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, isCollapsed ? "EXPAND" : "COLLAPSE"));
                 EESProgressBar.CloseProgress(this);
+            }
+
+            if (this.bsprData.ActiveSheet.RowCount == this._dtTableOriginal.Rows.Count && _allDataLoaded == false)
+            {
+                _allDataLoaded = true;
             }
         }
 
@@ -2263,7 +2340,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 bool visible = true;
                 if (!"NULL".Equals(fieldInfo[4]))
-                    Boolean.TryParse(fieldInfo[4],out visible);
+                    Boolean.TryParse(fieldInfo[4], out visible);
 
                 bSpread.AddHead(i, fieldInfo[1], fieldInfo[0], width, 0, "", "", "", columnAttribute, ColumnType.Null, null, "", "", visible, visible);
             }
@@ -2316,7 +2393,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //bool bChecked = this.bsprData.ActiveSheet.GetText(iRow, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
 
             //if (!bChecked)
-            foreach(string sConfigRawID in senderInfo[1])
+            foreach (string sConfigRawID in senderInfo[1])
             {
                 if (!_selectChartIdArray.Contains(sConfigRawID))
                 {
@@ -2416,19 +2493,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ocapComboCheckBoxList.ValueMember = "CODE";
                 ocapComboCheckBoxList.DisplayMember = "CODE";
                 ocapComboCheckBoxList.DataSource = this._dsOcap.Copy();
-                ocapComboCheckBoxList.Text = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Text.Replace(";",",");
+                ocapComboCheckBoxList.Text = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP].Text.Replace(";", ",");
                 ocapComboCheckBoxList.TextChanged += new EventHandler(ocapComboCheckBoxList_TextChanged);
                 ocapComboCheckBoxList.Width = (int)bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.OCAP].Width;
                 ocapComboCheckBoxList.Tag = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP];
                 this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, i, (int)iDetailColIdx.OCAP);
                 bSpreadDetail.ActiveSheet.Rows[i].Tag = uuidN;
 
-                string alarmLevel=bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL].Text;
+                string alarmLevel = bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL].Text;
                 SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL], _alarmLevels, _alarmLevels, alarmLevel);
-                
+
             }
 
-            foreach(int rowindex in removeIndex)
+            foreach (int rowindex in removeIndex)
             {
                 var uuidN = bSpreadDetail.ActiveSheet.Rows[rowindex].Tag;
                 bSpreadDetail.ActiveSheet.RemoveControl(uuidN.ToString());
@@ -2439,8 +2516,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private void ocapComboCheckBoxList_TextChanged(object sender, EventArgs e)
         {
-            BCheckCombo cbo = sender as BCheckCombo;           
-            ((FarPoint.Win.Spread.Cell)cbo.Tag).Text= cbo.Text.Trim().Replace(",", ";");
+            BCheckCombo cbo = sender as BCheckCombo;
+            ((FarPoint.Win.Spread.Cell)cbo.Tag).Text = cbo.Text.Trim().Replace(",", ";");
         }
 
         private void ExpandExcute(bool bExpand, DataTable dt)
@@ -2470,7 +2547,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 //    this.bsprData.ActiveSheet.Rows[iStart + 1, iEnd - 1].Visible = bExpand;
                 //    iStart = iEnd;
                 //}
-                
+
                 int iSubCount = dt.Select(string.Format("MAIN_YN='N' AND {0}='{1}'", COLUMN.MODEL_RAWID, modeId), MAIN_SPREAD_SORT_RULE).Length;
                 if (iSubCount == 0)
                     continue;
@@ -2511,7 +2588,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 this.ExpandExcute(false, ds.Tables[0]);
             }
-            
+
             this.SetSpreadColumnProperty();
 
             this.BsprDataCheckboxSetting();
@@ -2553,6 +2630,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this.bsprData.ActiveSheet.DataSource = dsNew;
             }
 
+            if (this.bsprData.ActiveSheet.RowCount == this._dtTableOriginal.Rows.Count && _allDataLoaded == false)
+            {
+                _allDataLoaded = true;
+            }
+
             this.RefreshMainModelCache("", bExpand);
 
             this.RefreshMainModelStyleNew();
@@ -2563,6 +2645,50 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             stopwatch.Stop();
             LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, bExpand ? "EXPAND" : "COLLAPSE"));
+
+            EESProgressBar.CloseProgress(this);
+        }
+
+        private void JustLoadAllData()
+        {
+            EESProgressBar.ShowProgress(this, "Operation is in progress, please wait...");
+
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+
+            int iRowCount = this.bsprData.ActiveSheet.RowCount;
+            if (iRowCount < this._dtTableOriginal.Rows.Count)
+            {
+                DataSet dsOld = (DataSet)this.bsprData.ActiveSheet.DataSource;
+                DataTable dt = dsOld.Tables[0];
+                if (dt.PrimaryKey.Length == 0)
+                {
+                    var keys = new DataColumn[1];
+                    keys[0] = dt.Columns[this._ColIdx_CHART_ID];
+                    dt.PrimaryKey = keys;
+                }
+
+                dt.Merge(this._dtTableOriginal, true);
+
+                DataView dv = dt.DefaultView;
+                dv.Sort = MAIN_SPREAD_SORT_RULE;
+
+                DataSet dsNew = new DataSet();
+                dsNew.Tables.Add(dv.ToTable());
+
+                this.bsprData.ActiveSheet.DataSource = dsNew;
+            }
+
+            this.RefreshMainModelCache("", null);
+
+            this.RefreshMainModelStyleNew();
+
+            this.SetSpreadColumnProperty();
+
+            this.BsprDataCheckboxSetting();
+
+            stopwatch.Stop();
+            LogHandler.ClientLogWrite(string.Format("Process=[{1}],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds, "LoadAllData"));
 
             EESProgressBar.CloseProgress(this);
         }
@@ -2580,7 +2706,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 SPCMainModelCache data = new SPCMainModelCache();
                 data.RawId = row[COLUMN.CHART_ID].ToString();
-                data.ModelRawId = modelRawId;               
+                data.ModelRawId = modelRawId;
                 data.SubModelCount = this._dtTableOriginal.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelRawId)).Length;
                 data.IsCollapsed = true;
 
@@ -2600,17 +2726,24 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-        private void RefreshMainModelCache(string chartId, bool bExpand)
+        private void RefreshMainModelCache(string chartId, bool? bExpand)
         {
             DataTable dt = this.bsprData.GetDataSource().Tables[0];
             foreach (var data in _lstMainModel)
             {
-                if (string.IsNullOrEmpty(chartId))
-                    data.IsCollapsed = !bExpand;
+                if (bExpand == null)
+                {
+
+                }
                 else
                 {
-                    if (data.RawId.Equals(chartId))
-                        data.IsCollapsed = !bExpand;
+                    if (string.IsNullOrEmpty(chartId))
+                        data.IsCollapsed = bExpand == true ? false : true;
+                    else
+                    {
+                        if (data.RawId.Equals(chartId))
+                            data.IsCollapsed = bExpand == true ? false : true;
+                    }
                 }
 
                 var mainRow = dt.Select(string.Format("{0}='{1}'", COLUMN.CHART_ID, data.RawId), MAIN_SPREAD_SORT_RULE).FirstOrDefault();
@@ -2635,10 +2768,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     if (data.LastSubModelIndex != null)
                     {
-                        if ((int)data.LastSubModelIndex >=0 && (int)data.LastSubModelIndex >= data.RowIndex + 1)
+                        if ((int)data.LastSubModelIndex >= 0 && (int)data.LastSubModelIndex >= data.RowIndex + 1)
                             this.bsprData.ActiveSheet.Rows[data.RowIndex + 1, (int)data.LastSubModelIndex].Visible = !data.IsCollapsed;
                     }
-                }                   
+                }
             }
         }
 
@@ -2664,7 +2797,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (name.Equals("BTN_VALIDATION"))
             {
                 //string validationResult = Validation();
+                MsgClose();
+                MsgShow("Validating...");
                 var dictValidationResult = Validation();
+
+                //Refresh Rule&OCAP 
+                //DataSet dsOld = (DataSet)this.bsprData.ActiveSheet.DataSource;
+                //DataTable dt = dsOld.Tables[0].Copy();
+                //dt.PrimaryKey = new DataColumn[] { dt.Columns[COLUMN.CHART_ID] };
+                ////ArrayList arrModify = new ArrayList(dt.AsEnumerable().Where(o => o["MODIFY"].ToString().ToUpper() == "TRUE").ToList().Select(o => o.Field<string>(COLUMN.CHART_ID)).ToArray());
+                //ArrayList arrModify = new ArrayList(dt.Select("MODIFY='True'").AsEnumerable().ToList().Select(o => o.Field<long>(COLUMN.CHART_ID).ToString()).ToArray());
+                //Common.Class.CommonPageUtilUsingThread.RefreshRuleAndOCAPTable(dt, arrModify, this._ruleOptInfoLink, ref this._dtRules, ref this._dtRuleOpt);
+
+                MsgClose();
                 if (dictValidationResult.Count > 0)
                 {
                     //MSGHandler.DisplayMessage(MSGType.Information, validationResult, null, null);
@@ -2705,6 +2850,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //added end
             else if (name.Equals("BTN_SPC_EXPORT"))
             {
+                //if (_allDataLoaded == false)
+                //{
+                //    this.JustLoadAllData();
+                //    _allDataLoaded = true;
+                //}
+
                 this.MsgClose();
                 EESProgressBar.ShowProgress(this, "Excel exporting...", false);
                 Stopwatch stopwatch = new Stopwatch();
@@ -2750,7 +2901,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 lnkLst.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
                 lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
                 lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
-                bool bResult=_wsSPCCustom.RefreshSPCModelSpecData(lnkLst.GetSerialData());
+                bool bResult = _wsSPCCustom.RefreshSPCModelSpecData(lnkLst.GetSerialData());
                 if (!bResult)
                 {
                     base.MsgClose();
@@ -2760,7 +2911,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-        private Dictionary<int,string> Validation()
+        private Dictionary<int, string> Validation()
         {
             Dictionary<int, string> dictMsg = new Dictionary<int, string>();
             StringBuilder returnMsg = new StringBuilder();
@@ -2769,6 +2920,23 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
                 this.bsprData.ActiveSheet.Cells[0, 0, this.bsprData.ActiveSheet.RowCount - 1, this.bsprData.ActiveSheet.ColumnCount - 1].ResetNote();
+
+            DataTable dtRuleTemp = this._dtRules.Clone(), dtRuleOptTemp = this._dtRuleOpt.Clone();
+            if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
+            {
+                this._dtRuleOpt.Columns.Add("RULE_RAW_ID", typeof(string));
+                dtRuleOptTemp.Columns.Add("RULE_RAW_ID", typeof(string));
+            }
+
+            if (this._dtRules.Columns.Contains("RULE_RAW_ID") == false)
+            {
+                this._dtRules.Columns.Add("RULE_RAW_ID", typeof(string));
+                dtRuleTemp.Columns.Add("RULE_RAW_ID", typeof(string));
+            }
+
+            ArrayList arrRuleTableRowIndexs = new ArrayList();
+            ArrayList arrRuleOptionTableRowIndexs = new ArrayList();
+            Stopwatch sw = new Stopwatch();
 
             for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
             {
@@ -2800,13 +2968,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     rowValidationFlag = false;
                 }
 
-                if (rowValidationFlag&&(!ocapActionStr.StartsWith("[") || !ocapActionStr.EndsWith("]")))
+                if (rowValidationFlag && (!ocapActionStr.StartsWith("[") || !ocapActionStr.EndsWith("]")))
                 {
                     rowValidationResult.Append("OCAP 格式不正确！！");
-                    rowValidationFlag=false;
+                    rowValidationFlag = false;
                 }
 
-                for (int j = 0; rowValidationFlag&& j < ruleList.Length; j++)
+                string sConfigRawID = this.bsprData.ActiveSheet.GetText(i, this._ColIdx_CHART_ID);
+                string sOcapInfo = this.bsprData.ActiveSheet.GetText(i, this._ColIdx_OCAP_FULL_INFO);
+                var llRules = this.GetRuleListByOCAPInfo(sOcapInfo);
+
+                for (int j = 0; rowValidationFlag && j < ruleList.Length; j++)
                 {
                     string rule = ruleList[j], ruleNo = ruleList[j];
                     if (rule.Contains("RULE"))
@@ -2826,7 +2998,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     if (j == 0)
                         ocapActions[j] = ocapActions[j].Replace("[", "");
 
-                    if(j== ruleList.Length - 1)
+                    if (j == ruleList.Length - 1)
                         ocapActions[j] = ocapActions[j].Replace("]", "");
 
                     string[] ocapInfo = ocapActions[j].Split(',');
@@ -2839,18 +3011,89 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                     string[] ocapArray = ocapInfo[1].Split(';');
 
-                    foreach(string ocap in ocapArray)
+                    foreach (string ocap in ocapArray)
                     {
-                        if(!_Ocaps.Contains(ocap))
+                        if (!_Ocaps.Contains(ocap))
+                        {
                             rowValidationResult.Append(string.Format("OCAP {0} 不存在，请检查！！", ocap));
+                            continue;
+                        }
                     }
+
+                    #region Refresh RuleList&OCAP
+                    sw.Restart();
+                    //arrRuleTableRowIndexs.AddRange(this.GetRowIndexsOfRule(sConfigRawID));
+                    //arrRuleOptionTableRowIndexs.AddRange(this.GetRowIndexsOfRuleOption(sConfigRawID));
+                    arrRuleTableRowIndexs.AddRange(this.lstRuleRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == sConfigRawID).RowIndexs);
+                    arrRuleOptionTableRowIndexs.AddRange(this.lstRuleOptionRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == sConfigRawID).RowIndexs);
+                    sw.Stop();
+                    LogHandler.ClientLogWrite(string.Format("Process=[GetRowIndexs],Take Time=[{0}]ms", sw.ElapsedMilliseconds));
+
+                    if (llRules[rule] != null)
+                    {
+                        string newRuleId = Guid.NewGuid().ToString();
+                        DataRow drRule = dtRuleTemp.NewRow();
+                        drRule["RULE_RAW_ID"] = newRuleId;
+                        drRule[COLUMN.MODEL_CONFIG_RAWID] = sConfigRawID;
+                        drRule[COLUMN.USE_MAIN_SPEC_YN] = "Y";
+
+                        Dictionary<string, string> dict = (Dictionary<string, string>)llRules[rule];
+                        string sSpcRuleNo = string.Empty;
+                        if (dict.TryGetValue(COLUMN.SPC_RULE_NO, out sSpcRuleNo))
+                        {
+                            drRule[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
+                            dict.Remove(COLUMN.SPC_RULE_NO);
+                        }
+
+                        if (dict.TryGetValue(COLUMN.OCAP_LIST, out string sOcapList))
+                        {
+                            drRule[COLUMN.OCAP_LIST] = sOcapList;
+                            dict.Remove(COLUMN.OCAP_LIST);
+                        }
+
+                        if (dict.TryGetValue("RULE_ORDER", out string sRuleOrder))
+                        {
+                            drRule[COLUMN.RULE_ORDER] = sRuleOrder;
+                            dict.Remove("RULE_ORDER");
+                        }
+
+                        if (dict.TryGetValue("ALARM_LEVEL", out string sAlarmLevel))
+                        {
+                            drRule[COLUMN.ALARM_LEVEL_CD] = sAlarmLevel;
+                            dict.Remove("ALARM_LEVEL");
+                        }
+
+                        if (string.IsNullOrEmpty(sSpcRuleNo) == false)
+                        {
+                            foreach (var item in dict.Keys)
+                            {
+                                string tValue = dict[item];
+                                string[] optInfo = _ruleOptInfoLink[string.Format("{0}_{1}", sSpcRuleNo, item)].ToString().Split('_');
+
+                                DataRow drOpt = dtRuleOptTemp.NewRow();
+                                drOpt[COLUMN.MODEL_CONFIG_RAWID] = sConfigRawID;
+                                drOpt["RULE_RAW_ID"] = newRuleId;
+                                drOpt[COLUMN.RULE_OPTION_NO] = optInfo[0];
+                                drOpt[COLUMN.RULE_OPTION_VALUE] = tValue;
+                                drOpt[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
+                                drOpt[COLUMN.OPTION_NAME] = optInfo[1];
+                                drOpt[COLUMN.DESCRIPTION] = optInfo[2];
+                                dtRuleOptTemp.Rows.Add(drOpt);
+                            }
+                        }
+
+                        dtRuleTemp.Rows.Add(drRule);
+                    }
+
+                    #endregion
+
                 }
 
                 #endregion
 
                 #region check USL > Center > LSL
                 //Spec
-                rowValidationResult.Append(ValidationSpec(bsprData.ActiveSheet.Cells[i, this._ColIdx_UPPER_SPEC].Value, 
+                rowValidationResult.Append(ValidationSpec(bsprData.ActiveSheet.Cells[i, this._ColIdx_UPPER_SPEC].Value,
                     bsprData.ActiveSheet.Cells[i, this._ColIdx_LOWER_SPEC].Value, bsprData.ActiveSheet.Cells[i, this._ColIdx_TARGET].Value, "SPEC"));
 
                 //MEAN
@@ -2923,6 +3166,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dictMsg.Clear();
                 dictMsg.Add(-1, "没有修改数据！");
             }
+
+            this.RebuildRuleAndOptionData((int[])arrRuleTableRowIndexs.ToArray(typeof(int)), (int[])arrRuleOptionTableRowIndexs.ToArray(typeof(int)), dtRuleTemp, dtRuleOptTemp);
 
             //return returnMsg.ToString();
             return dictMsg;
@@ -3405,7 +3650,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         var rules = (from rule in _dtRules.AsEnumerable() where arrTempSpecRawID.Contains(rule[COLUMN.MODEL_CONFIG_RAWID].ToString()) select rule);
 
-                        foreach(DataRow rule in rules)
+                        foreach (DataRow rule in rules)
                         {
                             dtRule.ImportRow(rule);
 
@@ -3443,10 +3688,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             //#if (DEBUG)
                             //    LogHandler.ClientLogWrite(string.Format("SaveSPCModelSpecData-RESULT={0}", bResult));
                             //#else
-                                LinkedList lnkLstRefresh = new LinkedList();
-                                lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
-                                lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
-                                bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                            LinkedList lnkLstRefresh = new LinkedList();
+                            lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                            lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                            lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                            bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
                             //#endif
 
                         }
@@ -3552,7 +3799,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 bSpreadDetail_Apply();
             }
-            
+
         }
 
         private void bSpreadDetail_Apply()
@@ -3560,6 +3807,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             LinkedList modelRuleOcapInfo = new LinkedList();
             StringBuilder validationMsg = new StringBuilder();
             DataTable dtRuleTemp = _dtRules.Clone(), dtRuleOptTemp = _dtRuleOpt.Clone();
+
+            ArrayList arrRuleTableRowIndexs = new ArrayList();
+            ArrayList arrRuleOptionTableRowIndexs = new ArrayList();
             for (int i = 0; i < bSpreadDetail.ActiveSheet.RowCount; i++)
             {
                 LinkedList optList = new LinkedList();
@@ -3585,6 +3835,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 var ruleOrder = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.RULE_ORDER].Value;
                 var alarmLevel = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL].Value;
+
+                //arrRuleTableRowIndexs.AddRange(this.GetRowIndexsOfRule(modelConfigRawid));
+                //arrRuleOptionTableRowIndexs.AddRange(this.GetRowIndexsOfRuleOption(modelConfigRawid));
+                arrRuleTableRowIndexs.AddRange(this.lstRuleRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == modelConfigRawid).RowIndexs);
+                arrRuleOptionTableRowIndexs.AddRange(this.lstRuleOptionRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == modelConfigRawid).RowIndexs);
 
                 if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
                 {
@@ -3614,6 +3869,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     DataRow drOpt = dtRuleOptTemp.NewRow();
                     string[] optInfo = _ruleOptInfoLink[string.Format("{0}_{1}", ruleNo, optionName)].ToString().Split('_');
                     drOpt["RULE_RAW_ID"] = newRuleId;
+                    drOpt[COLUMN.MODEL_CONFIG_RAWID] = modelConfigRawid;
                     drOpt[COLUMN.RULE_OPTION_NO] = optInfo[0];
                     drOpt[COLUMN.RULE_OPTION_VALUE] = optList[optionName] == null ? DBNull.Value : optList[optionName];
                     drOpt[COLUMN.SPC_RULE_NO] = ruleNo;
@@ -3653,34 +3909,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (_selectChartIdArray == null)
                 return;
 
-            //清除原来的Rule List & Ocap
-            foreach (string chartid in _selectChartIdArray)
-            {
-                var rows = this._dtRules.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, chartid));
-                foreach (DataRow row in rows)
-                {
-                    string ruleRawid = row["RAWID"].ToString();
-                    if (!string.IsNullOrEmpty(ruleRawid))
-                        this._dtRuleOpt.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_RULE_RAWID, ruleRawid)).ToList().ForEach((x) => { _dtRuleOpt.Rows.Remove(x); });
-                    else
-                        this._dtRuleOpt.Select(string.Format("RULE_RAW_ID = '{0}'", row["RULE_RAW_ID"])).ToList().ForEach((x) => { _dtRuleOpt.Rows.Remove(x); });
-                }
 
-                rows.ToList().ForEach((d) => { _dtRules.Rows.Remove(d); });
-            }
+            this.RebuildRuleAndOptionData((int[])arrRuleTableRowIndexs.ToArray(typeof(int)), (int[])arrRuleOptionTableRowIndexs.ToArray(typeof(int)), dtRuleTemp, dtRuleOptTemp);
 
-            //保存修改之后的Rule List & Ocap
-            foreach(DataRow row in dtRuleTemp.Rows)
-            {
-                _dtRules.ImportRow(row);
-            }
-            foreach (DataRow row in dtRuleOptTemp.Rows)
-            {
-                _dtRuleOpt.ImportRow(row);
-            }
 
             DataTable dt = this.bsprData.GetDataSource().Tables[0];
-            for (int i=0;i< modelRuleOcapInfo.Count; i++)
+            for (int i = 0; i < modelRuleOcapInfo.Count; i++)
             {
                 string modelConfigRawid = modelRuleOcapInfo.GetKey(i).ToString();
                 string[] ruleOcapInfo = modelRuleOcapInfo[modelConfigRawid].ToString().Split('@');
@@ -3755,7 +3989,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         selectUnCheckedIds.Add(sConfigRawID);
 
                     //if (selectRange.Row + j != e.Row)
-                        this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
+                    this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
                 }
                 ArrayList[] senderInfo = new ArrayList[] { selectCheckedIds, selectUnCheckedIds };
                 EditorNotifyEventArgs args = new EditorNotifyEventArgs(null, null, -1, e.Column);
@@ -3763,6 +3997,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             }
         }
+
 
         private void CopyToRuleDetail(CellRange selectedRange)
         {
@@ -3772,6 +4007,21 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     && _copyRange.Column <= this._ColIdx_RULE_LIST && _copyRange.Column + _copyRange.ColumnCount >= this._ColIdx_RULE_LIST
                     && selectedRange.Column <= this._ColIdx_RULE_LIST && selectedRange.Column + _copyRange.ColumnCount >= this._ColIdx_RULE_LIST)
                 {
+                    ArrayList arrRuleTableRowIndexs = new ArrayList();
+                    ArrayList arrRuleOptionTableRowIndexs = new ArrayList();
+                    DataTable dtRuleTemp = this._dtRules.Clone(), dtRuleOptTemp = this._dtRuleOpt.Clone();
+                    if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
+                    {
+                        this._dtRuleOpt.Columns.Add("RULE_RAW_ID", typeof(string));
+                        dtRuleOptTemp.Columns.Add("RULE_RAW_ID", typeof(string));
+                    }
+
+                    if (this._dtRules.Columns.Contains("RULE_RAW_ID") == false)
+                    {
+                        this._dtRules.Columns.Add("RULE_RAW_ID", typeof(string));
+                        dtRuleTemp.Columns.Add("RULE_RAW_ID", typeof(string));
+                    }
+
                     for (int iOffset = 0; iOffset < _copyRange.RowCount; iOffset++)
                     {
                         int idxOldRowOld = _copyRange.Row + iOffset;
@@ -3788,26 +4038,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         var ruleRows = this._dtRules.Select(string.Format("{0}='{1}'", COLUMN.MODEL_CONFIG_RAWID, sourceChartId));
 
-                        //remove old rules and options
-                        this._dtRules.Select(string.Format("{0}='{1}'", COLUMN.MODEL_CONFIG_RAWID, targetChartId)).ToList().ForEach((x) =>
-                        {
-                            this._dtRuleOpt.Select(string.Format("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, x["RAWID"])).ToList().ForEach((y) =>
-                            {
-                                this._dtRuleOpt.Rows.Remove(y);
-                            });
-                            this._dtRules.Rows.Remove(x);
-                        });
-
-                        if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
-                        {
-                            this._dtRuleOpt.Columns.Add("RULE_RAW_ID", typeof(string));
-                        }
-
-                        if (this._dtRules.Columns.Contains("RULE_RAW_ID") == false)
-                        {
-                            this._dtRules.Columns.Add("RULE_RAW_ID", typeof(string));
-                        }
-
+                        //arrRuleTableRowIndexs.AddRange(this.GetRowIndexsOfRule(targetChartId));
+                        //arrRuleOptionTableRowIndexs.AddRange(this.GetRowIndexsOfRuleOption(targetChartId));
+                        arrRuleTableRowIndexs.AddRange(this.lstRuleRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == targetChartId).RowIndexs);
+                        arrRuleOptionTableRowIndexs.AddRange(this.lstRuleOptionRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == targetChartId).RowIndexs);
 
                         //add new rules and options
                         foreach (DataRow rule in ruleRows)
@@ -3825,7 +4059,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                             foreach (DataRow opt in optRows)
                             {
-                                DataRow drOpt = this._dtRuleOpt.NewRow();
+                                DataRow drOpt = dtRuleOptTemp.NewRow();
                                 drOpt["RULE_RAW_ID"] = newRuleId;
                                 drOpt[COLUMN.RULE_OPTION_NO] = opt[COLUMN.RULE_OPTION_NO].ToString();
                                 drOpt[COLUMN.RULE_OPTION_VALUE] = opt[COLUMN.RULE_OPTION_VALUE].ToString();
@@ -3833,9 +4067,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                     drOpt[COLUMN.SPC_RULE_NO] = opt[COLUMN.SPC_RULE_NO];
                                 drOpt[COLUMN.OPTION_NAME] = opt[COLUMN.OPTION_NAME].ToString();
                                 drOpt[COLUMN.DESCRIPTION] = opt[COLUMN.DESCRIPTION].ToString();
-                                this._dtRuleOpt.Rows.Add(drOpt);
+                                dtRuleOptTemp.Rows.Add(drOpt);
                             }
-                            DataRow drRule = this._dtRules.NewRow();
+                            DataRow drRule = dtRuleTemp.NewRow();
                             drRule["RULE_RAW_ID"] = newRuleId;
                             drRule[COLUMN.MODEL_CONFIG_RAWID] = targetChartId;
                             drRule[COLUMN.SPC_RULE_NO] = rule[COLUMN.SPC_RULE_NO].ToString();
@@ -3844,13 +4078,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             if (rule[COLUMN.RULE_ORDER] != DBNull.Value)
                                 drRule[COLUMN.RULE_ORDER] = rule[COLUMN.RULE_ORDER];
                             drRule[COLUMN.ALARM_LEVEL_CD] = rule[COLUMN.ALARM_LEVEL_CD].ToString();
-                            this._dtRules.Rows.Add(drRule);
+                            dtRuleTemp.Rows.Add(drRule);
                         }
                     }
-
-                    //accept changes to datatable
-                    this._dtRuleOpt.AcceptChanges();
-                    this._dtRules.AcceptChanges();
+                    this.RebuildRuleAndOptionData((int[])arrRuleTableRowIndexs.ToArray(typeof(int)), (int[])arrRuleOptionTableRowIndexs.ToArray(typeof(int)), dtRuleTemp, dtRuleOptTemp);
                 }
             }
         }
@@ -3887,7 +4118,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         if (_copyRange != null)
                         {
                             this.bsprData.ActiveSheet.Cells[selectedRange.Row, (int)iColIdx.MODIFY, selectedRange.Row + _copyRange.RowCount - 1, (int)iColIdx.MODIFY].Value = true;
-                            
+
                         }
 
                         if (this.bsprData.ActiveSheet.RowCount >= 1 && this.bsprData.ActiveSheet.ColumnCount >= 1)
@@ -3906,7 +4137,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             fiterHide = new MenuItem("Filter_Hide");
                             fiterHide.Click += new EventHandler(filter_Click);
                             this.bsprData.ContextMenu.MenuItems.Add(filter);
-                            
+
                         }
                         else if (this.bsprData.ContextMenu.MenuItems.Contains(filter))
                         {
@@ -3968,7 +4199,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
 
                 //check the MODIFY checkbox
-                if(_arrEditableIndex.Contains(e.Column))
+                if (_arrEditableIndex.Contains(e.Column))
                 {
                     this.bsprData.ActiveSheet.Cells[e.Row, (int)iColIdx.MODIFY].Value = true;
                 }
@@ -4038,7 +4269,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "MEAN UCL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN UCL" });
                             return sErrMsg;
                         }
                     }
@@ -4050,7 +4281,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "RAW UCL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "RAW UCL" });
                             return sErrMsg;
                         }
                     }
@@ -4066,7 +4297,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"MEAN LCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN LCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -4078,7 +4309,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"RAW LCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "RAW LCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -4092,7 +4323,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"MEAN UCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN UCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -4104,7 +4335,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"RAW UCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "RAW UCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -4119,7 +4350,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "MEAN LCL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN LCL" });
                             return sErrMsg;
                         }
                     }
@@ -4145,7 +4376,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "LSL" });
                             return sErrMsg;
                         }
                         else
@@ -4479,7 +4710,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         #endregion
 
-                
+
         void filter_Click(object sender, EventArgs e)
         {
             this.bsprData.SetFilterVisible(false);
@@ -4519,10 +4750,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _sfilter.SetColumnFreeze(this.bsprData.ActiveSheet.ActiveColumnIndex);
                 freeze_Count += 1;
             }
-           
+
 
             unfreeze = new MenuItem("UnFreeze");
-            unfreeze.Click +=new EventHandler(unfreeze_Click);
+            unfreeze.Click += new EventHandler(unfreeze_Click);
             if (freeze_Count == 1)
             {
                 this.bsprData.ContextMenu.MenuItems.Add(unfreeze);
@@ -4530,19 +4761,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             this.bsprData.Refresh();
         }
-        
+
         void unfreeze_Click(object sender, EventArgs e)
         {
-            
+
             bsprData.ActiveSheet.FrozenColumnCount = 0;
             _sfilter.SetColumnFreeze(0);
 
-            bsprData.ContextMenu.MenuItems.Remove(unfreeze);            
-            freeze_Count = 0;           
-            
+            bsprData.ContextMenu.MenuItems.Remove(unfreeze);
+            freeze_Count = 0;
+
         }
         //SPC-854 end
-        
+
         //spc-779 by stella
         private void ColumnMappingByItems()
         {
@@ -4553,7 +4784,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _arrColRule = new ArrayList();
             _arrColLimit = new ArrayList();
             _arrColSuspension = new ArrayList();
-            
+
             _arrColConfig.Add(Definition.COPY_MODEL.CONTEXT_INTERLOCK);
             _arrColConfig.Add(Definition.COPY_MODEL.CONTEXT_USE_EXTERNAL_SPEC_LIMIT);
             _arrColConfig.Add(Definition.COPY_MODEL.CONTEXT_AUTO_CALCULATION);
@@ -4588,11 +4819,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _arrColLimit.Add(Definition.COPY_MODEL.LIMIT_ZONE_B);
             _arrColLimit.Add(Definition.COPY_MODEL.LIMIT_ZONE_C);
 
-            if(USE_SUSPENSION_YN)
+            if (USE_SUSPENSION_YN)
             {
                 _arrColSuspension.Add(Definition.COPY_MODEL.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION);
             }
-            
+
             _arrColRule.Add(Definition.COPY_MODEL.RULE_RULE_SELECTION);
 
             _arrColOption.Add(Definition.COPY_MODEL.OPTION_PARAMETER_CATEGORY);
@@ -4899,8 +5130,100 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             if (!bCheckedTemp && !selectUnCheckedIds.Contains(sConfigRawID))
                 selectCheckedIds.Add(sConfigRawID);
-        }
 
+            bool bModify = this.bsprData.ActiveSheet.GetText(row, (int)iColIdx.MODIFY).Equals(Definition.VARIABLE_TRUE);
+            if (bCheckedTemp && bModify)
+            {
+                string sRules = this.bsprData.ActiveSheet.GetText(row, this._ColIdx_RULE_LIST);
+                string sOcapInfo = this.bsprData.ActiveSheet.GetText(row, this._ColIdx_OCAP_FULL_INFO);
+                if (string.IsNullOrEmpty(sOcapInfo) == false)
+                {
+                    var arrNewRules = sRules.Split(';');
+                    var llRules = this.GetRuleListByOCAPInfo(sOcapInfo);
+
+                    DataTable dtRuleTemp = this._dtRules.Clone(), dtRuleOptTemp = this._dtRuleOpt.Clone();
+                    if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
+                    {
+                        this._dtRuleOpt.Columns.Add("RULE_RAW_ID", typeof(string));
+                        dtRuleOptTemp.Columns.Add("RULE_RAW_ID", typeof(string));
+                    }
+
+                    if (this._dtRules.Columns.Contains("RULE_RAW_ID") == false)
+                    {
+                        this._dtRules.Columns.Add("RULE_RAW_ID", typeof(string));
+                        dtRuleTemp.Columns.Add("RULE_RAW_ID", typeof(string));
+                    }
+
+                    //add new rules and options
+                    for (int i = 0; i < arrNewRules.Length; i++)
+                    {
+                        string key = arrNewRules[i];
+                        if (llRules[key] != null)
+                        {
+                            string newRuleId = Guid.NewGuid().ToString();
+                            DataRow drRule = dtRuleTemp.NewRow();
+                            drRule["RULE_RAW_ID"] = newRuleId;
+                            drRule[COLUMN.MODEL_CONFIG_RAWID] = sConfigRawID;
+                            drRule[COLUMN.USE_MAIN_SPEC_YN] = "Y";
+
+                            Dictionary<string, string> dict = (Dictionary<string, string>)llRules[key];
+                            string sSpcRuleNo = string.Empty;
+                            if (dict.TryGetValue(COLUMN.SPC_RULE_NO, out sSpcRuleNo))
+                            {
+                                drRule[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
+                                dict.Remove(COLUMN.SPC_RULE_NO);
+                            }
+
+                            if (dict.TryGetValue(COLUMN.OCAP_LIST, out string sOcapList))
+                            {
+                                drRule[COLUMN.OCAP_LIST] = sOcapList;
+                                dict.Remove(COLUMN.OCAP_LIST);
+                            }
+
+                            if (dict.TryGetValue("RULE_ORDER", out string sRuleOrder))
+                            {
+                                drRule[COLUMN.RULE_ORDER] = sRuleOrder;
+                                dict.Remove("RULE_ORDER");
+                            }
+
+                            if (dict.TryGetValue("ALARM_LEVEL", out string sAlarmLevel))
+                            {
+                                drRule[COLUMN.ALARM_LEVEL_CD] = sAlarmLevel;
+                                dict.Remove("ALARM_LEVEL");
+                            }
+
+                            if (string.IsNullOrEmpty(sSpcRuleNo) == false)
+                            {
+                                foreach (var item in dict.Keys)
+                                {
+                                    string tValue = dict[item];
+                                    string[] optInfo = _ruleOptInfoLink[string.Format("{0}_{1}", sSpcRuleNo, item)].ToString().Split('_');
+
+                                    DataRow drOpt = dtRuleOptTemp.NewRow();
+                                    drOpt[COLUMN.MODEL_CONFIG_RAWID] = sConfigRawID;
+                                    drOpt["RULE_RAW_ID"] = newRuleId;
+                                    drOpt[COLUMN.RULE_OPTION_NO] = optInfo[0];
+                                    drOpt[COLUMN.RULE_OPTION_VALUE] = tValue;
+                                    drOpt[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
+                                    drOpt[COLUMN.OPTION_NAME] = optInfo[1];
+                                    drOpt[COLUMN.DESCRIPTION] = optInfo[2];
+                                    dtRuleOptTemp.Rows.Add(drOpt);
+                                }
+                            }
+
+                            dtRuleTemp.Rows.Add(drRule);
+                        }
+                    }
+
+                    //var arrRules = this.GetRowIndexsOfRule(sConfigRawID);
+                    //var arrRuleOptions = this.GetRowIndexsOfRuleOption(sConfigRawID);
+
+                    var arrRules = this.lstRuleRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == sConfigRawID).RowIndexs;
+                    var arrRuleOptions = this.lstRuleOptionRowIndexs.FirstOrDefault(o => o.ModelConfigRawId == sConfigRawID).RowIndexs;
+                    this.RebuildRuleAndOptionData(arrRules, arrRuleOptions, dtRuleTemp, dtRuleOptTemp);
+                }
+            }
+        }
 
         private void bSpreadDetail_ComboSelChange(object sender, EditorNotifyEventArgs e)
         {
@@ -4912,8 +5235,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         bSpreadDetail.ActiveSheet.Cells[e.Row, i].BackColor = Color.Transparent;
 
-                        if (i == (int)iDetailColIdx.SELECT || i == (int)iDetailColIdx.MODEL_CONFIG_RAWID 
-                            || i == (int)iDetailColIdx.ALARM_LEVEL || i == (int)iDetailColIdx.SPC_RULE_NO 
+                        if (i == (int)iDetailColIdx.SELECT || i == (int)iDetailColIdx.MODEL_CONFIG_RAWID
+                            || i == (int)iDetailColIdx.ALARM_LEVEL || i == (int)iDetailColIdx.SPC_RULE_NO
                             || i == (int)iDetailColIdx.OCAP || i == (int)iDetailColIdx.RULE_ORDER)
                             bSpreadDetail.ActiveSheet.Cells[e.Row, i].Locked = false;
                         else
@@ -4960,7 +5283,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         bSpreadDetail.ActiveSheet.Cells[e.Row, (int)iDetailCol].BackColor = backColor;
 
 
-                        if(Color.Yellow.Equals(backColor))
+                        if (Color.Yellow.Equals(backColor))
                             bSpreadDetail.ActiveSheet.Cells[e.Row, (int)iDetailCol].Locked = false;
                     }
 
@@ -5006,80 +5329,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
                 this._dsSPCModeData = new DataSet();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
-        }
-
-        private const string TEMPLATE_OF_OCAP = "[RULE{0},{1}{2}{3}]";
-        private const string TEMPLATE_OF_OPTION = "{0}:{1}";
-        private string GetOCAPFullInfo(DataRow[] rules, DataRow[] options)
-        {
-            if (rules == null || rules.Length == 0)
-                return null;
-
-            StringBuilder sbOCAP = new StringBuilder();
-
-            foreach (DataRow rule in rules)
-            {
-                if (sbOCAP.Length > 0)
-                    sbOCAP.Append(",");               
-
-                string sOrderAndLevel = string.Empty;
-                if (rule[COLUMN.ALARM_LEVEL_CD] != DBNull.Value)
-                {
-                    //sOrderAndLevel = rule[COLUMN.ALARM_LEVEL_CD].ToString();
-                    sOrderAndLevel = string.Format(TEMPLATE_OF_OPTION, "ALARM_LEVEL", rule[COLUMN.ALARM_LEVEL_CD].ToString());
-                }
-
-                if (rule[COLUMN.RULE_ORDER] != DBNull.Value)
-                {
-                    //sOrderAndLevel += string.IsNullOrEmpty(sOrderAndLevel) ? rule[COLUMN.RULE_ORDER].ToString() : "," + rule[COLUMN.RULE_ORDER];
-                    if (string.IsNullOrEmpty(sOrderAndLevel))
-                        sOrderAndLevel += string.Format(TEMPLATE_OF_OPTION, "RULE_ORDER", rule[COLUMN.RULE_ORDER].ToString());
-                    else
-                        sOrderAndLevel += "," + string.Format(TEMPLATE_OF_OPTION, "RULE_ORDER", rule[COLUMN.RULE_ORDER].ToString());
-                }
-
-                string ruleRawId = string.Empty;
-                bool iSNew = false;
-                if (rule[COLUMN.RAWID] == DBNull.Value)
-                {
-                    iSNew = true;
-                    ruleRawId = rule["RULE_RAW_ID"].ToString();
-                }
-                else
-                {
-                    ruleRawId = rule[COLUMN.RAWID].ToString();
-                }
-
-                string sOption = string.Empty;
-                foreach (DataRow option in options)
-                {
-                    string mId = string.Empty;
-                    if (iSNew)
-                        mId = option["RULE_RAW_ID"].ToString();
-                    else
-                        mId = option[COLUMN.MODEL_RULE_RAWID].ToString();
-
-                    if (mId != ruleRawId)
-                        continue;
-
-                    if (option[COLUMN.RULE_OPTION_VALUE] != DBNull.Value)
-                    {
-                        sOption += (string.IsNullOrEmpty(sOption) ? "" : ",") + string.Format(TEMPLATE_OF_OPTION, option[COLUMN.OPTION_NAME].ToString(), option[COLUMN.RULE_OPTION_VALUE].ToString());
-                    }
-                }
-
-                sbOCAP.AppendFormat(TEMPLATE_OF_OCAP, 
-                    rule[COLUMN.SPC_RULE_NO].ToString(), 
-                    rule[COLUMN.OCAP_LIST].ToString(), 
-                    (string.IsNullOrEmpty(sOrderAndLevel) ? "" : ",") + sOrderAndLevel, 
-                    (string.IsNullOrEmpty(sOption) ? "" : ",") + sOption);
-            }
-
-            return sbOCAP.ToString();
         }
 
         private LinkedList GetRuleListByOCAPInfo(string ocapInfo)
@@ -5127,120 +5380,81 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             return llRules;
         }
 
-        private void UpdateRulesByExcel()
+        private int[] GetRowIndexsOfRule(string modelConfigRawId)
         {
-            DataSet ds = this.bsprData.GetDataSource();
-            DataTable dt = ds.Tables[0];
-            DataRow[] drModify = dt.Select("MODIFY='true' OR MODIFY='True' OR MODIFY='TRUE'");
-            if (drModify != null && drModify.Length > 0)
+            //Stopwatch stopwatch = new Stopwatch();
+            //stopwatch.Start();
+            var ruleEnumer = from row in this._dtRules.AsEnumerable().Where(o => o.Field<decimal>(COLUMN.MODEL_CONFIG_RAWID).ToString() == modelConfigRawId) select this._dtRules.Rows.IndexOf(row);
+
+            //stopwatch.Stop();
+            //LogHandler.ClientLogWrite(string.Format("Process=[GetRowIndexsOfRule],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
+            return ruleEnumer.ToArray<int>();
+        }
+
+        private int[] GetRowIndexsOfRuleOption(string modelConfigRawId)
+        {
+            //Stopwatch stopwatch = new Stopwatch();
+            //stopwatch.Start();
+            var optionEnumer = from row in this._dtRuleOpt.AsEnumerable().Where(o => o.Field<decimal>(COLUMN.MODEL_CONFIG_RAWID).ToString() == modelConfigRawId) select this._dtRuleOpt.Rows.IndexOf(row);
+
+            //stopwatch.Stop();
+            //LogHandler.ClientLogWrite(string.Format("Process=[GetRowIndexsOfRuleOption],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
+            return optionEnumer.ToArray<int>();
+        }
+
+        private void RebuildRuleAndOptionData(int[] ruleIndexs, int[] ruleOptionIndexs, DataTable dtRuleTemp, DataTable dtRuleOptTemp)
+        {
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+
+            foreach (int idx in ruleIndexs)
             {
-                foreach (DataRow row in drModify)
-                {
-                    string sConfigRawId = row[COLUMN.CHART_ID].ToString();
-                    DataRow oriRow = this._dtTableOriginal.Select(string.Format("{0}='{1}'", COLUMN.CHART_ID, sConfigRawId)).FirstOrDefault();
-                    if (oriRow == null)
-                        continue;
+                this._dtRules.Rows[idx].Delete();
+            }
 
-                    if (oriRow[RULE_LIST].ToString().Equals(row[RULE_LIST].ToString()) 
-                        && oriRow[OCAP_ACTION].ToString().Equals(row[OCAP_ACTION].ToString()) 
-                        && oriRow["OCAP_INFO"].ToString().Equals(row["OCAP_INFO"].ToString()))
-                        continue;
+            foreach (int idx in ruleOptionIndexs)
+            {
+                this._dtRuleOpt.Rows[idx].Delete();
+            }
 
-                    string newRules = row[RULE_LIST].ToString();
-                    string newOcapInfos = row["OCAP_INFO"].ToString();
-                    var arrNewRules = newRules.Split(';');
-                    var llRules = this.GetRuleListByOCAPInfo(newOcapInfos);
+            foreach (DataRow row in dtRuleTemp.Rows)
+            {
+                _dtRules.ImportRow(row);
+            }
+            foreach (DataRow row in dtRuleOptTemp.Rows)
+            {
+                _dtRuleOpt.ImportRow(row);
+            }
 
-                    if (arrNewRules != null && arrNewRules.Length > 0 
-                        && llRules != null && llRules.Count > 0 
-                        && arrNewRules.Length == llRules.Count)
-                    {
-                        //remove old rules and options
-                        this._dtRules.Select(string.Format("{0}='{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawId)).ToList().ForEach((x) =>
-                        {
-                            this._dtRuleOpt.Select(string.Format("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, x["RAWID"])).ToList().ForEach((y) =>
-                            {
-                                this._dtRuleOpt.Rows.Remove(y);
-                            });
-                            this._dtRules.Rows.Remove(x);
-                        });
 
-                        if (this._dtRuleOpt.Columns.Contains("RULE_RAW_ID") == false)
-                        {
-                            this._dtRuleOpt.Columns.Add("RULE_RAW_ID", typeof(string));
-                        }
+            this._dtRules.AcceptChanges();
+            this._dtRuleOpt.AcceptChanges();
+            
 
-                        if (this._dtRules.Columns.Contains("RULE_RAW_ID") == false)
-                        {
-                            this._dtRules.Columns.Add("RULE_RAW_ID", typeof(string));
-                        }
+            stopwatch.Stop();
+            LogHandler.ClientLogWrite(string.Format("Process=[RebuildRuleAndOptionData],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
+        }
 
-                        //add new rules and options
-                        for (int i = 0; i < arrNewRules.Length; i++)
-                        {
-                            string key = arrNewRules[i];                            
-                            if (llRules[key] != null)
-                            {
-                                string newRuleId = Guid.NewGuid().ToString();
-                                DataRow drRule = this._dtRules.NewRow();
-                                drRule["RULE_RAW_ID"] = newRuleId;
-                                drRule[COLUMN.MODEL_CONFIG_RAWID] = sConfigRawId;
-                                drRule[COLUMN.USE_MAIN_SPEC_YN] = "Y";
+        private void InitRuleRowIndexs()
+        {
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
 
-                                Dictionary<string, string> dict = (Dictionary<string, string>)llRules[key];
-                                string sSpcRuleNo = string.Empty;
-                                if (dict.TryGetValue(COLUMN.SPC_RULE_NO, out sSpcRuleNo))
-                                {
-                                    drRule[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
-                                    dict.Remove(COLUMN.SPC_RULE_NO);
-                                }
+            lstRuleRowIndexs.Clear();
+            lstRuleOptionRowIndexs.Clear();
 
-                                if (dict.TryGetValue(COLUMN.OCAP_LIST, out string sOcapList))
-                                {
-                                    drRule[COLUMN.OCAP_LIST] = sOcapList;
-                                    dict.Remove(COLUMN.OCAP_LIST);
-                                }
+            var lstRule = this._dtRules.AsEnumerable()
+                                        .Select(o => new RawIdData { PrimaryKey = o.Field<decimal>(COLUMN.MODEL_CONFIG_RAWID).ToString(), ForeignKeyIndex = this._dtRules.Rows.IndexOf(o) })
+                                        .ToList();
+            lstRuleRowIndexs = lstRule.GroupBy(x => x.PrimaryKey).Select(g => new RowIndexData { ModelConfigRawId = g.Key, RowIndexs = g.ToList().Select(p => p.ForeignKeyIndex).ToArray() }).ToList();
 
-                                if (dict.TryGetValue("RULE_ORDER", out string sRuleOrder))
-                                {
-                                    drRule[COLUMN.RULE_ORDER] = sRuleOrder;
-                                    dict.Remove("RULE_ORDER");
-                                }
+            var lstRuleOption = this._dtRuleOpt.AsEnumerable()
+                                        .Select(o => new RawIdData { PrimaryKey = o.Field<decimal>(COLUMN.MODEL_CONFIG_RAWID).ToString(), ForeignKeyIndex = this._dtRuleOpt.Rows.IndexOf(o) })
+                                        .ToList();
+            lstRuleOptionRowIndexs = lstRuleOption.GroupBy(x => x.PrimaryKey).Select(g => new RowIndexData { ModelConfigRawId = g.Key, RowIndexs = g.ToList().Select(p => p.ForeignKeyIndex).ToArray() }).ToList();
 
-                                if (dict.TryGetValue("ALARM_LEVEL", out string sAlarmLevel))
-                                {
-                                    drRule[COLUMN.ALARM_LEVEL_CD] = sAlarmLevel;
-                                    dict.Remove("ALARM_LEVEL");
-                                }
-
-                                if (string.IsNullOrEmpty(sSpcRuleNo) == false)
-                                {
-                                    foreach (var item in dict.Keys)
-                                    {
-                                        string tValue = dict[item];
-                                        string[] optInfo = _ruleOptInfoLink[string.Format("{0}_{1}", sSpcRuleNo, item)].ToString().Split('_');
-
-                                        DataRow drOpt = this._dtRuleOpt.NewRow();
-                                        drOpt["RULE_RAW_ID"] = newRuleId;
-                                        drOpt[COLUMN.RULE_OPTION_NO] = optInfo[0];
-                                        drOpt[COLUMN.RULE_OPTION_VALUE] = tValue;
-                                        drOpt[COLUMN.SPC_RULE_NO] = sSpcRuleNo;
-                                        drOpt[COLUMN.OPTION_NAME] = optInfo[1];
-                                        drOpt[COLUMN.DESCRIPTION] = optInfo[2];
-                                        this._dtRuleOpt.Rows.Add(drOpt);
-                                    }
-                                }
-
-                                this._dtRules.Rows.Add(drRule);
-                            }
-                        }
-
-                        //accept changes to datatable
-                        this._dtRuleOpt.AcceptChanges();
-                        this._dtRules.AcceptChanges();
-                    }
-                }
-            }           
+            stopwatch.Stop();
+            LogHandler.ClientLogWrite(string.Format("Process=[InitRuleRowIndexs],Take Time=[{0}]ms,Rule Count={1},Rule Option Count={2}", stopwatch.ElapsedMilliseconds, lstRuleRowIndexs.Count, lstRuleOptionRowIndexs.Count));
         }
     }
 
@@ -5252,5 +5466,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         public int RowIndex { get; set; }
         public int SubModelCount { get; set; }
         public int? LastSubModelIndex { get; set; }
+    }
+
+    public class RawIdData
+    {
+        public string PrimaryKey { get; set; }
+        public int ForeignKeyIndex { get; set; }
+    }
+
+    public class RowIndexData
+    {
+        public string ModelConfigRawId { get; set; }
+        public  int[] RowIndexs { get; set; }
     }
 }
