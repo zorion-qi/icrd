@@ -31,6 +31,14 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Apache.NMS, Version=1.8.0.0, Culture=neutral, PublicKeyToken=82756feee3957618, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\eescommon\2.x\Apache.NMS.dll</HintPath>
+    </Reference>
+    <Reference Include="Apache.NMS.ActiveMQ, Version=1.8.0.0, Culture=neutral, PublicKeyToken=82756feee3957618, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\eescommon\2.x\Apache.NMS.ActiveMQ.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.eSPC.Business.Server">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Business.Server.dll</HintPath>
     </Reference>

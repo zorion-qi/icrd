@@ -43,26 +43,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Apache.NMS.dll" size="61440">
-      <assemblyIdentity name="Apache.NMS" version="1.8.0.0" publicKeyToken="82756FEEE3957618" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Apache.NMS.dll" size="73728">
+      <assemblyIdentity name="Apache.NMS" version="1.5.0.2194" publicKeyToken="82756FEEE3957618" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>jA6OQW06r9WVwgRIc7RIJw8QpDqvE5AgcDtur0QF+BU=</dsig:DigestValue>
+        <dsig:DigestValue>LkOQRLZ19oGA0T4hTyd7XkucHXexHUNFNLQj4EDVuEs=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Apache.NMS.ActiveMQ.dll" size="706048">
-      <assemblyIdentity name="Apache.NMS.ActiveMQ" version="1.8.0.0" publicKeyToken="82756FEEE3957618" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Apache.NMS.ActiveMQ.dll" size="507904">
+      <assemblyIdentity name="Apache.NMS.ActiveMQ" version="1.5.1.2341" publicKeyToken="82756FEEE3957618" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>OMQVXmQN6PRn/RYbkG3w4cOY+kVSu4OeEVCGyLRDdsY=</dsig:DigestValue>
+        <dsig:DigestValue>bjLBUOuAa3bAwtYp9BvPZ3b7zkOdBoZawNw7Z+v4wU0=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -194,7 +194,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>OwAbZhBycuymGdmuyvE2rw9rD99KcUO9h03zuaYQws0=</dsig:DigestValue>
+        <dsig:DigestValue>ENhT+giljebhuJczmirUUOcBbmPOEdPRT87sWlknTEE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -206,7 +206,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>eLktOKsJjvadIrhKVYeJU5wUS7t6RdMgwiksLrTOX+w=</dsig:DigestValue>
+        <dsig:DigestValue>omjVRl/Q/H6RftqKchij9sd60wLpbj9Ow3NbRMK/jKI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -218,187 +218,235 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>pKfXPVENrhQ6G8HJc06Wj+qYmhVstJVZbAWqa/LwtbQ=</dsig:DigestValue>
+        <dsig:DigestValue>fWlN8p1hTS40NHE2mi8osEmwdfUSso65Hj98YLAGiUo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.DataManager.dll" size="129536">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.DataManager.dll" size="124928">
       <assemblyIdentity name="BISTel.Common.DataManager" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>ghZGZTLEapdJ7YPcYSs+lz6UUueqHZqNOXnWDIg+yVk=</dsig:DigestValue>
+        <dsig:DigestValue>351D94b5WN/7Cx14VlHbCbtyaCGCCWup+NOTNY5wFq8=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.BaseLib.dll" size="379392">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.DataManager.XmlSerializers.dll" size="12288">
+      <assemblyIdentity name="BISTel.Common.DataManager.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>zuNrnro0SV89k+HVRgvmgPP6TXLla0tpo3SnIK35Vco=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.BaseLib.dll" size="351232">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.BaseLib" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>Nm3oDR6/7ypn+T4AHkt1JC6e7U+v9RtS6h3OhhKV5kY=</dsig:DigestValue>
+        <dsig:DigestValue>5w+EyW5OSMZITqJTbpDdqrL0Zl2iyqmqNe5DDMxsufY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.CustomActivityPropertyUI.dll" size="36864">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.BaseLib.XmlSerializers.dll" size="14848">
+      <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.BaseLib.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>XV4H0XqUOVXr2ZdbF5OMNr7BTndMHNp1YprDdLg1WpQ=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.CustomActivityPropertyUI.dll" size="34816">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.CustomActivityPropertyUI" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>iTXjXMst5xzbHQTxaRkCrSchR2l/stGjEqVDaZL+jV4=</dsig:DigestValue>
+        <dsig:DigestValue>DyiC/tTM4SH3Wke9TLFQY+7tMmprNBqKptHzfLVqlJg=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.CustomActivityRef.dll" size="9728">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.CustomActivityRef.dll" size="9216">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.CustomActivityRef" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>DWD6njV5lmYXrBw96DPCIdzsa9KkF7jcIWhzyzU33oo=</dsig:DigestValue>
+        <dsig:DigestValue>zlv3hJT3ZJCpvOTn0klAEtT2Fq7gJTSRq3vlTCcZsOY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.Engine.dll" size="19456">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.Engine.dll" size="17920">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.Engine" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>JJ4TxHNVth/npTGGcDDH1EH36vwYZPah9Z2HEYvedCM=</dsig:DigestValue>
+        <dsig:DigestValue>1aVTO66lQ7er9bGl72o0TS1ykLcBxMPzNhEYbnaqwA8=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.GWFContainer.dll" size="351232">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.GWFContainer.dll" size="330240">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.GWFContainer" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>ENmhwE9a5OTS3OPkqO/ubm9VHNgpGgrvffuasZ1NIEw=</dsig:DigestValue>
+        <dsig:DigestValue>WS6Tj97o/1HjV1qR7BzT3sEcos8ySyY9gdJja+1hZdE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.PropertyBox.dll" size="9728">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.GWFContainer.XmlSerializers.dll" size="13312">
+      <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.GWFContainer.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>NW9Oh1BcFi9G1xOEWVdK8YrIfYwhLsEksi+FiY0t72g=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.PropertyBox.dll" size="9216">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.PropertyBox" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>E1X+4k/hhT2KUICz5qznbf39euGR9UOpeWuGpCb1dz0=</dsig:DigestValue>
+        <dsig:DigestValue>3N6qRSic5bFriVIvoc8mCcC+vKyK3+QD34uy3rpYOBU=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.Report.dll" size="40448">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.Report.dll" size="38912">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.Report" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>0oInsaFa8IFyxzzBgd9CAnlcXIQ8oVlMyfQD+5sLGxc=</dsig:DigestValue>
+        <dsig:DigestValue>p5HurNRcWXGdzA/+AdqLUYPQMxpGP8xJZ9LYtcG9TNo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.ToolBox.dll" size="38912">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.Report.XmlSerializers.dll" size="16896">
+      <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.Report.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>u+T32+3lkZlWb2VfrztlQPPDwGWttfiSibHOYUfGuy8=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.Common.GraphicalWorkflow.ToolBox.dll" size="36864">
       <assemblyIdentity name="BISTel.Common.GraphicalWorkflow.ToolBox" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>khx2+W8nE4VqeT039/zpcbVBaWPtUue6gRHb0c0P+4g=</dsig:DigestValue>
+        <dsig:DigestValue>ZKGePYHARqp0j7UcVyylfcYBAtGO0d0FHCKCe/JxEqg=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eDCP.FacadeCallWS.dll" size="944640">
-      <assemblyIdentity name="BISTel.eDCP.FacadeCallWS" version="2.18.7786.14461" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eDCP.FacadeCallWS.dll" size="902656">
+      <assemblyIdentity name="BISTel.eDCP.FacadeCallWS" version="2.18.8497.29071" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>e1bK+JdX3E461T99COqm8DGmH6AcuAspzwps4PmZ4cw=</dsig:DigestValue>
+        <dsig:DigestValue>W88FIyPAwGzVeUgFRlfSVdCdWZtxZEqwmE668RLMajA=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eDCP.FacadeCallWS.XmlSerializers.dll" size="1767936">
-      <assemblyIdentity name="BISTel.eDCP.FacadeCallWS.XmlSerializers" version="2.18.7786.14461" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="BISTel.eDCP.FacadeCallWS.XmlSerializers" version="2.18.8497.29071" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>GQ7NOngpbyHQewobVgJo1HtJq5oh61cAvjDnEJoxS8w=</dsig:DigestValue>
+        <dsig:DigestValue>Ca5jMh5ryduaU9pvx7HDug3RJargENvCRj0huENcWEI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eFDC.FacadeCallWS.dll" size="797184">
-      <assemblyIdentity name="BISTel.eFDC.FacadeCallWS" version="1.21.7724.22666" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eFDC.FacadeCallWS.dll" size="704512">
+      <assemblyIdentity name="BISTel.eFDC.FacadeCallWS" version="1.21.8497.29087" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>0+hLnH1xJ3Gq5Rq4E10ty7zsUR6myYAL42dxVHxKDmY=</dsig:DigestValue>
+        <dsig:DigestValue>5EF/PXb3aMi/6+AimGnAxlqssbUWQhgtt8QKMlECdt0=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eFDC.FacadeCallWS.XmlSerializers.dll" size="1489408">
-      <assemblyIdentity name="BISTel.eFDC.FacadeCallWS.XmlSerializers" version="1.21.7724.22666" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eFDC.FacadeCallWS.XmlSerializers.dll" size="1376256">
+      <assemblyIdentity name="BISTel.eFDC.FacadeCallWS.XmlSerializers" version="1.21.8497.29087" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>UjbghFDxdo90OJI3VZz1xaR9g926xQzpPdAWpIHin0w=</dsig:DigestValue>
+        <dsig:DigestValue>srsF/D6k5zlsOHU8I96Q940lUJPnAyGlDSzPa8WFgOY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eMET.FacadeCallWS.dll" size="92160">
-      <assemblyIdentity name="BISTel.eMET.FacadeCallWS" version="2.18.7786.14462" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eMET.FacadeCallWS.dll" size="88064">
+      <assemblyIdentity name="BISTel.eMET.FacadeCallWS" version="2.18.8497.29073" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>TsbbpwnYkS6aG04F7lU5aI73L0qMjvDtiJ9SDebfI8o=</dsig:DigestValue>
+        <dsig:DigestValue>RmZNpz3duf6xXQIrTzUxw6lMhS1L4urTWwp3HQ+eaYo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eMET.FacadeCallWS.XmlSerializers.dll" size="180736">
-      <assemblyIdentity name="BISTel.eMET.FacadeCallWS.XmlSerializers" version="2.18.7786.14462" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="BISTel.eMET.FacadeCallWS.XmlSerializers" version="2.18.8497.29073" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>7hEfhk9D1RvFkWpSDSgPZ5iKmbBNtvfaiV+1U/1v0vA=</dsig:DigestValue>
+        <dsig:DigestValue>Kuty/xCvO/df0p0JxyqnzpnpjVNmmoZleHqn0GjE+WM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -427,26 +475,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eSPC.FacadeCallWS.dll" size="475648">
-      <assemblyIdentity name="BISTel.eSPC.FacadeCallWS" version="1.14.8453.18617" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eSPC.FacadeCallWS.dll" size="454656">
+      <assemblyIdentity name="BISTel.eSPC.FacadeCallWS" version="1.14.8497.29100" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>+QxNGQGGFv0IWouT4ZqIXgpksyk2OtzujK2KTMdSv90=</dsig:DigestValue>
+        <dsig:DigestValue>vhhJA6HmhzQZwd5O8x4WpUSl1P3iZqzug1gVM3+rNbo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.eSPC.FacadeCallWS.XmlSerializers.dll" size="884224">
-      <assemblyIdentity name="BISTel.eSPC.FacadeCallWS.XmlSerializers" version="1.14.8453.18617" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="BISTel.eSPC.FacadeCallWS.XmlSerializers" version="1.14.8497.29100" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>xqIhccPN2OQHXr3mrs7cd5zWlydYBcvx3lGvdAMsuAg=</dsig:DigestValue>
+        <dsig:DigestValue>Hsvdi1dJv0j4AShsbWWRquM0eW4VmZ2rtUwvi2pbjUU=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -458,7 +506,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>7XcFsLjNNFrCxgWKVz7qLH2L8QRDHJSoBy5cWCRJt7U=</dsig:DigestValue>
+        <dsig:DigestValue>QRb4kggXyd8QwgWtCHG0oMZlgOl0BDUv5ZNEdQVUS0Y=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -470,67 +518,67 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>Vz9PJ1utK/AZx3p1mJIZA0twluhPE7gy/DfNud7awzo=</dsig:DigestValue>
+        <dsig:DigestValue>H8hAKCQti5kN0Ef6joP9S6OYeNaNYLsb5XJeuI8EnTI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.BISTelControl.dll" size="1906176">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.BISTelControl.dll" size="1760768">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.BISTelControl" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>lpkwTIwa2e1wiYfReHDLmZCiEA0OKtm7H+E+g1RmZhw=</dsig:DigestValue>
+        <dsig:DigestValue>O2UeUq+TIAr0nO87kXHOfO16fq4L6OAjwFMy5gMpaDQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CommonLibExt.dll" size="9728">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CommonLibExt.dll" size="9216">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.CommonLibExt" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>8eRgJpk/+7cNg2FKxJAlbT71y+Vx4nENm8MEzEEvBAU=</dsig:DigestValue>
+        <dsig:DigestValue>W9Mis3GDeNlGHFxTfEacF5IyUqWmf4i/dcmJQAnzx5g=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CommonLibrary.dll" size="192000">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CommonLibrary.dll" size="177664">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.CommonLibrary" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>WjvYB2CQzTDTs6DZoQ7Fk5b52FCeZMEkBpN4BqyGZ2U=</dsig:DigestValue>
+        <dsig:DigestValue>RODnTqW3d2eU0T6KR43fizFd1xdBT5RIpR5zN1UHMP4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CommonUtil.dll" size="12288">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CommonUtil.dll" size="11776">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.CommonUtil" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>DBwSVYY0OvzZlbpWkyInMR+yQJWm+PmGTjnNYC7T44o=</dsig:DigestValue>
+        <dsig:DigestValue>cDTL5J0k5SqismbHOnqTUHuHUIskeD1KmohLV42b508=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.Customizing.dll" size="681984">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.Customizing.dll" size="671232">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.Customizing" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>UL9TxE4f+noXXWqYG2K38sbfDit5YMGHgfEF53mDDd4=</dsig:DigestValue>
+        <dsig:DigestValue>6WqyTXH+ulLGCDSYPK6lZZCAJKbFIouto9r5gRG1A9o=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -547,50 +595,86 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DAO.dll" size="177664">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.CustomizingDAO.XmlSerializers.dll" size="178688">
+      <assemblyIdentity name="BISTel.PeakPerformance.Client.CustomizingDAO.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>zJeHblORlkvFqg4SSolxJiE0gWzPOUohuEYTOqysOEg=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DAO.dll" size="171520">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.DAO" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>PPKSCI2QwUH1vNwF0eMjVIopfvqDPXL1RXd2Ty3D2Mk=</dsig:DigestValue>
+        <dsig:DigestValue>sQBZaesh38KAwm5TJ5pWrzBlp82vnNmkeg1RUc5babI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DataAsyncHandler.dll" size="13824">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DAO.XmlSerializers.dll" size="170496">
+      <assemblyIdentity name="BISTel.PeakPerformance.Client.DAO.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>eCWoAgVLJjq1idigsRTnAcUVGPCP/UVewd6vAg7CXik=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DataAsyncHandler.dll" size="12288">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.DataAsyncHandler" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>cB04utyC7vf3t8LiEr/iEZESuLoVgN+yOOT6a7K5bOc=</dsig:DigestValue>
+        <dsig:DigestValue>UnRfhNHzigW6weaqlXC7K7aGKSpw81cnylN+DQheci4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DataHandler.dll" size="10240">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DataHandler.dll" size="9728">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.DataHandler" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>rhsGcNXYkP4rxnVQoFUMV2UrlAxltpWnA/HLQoVp6Cg=</dsig:DigestValue>
+        <dsig:DigestValue>uuq5AUV+4XOzZjMr7xhv7M1deh6fo56tvfKH93PK7D0=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DBHandler.dll" size="16896">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DBHandler.dll" size="16384">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.DBHandler" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>Oh0aXEMo47ZTqEsNqEso1E9ERn2ypWSzHB1higE5kgg=</dsig:DigestValue>
+        <dsig:DigestValue>N1TOOK/0qcAT97YvrVsVyUlmh1sIRAyKyrb1fYc00CE=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.DBHandler.XmlSerializers.dll" size="15872">
+      <assemblyIdentity name="BISTel.PeakPerformance.Client.DBHandler.XmlSerializers" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>oPiXfkiQYrD/Pl5GNKazxcnaTVv/fZ7zzQLPjDqUNFo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -602,19 +686,19 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>GpZC+UjcmPItgHXXTp75/TGxMBsBgHdW82EPcrLCRMQ=</dsig:DigestValue>
+        <dsig:DigestValue>hffQROA0ojjOcanLq3Pfo93S1TNVsxMMui2oKK+WWAE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.EESSQLDataType.dll" size="8704">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.EESSQLDataType.dll" size="8192">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.EESSQLDataType" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>B1mtBd2ybCB8VWXDuIviEQcEwCHFGRKvM9KBp96siHM=</dsig:DigestValue>
+        <dsig:DigestValue>iDO5HxyASJyirUTI15QrkCnDC1uDoN6b7WEiOgo3ibQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -626,7 +710,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>JdFvvkMYW/XeWpd3hVDGsuoWSZ0WXv+YHqXcg72HYuA=</dsig:DigestValue>
+        <dsig:DigestValue>nPiKdimOSzGSvAJVzeDphWbZpAZqj5q7UJVU4hZMdZk=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -638,7 +722,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>lyyAgQt7EAR/+6v+8/rG2zRghELh7jY8XAtSJY0ZNWc=</dsig:DigestValue>
+        <dsig:DigestValue>OSytvH+CrAgdVPfDK0HC48KdnbmznmHjtb4mSlcgcYA=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -650,7 +734,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>q2dtu4uBzLxbXle7kTHTbhm5pFI6bgYtQZ8wva/QprA=</dsig:DigestValue>
+        <dsig:DigestValue>6JoaAWWrPBtncVg8iyiY38X2yjbLAPFpnqEve5Lep/s=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -662,7 +746,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>2S8O2wDZ050TaZ38PCUXGQvuBjkMIi1FdtVm5nm0BeU=</dsig:DigestValue>
+        <dsig:DigestValue>HY5NsFR3apeN5e4oITBrYxig18L2/oAZRb8Iz4HkMyE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -679,26 +763,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.SQLHandler.dll" size="32768">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.SQLHandler.dll" size="31232">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.SQLHandler" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>n1UiRGR33+x1m+GxAWuLp+EmOT2RkmvKJ4SMO3s/o88=</dsig:DigestValue>
+        <dsig:DigestValue>/8hiYfGG1QQvkLqwY9Q01KCnUo31jFPwME4qYQnodrM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.TableExtension.dll" size="37376">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BISTel.PeakPerformance.Client.TableExtension.dll" size="34816">
       <assemblyIdentity name="BISTel.PeakPerformance.Client.TableExtension" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>JN+8i3+ADe7W3pKo5lYKwA7rSXhyf3aGoTuaoQDxQhw=</dsig:DigestValue>
+        <dsig:DigestValue>lb2m3CoMJZfYBwP5ROVDF5r72L1wcAnNuyB/3DdTenA=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -710,7 +794,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>AT1XV79JZATG5Ry0ZmmPrPz6zJWWOjnKzG5eHxEOIF4=</dsig:DigestValue>
+        <dsig:DigestValue>iL0ybclF8wiHFMk8Fetv1JnL+BXrOljF1D8/O1e5ao0=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -854,7 +938,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>c/QtrDVvFZctfU8sfn68uCkrgEKI8U0A0wRKyuceFrc=</dsig:DigestValue>
+        <dsig:DigestValue>kmLJXU9v0Elskr2vGhz3Q46dq2+wDcS4XGmnSKJaOYc=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -866,19 +950,19 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>36iT0V9aq2zxYU39PRbQkWBJPPK478FfylWkqHcR7r0=</dsig:DigestValue>
+        <dsig:DigestValue>G4PSh2vwPQmp6oV0bp9vovq6vxGbYR6m+w3MI3L2ey4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EESMainMDI.dll" size="103424">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EESMainMDI.dll" size="95232">
       <assemblyIdentity name="EESMainMDI" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>jyuvlFdSn8lPbtQFVr+IlpMqHzlMqAx/0QQjttlbJ7A=</dsig:DigestValue>
+        <dsig:DigestValue>E3Mo4rCbfy/gN+Twbh5Y0E5IWZV+hijQawnpQDLokXQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -1195,14 +1279,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="WeifenLuo.WinFormsUI.Docking.dll" size="450560">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="WeifenLuo.WinFormsUI.Docking.dll" size="421888">
       <assemblyIdentity name="WeifenLuo.WinFormsUI.Docking" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>izZr2lg997U3p8p/0f4OE22Dv/IfOrBSvpChq20pydw=</dsig:DigestValue>
+        <dsig:DigestValue>f4lNWFZVkbDXUND0Jx2+dJWTUShNDXKDG33cfc3O/gc=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

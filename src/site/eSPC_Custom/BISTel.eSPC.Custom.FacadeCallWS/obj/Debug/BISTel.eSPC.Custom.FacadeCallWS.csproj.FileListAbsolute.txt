@@ -7,3 +7,11 @@ D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\
 D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.pdb
 D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.PeakPerformance.Client.CommonLibrary.dll
 D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.csproj.CopyComplete
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.eSPC.Custom.FacadeCallWS.dll.config
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.eSPC.Custom.FacadeCallWS.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.eSPC.Custom.FacadeCallWS.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\bin\Debug\BISTel.PeakPerformance.Client.CommonLibrary.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.csproj.CoreCompileInputs.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.csproj.CopyComplete
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.FacadeCallWS\obj\Debug\BISTel.eSPC.Custom.FacadeCallWS.pdb

@@ -26,3 +26,40 @@ D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\
 D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.PluginCalendar.WinForms.dll
 D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.Utility.dll
 D:\00_Work\01 project\ICRD\ICRD_SPC_CLIENT\ICRD_SPC_CLIENT\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Common.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Custom.Business.Server.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Custom.Business.Server.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Custom.Data.Server.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Common.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Data.Server.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.Client.CommonLibrary.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Business.Server.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.Client.SQLHandler.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.Win.Spread.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\TeeChart.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\GrapeCity.Spreadsheet.Win.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.Win.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.Client.RocketMQ.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.Client.ActiveMQ.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\TIBCO.Rendezvous.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.DAS2.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.Localization.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\GrapeCity.Spreadsheet.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\GrapeCity.CalcEngine.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.Excel.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.CalcEngine.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.PDF.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.Win.Chart.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\FarPoint.PluginCalendar.WinForms.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\NewLife.RocketMQ.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\NewLife.Core.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.PeakPerformance.Utility.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Custom.Data.Server.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\BISTel.eSPC.Common.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\TIBCO.Rendezvous.netmodule
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\obj\Debug\BISTel.eSPC.Custom.Business.Server.csproj.AssemblyReference.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\obj\Debug\BISTel.eSPC.Custom.Business.Server.csproj.CoreCompileInputs.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\obj\Debug\BISTel.eSPC.Custom.Business.Server.csproj.CopyComplete
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\obj\Debug\BISTel.eSPC.Custom.Business.Server.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\obj\Debug\BISTel.eSPC.Custom.Business.Server.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\Apache.NMS.dll
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\site\eSPC_Custom\BISTel.eSPC.Custom.Business.Server\bin\Debug\Apache.NMS.ActiveMQ.dll

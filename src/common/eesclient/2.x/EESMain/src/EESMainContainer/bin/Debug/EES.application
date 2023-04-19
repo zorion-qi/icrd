@@ -8,20 +8,20 @@
         <beforeApplicationStartup />
       </update>
     </subscription>
-    <deploymentProvider codebase="http://tp-ken/ees/EES.application" />
+    <deploymentProvider codebase="http://desktop-2fbufgk/ees/EES.application" />
   </deployment>
   <compatibleFrameworks xmlns="urn:schemas-microsoft-com:clickonce.v2">
     <framework targetVersion="4.6.2" profile="Full" supportedRuntime="4.0.30319" />
   </compatibleFrameworks>
   <dependency>
-    <dependentAssembly dependencyType="install" codebase="EES.exe.manifest" size="72355">
+    <dependentAssembly dependencyType="install" codebase="EES.exe.manifest" size="77428">
       <assemblyIdentity name="EES.exe" version="2.17.0.19" publicKeyToken="0000000000000000" language="neutral" processorArchitecture="msil" type="win32" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>F5Id01pzpi/5nXZaMNR4szmdqG2/nM/6K6IQJrkhs60=</dsig:DigestValue>
+        <dsig:DigestValue>VCuOlc4xvQWe9tteM0c8wwq7d5ndXKaBMgqw6TDsE5c=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

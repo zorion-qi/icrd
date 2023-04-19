@@ -8,7 +8,7 @@
         <beforeApplicationStartup />
       </update>
     </subscription>
-    <deploymentProvider codebase="http://tp-ken/EES/EESDataManager.application" />
+    <deploymentProvider codebase="http://desktop-2fbufgk/EES/EESDataManager.application" />
   </deployment>
   <compatibleFrameworks xmlns="urn:schemas-microsoft-com:clickonce.v2">
     <framework targetVersion="4.6.2" profile="Full" supportedRuntime="4.0.30319" />
@@ -21,7 +21,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>ZhcMqoyv723+rpFKpvV516Gmoo15Jj6QAR6XOmZPZf4=</dsig:DigestValue>
+        <dsig:DigestValue>DIfd4SnmugLzfHsF8/2//gTJRMum1WIOoF681DrEW7Q=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

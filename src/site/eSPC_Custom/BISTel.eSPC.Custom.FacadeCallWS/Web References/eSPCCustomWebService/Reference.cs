@@ -58,7 +58,11 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback SaveSPCModelSpecDataOperationCompleted;
         
+        private System.Threading.SendOrPostCallback RefreshSPCModelSpecDataOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetDataTableBytesOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSpcMultipeMaxImportCountOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -141,7 +145,13 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         public event SaveSPCModelSpecDataCompletedEventHandler SaveSPCModelSpecDataCompleted;
         
         /// <remarks/>
+        public event RefreshSPCModelSpecDataCompletedEventHandler RefreshSPCModelSpecDataCompleted;
+        
+        /// <remarks/>
         public event GetDataTableBytesCompletedEventHandler GetDataTableBytesCompleted;
+        
+        /// <remarks/>
+        public event GetSpcMultipeMaxImportCountCompletedEventHandler GetSpcMultipeMaxImportCountCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/HelloWorld", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -545,6 +555,35 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefreshSPCModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool RefreshSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("RefreshSPCModelSpecData", new object[] {
+                        param});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void RefreshSPCModelSpecDataAsync(byte[] param) {
+            this.RefreshSPCModelSpecDataAsync(param, null);
+        }
+        
+        /// <remarks/>
+        public void RefreshSPCModelSpecDataAsync(byte[] param, object userState) {
+            if ((this.RefreshSPCModelSpecDataOperationCompleted == null)) {
+                this.RefreshSPCModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefreshSPCModelSpecDataOperationCompleted);
+            }
+            this.InvokeAsync("RefreshSPCModelSpecData", new object[] {
+                        param}, this.RefreshSPCModelSpecDataOperationCompleted, userState);
+        }
+        
+        private void OnRefreshSPCModelSpecDataOperationCompleted(object arg) {
+            if ((this.RefreshSPCModelSpecDataCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.RefreshSPCModelSpecDataCompleted(this, new RefreshSPCModelSpecDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetDataTableBytes", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         [return: System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")]
         public byte[] GetDataTableBytes(string method, [System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
@@ -573,6 +612,33 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             if ((this.GetDataTableBytesCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetDataTableBytesCompleted(this, new GetDataTableBytesCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcMultipeMaxImportCount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetSpcMultipeMaxImportCount() {
+            object[] results = this.Invoke("GetSpcMultipeMaxImportCount", new object[0]);
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSpcMultipeMaxImportCountAsync() {
+            this.GetSpcMultipeMaxImportCountAsync(null);
+        }
+        
+        /// <remarks/>
+        public void GetSpcMultipeMaxImportCountAsync(object userState) {
+            if ((this.GetSpcMultipeMaxImportCountOperationCompleted == null)) {
+                this.GetSpcMultipeMaxImportCountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSpcMultipeMaxImportCountOperationCompleted);
+            }
+            this.InvokeAsync("GetSpcMultipeMaxImportCount", new object[0], this.GetSpcMultipeMaxImportCountOperationCompleted, userState);
+        }
+        
+        private void OnGetSpcMultipeMaxImportCountOperationCompleted(object arg) {
+            if ((this.GetSpcMultipeMaxImportCountCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSpcMultipeMaxImportCountCompleted(this, new GetSpcMultipeMaxImportCountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -939,6 +1005,32 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void RefreshSPCModelSpecDataCompletedEventHandler(object sender, RefreshSPCModelSpecDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class RefreshSPCModelSpecDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal RefreshSPCModelSpecDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     public delegate void GetDataTableBytesCompletedEventHandler(object sender, GetDataTableBytesCompletedEventArgs e);
     
     /// <remarks/>
@@ -959,6 +1051,32 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((byte[])(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void GetSpcMultipeMaxImportCountCompletedEventHandler(object sender, GetSpcMultipeMaxImportCountCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSpcMultipeMaxImportCountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSpcMultipeMaxImportCountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
             }
         }
     }

@@ -12,6 +12,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Diagnostics;
 
 namespace BISTel.eSPC.Custom.Data.Server.Modeling
 {
@@ -381,7 +382,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" SELECT MCMS.RAWID                                                      ");
                 sb.Append("      , MCMS.MODEL_CONFIG_RAWID                                         ");
                 sb.Append("      , MCMS.CONTEXT_KEY                                                ");
-                sb.Append("      , MCMS.CONTEXT_VALUE                                              ");                
+                sb.Append("      , MCMS.CONTEXT_VALUE                                              ");
                 sb.Append("      , MCMS.EXCLUDE_LIST                                               ");
                 sb.Append("      , MCMS.KEY_ORDER                                                  ");
                 sb.Append("      , MCMS.CREATE_DTTS                                                ");
@@ -528,7 +529,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("      , A.LAST_UPDATE_BY                                                                    ");
 
                 sb.Append("      , A.RULE_OPTION_VALUE                                                                 ");
-                
+
                 sb.Append("      , A.VERSION                                                                           ");
                 sb.Append("      , A.SPC_RULE_NO                                                                       ");
                 sb.Append("      , B.OPTION_NAME                                                                       ");
@@ -730,6 +731,151 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
+        public bool SaveInterlockYN(byte[] param, bool isATT)
+        {
+            bool bReturn = true;
+            ArrayList arrRawID = new ArrayList();
+            ArrayList arrInterlock = new ArrayList();
+            ArrayList arrActivation = new ArrayList();
+            ArrayList arrAlarmSuspension = new ArrayList(); //sus
+            string sWhereQuery = "WHERE RAWID = :RAWID";
+            string sWhereQuery2 = "WHERE MODEL_CONFIG_RAWID = :RAWID";
+            LinkedList llstFieldData = new LinkedList();
+            LinkedList llstFieldData2 = new LinkedList();
+            LinkedList llstWhereData = new LinkedList();
+            string sUserID = "";
+            string sComment = string.Empty;
+            string sChangedItems = string.Empty;
+
+            //ATT에 따른 처리 by KBLEE, Start
+            string modelConfigMstTblName = string.Empty;
+            string modelSuspensionMstTblName = string.Empty;
+
+            if (isATT)
+            {
+                modelConfigMstTblName = TABLE.MODEL_CONFIG_ATT_MST_SPC;
+            }
+            else
+            {
+                modelConfigMstTblName = TABLE.MODEL_CONFIG_MST_SPC;
+                modelSuspensionMstTblName = TABLE.MODEL_SUSPENSION_MST_SPC; //sus
+            }
+            //ATT에 따른 처리 by KBLEE, End
+
+            base.BeginTrans();
+
+            try
+            {
+                LinkedList llstParam = new LinkedList();
+                llstParam.SetSerialData(param);
+                sUserID = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
+
+                if (llstParam.Contains(Definition.DynamicCondition_Condition_key.RAWID))
+                {
+                    arrRawID = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.RAWID];
+                }
+
+                if (llstParam.Contains(Definition.DynamicCondition_Condition_key.INTERLOCK_YN))
+                {
+                    arrInterlock = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.INTERLOCK_YN];
+                }
+
+                if (llstParam.Contains(Definition.DynamicCondition_Condition_key.ACTIVATION_YN))
+                {
+                    arrActivation = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.ACTIVATION_YN];
+                }
+                //sus
+                if (llstParam.Contains(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN))
+                {
+                    arrAlarmSuspension = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN];
+                }
+
+                if (llstParam.Contains(COLUMN.SAVE_COMMENT))
+                {
+                    sComment = llstParam[COLUMN.SAVE_COMMENT].ToString();
+                }
+
+                if (llstParam.Contains(COLUMN.CHANGED_ITEMS))
+                {
+                    sChangedItems = llstParam[COLUMN.CHANGED_ITEMS].ToString();
+                }
+
+                for (int i = 0; i < arrRawID.Count; i++)
+                {
+                    llstFieldData.Clear();
+
+                    if (Convert.ToBoolean(arrInterlock[i].ToString()))
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, Definition.VARIABLE_Y);
+                    }
+                    else
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, Definition.VARIABLE_N);
+                    }
+
+                    if (Convert.ToBoolean(arrActivation[i].ToString()))
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, Definition.VARIABLE_Y);
+                    }
+                    else
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, Definition.VARIABLE_N);
+                    }
+
+
+                    llstFieldData2.Clear();
+
+                    //sus
+                    if (arrAlarmSuspension.Count > 0)
+                    {
+                        if (Convert.ToBoolean(arrAlarmSuspension[i].ToString()))
+                        {
+                            llstFieldData2.Add(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_ACTIVATION, Definition.VARIABLE_Y);
+                        }
+                        else
+                        {
+                            llstFieldData2.Add(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_ACTIVATION, Definition.VARIABLE_N);
+                        }
+                    }
+
+                    if (!isATT)
+                    {
+                        //spc-977
+                        llstFieldData.Add(COLUMN.SAVE_COMMENT, sComment);
+                        llstFieldData.Add(COLUMN.CHANGED_ITEMS, sChangedItems);
+                    }
+
+
+                    llstFieldData.Add(COLUMN.LAST_UPDATE_BY, sUserID);
+                    llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
+
+                    llstFieldData2.Add(COLUMN.LAST_UPDATE_BY, sUserID);
+                    llstFieldData2.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
+
+                    llstWhereData.Clear();
+                    llstWhereData.Add(Definition.DynamicCondition_Condition_key.RAWID, arrRawID[i].ToString());
+
+                    base.Update(modelConfigMstTblName, llstFieldData, sWhereQuery, llstWhereData);
+                    base.Update(modelSuspensionMstTblName, llstFieldData2, sWhereQuery2, llstWhereData);
+
+                    if (base.ErrorMessage.Length > 0)
+                    {
+                        bReturn = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                base.RollBack();
+                bReturn = false;
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            base.Commit();
+
+            return bReturn;
+        }
+
         public bool SaveSPCModelSpecData(byte[] param)
         {
             bool bReturn = true;
@@ -782,12 +928,15 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             ArrayList arrTempZONE_C_UCL = new ArrayList();
             ArrayList arrTempZONE_C_LCL = new ArrayList();
 
+
+            ArrayList arrInterlock = new ArrayList();
+            ArrayList arrActivation = new ArrayList();
+            ArrayList arrAlarmSuspension = new ArrayList(); //sus
+
             string sWhereQuery = "WHERE RAWID = :vRAWID";
 
-            LinkedList llstFieldData = new LinkedList();
-            LinkedList llstWhereData = new LinkedList();
             string sUserID = "";
-            string comment = "";    
+            string comment = "";
 
             base.BeginTrans();
 
@@ -796,7 +945,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 LinkedList llstParam = new LinkedList();
                 llstParam.SetSerialData(param);
                 sUserID = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
-                comment = llstParam[COLUMN.SAVE_COMMENT].ToString();     
+                comment = llstParam[COLUMN.SAVE_COMMENT].ToString();
 
                 arrTempChartDescription = (ArrayList)llstParam[COLUMN.CHART_DESCRIPTION];
                 arrTempSpecRawID = (ArrayList)llstParam[COLUMN.RAWID];
@@ -844,13 +993,20 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 arrTempZONE_C_UCL = (ArrayList)llstParam[COLUMN.ZONE_C_UCL];
                 arrTempZONE_C_LCL = (ArrayList)llstParam[COLUMN.ZONE_C_LCL];
 
+
+                arrInterlock = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.INTERLOCK_YN];
+                arrActivation = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.ACTIVATION_YN];
+                //sus
+                if (llstParam.Contains(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN))
+                {
+                    arrAlarmSuspension = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN];
+                }
+
                 DataTable dtRule = (DataTable)llstParam[TABLE.MODEL_RULE_MST_SPC];
                 DataTable dtRuleOpt = (DataTable)llstParam[TABLE.MODEL_RULE_OPT_MST_SPC];
-
                 for (int i = 0; i < arrTempSpecRawID.Count; i++)
                 {
-                    llstFieldData.Clear();
-
+                    LinkedList llstFieldData = new LinkedList();
                     llstFieldData.Add(COLUMN.RAWID, arrTempSpecRawID[i].ToString());
                     llstFieldData.Add(COLUMN.MAIN_YN, arrTempSpecMainYN[i].ToString());
 
@@ -900,52 +1056,152 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     llstFieldData.Add(COLUMN.ZONE_C_UCL, arrTempZONE_C_UCL[i].ToString());
                     llstFieldData.Add(COLUMN.ZONE_C_LCL, arrTempZONE_C_LCL[i].ToString());
 
-                    llstFieldData.Add(COLUMN.SAVE_COMMENT, comment);         //spc-977 by stella
-                    llstFieldData.Add(COLUMN.CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
-                    llstFieldData.Add(COLUMN.LAST_UPDATE_BY, sUserID);
-                    llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
+                    if (arrAlarmSuspension.Count > 0)
+                    {
+                        if (Convert.ToBoolean(arrAlarmSuspension[i].ToString()))
+                        {
+                            llstFieldData.Add("ALARM_SUSPENSION_ACTIVATION", Definition.VARIABLE_Y);
+                        }
+                        else
+                        {
+                            llstFieldData.Add("ALARM_SUSPENSION_ACTIVATION", Definition.VARIABLE_N);
+                        }
+                    }
 
-                    llstWhereData.Clear();
-                    llstWhereData.Add("vRAWID", arrTempSpecRawID[i].ToString());
 
-                    base.Update(Definition.TableName.MODEL_CONFIG_MST_SPC, llstFieldData, sWhereQuery, llstWhereData);
+                    if (Convert.ToBoolean(arrInterlock[i].ToString()))
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, Definition.VARIABLE_Y);
+                    }
+                    else
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, Definition.VARIABLE_N);
+                    }
 
+                    if (Convert.ToBoolean(arrActivation[i].ToString()))
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, Definition.VARIABLE_Y);
+                    }
+                    else
+                    {
+                        llstFieldData.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, Definition.VARIABLE_N);
+                    }
+
+                    //llstFieldData.Add(COLUMN.SAVE_COMMENT, comment);         //spc-977 by stella
+                    //llstFieldData.Add(COLUMN.CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
+                    //llstFieldData.Add(COLUMN.LAST_UPDATE_BY, sUserID);
+                    //llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
+
+                    base.Insert("MODEL_CONFIG_MST_SPC_TEMP", llstFieldData);
                     if (base.ErrorMessage.Length > 0)
                     {
                         bReturn = false;
+                        return false;
                     }
                 }
 
-                llstWhereData.Clear();
+                //Update  MODEL_CONFIG_MST_SPC
+                StringBuilder sqlBuilder = new StringBuilder();
+                sqlBuilder.Append(" MERGE INTO MODEL_CONFIG_MST_SPC X                                                                               ");
+                sqlBuilder.Append(" USING (select * from MODEL_CONFIG_MST_SPC_TEMP) Y                                                               ");
+                sqlBuilder.Append(" ON (X.RAWID = Y.RAWID)                                                                                          ");
+                sqlBuilder.Append(" WHEN MATCHED THEN                                                                                               ");
+                sqlBuilder.Append("   UPDATE SET X.MAIN_YN = Y.MAIN_YN ,X.CHART_DESCRIPTION = Y.CHART_DESCRIPTION ,                                 ");
+                sqlBuilder.Append("   X.UPPER_SPEC = Y.UPPER_SPEC,X.LOWER_SPEC = Y.LOWER_SPEC ,X.UPPER_CONTROL = Y.UPPER_CONTROL,                   ");
+                sqlBuilder.Append("   X.LOWER_CONTROL = Y.LOWER_CONTROL,X.RAW_UCL = Y.RAW_UCL,X.RAW_LCL = Y.RAW_LCL,                                ");
+                sqlBuilder.Append("   X.STD_UCL = Y.STD_UCL,X.STD_LCL = Y.STD_LCL,X.RANGE_UCL = Y.RANGE_UCL,                                        ");
+                sqlBuilder.Append("   X.RANGE_LCL = Y.RANGE_LCL,X.EWMA_M_UCL = Y.EWMA_M_UCL,X.EWMA_M_LCL = Y.EWMA_M_LCL,                            ");
+                sqlBuilder.Append("   X.EWMA_R_UCL = Y.EWMA_R_UCL,X.EWMA_R_LCL = Y.EWMA_R_LCL,X.EWMA_S_UCL = Y.EWMA_S_UCL,                          ");
+                sqlBuilder.Append("   X.EWMA_S_LCL = Y.EWMA_S_LCL,X.MA_UCL = Y.MA_UCL,X.MA_LCL = Y.MA_LCL,X.MS_UCL = Y.MS_UCL,                      ");
+                sqlBuilder.Append("   X.MS_LCL = Y.MS_LCL,X.MR_UCL = Y.MR_UCL,X.MR_LCL = Y.MR_LCL,X.UPPER_TECHNICAL_LIMIT = Y.UPPER_TECHNICAL_LIMIT,");
+                sqlBuilder.Append("   X.LOWER_TECHNICAL_LIMIT = Y.LOWER_TECHNICAL_LIMIT,X.TARGET = Y.TARGET,X.CENTER_LINE = Y.CENTER_LINE,          ");
+                sqlBuilder.Append("   X.RAW_CENTER_LINE = Y.RAW_CENTER_LINE,X.STD_CENTER_LINE = Y.STD_CENTER_LINE,                                  ");
+                sqlBuilder.Append("   X.RANGE_CENTER_LINE = Y.RANGE_CENTER_LINE,X.EWMA_M_CENTER_LINE = Y.EWMA_M_CENTER_LINE,                        ");
+                sqlBuilder.Append("   X.EWMA_R_CENTER_LINE = Y.EWMA_R_CENTER_LINE,X.EWMA_S_CENTER_LINE = Y.EWMA_S_CENTER_LINE,                      ");
+                sqlBuilder.Append("   X.MA_CENTER_LINE = Y.MA_CENTER_LINE,X.MS_CENTER_LINE = Y.MS_CENTER_LINE,X.MR_CENTER_LINE = Y.MR_CENTER_LINE,  ");
+                sqlBuilder.Append("   X.STD = Y.STD,X.ZONE_A_UCL = Y.ZONE_A_UCL,X.ZONE_A_LCL = Y.ZONE_A_LCL,X.ZONE_B_UCL = Y.ZONE_B_UCL,            ");
+                sqlBuilder.Append("   X.ZONE_B_LCL = Y.ZONE_B_LCL,X.ZONE_C_UCL = Y.ZONE_C_UCL,X.ZONE_C_LCL = Y.ZONE_C_LCL,X.SAVE_COMMENT = '").Append(comment).Append("',      ");
+                sqlBuilder.Append("   X.CHANGED_ITEMS = '").Append(llstParam[COLUMN.CHANGED_ITEMS].ToString()).Append("',X.LAST_UPDATE_BY = '").Append(sUserID).Append("',");
+                sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
 
-                string configRawIDs = _commondata.MakeVariablesList(arrTempSpecRawID);
-                sWhereQuery = string.Format(" WHERE {0} IN (SELECT RAWID FROM {1} WHERE {2} IN ({3})) ", COLUMN.MODEL_RULE_RAWID,
-                                                                                                      TABLE.MODEL_RULE_MST_SPC,
-                                                                                                      COLUMN.MODEL_CONFIG_RAWID, configRawIDs);
-                //llstWhereData.Add(COLUMN.MODEL_CONFIG_RAWID, configRawID);
-
-                //sb.Append(string.Format(" AND RAWID IN ({0}) ", sCodeList));
-                base.Delete(TABLE.MODEL_RULE_OPT_MST_SPC, sWhereQuery, llstWhereData);
+                base.Query(sqlBuilder.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
                     bReturn = false;
+                    return false;
                 }
 
-                llstWhereData.Clear();
-                sWhereQuery = string.Format(" WHERE {0} IN ({1}) ", COLUMN.MODEL_CONFIG_RAWID, configRawIDs);
-                base.Delete(TABLE.MODEL_RULE_MST_SPC, sWhereQuery, llstWhereData);
+                //update MODEL_SUSPENSION_MST_SPC
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" MERGE INTO MODEL_SUSPENSION_MST_SPC X                        ");
+                sqlBuilder.Append(" USING (select * from MODEL_CONFIG_MST_SPC_TEMP) Y            ");
+                sqlBuilder.Append(" ON (X.RAWID = Y.RAWID)                                       ");
+                sqlBuilder.Append(" WHEN MATCHED THEN                                            ");
+                sqlBuilder.Append("   UPDATE SET X.LAST_UPDATE_BY = '").Append(sUserID).Append("',");
+                sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
+                //sus
+                if (arrAlarmSuspension.Count > 0)
+                {
+                    sqlBuilder.Append("   ,X.ACTIVATION_YN = Y.ALARM_SUSPENSION_ACTIVATION ");
+                }
+
+                base.Query(sqlBuilder.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
                     bReturn = false;
+                    return false;
+                }
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" UPDATE MODEL_CONFIG_MST_SPC SET VERSION = NVL(VERSION, '-1') + 1 WHERE RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP) ");
+
+                base.Query(sqlBuilder.ToString());
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                LinkedList llstWhereData = new LinkedList();
+
+                ArrayList configRawIDs = MakeVariablesList(arrTempSpecRawID);
+
+                foreach (var configraw in configRawIDs)
+                {
+                    string delSql = string.Format("DELETE FROM MODEL_RULE_OPT_MST_SPC  WHERE MODEL_RULE_RAWID IN (SELECT RAWID FROM MODEL_RULE_MST_SPC WHERE MODEL_CONFIG_RAWID IN ({0}))", configraw);
+                    //llstWhereData.Add(COLUMN.MODEL_CONFIG_RAWID, configRawID);
+
+                    //sb.Append(string.Format(" AND RAWID IN ({0}) ", sCodeList));
+                    base.Query(delSql);
+                    if (base.ErrorMessage.Length > 0)
+                    {
+                        bReturn = false;
+                        return false;
+                    }
+
+                    delSql = string.Format("DELETE FROM MODEL_RULE_MST_SPC B  WHERE MODEL_CONFIG_RAWID IN ({0})", configraw);
+
+                    base.Query(delSql);
+                    if (base.ErrorMessage.Length > 0)
+                    {
+                        bReturn = false;
+                        return false;
+                    }
                 }
 
                 foreach (DataRow drRule in dtRule.Rows)
+                //ParallelLoopResult resultRule = Parallel.For(0, dtRule.Rows.Count, new ParallelOptions { MaxDegreeOfParallelism = 12 }, (i, stateOpt) =>
                 {
+                    //try
+                    //{
+                    //DataRow drRule = dtRule.Rows[i];
                     decimal ruleRawID = base.GetSequence(SEQUENCE.SEQ_MODEL_RULE_MST_SPC);
 
-                    llstFieldData.Clear();
+                    LinkedList llstFieldData = new LinkedList();
                     llstFieldData.Add(COLUMN.RAWID, ruleRawID);
                     llstFieldData.Add(COLUMN.MODEL_CONFIG_RAWID, drRule[COLUMN.MODEL_CONFIG_RAWID]);
 
@@ -963,6 +1219,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     if (base.ErrorMessage.Length > 0)
                     {
                         bReturn = false;
+                        return false;
                     }
 
                     DataRow[] drRuleOpts;
@@ -975,6 +1232,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         drRuleOpts = dtRuleOpt.Select(string.Format("{0} = '{1}'", "RULE_RAW_ID", drRule["RULE_RAW_ID"]), COLUMN.RULE_OPTION_NO);
                     }
 
+                    //if (drRuleOpts == null || drRuleOpts.Length == 0) { stateOpt.Break(); return; }
                     if (drRuleOpts == null || drRuleOpts.Length == 0) continue;
 
                     //#06. MODEL_RULE_OPT_MST_SPC
@@ -1002,8 +1260,95 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         if (base.ErrorMessage.Length > 0)
                         {
                             bReturn = false;
+                            return false;
                         }
                     }
+                    //}
+                    //catch (Exception ex)
+                    //{
+                    //    bReturn = false;
+                    //    LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+                    //    stateOpt.Stop();
+                    //    return;
+                    //}
+                    //});
+
+                    //while (!resultRule.IsCompleted) { }
+                }
+
+
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" MERGE INTO {0} X                                                                             ");
+                sqlBuilder.Append(" USING (SELECT RAWID,VERSION FROM MODEL_CONFIG_MST_SPC WHERE RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP)) Y  ");
+                sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                                               ");
+                sqlBuilder.Append(" WHEN MATCHED THEN                                                                                                 ");
+                sqlBuilder.Append("   UPDATE SET X.Version = Y.Version                                                                                ");
+
+                string updateVersionSql = sqlBuilder.ToString();
+                base.Query(string.Format(updateVersionSql, "MODEL_CONFIG_OPT_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_CONTEXT_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_AUTOCALC_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_SUSPENSION_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_CHART_UDC_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                if (bool.Parse(_ComUtil.NVL(Configuration.getInstance().CustomConfig("spc_use_pm_recalculation"), "false", isEmptyCheck: true)))
+                {
+                    base.Query(string.Format(updateVersionSql, "MODEL_PMRECALC_MST_SPC"));
+                    if (base.ErrorMessage.Length > 0)
+                    {
+                        bReturn = false;
+                        return false;
+                    }
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_RULE_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" MERGE INTO MODEL_RULE_OPT_MST_SPC X                                                                                           ");
+                sqlBuilder.Append(" USING (select RAWID,Version from MODEL_RULE_MST_SPC where MODEL_CONFIG_RAWID in (select rawid FROM MODEL_CONFIG_MST_SPC_TEMP)) Y   ");
+                sqlBuilder.Append(" ON (X.MODEL_RULE_RAWID = Y.RAWID)                                                                                             ");
+                sqlBuilder.Append(" WHEN MATCHED THEN                                                                                                             ");
+                sqlBuilder.Append("   UPDATE SET X.Version = Y.Version                                                                                            ");
+                base.Query(sqlBuilder.ToString());
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
                 }
             }
             catch (Exception ex)
@@ -1026,10 +1371,40 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return bReturn;
         }
 
+        public ArrayList MakeVariablesList(ArrayList alValues,int limitCount = 3000)
+        {
+            ArrayList result = new ArrayList();
+            try
+            {
+                if (alValues.Count > 0)
+                {
+                    string text = "";
+                    for (int i = 0; i < alValues.Count; i++)
+                    {
+                        if (i != 0 && i % limitCount == 0)
+                        {
+                            result.Add(text);
+                            text = string.Empty;
+                        }
+
+                        text = ((i % limitCount != 0) ? (text + ",'" + alValues[i].ToString() + "'") : ("'" + alValues[i].ToString() + "'"));
+
+                    }
+                    if (alValues.Count % limitCount != 0)
+                        result.Add(text);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite("ESPC", ex);
+            }
+            return result;
+        }
+
         public byte[] GetDataTableBytes(string method, byte[] param)
         {
             DataTable dt = new DataTable();
-            switch(method)
+            switch (method)
             {
                 case "GetModelMstSpc_Multi":
                     dt = GetModelMstSpc_Multi(param);

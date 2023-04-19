@@ -1,0 +1,14 @@
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Release\EESDataManager.exe.config
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Release\EESDataManager.exe.manifest
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Release\EESDataManager.application
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Release\EESDataManager.exe
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Release\EESDataManager.pdb
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.csproj.AssemblyReference.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.Properties.Resources.resources
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.StartForm_V3.resources
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.csproj.GenerateResource.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.csproj.CoreCompileInputs.cache
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.exe.manifest
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.application
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.exe
+D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Release\EESDataManager.pdb

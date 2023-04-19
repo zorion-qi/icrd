@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -249,6 +249,34 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="SaveSPCModelSpecData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveSPCModelSpecDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveSPCModelSpecDataResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RefreshSPCModelSpecData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RefreshSPCModelSpecDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RefreshSPCModelSpecDataResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetDataTableBytes">
         <s:complexType>
           <s:sequence>
@@ -261,6 +289,16 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="GetDataTableBytesResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcMultipeMaxImportCount">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetSpcMultipeMaxImportCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetSpcMultipeMaxImportCountResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -344,11 +382,29 @@
   <wsdl:message name="GetConfigPmRecalcMstSpc_MultiSoapOut">
     <wsdl:part name="parameters" element="tns:GetConfigPmRecalcMstSpc_MultiResponse" />
   </wsdl:message>
+  <wsdl:message name="SaveSPCModelSpecDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveSPCModelSpecData" />
+  </wsdl:message>
+  <wsdl:message name="SaveSPCModelSpecDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveSPCModelSpecDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="RefreshSPCModelSpecDataSoapIn">
+    <wsdl:part name="parameters" element="tns:RefreshSPCModelSpecData" />
+  </wsdl:message>
+  <wsdl:message name="RefreshSPCModelSpecDataSoapOut">
+    <wsdl:part name="parameters" element="tns:RefreshSPCModelSpecDataResponse" />
+  </wsdl:message>
   <wsdl:message name="GetDataTableBytesSoapIn">
     <wsdl:part name="parameters" element="tns:GetDataTableBytes" />
   </wsdl:message>
   <wsdl:message name="GetDataTableBytesSoapOut">
     <wsdl:part name="parameters" element="tns:GetDataTableBytesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcMultipeMaxImportCountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcMultipeMaxImportCount" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcMultipeMaxImportCountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcMultipeMaxImportCountResponse" />
   </wsdl:message>
   <wsdl:portType name="eSPCCustomWebServiceSoap">
     <wsdl:operation name="HelloWorld">
@@ -403,9 +459,21 @@
       <wsdl:input message="tns:GetConfigPmRecalcMstSpc_MultiSoapIn" />
       <wsdl:output message="tns:GetConfigPmRecalcMstSpc_MultiSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="SaveSPCModelSpecData">
+      <wsdl:input message="tns:SaveSPCModelSpecDataSoapIn" />
+      <wsdl:output message="tns:SaveSPCModelSpecDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RefreshSPCModelSpecData">
+      <wsdl:input message="tns:RefreshSPCModelSpecDataSoapIn" />
+      <wsdl:output message="tns:RefreshSPCModelSpecDataSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="GetDataTableBytes">
       <wsdl:input message="tns:GetDataTableBytesSoapIn" />
       <wsdl:output message="tns:GetDataTableBytesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcMultipeMaxImportCount">
+      <wsdl:input message="tns:GetSpcMultipeMaxImportCountSoapIn" />
+      <wsdl:output message="tns:GetSpcMultipeMaxImportCountSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="eSPCCustomWebServiceSoap" type="tns:eSPCCustomWebServiceSoap">
@@ -527,8 +595,35 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="SaveSPCModelSpecData">
+      <soap:operation soapAction="http://tempuri.org/SaveSPCModelSpecData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefreshSPCModelSpecData">
+      <soap:operation soapAction="http://tempuri.org/RefreshSPCModelSpecData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetDataTableBytes">
       <soap:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcMultipeMaxImportCount">
+      <soap:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -656,8 +751,35 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="SaveSPCModelSpecData">
+      <soap12:operation soapAction="http://tempuri.org/SaveSPCModelSpecData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefreshSPCModelSpecData">
+      <soap12:operation soapAction="http://tempuri.org/RefreshSPCModelSpecData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetDataTableBytes">
       <soap12:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcMultipeMaxImportCount">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
