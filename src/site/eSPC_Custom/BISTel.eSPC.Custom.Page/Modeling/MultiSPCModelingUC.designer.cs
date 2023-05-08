@@ -516,7 +516,7 @@
             this.bsprData.UseCommandIcon = false;
             this.bsprData.UseFilter = false;
             this.bsprData.UseGeneralContextMenu = true;
-            this.bsprData.UseHeadColor = false;
+            this.bsprData.UseHeadColor = true;
             this.bsprData.UseMultiCheck = true;
             this.bsprData.UseOriginalEvent = false;
             this.bsprData.UseSpreadEdit = true;

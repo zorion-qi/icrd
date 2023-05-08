@@ -18,18 +18,56 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 {
     public class MultiSPCModelDataCall : DataBase
     {
+        public MultiSPCModelDataCall()
+            : base("ESPC_CUSTOM")
+        {
+        }
+
+        public MultiSPCModelDataCall(string dbName)
+            : base("ESPC_CUSTOM")
+        {
+        }
+
         CommonUtility _ComUtil = new CommonUtility();
         CommonData _commondata = new CommonData();
 
-        public DataSet GetVirtualGroupList(byte[] param)
+        public DataSet GetCodeData(string sCategory)
+        {
+            DataSet ds = new DataSet();
+            try
+            {
+                LinkedList llstData = new LinkedList();
+
+                string sSQL = @"  SELECT RAWID
+                     , CATEGORY
+                     , CODE
+                     , NAME
+                     , USE_YN
+                     , DESCRIPTION
+                     , DEFAULT_COL
+                  FROM CODE_MST_PP
+                 WHERE CATEGORY = :vCATEGORY AND USE_YN = 'Y' ORDER BY CODE_ORDER ";
+
+                llstData.Add("vCATEGORY", sCategory);
+                ds = base.Query(sSQL, llstData);
+
+                if (DSUtil.GetResultSucceed(ds) == 0)
+                    ds = new DataSet();
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+            return ds;
+        }
+
+        public DataSet GetVirtualGroupList(string lineRawid, string areaRawids,string sEqpModel)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
             DataSet ds = null;
 
             try
             {
-                llstParam.SetSerialData(param);
                 LinkedList whereFieldData = new LinkedList();
                 //#00. MODEL_MST_SPC
                 sb.Append(" with Model_Info as (                                                                                         ");
@@ -66,10 +104,15 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("   MMS.RAWID = MCMS.MODEL_RAWID                                                                               ");
                 sb.Append("    AND MMS.LOCATION_RAWID = :vLINE_RAWID                          ");
 
-                whereFieldData.Add("vLINE_RAWID", llstParam[Definition.CONDITION_KEY_LINE_RAWID].ToString());
-                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                whereFieldData.Add("vLINE_RAWID", lineRawid);
+                if (!string.IsNullOrEmpty(areaRawids))
                 {
-                    sb.AppendFormat(" AND MMS.AREA_RAWID In ({0}) ", llstParam[Definition.CONDITION_KEY_AREA_RAWID].ToString());
+                    sb.AppendFormat(" AND MMS.AREA_RAWID In ({0}) ", areaRawids);
+                }
+
+                if (!string.IsNullOrEmpty(sEqpModel))
+                {
+                    sb.AppendFormat(" AND MMS.EQP_MODEL IN ('{0}') ", sEqpModel);
                 }
 
                 sb.Append("   AND MCMS.PARAM_TYPE_CD NOT IN ( 'MET' )                                                                    ");
@@ -90,15 +133,13 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return ds;
         }
 
-        public DataSet GetRuleNoList(byte[] param)
+        public DataSet GetRuleNoList()
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
             DataSet ds = null;
 
             try
             {
-                llstParam.SetSerialData(param);
                 LinkedList whereFieldData = new LinkedList();
                 sb.Append(" SELECT                                                    ");
                 sb.Append(" 	A.RAWID                                               ");
@@ -119,15 +160,13 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return ds;
         }
 
-        public DataSet GetRuleInfo(byte[] param)
+        public DataSet GetRuleInfo()
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
             DataSet ds = null;
 
             try
             {
-                llstParam.SetSerialData(param);
                 LinkedList whereFieldData = new LinkedList();
                 sb.Append(" SELECT                       ");
                 sb.Append(" 	B.RAWID                  ");
@@ -153,17 +192,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return ds;
         }
 
-        public DataTable GetModelMstSpc_Multi(byte[] param)
+        public DataTable GetModelMstSpc_Multi(ArrayList alCodeList)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
-
                 //#00. MODEL_MST_SPC
                 sb.Append(" SELECT RAWID            ");
                 sb.Append("      , SPC_MODEL_NAME   ");
@@ -179,10 +215,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("   FROM " + TABLE.MODEL_MST_SPC);
                 sb.Append("  WHERE 1 = 1            ");
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (alCodeList != null)
                 {
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" AND RAWID IN ({0}) ", sCodeList));
                 }
 
@@ -204,17 +239,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelConfigMstSpc_Multi(byte[] param)
+        public DataTable GetModelConfigMstSpc_Multi(ArrayList alCodeList)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
             LinkedList llstCondition = new LinkedList();
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
-
                 sb.Remove(0, sb.Length);
                 sb.Append("");
                 sb.Append("SELECT   MCMS.RAWID ,");
@@ -263,10 +295,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" FROM  MODEL_CONFIG_MST_SPC MCMS");
                 sb.Append("     WHERE  1 = 1");
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (alCodeList != null)
                 {
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" AND MCMS.MODEL_RAWID IN ({0}) ", sCodeList));
                 }
 
@@ -293,17 +324,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
+        public DataTable GetModelConfigOptMstSpc_Multi(ArrayList param)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
                 sb.Remove(0, sb.Length);
                 sb.Append(" SELECT A.RAWID                                                      ");
                 sb.Append("      , A.MODEL_CONFIG_RAWID                                         ");
@@ -328,25 +356,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                          WHERE CATEGORY = 'SPC_PRIOTIRY') C         ");
                 sb.Append("            ON (A.SPC_PRIORITY_CD = C.CODE)                          ");
                 sb.Append("  WHERE 1 = 1                                                        ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (param != null)
                 {
                     sb.Append("    AND A.MODEL_CONFIG_RAWID IN (SELECT RAWID                        ");
                     sb.Append("                                   FROM MODEL_CONFIG_MST_SPC         ");
-                    //sb.Append("                                  WHERE MODEL_RAWID = :vMODEL_RAWID) ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
 
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(param);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
                 }
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("    AND A.MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                  ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
-
-                dsTemp = this.Query(sb.ToString(), llstCondition);
+                dsTemp = this.Query(sb.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
@@ -366,17 +385,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelContextMstSpc_Multi(byte[] param)
+        public DataTable GetModelContextMstSpc_Multi(ArrayList param)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
                 sb.Remove(0, sb.Length);
 
                 sb.Append(" SELECT MCMS.RAWID                                                      ");
@@ -403,27 +419,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("           FROM CODE_MST_PP                                             ");
                 sb.Append("          WHERE CATEGORY = 'SPC_CONTEXT_TYPE') AA                       ");
                 sb.Append("  WHERE MCMS.CONTEXT_KEY = AA.CODE                                      ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (param != null)
                 {
                     sb.Append("    AND MCMS.MODEL_CONFIG_RAWID IN (SELECT RAWID                        ");
                     sb.Append("                                      FROM MODEL_CONFIG_MST_SPC         ");
-                    //sb.Append("                                     WHERE MODEL_RAWID = :vMODEL_RAWID) ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
-
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(param);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
-                }
-
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("    AND MCMS.MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                  ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
                 }
 
                 sb.Append(" ORDER BY MCMS.KEY_ORDER ASC                                            ");
 
-                dsTemp = this.Query(sb.ToString(), llstCondition);
+                dsTemp = this.Query(sb.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
@@ -442,17 +448,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelRuleMstSpc_Multi(byte[] param)
+        public DataTable GetModelRuleMstSpc_Multi(ArrayList param)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
                 sb.Remove(0, sb.Length);
                 sb.Append(" SELECT A.RAWID                                                                           ");
                 sb.Append("      , A.MODEL_CONFIG_RAWID                                                              ");
@@ -469,26 +472,18 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("        LEFT OUTER JOIN " + TABLE.RULE_MST_SPC + " B                                      ");
                 sb.Append("          ON A.SPC_RULE_NO = B.SPC_RULE_NO                                                ");
                 sb.Append("  WHERE 1 = 1                                                                             ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (param != null)
                 {
                     sb.Append("    AND A.MODEL_CONFIG_RAWID IN (SELECT RAWID                                             ");
                     sb.Append("                                   FROM " + TABLE.MODEL_CONFIG_MST_SPC + "                ");
-                    //sb.Append("                                  WHERE MODEL_RAWID = :vMODEL_RAWID)                      ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
 
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(param);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
-                }
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("    AND A.MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                                       ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
                 }
 
                 sb.Append(" ORDER BY A.SPC_RULE_NO ASC                                                               ");
 
-                dsTemp = this.Query(sb.ToString(), llstCondition);
+                dsTemp = this.Query(sb.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
@@ -507,17 +502,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
+        
+
+        public DataTable GetModelRuleOptMstSpc_Multi(ArrayList param)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
                 sb.Remove(0, sb.Length);
 
                 sb.Append(" SELECT A.RAWID                                                                             ");
@@ -550,21 +544,12 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                                    FROM " + TABLE.MODEL_RULE_MST_SPC + " MRM                             ");
                 sb.Append("                                         JOIN " + TABLE.MODEL_CONFIG_MST_SPC + " MCM                      ");
                 sb.Append("                                           ON MRM.MODEL_CONFIG_RAWID = MCM.RAWID            ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (param != null)
                 {
-                    //sb.Append("                                          AND MCM.MODEL_RAWID   = :vMODEL_RAWID             ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
-
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(param);
                     sb.Append(string.Format(" AND MCM.MODEL_RAWID IN ({0}) ", sCodeList));
                 }
                 sb.Append("                                    WHERE 1 = 1                                             ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("                                   AND MRM.MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
 
                 sb.Append("                                   ) MRM                                                    ");
                 sb.Append("                              ON MRO.MODEL_RULE_RAWID = MRM.RAWID) A                        ");
@@ -580,7 +565,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                    AND A.RULE_OPTION_NO = B.RULE_OPTION_NO                                 ");
 
 
-                dsTemp = this.Query(sb.ToString(), llstCondition);
+                dsTemp = this.Query(sb.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
@@ -599,17 +584,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
+        public DataTable GetModelSuspensionMstSpc_Multi(ArrayList param)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
                 sb.Remove(0, sb.Length);
                 sb.Append(" SELECT RAWID                                                            ");
                 sb.Append("      , SPC_RULE_GROUP                                                   ");
@@ -620,25 +602,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("      , MANUAL_SUSPENSION_DTTS                                           ");
                 sb.Append("   FROM MODEL_SUSPENSION_MST_SPC                                         ");
                 sb.Append("  WHERE 1 = 1                                                            ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (param != null)
                 {
                     sb.Append("    AND MODEL_CONFIG_RAWID IN (SELECT RAWID                              ");
                     sb.Append("                                 FROM " + TABLE.MODEL_CONFIG_MST_SPC + " ");
-                    //sb.Append("                                WHERE MODEL_RAWID = :vMODEL_RAWID)       ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
 
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(param);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
                 }
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("    AND MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                        ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
 
-                dsTemp = this.Query(sb.ToString(), llstCondition);
+                dsTemp = this.Query(sb.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
@@ -657,17 +631,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
+        public DataTable GetConfigPmRecalcMstSpc_Multi(ArrayList param)
         {
             StringBuilder sb = new StringBuilder();
-            LinkedList llstParam = new LinkedList();
-            LinkedList llstCondition = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
-                llstParam.SetSerialData(param);
                 sb.Remove(0, sb.Length);
 
                 sb.Append(" SELECT MODEL_CONFIG_RAWID                                                                       ");
@@ -693,27 +664,18 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                            AND DPTS.PM_CALC_START_DTTS IS NOT NULL                              ");
                 sb.Append("                            AND DPTS.PM_CALC_END_DTTS IS NOT NULL                                ");
                 sb.Append("          WHERE 1 = 1                                                                            ");
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
-                {
-                    sb.Append("            AND MPMS.MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID)                                  ");
-                    llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
-                }
 
-                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                if (param != null)
                 {
                     sb.Append("            AND MPMS.MODEL_CONFIG_RAWID IN (SELECT RAWID                                         ");
                     sb.Append("                                              FROM MODEL_CONFIG_MST_SPC                          ");
-                    //sb.Append("                                             WHERE MODEL_RAWID = :vMODEL_RAWID))                 ");
-                    //llstCondition.Add("vMODEL_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_RAWID]));
-
-                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
-                    string sCodeList = _commondata.MakeVariablesList(alCodeList);
+                    string sCodeList = MakeVariablesListStr(param);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) ))", sCodeList));
                 }
                 sb.Append("  WHERE RNK = 1                                                                                  ");
                 sb.Append(" GROUP BY MODEL_CONFIG_RAWID, PM_CALC_YN, RAW_SAMPLE_COUNT, MEAN_SAMPLE_COUNT                    ");
 
-                dsTemp = this.Query(sb.ToString(), llstCondition);
+                dsTemp = this.Query(sb.ToString());
 
                 if (base.ErrorMessage.Length > 0)
                 {
@@ -876,200 +838,80 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return bReturn;
         }
 
-        public bool SaveSPCModelSpecData(byte[] param)
+        public bool SaveSPCModelSpecData(DataTable saveDt, DataTable dtRule, DataTable dtRuleOpt, string comment, string changeItems, string userId)
         {
             bool bReturn = true;
 
             ArrayList arrTempSpecRawID = new ArrayList();
-            ArrayList arrTempSpecMainYN = new ArrayList();
-
-            ArrayList arrTempChartDescription = new ArrayList();
-
-            ArrayList arrTempUPPER_SPEC = new ArrayList();
-            ArrayList arrTempLOWER_SPEC = new ArrayList();
-            ArrayList arrTempUPPER_CONTROL = new ArrayList();
-            ArrayList arrTempLOWER_CONTROL = new ArrayList();
-            ArrayList arrTempRAW_UCL = new ArrayList();
-            ArrayList arrTempRAW_LCL = new ArrayList();
-            ArrayList arrTempSTD_UCL = new ArrayList();
-            ArrayList arrTempSTD_LCL = new ArrayList();
-            ArrayList arrTempRANGE_UCL = new ArrayList();
-            ArrayList arrTempRANGE_LCL = new ArrayList();
-            ArrayList arrTempEWMA_MEAN_UCL = new ArrayList();
-            ArrayList arrTempEWMA_MEAN_LCL = new ArrayList();
-            ArrayList arrTempEWMA_RANGE_UCL = new ArrayList();
-            ArrayList arrTempEWMA_RANGE_LCL = new ArrayList();
-            ArrayList arrTempEWMA_STD_UCL = new ArrayList();
-            ArrayList arrTempEWMA_STD_LCL = new ArrayList();
-            ArrayList arrTempMA_UCL = new ArrayList();
-            ArrayList arrTempMA_LCL = new ArrayList();
-            ArrayList arrTempMS_UCL = new ArrayList();
-            ArrayList arrTempMS_LCL = new ArrayList();
-            ArrayList arrTempMR_UCL = new ArrayList();
-            ArrayList arrTempMR_LCL = new ArrayList();
-            ArrayList arrTempUPPER_TECHNICAL_LIMIT = new ArrayList();
-            ArrayList arrTempLOWER_TECHNICAL_LIMIT = new ArrayList();
-            ArrayList arrTempTARGET = new ArrayList();
-            ArrayList arrTempCENTER_LINE = new ArrayList();
-            ArrayList arrTempRAW_CENTER_LINE = new ArrayList();
-            ArrayList arrTempSTD_CENTER_LINE = new ArrayList();
-            ArrayList arrTempRANGE_CENTER_LINE = new ArrayList();
-            ArrayList arrTempEWMA_MEAN_CENTER_LINE = new ArrayList();
-            ArrayList arrTempEWMA_RANGE_CENTER_LINE = new ArrayList();
-            ArrayList arrTempEWMA_STD_CENTER_LINE = new ArrayList();
-            ArrayList arrTempMA_CENTER_LINE = new ArrayList();
-            ArrayList arrTempMS_CENTER_LINE = new ArrayList();
-            ArrayList arrTempMR_CENTER_LINE = new ArrayList();
-            ArrayList arrTempSTD = new ArrayList();
-            ArrayList arrTempZONE_A_UCL = new ArrayList();
-            ArrayList arrTempZONE_A_LCL = new ArrayList();
-            ArrayList arrTempZONE_B_UCL = new ArrayList();
-            ArrayList arrTempZONE_B_LCL = new ArrayList();
-            ArrayList arrTempZONE_C_UCL = new ArrayList();
-            ArrayList arrTempZONE_C_LCL = new ArrayList();
-
-
-            ArrayList arrInterlock = new ArrayList();
-            ArrayList arrActivation = new ArrayList();
-            ArrayList arrAlarmSuspension = new ArrayList(); //sus
-
-            string sWhereQuery = "WHERE RAWID = :vRAWID";
-
-            string sUserID = "";
-            string comment = "";
 
             base.BeginTrans();
 
             try
             {
-                LinkedList llstParam = new LinkedList();
-                llstParam.SetSerialData(param);
-                sUserID = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
-                comment = llstParam[COLUMN.SAVE_COMMENT].ToString();
-
-                arrTempChartDescription = (ArrayList)llstParam[COLUMN.CHART_DESCRIPTION];
-                arrTempSpecRawID = (ArrayList)llstParam[COLUMN.RAWID];
-                arrTempSpecMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
-                arrTempUPPER_SPEC = (ArrayList)llstParam[COLUMN.UPPER_SPEC];
-                arrTempLOWER_SPEC = (ArrayList)llstParam[COLUMN.LOWER_SPEC];
-                arrTempUPPER_CONTROL = (ArrayList)llstParam[COLUMN.UPPER_CONTROL];
-                arrTempLOWER_CONTROL = (ArrayList)llstParam[COLUMN.LOWER_CONTROL];
-                arrTempRAW_UCL = (ArrayList)llstParam[COLUMN.RAW_UCL];
-                arrTempRAW_LCL = (ArrayList)llstParam[COLUMN.RAW_LCL];
-                arrTempSTD_UCL = (ArrayList)llstParam[COLUMN.STD_UCL];
-                arrTempSTD_LCL = (ArrayList)llstParam[COLUMN.STD_LCL];
-                arrTempRANGE_UCL = (ArrayList)llstParam[COLUMN.RANGE_UCL];
-                arrTempRANGE_LCL = (ArrayList)llstParam[COLUMN.RANGE_LCL];
-                arrTempEWMA_MEAN_UCL = (ArrayList)llstParam[COLUMN.EWMA_MEAN_UCL];
-                arrTempEWMA_MEAN_LCL = (ArrayList)llstParam[COLUMN.EWMA_MEAN_LCL];
-                arrTempEWMA_RANGE_UCL = (ArrayList)llstParam[COLUMN.EWMA_RANGE_UCL];
-                arrTempEWMA_RANGE_LCL = (ArrayList)llstParam[COLUMN.EWMA_RANGE_LCL];
-                arrTempEWMA_STD_UCL = (ArrayList)llstParam[COLUMN.EWMA_STD_UCL];
-                arrTempEWMA_STD_LCL = (ArrayList)llstParam[COLUMN.EWMA_STD_LCL];
-                arrTempMA_UCL = (ArrayList)llstParam[COLUMN.MA_UCL];
-                arrTempMA_LCL = (ArrayList)llstParam[COLUMN.MA_LCL];
-                arrTempMS_UCL = (ArrayList)llstParam[COLUMN.MS_UCL];
-                arrTempMS_LCL = (ArrayList)llstParam[COLUMN.MS_LCL];
-                arrTempMR_UCL = (ArrayList)llstParam[COLUMN.MR_UCL];
-                arrTempMR_LCL = (ArrayList)llstParam[COLUMN.MR_LCL];
-                arrTempUPPER_TECHNICAL_LIMIT = (ArrayList)llstParam[COLUMN.UPPER_TECHNICAL_LIMIT];
-                arrTempLOWER_TECHNICAL_LIMIT = (ArrayList)llstParam[COLUMN.LOWER_TECHNICAL_LIMIT];
-                arrTempTARGET = (ArrayList)llstParam[COLUMN.TARGET];
-                arrTempCENTER_LINE = (ArrayList)llstParam[COLUMN.CENTER_LINE];
-                arrTempRAW_CENTER_LINE = (ArrayList)llstParam[COLUMN.RAW_CENTER_LINE];
-                arrTempSTD_CENTER_LINE = (ArrayList)llstParam[COLUMN.STD_CENTER_LINE];
-                arrTempRANGE_CENTER_LINE = (ArrayList)llstParam[COLUMN.RANGE_CENTER_LINE];
-                arrTempEWMA_MEAN_CENTER_LINE = (ArrayList)llstParam[COLUMN.EWMA_MEAN_CENTER_LINE];
-                arrTempEWMA_RANGE_CENTER_LINE = (ArrayList)llstParam[COLUMN.EWMA_RANGE_CENTER_LINE];
-                arrTempEWMA_STD_CENTER_LINE = (ArrayList)llstParam[COLUMN.EWMA_STD_CENTER_LINE];
-                arrTempMA_CENTER_LINE = (ArrayList)llstParam[COLUMN.MA_CENTER_LINE];
-                arrTempMS_CENTER_LINE = (ArrayList)llstParam[COLUMN.MS_CENTER_LINE];
-                arrTempMR_CENTER_LINE = (ArrayList)llstParam[COLUMN.MR_CENTER_LINE];
-                arrTempSTD = (ArrayList)llstParam[COLUMN.STD];
-                arrTempZONE_A_UCL = (ArrayList)llstParam[COLUMN.ZONE_A_UCL];
-                arrTempZONE_A_LCL = (ArrayList)llstParam[COLUMN.ZONE_A_LCL];
-                arrTempZONE_B_UCL = (ArrayList)llstParam[COLUMN.ZONE_B_UCL];
-                arrTempZONE_B_LCL = (ArrayList)llstParam[COLUMN.ZONE_B_LCL];
-                arrTempZONE_C_UCL = (ArrayList)llstParam[COLUMN.ZONE_C_UCL];
-                arrTempZONE_C_LCL = (ArrayList)llstParam[COLUMN.ZONE_C_LCL];
-
-
-                arrInterlock = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.INTERLOCK_YN];
-                arrActivation = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.ACTIVATION_YN];
-                //sus
-                if (llstParam.Contains(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN))
+                for (int i = 0; i < saveDt.Rows.Count; i++)
                 {
-                    arrAlarmSuspension = (ArrayList)llstParam[Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN];
-                }
-
-                DataTable dtRule = (DataTable)llstParam[TABLE.MODEL_RULE_MST_SPC];
-                DataTable dtRuleOpt = (DataTable)llstParam[TABLE.MODEL_RULE_OPT_MST_SPC];
-                for (int i = 0; i < arrTempSpecRawID.Count; i++)
-                {
+                    arrTempSpecRawID.Add(saveDt.Rows[i][COLUMN.RAWID].ToString());
                     LinkedList llstFieldData = new LinkedList();
-                    llstFieldData.Add(COLUMN.RAWID, arrTempSpecRawID[i].ToString());
-                    llstFieldData.Add(COLUMN.MAIN_YN, arrTempSpecMainYN[i].ToString());
+                    llstFieldData.Add(COLUMN.RAWID, saveDt.Rows[i][COLUMN.RAWID].ToString());
+                    llstFieldData.Add(COLUMN.MAIN_YN, saveDt.Rows[i][COLUMN.MAIN_YN].ToString());
+                    llstFieldData.Add(COLUMN.CHART_DESCRIPTION, saveDt.Rows[i][COLUMN.CHART_DESCRIPTION].ToString());
+                    llstFieldData.Add(COLUMN.UPPER_SPEC, saveDt.Rows[i][COLUMN.UPPER_SPEC].ToString());
+                    llstFieldData.Add(COLUMN.LOWER_SPEC, saveDt.Rows[i][COLUMN.LOWER_SPEC].ToString());
+                    llstFieldData.Add(COLUMN.UPPER_CONTROL, saveDt.Rows[i][COLUMN.UPPER_CONTROL].ToString());
+                    llstFieldData.Add(COLUMN.LOWER_CONTROL, saveDt.Rows[i][COLUMN.LOWER_CONTROL].ToString());
+                    llstFieldData.Add(COLUMN.RAW_UCL, saveDt.Rows[i][COLUMN.RAW_UCL].ToString());
+                    llstFieldData.Add(COLUMN.RAW_LCL, saveDt.Rows[i][COLUMN.RAW_LCL].ToString());
+                    llstFieldData.Add(COLUMN.STD_UCL, saveDt.Rows[i][COLUMN.STD_UCL].ToString());
+                    llstFieldData.Add(COLUMN.STD_LCL, saveDt.Rows[i][COLUMN.STD_LCL].ToString());
+                    llstFieldData.Add(COLUMN.RANGE_UCL, saveDt.Rows[i][COLUMN.RANGE_UCL].ToString());
+                    llstFieldData.Add(COLUMN.RANGE_LCL, saveDt.Rows[i][COLUMN.RANGE_LCL].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_M_UCL, saveDt.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_M_LCL, saveDt.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_R_UCL, saveDt.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_R_LCL, saveDt.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_S_UCL, saveDt.Rows[i][COLUMN.EWMA_STD_UCL].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_S_LCL, saveDt.Rows[i][COLUMN.EWMA_STD_LCL].ToString());
+                    llstFieldData.Add(COLUMN.MA_UCL, saveDt.Rows[i][COLUMN.MA_UCL].ToString());
+                    llstFieldData.Add(COLUMN.MA_LCL, saveDt.Rows[i][COLUMN.MA_LCL].ToString());
+                    llstFieldData.Add(COLUMN.MS_UCL, saveDt.Rows[i][COLUMN.MS_UCL].ToString());
+                    llstFieldData.Add(COLUMN.MS_LCL, saveDt.Rows[i][COLUMN.MS_LCL].ToString());
+                    llstFieldData.Add(COLUMN.MR_UCL, saveDt.Rows[i][COLUMN.MR_UCL].ToString());
+                    llstFieldData.Add(COLUMN.MR_LCL, saveDt.Rows[i][COLUMN.MR_LCL].ToString());
+                    llstFieldData.Add(COLUMN.UPPER_TECHNICAL_LIMIT, saveDt.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString());
+                    llstFieldData.Add(COLUMN.LOWER_TECHNICAL_LIMIT, saveDt.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString());
+                    llstFieldData.Add(COLUMN.TARGET, saveDt.Rows[i][COLUMN.TARGET].ToString());
+                    llstFieldData.Add(COLUMN.CENTER_LINE, saveDt.Rows[i][COLUMN.CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.RAW_CENTER_LINE, saveDt.Rows[i][COLUMN.RAW_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.STD_CENTER_LINE, saveDt.Rows[i][COLUMN.STD_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.RANGE_CENTER_LINE, saveDt.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_M_CENTER_LINE, saveDt.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_R_CENTER_LINE, saveDt.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.EWMA_S_CENTER_LINE, saveDt.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.MA_CENTER_LINE, saveDt.Rows[i][COLUMN.MA_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.MS_CENTER_LINE, saveDt.Rows[i][COLUMN.MS_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.MR_CENTER_LINE, saveDt.Rows[i][COLUMN.MR_CENTER_LINE].ToString());
+                    llstFieldData.Add(COLUMN.STD, saveDt.Rows[i][COLUMN.STD].ToString());
+                    llstFieldData.Add(COLUMN.ZONE_A_UCL, saveDt.Rows[i][COLUMN.ZONE_A_UCL].ToString());
+                    llstFieldData.Add(COLUMN.ZONE_A_LCL, saveDt.Rows[i][COLUMN.ZONE_A_LCL].ToString());
+                    llstFieldData.Add(COLUMN.ZONE_B_UCL, saveDt.Rows[i][COLUMN.ZONE_B_UCL].ToString());
+                    llstFieldData.Add(COLUMN.ZONE_B_LCL, saveDt.Rows[i][COLUMN.ZONE_B_LCL].ToString());
+                    llstFieldData.Add(COLUMN.ZONE_C_UCL, saveDt.Rows[i][COLUMN.ZONE_C_UCL].ToString());
+                    llstFieldData.Add(COLUMN.ZONE_C_LCL, saveDt.Rows[i][COLUMN.ZONE_C_LCL].ToString());
 
-                    //SPC-676 by Louis
-                    llstFieldData.Add(COLUMN.CHART_DESCRIPTION, arrTempChartDescription[i].ToString());
-
-                    llstFieldData.Add(COLUMN.UPPER_SPEC, arrTempUPPER_SPEC[i].ToString());
-                    llstFieldData.Add(COLUMN.LOWER_SPEC, arrTempLOWER_SPEC[i].ToString());
-                    llstFieldData.Add(COLUMN.UPPER_CONTROL, arrTempUPPER_CONTROL[i].ToString());
-                    llstFieldData.Add(COLUMN.LOWER_CONTROL, arrTempLOWER_CONTROL[i].ToString());
-                    llstFieldData.Add(COLUMN.RAW_UCL, arrTempRAW_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.RAW_LCL, arrTempRAW_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.STD_UCL, arrTempSTD_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.STD_LCL, arrTempSTD_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.RANGE_UCL, arrTempRANGE_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.RANGE_LCL, arrTempRANGE_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_M_UCL, arrTempEWMA_MEAN_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_M_LCL, arrTempEWMA_MEAN_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_R_UCL, arrTempEWMA_RANGE_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_R_LCL, arrTempEWMA_RANGE_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_S_UCL, arrTempEWMA_STD_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_S_LCL, arrTempEWMA_STD_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.MA_UCL, arrTempMA_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.MA_LCL, arrTempMA_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.MS_UCL, arrTempMS_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.MS_LCL, arrTempMS_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.MR_UCL, arrTempMR_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.MR_LCL, arrTempMR_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.UPPER_TECHNICAL_LIMIT, arrTempUPPER_TECHNICAL_LIMIT[i].ToString());
-                    llstFieldData.Add(COLUMN.LOWER_TECHNICAL_LIMIT, arrTempLOWER_TECHNICAL_LIMIT[i].ToString());
-                    llstFieldData.Add(COLUMN.TARGET, arrTempTARGET[i].ToString());
-                    llstFieldData.Add(COLUMN.CENTER_LINE, arrTempCENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.RAW_CENTER_LINE, arrTempRAW_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.STD_CENTER_LINE, arrTempSTD_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.RANGE_CENTER_LINE, arrTempRANGE_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_M_CENTER_LINE, arrTempEWMA_MEAN_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_R_CENTER_LINE, arrTempEWMA_RANGE_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.EWMA_S_CENTER_LINE, arrTempEWMA_STD_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.MA_CENTER_LINE, arrTempMA_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.MS_CENTER_LINE, arrTempMS_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.MR_CENTER_LINE, arrTempMR_CENTER_LINE[i].ToString());
-                    llstFieldData.Add(COLUMN.STD, arrTempSTD[i].ToString());
-                    llstFieldData.Add(COLUMN.ZONE_A_UCL, arrTempZONE_A_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.ZONE_A_LCL, arrTempZONE_A_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.ZONE_B_UCL, arrTempZONE_B_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.ZONE_B_LCL, arrTempZONE_B_LCL[i].ToString());
-                    llstFieldData.Add(COLUMN.ZONE_C_UCL, arrTempZONE_C_UCL[i].ToString());
-                    llstFieldData.Add(COLUMN.ZONE_C_LCL, arrTempZONE_C_LCL[i].ToString());
-
-                    if (arrAlarmSuspension.Count > 0)
+                    if (saveDt.Columns.Contains(COLUMN.ALARM_SUSPENSION))
                     {
-                        if (Convert.ToBoolean(arrAlarmSuspension[i].ToString()))
+                        if (Convert.ToBoolean(saveDt.Rows[i][COLUMN.ALARM_SUSPENSION].ToString()))
                         {
-                            llstFieldData.Add("ALARM_SUSPENSION_ACTIVATION", Definition.VARIABLE_Y);
+                            llstFieldData.Add(COLUMN.ALARM_SUSPENSION, Definition.VARIABLE_Y);
                         }
                         else
                         {
-                            llstFieldData.Add("ALARM_SUSPENSION_ACTIVATION", Definition.VARIABLE_N);
+                            llstFieldData.Add(COLUMN.ALARM_SUSPENSION, Definition.VARIABLE_N);
                         }
                     }
 
 
-                    if (Convert.ToBoolean(arrInterlock[i].ToString()))
+                    if (Convert.ToBoolean(saveDt.Rows[i][COLUMN.INTERLOCK_YN].ToString()))
                     {
                         llstFieldData.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, Definition.VARIABLE_Y);
                     }
@@ -1078,7 +920,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         llstFieldData.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, Definition.VARIABLE_N);
                     }
 
-                    if (Convert.ToBoolean(arrActivation[i].ToString()))
+                    if (Convert.ToBoolean(saveDt.Rows[i][COLUMN.ACTIVATION_YN].ToString()))
                     {
                         llstFieldData.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, Definition.VARIABLE_Y);
                     }
@@ -1086,11 +928,6 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     {
                         llstFieldData.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, Definition.VARIABLE_N);
                     }
-
-                    //llstFieldData.Add(COLUMN.SAVE_COMMENT, comment);         //spc-977 by stella
-                    //llstFieldData.Add(COLUMN.CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
-                    //llstFieldData.Add(COLUMN.LAST_UPDATE_BY, sUserID);
-                    //llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
 
                     base.Insert("MODEL_CONFIG_MST_SPC_TEMP", llstFieldData);
                     if (base.ErrorMessage.Length > 0)
@@ -1121,7 +958,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sqlBuilder.Append("   X.MA_CENTER_LINE = Y.MA_CENTER_LINE,X.MS_CENTER_LINE = Y.MS_CENTER_LINE,X.MR_CENTER_LINE = Y.MR_CENTER_LINE,  ");
                 sqlBuilder.Append("   X.STD = Y.STD,X.ZONE_A_UCL = Y.ZONE_A_UCL,X.ZONE_A_LCL = Y.ZONE_A_LCL,X.ZONE_B_UCL = Y.ZONE_B_UCL,            ");
                 sqlBuilder.Append("   X.ZONE_B_LCL = Y.ZONE_B_LCL,X.ZONE_C_UCL = Y.ZONE_C_UCL,X.ZONE_C_LCL = Y.ZONE_C_LCL,X.SAVE_COMMENT = '").Append(comment).Append("',      ");
-                sqlBuilder.Append("   X.CHANGED_ITEMS = '").Append(llstParam[COLUMN.CHANGED_ITEMS].ToString()).Append("',X.LAST_UPDATE_BY = '").Append(sUserID).Append("',");
+                sqlBuilder.Append("   X.CHANGED_ITEMS = '").Append(changeItems).Append("',X.LAST_UPDATE_BY = '").Append(userId).Append("',");
                 sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
 
                 base.Query(sqlBuilder.ToString());
@@ -1139,12 +976,12 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sqlBuilder.Append(" USING (select * from MODEL_CONFIG_MST_SPC_TEMP) Y            ");
                 sqlBuilder.Append(" ON (X.RAWID = Y.RAWID)                                       ");
                 sqlBuilder.Append(" WHEN MATCHED THEN                                            ");
-                sqlBuilder.Append("   UPDATE SET X.LAST_UPDATE_BY = '").Append(sUserID).Append("',");
+                sqlBuilder.Append("   UPDATE SET X.LAST_UPDATE_BY = '").Append(userId).Append("',");
                 sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
                 //sus
-                if (arrAlarmSuspension.Count > 0)
+                if (saveDt.Columns.Contains(COLUMN.ALARM_SUSPENSION))
                 {
-                    sqlBuilder.Append("   ,X.ACTIVATION_YN = Y.ALARM_SUSPENSION_ACTIVATION ");
+                    sqlBuilder.Append("   ,X.ACTIVATION_YN = Y.ALARM_SUSPENSION ");
                 }
 
                 base.Query(sqlBuilder.ToString());
@@ -1211,7 +1048,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     llstFieldData.Add(COLUMN.USE_MAIN_SPEC_YN, drRule[COLUMN.USE_MAIN_SPEC_YN]);
                     llstFieldData.Add(COLUMN.RULE_ORDER, drRule[COLUMN.RULE_ORDER]);
 
-                    llstFieldData.Add(COLUMN.CREATE_BY, sUserID);
+                    llstFieldData.Add(COLUMN.CREATE_BY, userId);
                     llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.CREATE_DTTS), "");
 
                     base.Insert(TABLE.MODEL_RULE_MST_SPC, llstFieldData);
@@ -1252,7 +1089,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
                         llstFieldData.Add(COLUMN.RULE_OPTION_VALUE, drRuleOpt[COLUMN.RULE_OPTION_VALUE]);
 
-                        llstFieldData.Add(COLUMN.CREATE_BY, sUserID);
+                        llstFieldData.Add(COLUMN.CREATE_BY, userId);
                         llstFieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.CREATE_DTTS), "");
 
                         base.Insert(TABLE.MODEL_RULE_OPT_MST_SPC, llstFieldData);
@@ -1371,6 +1208,28 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return bReturn;
         }
 
+        public string MakeVariablesListStr(ArrayList alValues)
+        {
+            string text = "";
+            try
+            {
+                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "alValues：COUNT", alValues.Count.ToString());
+                if (alValues.Count > 0)
+                {
+                    for (int i = 0; i < alValues.Count; i++)
+                    {
+                        text = ((i != 0) ? (text + ",'" + alValues[i].ToString() + "'") : ("'" + alValues[0].ToString() + "'"));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite("ESPC", ex);
+            }
+            LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "alValues：Value", text);
+            return text;
+        }
+
         public ArrayList MakeVariablesList(ArrayList alValues,int limitCount = 3000)
         {
             ArrayList result = new ArrayList();
@@ -1401,41 +1260,41 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return result;
         }
 
-        public byte[] GetDataTableBytes(string method, byte[] param)
-        {
-            DataTable dt = new DataTable();
-            switch (method)
-            {
-                case "GetModelMstSpc_Multi":
-                    dt = GetModelMstSpc_Multi(param);
-                    break;
-                case "GetModelConfigMstSpc_Multi":
-                    dt = GetModelConfigMstSpc_Multi(param);
-                    break;
-                case "GetModelConfigOptMstSpc_Multi":
-                    dt = GetModelConfigOptMstSpc_Multi(param);
-                    break;
-                case "GetModelContextMstSpc_Multi":
-                    dt = GetModelContextMstSpc_Multi(param);
-                    break;
-                case "GetModelRuleMstSpc_Multi":
-                    dt = GetModelRuleMstSpc_Multi(param);
-                    break;
-                case "GetModelRuleOptMstSpc_Multi":
-                    dt = GetModelRuleOptMstSpc_Multi(param);
-                    break;
-                case "GetModelSuspensionMstSpc_Multi":
-                    dt = GetModelSuspensionMstSpc_Multi(param);
-                    break;
-                case "GetConfigPmRecalcMstSpc_Multi":
-                    dt = GetConfigPmRecalcMstSpc_Multi(param);
-                    break;
-                default:
-                    break;
-            }
+        //public byte[] GetDataTableBytes(string method, byte[] param)
+        //{
+        //    DataTable dt = new DataTable();
+        //    switch (method)
+        //    {
+        //        case "GetModelMstSpc_Multi":
+        //            dt = GetModelMstSpc_Multi(param);
+        //            break;
+        //        case "GetModelConfigMstSpc_Multi":
+        //            dt = GetModelConfigMstSpc_Multi(param);
+        //            break;
+        //        case "GetModelConfigOptMstSpc_Multi":
+        //            dt = GetModelConfigOptMstSpc_Multi(param);
+        //            break;
+        //        case "GetModelContextMstSpc_Multi":
+        //            dt = GetModelContextMstSpc_Multi(param);
+        //            break;
+        //        case "GetModelRuleMstSpc_Multi":
+        //            dt = GetModelRuleMstSpc_Multi(param);
+        //            break;
+        //        case "GetModelRuleOptMstSpc_Multi":
+        //            dt = GetModelRuleOptMstSpc_Multi(param);
+        //            break;
+        //        case "GetModelSuspensionMstSpc_Multi":
+        //            dt = GetModelSuspensionMstSpc_Multi(param);
+        //            break;
+        //        case "GetConfigPmRecalcMstSpc_Multi":
+        //            dt = GetConfigPmRecalcMstSpc_Multi(param);
+        //            break;
+        //        default:
+        //            break;
+        //    }
 
-            return GetBinaryFormatDataCompress(dt);
-        }
+        //    return GetBinaryFormatDataCompress(dt);
+        //}
 
         private byte[] GetBinaryFormatDataCompress(DataTable dsOriginal)
         {

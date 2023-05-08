@@ -8,76 +8,91 @@ using BISTel.eSPC.Common;
 using BISTel.eSPC.Data.Server.Gauss.Common;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using System.Collections;
-using BISTel.eSPC.Data.Server.Gauss.Modeling;
+using BISTel.eSPC.Custom.Business.Server.Interface;
 
 namespace BISTel.eSPC.Custom.Data.Server.Modeling
 {
     public class MultiSPCModelData : DataBase
     {
+        public MultiSPCModelData()
+            : base("ESPC_CUSTOM")
+        {
+        }
+
+        public MultiSPCModelData(string dbName)
+            : base("ESPC_CUSTOM")
+        {
+        }
+
         MultiSPCModelDataCall _dataCall = new MultiSPCModelDataCall();
         CommonData _commondata = new CommonData();
 
-        public virtual DataSet GetVirtualGroupList(byte[] param)
+        public virtual DataSet GetCodeData(string sCategory)
         {
-            return _dataCall.GetVirtualGroupList(param);
+            return _dataCall.GetCodeData(sCategory);
         }
 
-        public virtual DataSet GetRuleNoList(byte[] param)
+        public virtual DataSet GetVirtualGroupList(string lineRawid, string areaRawids, string sEqpModel)
         {
-            return _dataCall.GetRuleNoList(param);
+            return _dataCall.GetVirtualGroupList(lineRawid, areaRawids, sEqpModel);
         }
 
-        public virtual DataSet GetRuleInfo(byte[] param)
+        public virtual DataSet GetRuleNoList()
         {
-            return _dataCall.GetRuleInfo(param);
+            return _dataCall.GetRuleNoList();
         }
 
-        public virtual DataTable GetModelMstSpc_Multi(byte[] param)
+        public virtual DataSet GetRuleInfo()
+        {
+            return _dataCall.GetRuleInfo();
+        }
+
+        public virtual DataTable GetModelMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelConfigMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelConfigMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelConfigMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelConfigOptMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelConfigOptMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelContextMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelContextMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelContextMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelRuleMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelRuleMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelRuleMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelRuleOptMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelRuleOptMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelSuspensionMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelSuspensionMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
+        public virtual DataTable GetConfigPmRecalcMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetConfigPmRecalcMstSpc_Multi(param);
         }
 
-        public virtual byte[] GetDataTableBytes(string method, byte[] param)
-        {
-            return _dataCall.GetDataTableBytes(method, param);
-        }
+        //public virtual byte[] GetDataTableBytes(string method, byte[] param)
+        //{
+        //    return _dataCall.GetDataTableBytes(method, param);
+        //}
 
-        public bool SaveSPCModelSpecData(byte[] param)
+        public bool SaveSPCModelSpecData(DataTable saveDt, DataTable dtRule, DataTable dtRuleOpt,string comment,string changeItems,string userId)
         {
 
             bool bResult = true;
@@ -88,68 +103,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             try
             {
-                bResult = _dataCall.SaveSPCModelSpecData(param);
-                //if (bResult)
-                //{
-                //    bResult = RefreshSPCModelSpecData(param);
-                    //LinkedList llstParam = new LinkedList();
-                    //llstParam.SetSerialData(param);
-
-                    //ArrayList arrRawID = new ArrayList();
-                    //ArrayList arrMainYN = new ArrayList();
-
-                    //if (llstParam.Contains(COLUMN.RAWID))
-                    //{
-                    //    arrRawID = (ArrayList)llstParam[COLUMN.RAWID];
-                    //}
-                    //if (llstParam.Contains(COLUMN.MAIN_YN))
-                    //{
-                    //    arrMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
-                    //}
-
-                    //if (arrRawID.Count == arrMainYN.Count)
-                    //{
-                    //    for (int i = 0; i < arrMainYN.Count; i++)
-                    //    {
-                    //        if (arrMainYN[i].ToString() == Definition.VARIABLE_Y)
-                    //        {
-                    //            sMainConfigRawID += ";" + arrRawID[i].ToString();
-                    //        }
-                    //        else
-                    //        {
-                    //            sSubConfigRawID += ";" + arrRawID[i].ToString();
-                    //        }
-                    //    }
-                    //}
-
-                    //if (sMainConfigRawID.Length > 0)
-                    //{
-                    //    sMainConfigRawID = sMainConfigRawID.Substring(1);
-                    //    LinkedList llstCondition = new LinkedList();
-                    //    llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sMainConfigRawID);
-                    //    llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_Y);
-                    //    llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    //    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
-                    //    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
-
-                    //    Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
-                    //    msgBussiness.SetSPCModel(llstCondition.GetSerialData());
-                    //}
-
-                    //if (sSubConfigRawID.Length > 0)
-                    //{
-                    //    sSubConfigRawID = sSubConfigRawID.Substring(1);
-                    //    LinkedList llstCondition = new LinkedList();
-                    //    llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sSubConfigRawID);
-                    //    llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_N);
-                    //    llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    //    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
-                    //    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
-
-                    //    Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
-                    //    msgBussiness.SetSPCModel(llstCondition.GetSerialData());
-                    //}
-                //}
+                bResult = _dataCall.SaveSPCModelSpecData(saveDt, dtRule, dtRuleOpt, comment, changeItems, userId);
             }
             catch (Exception ex)
             {
@@ -160,7 +114,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return bResult;
         }
 
-        public bool RefreshSPCModelSpecData(byte[] param)
+        public bool RefreshSPCModelSpecData(ArrayList arrRawID, ArrayList arrMainYN,string userId,string changeItems)
         {
 
             bool bResult = true;
@@ -172,21 +126,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             try
             {
                 LinkedList llstParam = new LinkedList();
-                llstParam.SetSerialData(param);
 
-                ArrayList arrRawID = new ArrayList();
-                ArrayList arrMainYN = new ArrayList();
-
-                if (llstParam.Contains(COLUMN.RAWID))
-                {
-                    arrRawID = (ArrayList)llstParam[COLUMN.RAWID];
-                }
-                if (llstParam.Contains(COLUMN.MAIN_YN))
-                {
-                    arrMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
-                }
-
-                if (arrRawID.Count == arrMainYN.Count)
+                if (arrRawID != null && arrMainYN != null && arrRawID.Count == arrMainYN.Count)
                 {
                     for (int i = 0; i < arrMainYN.Count; i++)
                     {
@@ -208,10 +149,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sMainConfigRawID);
                     llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_Y);
                     llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
-                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
+                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, userId);
+                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, changeItems);
 
-                    Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
+                    MsgInterfaceBusiness msgBussiness = new MsgInterfaceBusiness();
                     msgBussiness.SetSPCModel(llstCondition.GetSerialData());
                 }
 
@@ -222,10 +163,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sSubConfigRawID);
                     llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_N);
                     llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
-                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
+                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, userId);
+                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, changeItems);
 
-                    Business.Server.Interface.MsgInterfaceBusiness msgBussiness = new BISTel.eSPC.Business.Server.Interface.MsgInterfaceBusiness();
+                    MsgInterfaceBusiness msgBussiness = new MsgInterfaceBusiness();
                     msgBussiness.SetSPCModel(llstCondition.GetSerialData());
                 }
             }
