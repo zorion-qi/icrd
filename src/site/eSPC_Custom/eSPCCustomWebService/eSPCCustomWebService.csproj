@@ -74,6 +74,9 @@
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.OracleADO.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -113,7 +116,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BISTel.eSPC.Custom.Business.Server\BISTel.eSPC.Custom.Business.Server.csproj">
-      <Project>{93a2f825-3fb5-4515-9c33-91fd511870fb}</Project>
+      <Project>{cd800e54-c835-46d6-8d44-6e104fab30e1}</Project>
       <Name>BISTel.eSPC.Custom.Business.Server</Name>
     </ProjectReference>
     <ProjectReference Include="..\BISTel.eSPC.Custom.Data.Server\BISTel.eSPC.Custom.Data.Server.csproj">

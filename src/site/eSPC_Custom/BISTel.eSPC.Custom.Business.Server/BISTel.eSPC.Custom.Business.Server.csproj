@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{93A2F825-3FB5-4515-9C33-91FD511870FB}</ProjectGuid>
+    <ProjectGuid>{CD800E54-C835-46D6-8D44-6E104FAB30E1}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>BISTel.eSPC.Custom.Business.Server</RootNamespace>
@@ -31,21 +31,48 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="BISTel.eSPC.Common, Version=1.14.8453.18617, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="Apache.NMS.ActiveMQ">
+      <HintPath>..\..\..\lib\eescommon\2.x\Apache.NMS.ActiveMQ.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eSPC.Business.Server">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Business.Server.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eSPC.Common">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Common.dll</HintPath>
     </Reference>
     <Reference Include="BISTel.eSPC.Data.Server, Version=1.14.8453.18620, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Data.Server.dll</HintPath>
     </Reference>
-    <Reference Include="BISTel.PeakPerformance.Client.CommonLibrary, Version=1.30.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="BISTel.PeakPerformance.Client.ActiveMQ">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.ActiveMQ.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.CommonLibrary">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonLibrary.dll</HintPath>
     </Reference>
-    <Reference Include="BISTel.PeakPerformance.Client.SQLHandler, Version=1.30.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="BISTel.PeakPerformance.Client.RocketMQ">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.RocketMQ.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.SQLHandler">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.SQLHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Gauss">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Gauss.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.MSSQL">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.MSSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Oracle10g">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Oracle10g.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.Oracle11g">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.Oracle11g.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.PeakPerformance.DAS2.OracleADO">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.DAS2.OracleADO.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -55,19 +82,20 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="TIBCO.Rendezvous, Version=1.0.4423.31382, Culture=neutral, PublicKeyToken=1a696d1f90f6158a, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\eescommon\2.x\TIBCO.Rendezvous.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\InterfaceData.cs" />
+    <Compile Include="Interface\ActiveMQInterface.cs" />
+    <Compile Include="Interface\MsgInterfaceBusiness.cs" />
+    <Compile Include="Interface\RocketMQInterface.cs" />
+    <Compile Include="Interface\TIBInterface.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Report\MultiSPCControlChartBiz.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\BISTel.eSPC.Custom.Data.Server\BISTel.eSPC.Custom.Data.Server.csproj">
-      <Project>{81ad3a15-6fbf-480a-af50-debe8c5ef3f0}</Project>
-      <Name>BISTel.eSPC.Custom.Data.Server</Name>
-    </ProjectReference>
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PostBuildEvent></PostBuildEvent>
-  </PropertyGroup>
 </Project>

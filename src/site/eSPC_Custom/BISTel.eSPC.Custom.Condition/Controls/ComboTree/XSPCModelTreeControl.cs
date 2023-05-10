@@ -35,7 +35,8 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
         private string _sLineRawid = string.Empty;
         private string _sAreaRawid = string.Empty;
         private string _sParamTypeCD = string.Empty;
-        private string _sEQPModelName = string.Empty;
+        private string _sEQPModelName = string.Empty; 
+        private string _sEqpModel = string.Empty;
         private string _sSPCModelLevel = string.Empty;
         private string _sFilter = string.Empty;
 
@@ -289,6 +290,15 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
                 this._sAreaRawid = DataUtil.GetConditionKeyDataList(dtArea, DCUtil.VALUE_FIELD);
             }
 
+
+            //ESPC_EQPMODEL
+            DataTable dtEqpModel = null;
+            if (_llstParent.Contains(Definition.DynamicCondition_Search_key.AREA))
+            {
+                dtEqpModel = (DataTable)_llstParent[Definition.DynamicCondition_Search_key.EQPMODEL];
+                this._sEqpModel = DataUtil.GetConditionKeyDataList(dtEqpModel, DCUtil.VALUE_FIELD);
+            }
+
             DataTable dtFilter = null;
             this._sFilter = "";
             if (_llstParent.Contains(Definition.CONDITION_KEY_FILTER))
@@ -308,6 +318,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
                     XSPCModelTree spcModelTree = new XSPCModelTree(_btvCondition);
                     spcModelTree.LineRawid = _sLineRawid;
                     spcModelTree.AreaRawid = _sAreaRawid;
+                    spcModelTree._sEqpModel = _sEqpModel;
                     if (this._sSPCModelLevel.Equals(Definition.CONDITION_KEY_EQP_MODEL))
                     {
                         spcModelTree.EqpModelName = _sEQPModelName;
@@ -335,6 +346,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
                         spcModelTree.LineRawid = _sLineRawid;
                         spcModelTree.AreaRawid = _sAreaRawid;
                         spcModelTree.EqpModelName = _sEQPModelName;
+                        spcModelTree._sEqpModel = _sEqpModel;
                         spcModelTree.ParamTypeCD = "MET";
                         spcModelTree.FilterValue = this._sFilter;
                         spcModelTree.IsShowCheck = true;
@@ -355,6 +367,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
                         XSPCModelTree spcModelTree = new XSPCModelTree(_btvCondition);
                         spcModelTree.LineRawid = _sLineRawid;
                         spcModelTree.AreaRawid = _sAreaRawid;
+                        spcModelTree._sEqpModel = _sEqpModel;
                         spcModelTree.ParamTypeCD = "MET";
                         spcModelTree.FilterValue = this._sFilter;
                         spcModelTree.IsShowCheck = true;

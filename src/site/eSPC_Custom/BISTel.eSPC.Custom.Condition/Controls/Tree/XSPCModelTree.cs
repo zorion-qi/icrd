@@ -26,8 +26,9 @@ namespace BISTel.eSPC.Custom.Condition.Controls.Tree
         public DataTable dtArea = null;
         Initialization _Initialization;
         BTreeNode btnSPCModel = null;
+        public string _sEqpModel = string.Empty;
 
-        public BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
+        public eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
 
         #endregion
 
@@ -35,7 +36,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.Tree
 
         public XSPCModelTree(BTreeView btv)
         {
-            this._wsCustomSPC = new WebServiceController<BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService>().Create();
+            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             this.XTreeView = btv;
             _Initialization = new Initialization();
             //btv.BeforeExpand += new TreeViewCancelEventHandler(Tree_BeforeExpand);
@@ -116,7 +117,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.Tree
                 ds = _wsSPC.GetSPCModel(llstData.GetSerialData());
 
                 //获取虚拟Group
-                dsGroup = _wsCustomSPC.GetVirtualGroupList(llstData.GetSerialData());
+                dsGroup = _wsCustomSPC.GetVirtualGroupList(this.LineRawid, this.AreaRawid, this._sEqpModel);
 
             }
 

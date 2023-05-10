@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // 如果此项目向 COM 公开，则下列 GUID 用于类型库的 ID
-[assembly: Guid("93a2f825-3fb5-4515-9c33-91fd511870fb")]
+[assembly: Guid("cd800e54-c835-46d6-8d44-6e104fab30e1")]
 
 // 程序集的版本信息由下列四个值组成: 
 //

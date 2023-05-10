@@ -1,6 +1,4 @@
 ﻿using BISTel.eSPC.Common;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCWebService;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 using BISTel.eSPC.Custom.Page.Common;
 using BISTel.PeakPerformance.Client.BaseUserCtrl;
 using BISTel.PeakPerformance.Client.BISTelControl;
@@ -69,8 +67,8 @@ namespace BISTel.eSPC.Custom.Page.Popup
 
         //private bool _validatePass = true;
         MultiLanguageHandler _mlthandler;
-        eSPCCustomWebService _wsCustomSPC;
-        eSPCWebService _wsSPC;
+        eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC;
+        //eSPCWebService.eSPCWebService _wsSPC;
         private bool _bUseProhibitedWords = false;
         private const int AUTO_COLUMN_COUNT = 2;
         private const string MSG_KEY_INFO_IMPORT_SETTING_ERROR = "导入的Excel格式有误！！";//"The import settings are incorrect at the application page.";
@@ -96,14 +94,14 @@ namespace BISTel.eSPC.Custom.Page.Popup
             MsgShow("Loading...");
             this._mlthandler = MultiLanguageHandler.getInstance();
 
-            if (this._wsSPC == null)
-            {
-                this._wsSPC = new WebServiceController<eSPCWebService>().Create();
-            }
+            //if (this._wsSPC == null)
+            //{
+            //    this._wsSPC = new WebServiceController<eSPCWebService.eSPCWebService>().Create();
+            //}
 
             if (this._wsCustomSPC == null)
             {
-                this._wsCustomSPC = new WebServiceController<eSPCCustomWebService>().Create();
+                this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             }
 
             this.checkBoxNew.Visible = false;
@@ -120,8 +118,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
             try
             {
                 LinkedList lk = new LinkedList();
-                lk.Add(Definition.CONDITION_KEY_CATEGORY, "LIMITATION_CONFIG");
-                DataSet ds = this._wsSPC.GetCodeData(lk.GetSerialData());
+                DataSet ds = this._wsCustomSPC.GetCodeData("LIMITATION_CONFIG");
                 if (ds != null && ds.Tables != null && ds.Tables.Count > 0 && ds.Tables[0].Rows != null && ds.Tables[0].Rows.Count > 0)
                 {
                     DataRow[] drs = ds.Tables[0].Select("CODE='USE_PROHIBITED_CHAR'");

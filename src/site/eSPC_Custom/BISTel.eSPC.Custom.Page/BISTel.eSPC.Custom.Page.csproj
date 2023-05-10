@@ -86,10 +86,14 @@
       <HintPath>..\..\..\lib\eescommon\2.x\GrapeCity.Spreadsheet.Win.dll</HintPath>
     </Reference>
     <Reference Include="GrapeCity.Win.PluginInputMan, Version=12.45.20191.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
@@ -157,6 +161,16 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\eSPCCustomWebService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
     <Compile Include="Report\MultiSPCChartUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -195,10 +209,6 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BISTel.eSPC.Custom.Business.Server\BISTel.eSPC.Custom.Business.Server.csproj">
-      <Project>{93a2f825-3fb5-4515-9c33-91fd511870fb}</Project>
-      <Name>BISTel.eSPC.Custom.Business.Server</Name>
-    </ProjectReference>
     <ProjectReference Include="..\BISTel.eSPC.Custom.Condition\BISTel.eSPC.Custom.Condition.csproj">
       <Project>{5d25319e-e407-450c-b3e4-3914cbcc313f}</Project>
       <Name>BISTel.eSPC.Custom.Condition</Name>
@@ -207,16 +217,47 @@
       <Project>{81ad3a15-6fbf-480a-af50-debe8c5ef3f0}</Project>
       <Name>BISTel.eSPC.Custom.Data.Server</Name>
     </ProjectReference>
-    <ProjectReference Include="..\BISTel.eSPC.Custom.FacadeCallWS\BISTel.eSPC.Custom.FacadeCallWS.csproj">
-      <Project>{b703f22a-e104-4501-9a7a-f375d57d6413}</Project>
-      <Name>BISTel.eSPC.Custom.FacadeCallWS</Name>
-    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\eSPCCustomWebService\</RelPath>
+      <UpdateFromURL>http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.wsdl" />
+    <None Include="Web References\eSPCCustomWebService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bullet_01.gif" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>copy "$(TargetDir)*.*"  "..\..\..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC_Custom"</PostBuildEvent>
+    <PostBuildEvent>copy "$(TargetDir)*.*"  "D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC_Custom"</PostBuildEvent>
   </PropertyGroup>
 </Project>
