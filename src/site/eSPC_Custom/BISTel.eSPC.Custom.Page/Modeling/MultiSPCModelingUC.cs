@@ -716,24 +716,24 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         void bsprData_KeyUp(object sender, KeyEventArgs e)
         {
-            if (e.Control)
-            {
-                if (e.KeyCode == Keys.F)
-                {
-                    this.bsprData.SetFilterVisible(false);
-                }
-            }
+            //if (e.Control)
+            //{
+            //    if (e.KeyCode == Keys.F)
+            //    {
+            //        this.bsprData.SetFilterVisible(false);
+            //    }
+            //}
 
-            if (e.KeyCode == Keys.F)
-            {
-                if (!e.Control)
-                {
-                    this.bsprData.SetFilterVisible(false);
-                }
-            }
+            //if (e.KeyCode == Keys.F)
+            //{
+            //    if (!e.Control)
+            //    {
+            //        this.bsprData.SetFilterVisible(false);
+            //    }
+            //}
 
-            this.DoExpandByCache();
-            this.RefreshMainModelStyleNew();
+            //this.DoExpandByCache();
+            //this.RefreshMainModelStyleNew();
         }
 
         private void InitializeCode()
@@ -1258,6 +1258,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 this.SetButtonEnable("BTN_SPC_SAVE", false);
 
+                if(this.bsprData.GetFilterVisible())
+                {
+                    this.bsprData.SetFilterVisible(false);
+                    //this.bsprData.SetFilterVisible(true);
+                }
+
                 stopwatch.Stop();
                 LogHandler.ClientLogWrite(string.Format("Process=[Loading],Take Time=[{0}]ms", stopwatch.ElapsedMilliseconds));
             }
@@ -1734,6 +1740,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private void SetSpreadColumnProperty()
         {
             this.bsprData.Locked = true;
+            this.bsprData.ActiveSheet.Columns[(int)iColIdx.DETAIL].Locked = false;
             this.bsprData.ActiveSheet.Columns[(int)iColIdx.SELECT].Locked = false;
             FarPoint.Win.Spread.CellType.TextCellType txtct = new FarPoint.Win.Spread.CellType.TextCellType();
             this.bsprData.ActiveSheet.Columns[(int)iColIdx.DETAIL].CellType = txtct;
@@ -1749,6 +1756,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _arrEditableIndex.Clear();
             this.bsprData.ActiveSheet.Columns[this._ColIdx_INTERLOCK_YN, this._ColIdx_LOWER_TECHNICAL_LIMIT].Locked = false;
             this.bsprData.ActiveSheet.Columns[this._ColIdx_CHART_ID].Locked = true;
+            this.bsprData.ActiveSheet.Columns[this._ColIdx_RULE_LIST].Locked = true;
+            this.bsprData.ActiveSheet.Columns[this._ColIdx_OCAP_ACTION].Locked = true;
             this.bsprData.ActiveSheet.Columns[this._ColIdx_MAIN_YN].HorizontalAlignment = CellHorizontalAlignment.Center;
             for (int i = this._ColIdx_INTERLOCK_YN; i <= this._ColIdx_LOWER_TECHNICAL_LIMIT; i++)
             {
@@ -1889,8 +1898,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 string modelId = this.bsprData.GetCellText(iMain, this._ColIdx_MODEL_RAWID);
                 var subCount = this._dtTableOriginal.Select(string.Format("MAIN_YN='N' AND MODEL_RAWID='{0}'", modelId)).Length;
-                if (subCount > 0)
-                    this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(EXPAND_TEXT);
+                //if (subCount > 0)
+                this.bsprData.ActiveSheet.Cells[iMain, (int)iColIdx.DETAIL].CellType = this.CreateButtonCell(EXPAND_TEXT);
             }
             _arrMainChartIds.AddRange(_dictExpand.Keys);
         }
@@ -3831,6 +3840,40 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         int num2 = (int)selectedRows.GetByIndex(l);
                         this.bsprData.ActiveSheet.Cells[num2, (int)iColIdx.MODIFY].Value = true;
                     }
+
+                    //if (e.Column == _ColIdx_ACTIVATION_YN)
+                    //{
+                    //    var selectRange = this.bsprData.ActiveSheet.GetSelection(0);
+                    //    if (selectRange == null)
+                    //        return;
+                    //    bool bChecked = Convert.ToBoolean(this.bsprData.GetCellValue(e.Row, e.Column)) == true;
+                    //    ArrayList selectCheckedIds = new ArrayList(), selectUnCheckedIds = new ArrayList();
+                    //    for (int j = 0; j < selectRange.RowCount; j++)
+                    //    {
+                    //        //this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = !bChecked;
+                    //        bool bCheckedTemp = this.bsprData.ActiveSheet.GetText(selectRange.Row + j, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
+                    //        string msg = CheckActivation(selectRange.Row + j);
+                    //        if (string.Empty != msg)
+                    //        {
+                    //            _valueForActivation = null;
+                    //        }
+
+                    //        if (msg.Length > 0)
+                    //        {
+                    //            this._bsprDataValidate = false;
+                    //            //e.View.CancelCellEditing();
+                    //            this.bsprData.ActiveSheet.Cells[selectRange.Row + j, e.Column].Value = bCheckedTemp;
+                    //            MSGHandler.DisplayMessage(MSGType.Information, msg);
+                    //            break;
+                    //        }
+                    //        else
+                    //        {
+                    //            SetButtonEnable("BTN_SPC_SAVE", false);
+                    //            this.bsprData.LeaveCellAction();
+                    //        }
+                    //    }
+                    //}
+
                 }
             }
             catch (Exception ex)
@@ -3871,13 +3914,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         int idxNewRow = selectedRange.Row + iOffset;
                         //source chart
                         string sourceChartId = this.bsprData.ActiveSheet.GetText(idxOldRowOld, this._ColIdx_CHART_ID);
+                        string sourceRuleList = this.bsprData.ActiveSheet.GetText(idxOldRowOld, this._ColIdx_RULE_LIST);
                         string sourceOCAP = this.bsprData.ActiveSheet.GetText(idxOldRowOld, this._ColIdx_OCAP_ACTION);
                         string sourceOCAPFullInfo = this.bsprData.ActiveSheet.GetText(idxOldRowOld, this._ColIdx_OCAP_FULL_INFO);
 
                         //target chart                        
                         string targetChartId = this.bsprData.ActiveSheet.GetText(idxNewRow, this._ColIdx_CHART_ID);
+                        string targetRuleList = this.bsprData.ActiveSheet.GetText(idxNewRow, this._ColIdx_RULE_LIST);
                         string targetOCAP = this.bsprData.ActiveSheet.GetText(idxNewRow, this._ColIdx_OCAP_ACTION);
                         string targetOCAPFullInfo = this.bsprData.ActiveSheet.GetText(idxNewRow, this._ColIdx_OCAP_FULL_INFO);
+                        if (targetRuleList.Equals(sourceRuleList) == false)
+                            this.bsprData.SetCellText(idxNewRow, this._ColIdx_RULE_LIST, sourceRuleList);
                         if (targetOCAP.Equals(sourceOCAP) == false)
                             this.bsprData.SetCellText(idxNewRow, this._ColIdx_OCAP_ACTION, sourceOCAP);
                         if (targetOCAPFullInfo.Equals(sourceOCAPFullInfo) == false)
@@ -3908,6 +3955,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                 optRows = this._dtRuleOpt.Select(string.Format("{0}='{1}'", COLUMN.MODEL_RULE_RAWID, rule["RAWID"]));
                             }
 
+                            //string sOption = string.Empty;
                             foreach (DataRow opt in optRows)
                             {
                                 DataRow drOpt = dtRuleOptTemp.NewRow();
@@ -3920,7 +3968,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                 drOpt[COLUMN.OPTION_NAME] = opt[COLUMN.OPTION_NAME].ToString();
                                 drOpt[COLUMN.DESCRIPTION] = opt[COLUMN.DESCRIPTION].ToString();
                                 dtRuleOptTemp.Rows.Add(drOpt);
+
+                                //sOption += (string.IsNullOrEmpty(sOption) ? "" : ",") + string.Format(TEMPLATE_OF_OPTION, opt[COLUMN.OPTION_NAME].ToString(), opt[COLUMN.RULE_OPTION_VALUE].ToString());
                             }
+
                             DataRow drRule = dtRuleTemp.NewRow();
                             drRule["RULE_RAW_ID"] = newRuleId;
                             drRule[COLUMN.MODEL_CONFIG_RAWID] = targetChartId;
@@ -3932,8 +3983,36 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             if (rule[COLUMN.ALARM_LEVEL_CD] != DBNull.Value)
                                 drRule[COLUMN.ALARM_LEVEL_CD] = rule[COLUMN.ALARM_LEVEL_CD].ToString();
                             dtRuleTemp.Rows.Add(drRule);
+
+                            //string ruleOcapInfo = "@@";
+                            //if (modelRuleOcapInfo.Contains(modelConfigRawid))
+                            //{
+                            //    ruleOcapInfo = modelRuleOcapInfo[modelConfigRawid].ToString();
+                            //    modelRuleOcapInfo.Remove(modelConfigRawid);
+                            //}
+                            //string[] ruleOcapInfoArray = ruleOcapInfo.Split('@');
+
+                            //string ruleStr = string.Format("RULE{0}", rule[COLUMN.SPC_RULE_NO].ToString());
+
+                            ////if (ruleOcapInfoArray[0].Contains(ruleStr))
+                            ////    validationMsg.Append(string.Format("{0}重复设定", rule));
+
+                            //string level_order = string.Empty;
+                            //if (rule[COLUMN.ALARM_LEVEL_CD] != DBNull.Value && !string.IsNullOrEmpty(rule[COLUMN.ALARM_LEVEL_CD].ToString()))
+                            //{
+                            //    level_order = string.Format("ALARM_LEVEL:{0},", rule[COLUMN.ALARM_LEVEL_CD].ToString());
+                            //}
+                            //if (rule[COLUMN.RULE_ORDER] != DBNull.Value && !string.IsNullOrEmpty(rule[COLUMN.RULE_ORDER].ToString()))
+                            //{
+                            //    level_order += string.Format("RULE_ORDER:{0},", rule[COLUMN.RULE_ORDER].ToString());
+                            //}
+
+                            //ruleOcapInfoArray[0] += string.Format(";{0}", rule);
+                            //ruleOcapInfoArray[1] += string.Format(",[{0},{1}]", rule, rule[COLUMN.OCAP_LIST].ToString());
+                            //ruleOcapInfoArray[2] += string.Format(",[{0},{1},{2}{3}]", rule, rule[COLUMN.OCAP_LIST].ToString(), level_order, sOption);
                         }
                     }
+
                     this.RebuildRuleAndOptionData((int[])arrRuleTableRowIndexs.ToArray(typeof(int)), (int[])arrRuleOptionTableRowIndexs.ToArray(typeof(int)), dtRuleTemp, dtRuleOptTemp);
 
                     if (targetChartArray.Count > 0)
@@ -3961,6 +4040,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                     else if (e.KeyCode == Keys.V)
                     {
+                        if (bsprData.ActiveSheet.GetSelection(0).Column < this._ColIdx_INTERLOCK_YN || bsprData.ActiveSheet.GetSelection(0).Column > this._ColIdx_LOWER_TECHNICAL_LIMIT
+                            || bsprData.ActiveSheet.GetSelection(0).Column == this._ColIdx_OCAP_ACTION)
+                            return;
+
                         CellRange selectedRange = bsprData.ActiveSheet.GetSelection(0);
                         object[,] backupData = this._ComUtil.GetBackUpDataForPasting(this.bsprData, selectedRange.Row, selectedRange.Column);
                         if (selectedRange.Column + backupData.GetUpperBound(1) > this._ColIdx_LOWER_TECHNICAL_LIMIT)

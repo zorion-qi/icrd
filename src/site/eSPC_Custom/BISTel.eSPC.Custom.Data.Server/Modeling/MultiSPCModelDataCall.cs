@@ -957,7 +957,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sqlBuilder.Append("   X.EWMA_R_CENTER_LINE = Y.EWMA_R_CENTER_LINE,X.EWMA_S_CENTER_LINE = Y.EWMA_S_CENTER_LINE,                      ");
                 sqlBuilder.Append("   X.MA_CENTER_LINE = Y.MA_CENTER_LINE,X.MS_CENTER_LINE = Y.MS_CENTER_LINE,X.MR_CENTER_LINE = Y.MR_CENTER_LINE,  ");
                 sqlBuilder.Append("   X.STD = Y.STD,X.ZONE_A_UCL = Y.ZONE_A_UCL,X.ZONE_A_LCL = Y.ZONE_A_LCL,X.ZONE_B_UCL = Y.ZONE_B_UCL,            ");
-                sqlBuilder.Append("   X.ZONE_B_LCL = Y.ZONE_B_LCL,X.ZONE_C_UCL = Y.ZONE_C_UCL,X.ZONE_C_LCL = Y.ZONE_C_LCL,X.SAVE_COMMENT = '").Append(comment).Append("',      ");
+                sqlBuilder.Append("   X.ZONE_B_LCL = Y.ZONE_B_LCL,X.ZONE_C_UCL = Y.ZONE_C_UCL,X.ZONE_C_LCL = Y.ZONE_C_LCL,X.INTERLOCK_YN = Y.INTERLOCK_YN,X.ACTIVATION_YN = Y.ACTIVATION_YN,");
+                sqlBuilder.Append("   X.SAVE_COMMENT = '").Append(comment).Append("',      ");
                 sqlBuilder.Append("   X.CHANGED_ITEMS = '").Append(changeItems).Append("',X.LAST_UPDATE_BY = '").Append(userId).Append("',");
                 sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
 
