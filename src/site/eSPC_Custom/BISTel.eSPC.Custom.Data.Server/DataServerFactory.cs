@@ -151,6 +151,12 @@ namespace BISTel.eSPC.Custom.Data.Server
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Modeling.MultiSPCModelData();
                     break;
+                case "MultiConditionData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Common.MultiConditionData();
+                    break;
+                case "MultiSPCControlChartData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Report.MultiSPCControlChartData();
+                    break;
                 default:
                     break;
             }
@@ -231,6 +237,12 @@ namespace BISTel.eSPC.Custom.Data.Server
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Modeling.MultiSPCModelData();
                     break;
+                case "MultiConditionData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Common.MultiConditionData();
+                    break;
+                case "MultiSPCControlChartData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Report.MultiSPCControlChartData();
+                    break;
                 default:
                     break;
             }
@@ -310,6 +322,12 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //    break;
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Gauss.Modeling.MultiSPCModelData();
+                    break;
+                case "MultiConditionData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Common.MultiConditionData();
+                    break;
+                case "MultiSPCControlChartData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Report.MultiSPCControlChartData();
                     break;
                 default:
                     break;

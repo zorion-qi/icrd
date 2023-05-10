@@ -64,6 +64,9 @@
     <Reference Include="BISTel.PeakPerformance.Statistics.Algorithm">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Statistics.Algorithm.dll</HintPath>
     </Reference>
+    <Reference Include="BISTel.PeakPerformance.Statistics.Application">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Statistics.Application.dll</HintPath>
+    </Reference>
     <Reference Include="FarPoint.Localization, Version=12.45.20191.0, Culture=neutral, PublicKeyToken=327c3516b1b18457" />
     <Reference Include="FarPoint.Win, Version=12.45.20191.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -95,13 +98,41 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="TeeChart, Version=4.0.2009.62332, Culture=neutral, PublicKeyToken=9c8126276c77bdb7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\eescommon\2.x\TeeChart.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppInitialize.cs" />
+    <Compile Include="Common\BaseChart.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Common\BaseChart.designer.cs">
+      <DependentUpon>BaseChart.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\Class\BigDataTableHelper.cs" />
     <Compile Include="Common\Class\CommonPageUtilUsingThread.cs" />
     <Compile Include="Common\Class\SpreadStyleUtil.cs" />
     <Compile Include="Common\Class\IExcelImporter.cs" />
+    <Compile Include="Common\DefaultChart.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Common\DefaultChart.designer.cs">
+      <DependentUpon>DefaultChart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\ChangeXAxisPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\ChangeXAxisPopup.designer.cs">
+      <DependentUpon>ChangeXAxisPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\ZoomPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\ZoomPopup.designer.cs">
+      <DependentUpon>ZoomPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Modeling\MultiSPCModelingUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -126,8 +157,26 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Report\MultiSPCChartUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Report\MultiSPCChartUC.Designer.cs">
+      <DependentUpon>MultiSPCChartUC.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Common\BaseChart.resx">
+      <DependentUpon>BaseChart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\DefaultChart.resx">
+      <DependentUpon>DefaultChart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\ChangeXAxisPopup.resx">
+      <DependentUpon>ChangeXAxisPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\ZoomPopup.resx">
+      <DependentUpon>ZoomPopup.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Modeling\MultiSPCModelingUC.resx">
       <DependentUpon>MultiSPCModelingUC.cs</DependentUpon>
     </EmbeddedResource>
@@ -140,6 +189,9 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\MultiSPCChartUC.resx">
+      <DependentUpon>MultiSPCChartUC.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -159,6 +211,9 @@
       <Project>{b703f22a-e104-4501-9a7a-f375d57d6413}</Project>
       <Name>BISTel.eSPC.Custom.FacadeCallWS</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bullet_01.gif" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

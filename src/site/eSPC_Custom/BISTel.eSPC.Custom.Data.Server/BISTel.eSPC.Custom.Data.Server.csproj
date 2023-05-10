@@ -82,12 +82,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\MultiConditionData.cs" />
     <Compile Include="DataServerFactory.cs" />
+    <Compile Include="Gauss\Common\MultiConditionData.cs" />
     <Compile Include="Gauss\Modeling\MultiSPCModelData.cs" />
     <Compile Include="Gauss\Modeling\MultiSPCModelDataCall.cs" />
+    <Compile Include="Gauss\Report\MultiSPCControlChartData.cs" />
+    <Compile Include="Gauss\Report\MultiSPCControlChartDataCall.cs" />
     <Compile Include="Modeling\MultiSPCModelData.cs" />
     <Compile Include="Modeling\MultiSPCModelDataCall.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\MultiSPCControlChartData.cs" />
+    <Compile Include="Report\MultiSPCControlChartDataCall.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

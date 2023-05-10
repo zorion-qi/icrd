@@ -242,5 +242,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         {
             return _dataCall.GetSpcMultipeMaxImportCount();
         }
+
+        public virtual DataSet GetSPCModelDatabyChartIDs(byte[] param)
+        {
+            return _dataCall.GetSPCModelDatabyChartIDs(param);
+        }
     }
 }

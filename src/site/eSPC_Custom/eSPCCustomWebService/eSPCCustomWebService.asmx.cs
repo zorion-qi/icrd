@@ -8,6 +8,8 @@ using System.Linq;
 using System.Web;
 using System.Web.Services;
 using BISTel.eSPC.Data.Server.Common;
+using BISTel.eSPC.Custom.Data.Server.Common;
+using BISTel.eSPC.Custom.Data.Server.Report;
 
 namespace eSPCCustomWebService
 {
@@ -290,6 +292,94 @@ namespace eSPCCustomWebService
                 EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
             }
             return iResult;
+        }
+        #endregion
+
+        #region Multi SPC Control Chart
+
+        [WebMethod]
+        public DataSet GetSPCContextList_Multi(byte[] baData)
+        {
+            MultiConditionData server = (MultiConditionData)DataServerFactory.GetInstance().GetDataServer("MultiConditionData");
+
+            string sRtn = string.Empty;
+            try
+            {
+                this._ds = server.GetSPCContextList_Multi(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return _ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCModelDatabyChartIDs(byte[] baData)
+        {
+            MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+
+            string sRtn = string.Empty;
+            try
+            {
+                this._ds = server.GetSPCModelDatabyChartIDs(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return _ds;
+        }
+
+
+        [WebMethod]
+        public DataSet GetMultiSPCControlChartData(byte[] baData)
+        {
+            BISTel.eSPC.Custom.Business.Server.Report.MultiSPCControlChartBiz bizControlChart = new BISTel.eSPC.Custom.Business.Server.Report.MultiSPCControlChartBiz();
+            try
+            {
+                this._ds = bizControlChart.GetMultiSPCControlChartData(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetUseNormalValuebyChartIDs(byte[] baData)
+        {
+            MultiSPCControlChartData server = (MultiSPCControlChartData)DataServerFactory.GetInstance().GetDataServer("MultiSPCControlChartData");
+            try
+            {
+                this._ds = server.GetUseNormalValuebyChartIDs(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetOCAPCommentList_New(byte[] baData)
+        {
+            MultiSPCControlChartData server = (MultiSPCControlChartData)DataServerFactory.GetInstance().GetDataServer("MultiSPCControlChartData");
+            try
+            {
+                this._ds = server.GetOCAPCommentList_New(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
         }
         #endregion
     }
