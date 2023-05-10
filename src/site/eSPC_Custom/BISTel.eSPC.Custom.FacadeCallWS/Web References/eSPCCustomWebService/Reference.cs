@@ -34,6 +34,8 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback GetPreConnectionOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetCodeDataOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetVirtualGroupListOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetRuleNoListOperationCompleted;
@@ -59,8 +61,6 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         private System.Threading.SendOrPostCallback SaveSPCModelSpecDataOperationCompleted;
         
         private System.Threading.SendOrPostCallback RefreshSPCModelSpecDataOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback GetDataTableBytesOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetSpcMultipeMaxImportCountOperationCompleted;
         
@@ -119,6 +119,9 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         public event GetPreConnectionCompletedEventHandler GetPreConnectionCompleted;
         
         /// <remarks/>
+        public event GetCodeDataCompletedEventHandler GetCodeDataCompleted;
+        
+        /// <remarks/>
         public event GetVirtualGroupListCompletedEventHandler GetVirtualGroupListCompleted;
         
         /// <remarks/>
@@ -156,9 +159,6 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         public event RefreshSPCModelSpecDataCompletedEventHandler RefreshSPCModelSpecDataCompleted;
-        
-        /// <remarks/>
-        public event GetDataTableBytesCompletedEventHandler GetDataTableBytesCompleted;
         
         /// <remarks/>
         public event GetSpcMultipeMaxImportCountCompletedEventHandler GetSpcMultipeMaxImportCountCompleted;
@@ -232,25 +232,58 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetVirtualGroupList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataSet GetVirtualGroupList([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
-            object[] results = this.Invoke("GetVirtualGroupList", new object[] {
-                        param});
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetCodeData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetCodeData(string sCategory) {
+            object[] results = this.Invoke("GetCodeData", new object[] {
+                        sCategory});
             return ((System.Data.DataSet)(results[0]));
         }
         
         /// <remarks/>
-        public void GetVirtualGroupListAsync(byte[] param) {
-            this.GetVirtualGroupListAsync(param, null);
+        public void GetCodeDataAsync(string sCategory) {
+            this.GetCodeDataAsync(sCategory, null);
         }
         
         /// <remarks/>
-        public void GetVirtualGroupListAsync(byte[] param, object userState) {
+        public void GetCodeDataAsync(string sCategory, object userState) {
+            if ((this.GetCodeDataOperationCompleted == null)) {
+                this.GetCodeDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetCodeDataOperationCompleted);
+            }
+            this.InvokeAsync("GetCodeData", new object[] {
+                        sCategory}, this.GetCodeDataOperationCompleted, userState);
+        }
+        
+        private void OnGetCodeDataOperationCompleted(object arg) {
+            if ((this.GetCodeDataCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetCodeDataCompleted(this, new GetCodeDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetVirtualGroupList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetVirtualGroupList(string lineRawid, string areaRawids, string sEqpModel) {
+            object[] results = this.Invoke("GetVirtualGroupList", new object[] {
+                        lineRawid,
+                        areaRawids,
+                        sEqpModel});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetVirtualGroupListAsync(string lineRawid, string areaRawids, string sEqpModel) {
+            this.GetVirtualGroupListAsync(lineRawid, areaRawids, sEqpModel, null);
+        }
+        
+        /// <remarks/>
+        public void GetVirtualGroupListAsync(string lineRawid, string areaRawids, string sEqpModel, object userState) {
             if ((this.GetVirtualGroupListOperationCompleted == null)) {
                 this.GetVirtualGroupListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetVirtualGroupListOperationCompleted);
             }
             this.InvokeAsync("GetVirtualGroupList", new object[] {
-                        param}, this.GetVirtualGroupListOperationCompleted, userState);
+                        lineRawid,
+                        areaRawids,
+                        sEqpModel}, this.GetVirtualGroupListOperationCompleted, userState);
         }
         
         private void OnGetVirtualGroupListOperationCompleted(object arg) {
@@ -262,24 +295,22 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetRuleNoList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataSet GetRuleNoList([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
-            object[] results = this.Invoke("GetRuleNoList", new object[] {
-                        param});
+        public System.Data.DataSet GetRuleNoList() {
+            object[] results = this.Invoke("GetRuleNoList", new object[0]);
             return ((System.Data.DataSet)(results[0]));
         }
         
         /// <remarks/>
-        public void GetRuleNoListAsync(byte[] param) {
-            this.GetRuleNoListAsync(param, null);
+        public void GetRuleNoListAsync() {
+            this.GetRuleNoListAsync(null);
         }
         
         /// <remarks/>
-        public void GetRuleNoListAsync(byte[] param, object userState) {
+        public void GetRuleNoListAsync(object userState) {
             if ((this.GetRuleNoListOperationCompleted == null)) {
                 this.GetRuleNoListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetRuleNoListOperationCompleted);
             }
-            this.InvokeAsync("GetRuleNoList", new object[] {
-                        param}, this.GetRuleNoListOperationCompleted, userState);
+            this.InvokeAsync("GetRuleNoList", new object[0], this.GetRuleNoListOperationCompleted, userState);
         }
         
         private void OnGetRuleNoListOperationCompleted(object arg) {
@@ -291,24 +322,22 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetRuleInfo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataSet GetRuleInfo([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
-            object[] results = this.Invoke("GetRuleInfo", new object[] {
-                        param});
+        public System.Data.DataSet GetRuleInfo() {
+            object[] results = this.Invoke("GetRuleInfo", new object[0]);
             return ((System.Data.DataSet)(results[0]));
         }
         
         /// <remarks/>
-        public void GetRuleInfoAsync(byte[] param) {
-            this.GetRuleInfoAsync(param, null);
+        public void GetRuleInfoAsync() {
+            this.GetRuleInfoAsync(null);
         }
         
         /// <remarks/>
-        public void GetRuleInfoAsync(byte[] param, object userState) {
+        public void GetRuleInfoAsync(object userState) {
             if ((this.GetRuleInfoOperationCompleted == null)) {
                 this.GetRuleInfoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetRuleInfoOperationCompleted);
             }
-            this.InvokeAsync("GetRuleInfo", new object[] {
-                        param}, this.GetRuleInfoOperationCompleted, userState);
+            this.InvokeAsync("GetRuleInfo", new object[0], this.GetRuleInfoOperationCompleted, userState);
         }
         
         private void OnGetRuleInfoOperationCompleted(object arg) {
@@ -320,24 +349,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelMstSpc_MultiAsync(byte[] param) {
-            this.GetModelMstSpc_MultiAsync(param, null);
+        public void GetModelMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelMstSpc_Multi", new object[] {
-                        param}, this.GetModelMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelMstSpc_MultiOperationCompleted(object arg) {
@@ -349,24 +378,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelConfigMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelConfigMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelConfigMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelConfigMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelConfigMstSpc_MultiAsync(byte[] param) {
-            this.GetModelConfigMstSpc_MultiAsync(param, null);
+        public void GetModelConfigMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelConfigMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelConfigMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelConfigMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelConfigMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelConfigMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelConfigMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelConfigMstSpc_Multi", new object[] {
-                        param}, this.GetModelConfigMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelConfigMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelConfigMstSpc_MultiOperationCompleted(object arg) {
@@ -378,24 +407,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelConfigOptMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelConfigOptMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelConfigOptMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelConfigOptMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelConfigOptMstSpc_MultiAsync(byte[] param) {
-            this.GetModelConfigOptMstSpc_MultiAsync(param, null);
+        public void GetModelConfigOptMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelConfigOptMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelConfigOptMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelConfigOptMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelConfigOptMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelConfigOptMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelConfigOptMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelConfigOptMstSpc_Multi", new object[] {
-                        param}, this.GetModelConfigOptMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelConfigOptMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelConfigOptMstSpc_MultiOperationCompleted(object arg) {
@@ -407,24 +436,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelContextMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelContextMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelContextMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelContextMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelContextMstSpc_MultiAsync(byte[] param) {
-            this.GetModelContextMstSpc_MultiAsync(param, null);
+        public void GetModelContextMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelContextMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelContextMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelContextMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelContextMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelContextMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelContextMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelContextMstSpc_Multi", new object[] {
-                        param}, this.GetModelContextMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelContextMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelContextMstSpc_MultiOperationCompleted(object arg) {
@@ -436,24 +465,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelRuleMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelRuleMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelRuleMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelRuleMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelRuleMstSpc_MultiAsync(byte[] param) {
-            this.GetModelRuleMstSpc_MultiAsync(param, null);
+        public void GetModelRuleMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelRuleMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelRuleMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelRuleMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelRuleMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelRuleMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelRuleMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelRuleMstSpc_Multi", new object[] {
-                        param}, this.GetModelRuleMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelRuleMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelRuleMstSpc_MultiOperationCompleted(object arg) {
@@ -465,24 +494,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelRuleOptMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelRuleOptMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelRuleOptMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelRuleOptMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelRuleOptMstSpc_MultiAsync(byte[] param) {
-            this.GetModelRuleOptMstSpc_MultiAsync(param, null);
+        public void GetModelRuleOptMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelRuleOptMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelRuleOptMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelRuleOptMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelRuleOptMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelRuleOptMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelRuleOptMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelRuleOptMstSpc_Multi", new object[] {
-                        param}, this.GetModelRuleOptMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelRuleOptMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelRuleOptMstSpc_MultiOperationCompleted(object arg) {
@@ -494,24 +523,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelSuspensionMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelSuspensionMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelSuspensionMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelSuspensionMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelSuspensionMstSpc_MultiAsync(byte[] param) {
-            this.GetModelSuspensionMstSpc_MultiAsync(param, null);
+        public void GetModelSuspensionMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelSuspensionMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelSuspensionMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelSuspensionMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelSuspensionMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelSuspensionMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelSuspensionMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelSuspensionMstSpc_Multi", new object[] {
-                        param}, this.GetModelSuspensionMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelSuspensionMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelSuspensionMstSpc_MultiOperationCompleted(object arg) {
@@ -523,24 +552,24 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetConfigPmRecalcMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetConfigPmRecalcMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetConfigPmRecalcMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetConfigPmRecalcMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetConfigPmRecalcMstSpc_MultiAsync(byte[] param) {
-            this.GetConfigPmRecalcMstSpc_MultiAsync(param, null);
+        public void GetConfigPmRecalcMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetConfigPmRecalcMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetConfigPmRecalcMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetConfigPmRecalcMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetConfigPmRecalcMstSpc_MultiOperationCompleted == null)) {
                 this.GetConfigPmRecalcMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetConfigPmRecalcMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetConfigPmRecalcMstSpc_Multi", new object[] {
-                        param}, this.GetConfigPmRecalcMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetConfigPmRecalcMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetConfigPmRecalcMstSpc_MultiOperationCompleted(object arg) {
@@ -552,24 +581,34 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SaveSPCModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public bool SaveSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public bool SaveSPCModelSpecData(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId) {
             object[] results = this.Invoke("SaveSPCModelSpecData", new object[] {
-                        param});
+                        saveDtJsonStr,
+                        dtRuleJsonStr,
+                        dtRuleOptJsonStr,
+                        comment,
+                        changeItems,
+                        userId});
             return ((bool)(results[0]));
         }
         
         /// <remarks/>
-        public void SaveSPCModelSpecDataAsync(byte[] param) {
-            this.SaveSPCModelSpecDataAsync(param, null);
+        public void SaveSPCModelSpecDataAsync(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId) {
+            this.SaveSPCModelSpecDataAsync(saveDtJsonStr, dtRuleJsonStr, dtRuleOptJsonStr, comment, changeItems, userId, null);
         }
         
         /// <remarks/>
-        public void SaveSPCModelSpecDataAsync(byte[] param, object userState) {
+        public void SaveSPCModelSpecDataAsync(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId, object userState) {
             if ((this.SaveSPCModelSpecDataOperationCompleted == null)) {
                 this.SaveSPCModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSaveSPCModelSpecDataOperationCompleted);
             }
             this.InvokeAsync("SaveSPCModelSpecData", new object[] {
-                        param}, this.SaveSPCModelSpecDataOperationCompleted, userState);
+                        saveDtJsonStr,
+                        dtRuleJsonStr,
+                        dtRuleOptJsonStr,
+                        comment,
+                        changeItems,
+                        userId}, this.SaveSPCModelSpecDataOperationCompleted, userState);
         }
         
         private void OnSaveSPCModelSpecDataOperationCompleted(object arg) {
@@ -581,62 +620,36 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefreshSPCModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public bool RefreshSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public bool RefreshSPCModelSpecData(string arrRawIDJsonStr, string arrMainYNJsonStr, string userId, string changeItems) {
             object[] results = this.Invoke("RefreshSPCModelSpecData", new object[] {
-                        param});
+                        arrRawIDJsonStr,
+                        arrMainYNJsonStr,
+                        userId,
+                        changeItems});
             return ((bool)(results[0]));
         }
         
         /// <remarks/>
-        public void RefreshSPCModelSpecDataAsync(byte[] param) {
-            this.RefreshSPCModelSpecDataAsync(param, null);
+        public void RefreshSPCModelSpecDataAsync(string arrRawIDJsonStr, string arrMainYNJsonStr, string userId, string changeItems) {
+            this.RefreshSPCModelSpecDataAsync(arrRawIDJsonStr, arrMainYNJsonStr, userId, changeItems, null);
         }
         
         /// <remarks/>
-        public void RefreshSPCModelSpecDataAsync(byte[] param, object userState) {
+        public void RefreshSPCModelSpecDataAsync(string arrRawIDJsonStr, string arrMainYNJsonStr, string userId, string changeItems, object userState) {
             if ((this.RefreshSPCModelSpecDataOperationCompleted == null)) {
                 this.RefreshSPCModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefreshSPCModelSpecDataOperationCompleted);
             }
             this.InvokeAsync("RefreshSPCModelSpecData", new object[] {
-                        param}, this.RefreshSPCModelSpecDataOperationCompleted, userState);
+                        arrRawIDJsonStr,
+                        arrMainYNJsonStr,
+                        userId,
+                        changeItems}, this.RefreshSPCModelSpecDataOperationCompleted, userState);
         }
         
         private void OnRefreshSPCModelSpecDataOperationCompleted(object arg) {
             if ((this.RefreshSPCModelSpecDataCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.RefreshSPCModelSpecDataCompleted(this, new RefreshSPCModelSpecDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetDataTableBytes", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        [return: System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")]
-        public byte[] GetDataTableBytes(string method, [System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
-            object[] results = this.Invoke("GetDataTableBytes", new object[] {
-                        method,
-                        param});
-            return ((byte[])(results[0]));
-        }
-        
-        /// <remarks/>
-        public void GetDataTableBytesAsync(string method, byte[] param) {
-            this.GetDataTableBytesAsync(method, param, null);
-        }
-        
-        /// <remarks/>
-        public void GetDataTableBytesAsync(string method, byte[] param, object userState) {
-            if ((this.GetDataTableBytesOperationCompleted == null)) {
-                this.GetDataTableBytesOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetDataTableBytesOperationCompleted);
-            }
-            this.InvokeAsync("GetDataTableBytes", new object[] {
-                        method,
-                        param}, this.GetDataTableBytesOperationCompleted, userState);
-        }
-        
-        private void OnGetDataTableBytesOperationCompleted(object arg) {
-            if ((this.GetDataTableBytesCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.GetDataTableBytesCompleted(this, new GetDataTableBytesCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -860,6 +873,32 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
     public delegate void GetPreConnectionCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    public delegate void GetCodeDataCompletedEventHandler(object sender, GetCodeDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetCodeDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetCodeDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
@@ -1195,32 +1234,6 @@ namespace BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((bool)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    public delegate void GetDataTableBytesCompletedEventHandler(object sender, GetDataTableBytesCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class GetDataTableBytesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal GetDataTableBytesCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public byte[] Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((byte[])(this.results[0]));
             }
         }
     }

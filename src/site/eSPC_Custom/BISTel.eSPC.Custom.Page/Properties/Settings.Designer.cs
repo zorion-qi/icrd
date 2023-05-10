@@ -22,16 +22,5 @@ namespace BISTel.eSPC.Custom.Page.Properties {
                 return defaultInstance;
             }
         }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx")]
-        public string BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService {
-            get {
-                //return ((string)(this["BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService"]));
-                return BISTel.PeakPerformance.Client.CommonLibrary.Configuration.getInstance().Webservice_Path("eSPC_Custom") + "eSPCCustomWebService.asmx";
-            }
-        }
     }
 }

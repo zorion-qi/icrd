@@ -18,10 +18,33 @@
       <s:element name="GetPreConnectionResponse">
         <s:complexType />
       </s:element>
+      <s:element name="GetCodeData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sCategory" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCodeDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCodeDataResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetVirtualGroupList">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="lineRawid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="areaRawids" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEqpModel" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -40,11 +63,7 @@
         </s:complexType>
       </s:element>
       <s:element name="GetRuleNoList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
+        <s:complexType />
       </s:element>
       <s:element name="GetRuleNoListResponse">
         <s:complexType>
@@ -61,11 +80,7 @@
         </s:complexType>
       </s:element>
       <s:element name="GetRuleInfo">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
+        <s:complexType />
       </s:element>
       <s:element name="GetRuleInfoResponse">
         <s:complexType>
@@ -84,7 +99,7 @@
       <s:element name="GetModelMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -105,7 +120,7 @@
       <s:element name="GetModelConfigMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -126,7 +141,7 @@
       <s:element name="GetModelConfigOptMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -147,7 +162,7 @@
       <s:element name="GetModelContextMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -168,7 +183,7 @@
       <s:element name="GetModelRuleMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -189,7 +204,7 @@
       <s:element name="GetModelRuleOptMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -210,7 +225,7 @@
       <s:element name="GetModelSuspensionMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -231,7 +246,7 @@
       <s:element name="GetConfigPmRecalcMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -252,7 +267,12 @@
       <s:element name="SaveSPCModelSpecData">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="saveDtJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dtRuleJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dtRuleOptJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="changeItems" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -266,7 +286,10 @@
       <s:element name="RefreshSPCModelSpecData">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="arrRawIDJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="arrMainYNJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="changeItems" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -274,21 +297,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="RefreshSPCModelSpecDataResult" type="s:boolean" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetDataTableBytes">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="method" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetDataTableBytesResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetDataTableBytesResult" type="s:base64Binary" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -421,6 +429,12 @@
   <wsdl:message name="GetPreConnectionSoapOut">
     <wsdl:part name="parameters" element="tns:GetPreConnectionResponse" />
   </wsdl:message>
+  <wsdl:message name="GetCodeDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCodeData" />
+  </wsdl:message>
+  <wsdl:message name="GetCodeDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCodeDataResponse" />
+  </wsdl:message>
   <wsdl:message name="GetVirtualGroupListSoapIn">
     <wsdl:part name="parameters" element="tns:GetVirtualGroupList" />
   </wsdl:message>
@@ -499,12 +513,6 @@
   <wsdl:message name="RefreshSPCModelSpecDataSoapOut">
     <wsdl:part name="parameters" element="tns:RefreshSPCModelSpecDataResponse" />
   </wsdl:message>
-  <wsdl:message name="GetDataTableBytesSoapIn">
-    <wsdl:part name="parameters" element="tns:GetDataTableBytes" />
-  </wsdl:message>
-  <wsdl:message name="GetDataTableBytesSoapOut">
-    <wsdl:part name="parameters" element="tns:GetDataTableBytesResponse" />
-  </wsdl:message>
   <wsdl:message name="GetSpcMultipeMaxImportCountSoapIn">
     <wsdl:part name="parameters" element="tns:GetSpcMultipeMaxImportCount" />
   </wsdl:message>
@@ -549,6 +557,10 @@
     <wsdl:operation name="GetPreConnection">
       <wsdl:input message="tns:GetPreConnectionSoapIn" />
       <wsdl:output message="tns:GetPreConnectionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeData">
+      <wsdl:input message="tns:GetCodeDataSoapIn" />
+      <wsdl:output message="tns:GetCodeDataSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetVirtualGroupList">
       <wsdl:input message="tns:GetVirtualGroupListSoapIn" />
@@ -602,10 +614,6 @@
       <wsdl:input message="tns:RefreshSPCModelSpecDataSoapIn" />
       <wsdl:output message="tns:RefreshSPCModelSpecDataSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="GetDataTableBytes">
-      <wsdl:input message="tns:GetDataTableBytesSoapIn" />
-      <wsdl:output message="tns:GetDataTableBytesSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="GetSpcMultipeMaxImportCount">
       <wsdl:input message="tns:GetSpcMultipeMaxImportCountSoapIn" />
       <wsdl:output message="tns:GetSpcMultipeMaxImportCountSoapOut" />
@@ -644,6 +652,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPreConnection">
       <soap:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeData">
+      <soap:operation soapAction="http://tempuri.org/GetCodeData" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -768,15 +785,6 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetDataTableBytes">
-      <soap:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="GetSpcMultipeMaxImportCount">
       <soap:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
       <wsdl:input>
@@ -845,6 +853,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPreConnection">
       <soap12:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeData">
+      <soap12:operation soapAction="http://tempuri.org/GetCodeData" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -962,15 +979,6 @@
     </wsdl:operation>
     <wsdl:operation name="RefreshSPCModelSpecData">
       <soap12:operation soapAction="http://tempuri.org/RefreshSPCModelSpecData" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetDataTableBytes">
-      <soap12:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

@@ -1,6 +1,4 @@
-﻿using BISTel.eSPC.Custom.Data.Server.Modeling;
-using BISTel.eSPC.Custom.Data.Server;
-using BISTel.PeakPerformance.Client.CommonLibrary;
+﻿using BISTel.PeakPerformance.Client.CommonLibrary;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -10,8 +8,11 @@ using System.Web.Services;
 using BISTel.eSPC.Data.Server.Common;
 using System.Collections;
 using Newtonsoft.Json;
-using BISTel.eSPC.Custom.Data.Server.Common;
+using BISTel.eSPC.Custom.Business.Server;
+using BISTel.eSPC.Custom.Data.Server;
+using BISTel.eSPC.Custom.Data.Server.Modeling;
 using BISTel.eSPC.Custom.Data.Server.Report;
+using BISTel.eSPC.Custom.Data.Server.Common;
 
 namespace eSPCCustomWebService
 {
@@ -295,8 +296,9 @@ namespace eSPCCustomWebService
                 LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", arrMainYNJsonStr);
                 ArrayList arrRawID = JsonConvert.DeserializeObject<ArrayList>(arrRawIDJsonStr);
                 ArrayList arrMainYN = JsonConvert.DeserializeObject<ArrayList>(arrMainYNJsonStr);
-                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                bResult = server.RefreshSPCModelSpecData(arrRawID, arrMainYN, userId, changeItems);
+                //MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz biz = new BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz();
+                bResult = biz.RefreshSPCModelSpecData(arrRawID, arrMainYN, userId, changeItems);
             }
             catch (Exception ex)
             {

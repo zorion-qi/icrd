@@ -8,7 +8,7 @@ using BISTel.eSPC.Common;
 using BISTel.eSPC.Data.Server.Gauss.Common;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using System.Collections;
-using BISTel.eSPC.Custom.Business.Server.Interface;
+//using BISTel.eSPC.Custom.Business.Server.Interface;
 
 namespace BISTel.eSPC.Custom.Data.Server.Modeling
 {
@@ -114,6 +114,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return bResult;
         }
 
+        /*
         public bool RefreshSPCModelSpecData(ArrayList arrRawID, ArrayList arrMainYN,string userId,string changeItems)
         {
 
@@ -178,7 +179,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             return bResult;
         }
-
+        */
         public virtual int GetSpcMultipeMaxImportCount()
         {
             return _dataCall.GetSpcMultipeMaxImportCount();

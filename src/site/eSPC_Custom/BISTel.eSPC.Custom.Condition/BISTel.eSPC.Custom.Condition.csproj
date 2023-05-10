@@ -116,11 +116,6 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="Web References\eSPCCustomWebService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.map</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
@@ -146,32 +141,10 @@
     <WebReferences Include="Web References\" />
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx">
-      <UrlBehavior>Dynamic</UrlBehavior>
-      <RelPath>Web References\eSPCCustomWebService\</RelPath>
-      <UpdateFromURL>http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
-      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>BISTel_eSPC_Custom_Condition_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
-    </WebReferenceUrl>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.wsdl" />
-    <None Include="Web References\eSPCCustomWebService\Reference.map">
-      <Generator>MSDiscoCodeGenerator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.disco" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Controls\BSpreadUtil.resx">
@@ -190,6 +163,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bullet_011.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BISTel.eSPC.Custom.FacadeCallWS\BISTel.eSPC.Custom.FacadeCallWS.csproj">
+      <Project>{B703F22A-E104-4501-9A7A-F375D57D6413}</Project>
+      <Name>BISTel.eSPC.Custom.FacadeCallWS</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

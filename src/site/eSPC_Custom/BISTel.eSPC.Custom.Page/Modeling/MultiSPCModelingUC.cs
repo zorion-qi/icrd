@@ -31,6 +31,7 @@ using System.Diagnostics;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition.DCControl;
 using BISTel.eSPC.Custom.Page.Common.Class;
 using Newtonsoft.Json;
+using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Page.Modeling
 {
@@ -40,7 +41,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #region ::: Field
 
         //eSPCWebService.eSPCWebService _wsSPC = null;
-        eSPCCustomWebService.eSPCCustomWebService _wsSPCCustom = null;
+        eSPCCustomWebService _wsSPCCustom = null;
 
         //public BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
 
@@ -661,7 +662,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //if (this._wsSPC == null)
             //    this._wsSPC = new WebServiceController<eSPCWebService.eSPCWebService>().Create();
             if (this._wsSPCCustom == null)
-                this._wsSPCCustom = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
+                this._wsSPCCustom = new WebServiceController<eSPCCustomWebService>().Create();
 
             //this._wsSPC.Timeout = WEBSERVICE_TIMEOUT;
             this._wsSPCCustom.Timeout = WEBSERVICE_TIMEOUT;

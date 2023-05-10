@@ -16,20 +16,21 @@ using System.Runtime.Serialization;
 using System.IO.Compression;
 using System.Collections;
 using Newtonsoft.Json;
+using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Page.Common.Class
 {
     public class CommonPageUtilUsingThread
     {
         private static CommonUtility _ComUtil = new CommonUtility();
-        private static eSPCCustomWebService.eSPCCustomWebService _ws = null;
+        private static eSPCCustomWebService _ws = null;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="param"></param>
         /// <returns></returns>
-        public static DataSet GetMultiSPCModelData(eSPCCustomWebService.eSPCCustomWebService ws, ArrayList param)
+        public static DataSet GetMultiSPCModelData(eSPCCustomWebService ws, ArrayList param)
         {
             DataSet dsReturn = new DataSet();
             List<Task<DataTable>> lstTask = new List<Task<DataTable>>();
@@ -41,7 +42,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
                     if (ws != null)
                         _ws = ws;
                     else
-                        _ws = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
+                        _ws = new WebServiceController<eSPCCustomWebService>().Create();
                 }
                 //_ws.Timeout = 300000;
 

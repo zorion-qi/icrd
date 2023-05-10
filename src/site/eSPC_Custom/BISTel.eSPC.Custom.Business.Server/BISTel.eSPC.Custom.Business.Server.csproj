@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{CD800E54-C835-46D6-8D44-6E104FAB30E1}</ProjectGuid>
+    <ProjectGuid>{93A2F825-3FB5-4515-9C33-91FD511870FB}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>BISTel.eSPC.Custom.Business.Server</RootNamespace>
@@ -93,9 +93,15 @@
     <Compile Include="Interface\MsgInterfaceBusiness.cs" />
     <Compile Include="Interface\RocketMQInterface.cs" />
     <Compile Include="Interface\TIBInterface.cs" />
+    <Compile Include="Modeling\MultiSPCModelBiz.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Report\MultiSPCControlChartBiz.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\BISTel.eSPC.Custom.Data.Server\BISTel.eSPC.Custom.Data.Server.csproj">
+      <Project>{81ad3a15-6fbf-480a-af50-debe8c5ef3f0}</Project>
+      <Name>BISTel.eSPC.Custom.Data.Server</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

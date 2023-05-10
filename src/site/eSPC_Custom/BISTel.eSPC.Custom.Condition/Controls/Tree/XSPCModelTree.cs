@@ -13,6 +13,7 @@ using System.Drawing;
 using System.Collections;
 using BISTel.eSPC.Condition.Controls.Tree;
 using BISTel.PeakPerformance.Client.DataHandler;
+using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Condition.Controls.Tree
 {
@@ -28,7 +29,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.Tree
         BTreeNode btnSPCModel = null;
         public string _sEqpModel = string.Empty;
 
-        public eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
+        public eSPCCustomWebService _wsCustomSPC = null;
 
         #endregion
 
@@ -36,7 +37,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.Tree
 
         public XSPCModelTree(BTreeView btv)
         {
-            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
+            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService>().Create();
             this.XTreeView = btv;
             _Initialization = new Initialization();
             //btv.BeforeExpand += new TreeViewCancelEventHandler(Tree_BeforeExpand);

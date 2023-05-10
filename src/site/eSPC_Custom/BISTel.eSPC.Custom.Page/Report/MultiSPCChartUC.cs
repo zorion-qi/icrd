@@ -1528,10 +1528,10 @@ namespace BISTel.eSPC.Custom.Page.Report
                     }
                 }
 
-                Stopwatch stopwatch = new Stopwatch();
+                //Stopwatch stopwatch = new Stopwatch();
                 foreach (var mChartVariable in this.lstChartVariable)
                 {
-                    stopwatch.Restart();
+                    //stopwatch.Restart();
 
                     if (this.mStartTime.Length == 0 && mChartVariable != null)
                         this.mStartTime = CommonPageUtil.StartDate(mChartVariable.dateTimeStart.ToString(Definition.DATETIME_FORMAT));
@@ -1589,14 +1589,14 @@ namespace BISTel.eSPC.Custom.Page.Report
                     }
 
 
-                    LogHandler.ClientLogWrite(string.Format("Process=[Searching],SPC Model Name=[{0}],Period=[{1}]days,ChartID=[{2}],ParamTypeCD=[{3}],Time Spent[{4}]ms",
-                        mChartVariable.SPC_MODEL, 
-                        mChartVariable.dateTimeEnd.Subtract(mChartVariable.dateTimeStart).Days,
-                        mChartVariable.MODEL_CONFIG_RAWID,
-                        sParamTypeCd,
-                        stopwatch.ElapsedMilliseconds));
+                    //LogHandler.ClientLogWrite(string.Format("Process=[Searching],SPC Model Name=[{0}],Period=[{1}]days,ChartID=[{2}],ParamTypeCD=[{3}],Time Spent[{4}]ms",
+                    //    mChartVariable.SPC_MODEL, 
+                    //    mChartVariable.dateTimeEnd.Subtract(mChartVariable.dateTimeStart).Days,
+                    //    mChartVariable.MODEL_CONFIG_RAWID,
+                    //    sParamTypeCd,
+                    //    stopwatch.ElapsedMilliseconds));
 
-                    stopwatch.Stop();
+                    //stopwatch.Stop();
                 }
 
                 this.InitializePage();
@@ -1651,9 +1651,10 @@ namespace BISTel.eSPC.Custom.Page.Report
                 }
 
                 this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.CONTEXT_KEY_LIST, getCustomContext(mChartVariable));
-
+                //how to improve_1
+                LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_Begin");
                 mDTParsingData = CommonPageUtilUsingThread.CLOBnBLOBParsing(_ds, mllstChartSearchData, false, false, includingToggleData);
-
+                LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_End");
                 if (DataUtil.IsNullOrEmptyDataTable(mDTParsingData))
                 {
                     EESProgressBar.CloseProgress(this);
@@ -1681,9 +1682,9 @@ namespace BISTel.eSPC.Custom.Page.Report
                     this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.CONTEXT_KEY_LIST, getCustomContext(mChartVariable));
 
                     EESProgressBar.ShowProgress(this, "DRAWING CHART...Can't Cancel!!!", false);
-
+                    LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_Begin");
                     dsParsingDataOriginal = CommonPageUtilUsingThread.CLOBnBLOBParsingRaw(_ds, mllstChartSearchData, false, includingToggleData, this.mApplyRestric, mStartTime, mEndTime, _isPassedComp);
-
+                    LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_End");
                     if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal))
                     {
                         EESProgressBar.CloseProgress(this);
@@ -1710,9 +1711,9 @@ namespace BISTel.eSPC.Custom.Page.Report
                     this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.CONTEXT_KEY_LIST, getCustomContext(mChartVariable));
 
                     EESProgressBar.ShowProgress(this, "DRAWING CHART...Can't Cancel!!!", false);
-
+                    LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_Begin");
                     dsParsingDataOriginal = CommonPageUtilUsingThread.CLOBnBLOBParsingRaw(_ds, mllstChartSearchData, false, includingToggleData, this.mApplyRestric, mStartTime, mEndTime, _isPassedComp);
-
+                    LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_End");
                     if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal) && mChartVariable.CHART_PARENT_MODE == CHART_PARENT_MODE.MODELING)
                     {
                         DataSet DTTSTemp = _wsSPC.GetLastTRXDataDTTs(mChartVariable.MODEL_CONFIG_RAWID);
@@ -1833,6 +1834,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     bool bEwmaMeanOcap = mDTChartData.Columns.Contains(Definition.CHART_COLUMN.EWMAMEAN_OCAP_LIST);
                     bool bEwmaStdOcap = mDTChartData.Columns.Contains(Definition.CHART_COLUMN.EWMASTDDEV_OCAP_LIST);
                     bool bEwmaRangeOcap = mDTChartData.Columns.Contains(Definition.CHART_COLUMN.EWMARANGE_OCAP_LIST);
+
 
                     foreach (DataRow dr in mDTChartData.Rows)
                     {
@@ -2074,7 +2076,8 @@ namespace BISTel.eSPC.Custom.Page.Report
                     byte[] baData = llstTmpOcapComment.GetSerialData();
 
                     //_dsOcapComment = _wsSPC.GetOCAPCommentList_New(baData);
-
+                    LogHandler.ClientLogWrite("DataBind_GetOCAPCommentList_New_Begin");
+                    //how to improve_2
                     _wsSPC.GetOCAPCommentList_NewCompleted -= _wsSPC_GetOCAPCommentList_NewCompleted;
                     _wsSPC.GetOCAPCommentList_NewCompleted += _wsSPC_GetOCAPCommentList_NewCompleted;
                     _wsSPC.GetOCAPCommentList_NewAsync(baData);
@@ -2117,6 +2120,7 @@ namespace BISTel.eSPC.Custom.Page.Report
 
         private void _wsSPC_GetOCAPCommentList_NewCompleted(object sender, FacadeCallWS.eSPCWebService.GetOCAPCommentList_NewCompletedEventArgs e)
         {
+            LogHandler.ClientLogWrite("DataBind_GetOCAPCommentList_New_End");
             try
             {
                 DataSet ds = e.Result;

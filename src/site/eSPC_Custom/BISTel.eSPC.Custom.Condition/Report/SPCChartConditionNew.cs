@@ -12,12 +12,10 @@ using BISTel.PeakPerformance.Client.BaseUserCtrl;
 using BISTel.PeakPerformance.Client.BISTelControl;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition;
 using BISTel.PeakPerformance.Client.DataHandler;
-
-
 using BISTel.eSPC.Common;
 using BISTel.eSPC.FacadeCallWS.eSPCWebService;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.ProgressBar;
+using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Condition.Report
 {
