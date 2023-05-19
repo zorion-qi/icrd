@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="SPC_CONTROL_MULTI_CHART_UC" sourcename="SPC_CONTROL_MULTI_CHART_UC" pagename="Multi SPC Control Chart">
+    <searchconfig>
+      <Type>day</Type>
+      <Value>1</Value>
+      <ExponentialAxis>true</ExponentialAxis>
+      <ChartModeGrouping>false</ChartModeGrouping>
+      <DataCountLimit>
+        <Alarm>false</Alarm>
+        <Limit>10000</Limit>
+      </DataCountLimit>
+    </searchconfig>
+    <Buttons key="BTNLIST_MULTI_SPC_CHART">
+      <button index="0">
+        <ButtonKey>SPC_SELECT_CHART_TO_VIEW</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_SHOW_EXCLUDED</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+	<ChartButtons key="CHART_DEFAULT">
+      <button index="0">
+        <ButtonKey>SPC_CALC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_CONFIGURATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>SPC_CHART_DATA</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>OCAP_MODIFY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>    
+      <button index="4">
+        <ButtonKey>SPC_FIND_ANNOTATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+	  <button index="5">
+        <ButtonKey>SPC_NORMALDIST</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+	  <button index="6">
+        <ButtonKey>BTN_ZOOM_IN</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+	  <button index="7">
+        <ButtonKey>BTN_LEGEND_VISIBLITY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+	  <button index="8">
+        <ButtonKey>BTN_CHANGE_LEGEND_LOCATION</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+	  <button index="9">
+        <ButtonKey>BTN_LEGEND_ALL_CHECK</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+	  <button index="10">
+        <ButtonKey>BTN_COPY_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>false</UserContextMenu>
+      </button>
+    </ChartButtons>
+	<ChartSeries key="CHART_SERIES">
+      <button index="0">
+        <ButtonKey>SPC_SERIES_VAL</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>true</DefaultValue>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_SERIES_CONTROL_LIMIT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+      <button index="2">
+        <ButtonKey>SPC_SERIES_MIN_MAX</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+      <button index="3">
+        <ButtonKey>SPC_SERIES_POINT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+      <button index="4">
+        <ButtonKey>SPC_SERIES_SPEC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <DefaultValue>false</DefaultValue>
+      </button>
+    </ChartSeries>
+  </page>
+</Settings>

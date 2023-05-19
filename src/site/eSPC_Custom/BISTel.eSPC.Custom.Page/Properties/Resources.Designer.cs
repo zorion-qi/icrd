@@ -59,5 +59,15 @@ namespace BISTel.eSPC.Custom.Page.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
+        /// </summary>
+        internal static System.Drawing.Bitmap bullet_01 {
+            get {
+                object obj = ResourceManager.GetObject("bullet_01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

@@ -39,10 +39,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Condition.dll</HintPath>
     </Reference>
-    <Reference Include="BISTel.eSPC.FacadeCallWS, Version=1.14.8454.28964, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eMain\BISTel.eSPC.FacadeCallWS.dll</HintPath>
-    </Reference>
     <Reference Include="BISTel.PeakPerformance.Client.BaseUserCtrl">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.BaseUserCtrl.dll</HintPath>
     </Reference>
@@ -102,6 +98,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Controls\BSpreadUtil.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\BSpreadUtil.Designer.cs">
+      <DependentUpon>BSpreadUtil.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\ComboTree\XSPCModelTreeControl.cs" />
     <Compile Include="Controls\Tree\XSPCModelTree.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -118,22 +120,26 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SPCChartConditionNew.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Report\SPCChartConditionNew.designer.cs">
+      <DependentUpon>SPCChartConditionNew.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SPCChartConditionPopupNew.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Report\SPCChartConditionPopupNew.Designer.cs">
+      <DependentUpon>SPCChartConditionPopupNew.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <WebReferences Include="Web References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WebReferenceUrl Include="http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx">
-      <UrlBehavior>Dynamic</UrlBehavior>
-      <RelPath>Web References\eSPCCustomWebService\</RelPath>
-      <UpdateFromURL>http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
-      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>BISTel_eSPC_Custom_Condition_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
-    </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
@@ -146,6 +152,37 @@
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Controls\BSpreadUtil.resx">
+      <DependentUpon>BSpreadUtil.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\SPCChartConditionNew.resx">
+      <DependentUpon>SPCChartConditionNew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\SPCChartConditionPopupNew.resx">
+      <DependentUpon>SPCChartConditionPopupNew.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bullet_011.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\eSPCCustomWebService\</RelPath>
+      <UpdateFromURL>http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>BISTel_eSPC_Custom_Condition_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.disco" />

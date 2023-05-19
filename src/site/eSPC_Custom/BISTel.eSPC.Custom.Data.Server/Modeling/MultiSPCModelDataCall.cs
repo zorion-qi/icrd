@@ -1355,5 +1355,253 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             }
             return iCount;
         }
+
+
+        public DataSet GetSPCModelDatabyChartIDs(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            StringBuilder sb = new StringBuilder();
+            LinkedList llstParam = new LinkedList();
+            LinkedList llstCondition = new LinkedList();
+            DataSet dsTemp = null;
+            string groupRawid = string.Empty;
+
+            //ATT에 따른 처리 by KBLEE, Start
+            string modelMstTblName = string.Empty;
+            string modelConfigMstTblName = string.Empty;
+            string modelConfigOptMstTblName = string.Empty;
+            string modelGroupMstTblName = string.Empty;
+
+
+            modelMstTblName = TABLE.MODEL_MST_SPC;
+            modelConfigMstTblName = TABLE.MODEL_CONFIG_MST_SPC;
+            modelConfigOptMstTblName = TABLE.MODEL_CONFIG_OPT_MST_SPC;
+            modelGroupMstTblName = TABLE.MODEL_GROUP_MST_SPC;
+
+            //ATT에 따른 처리 by KBLEE, End
+
+            try
+            {
+                llstParam.SetSerialData(param);
+
+                //#00. MODEL_MST_SPC
+                sb.Append(" SELECT B.RAWID LOCATION_RAWID                          ");
+                sb.Append("      , B.SITE                                          ");
+                sb.Append("      , B.LINE                                          ");
+                sb.Append("      , B.FAB                                           ");
+                sb.Append("      , C.RAWID AREA_RAWID                              ");
+                sb.Append("      , C.AREA                                          ");
+                sb.Append("      , A.RAWID MODEL_RAWID                             ");
+                sb.Append("      , A.SPC_MODEL_NAME                                ");
+                sb.Append("      , A.EQP_MODEL                                     ");
+                sb.Append("      , A.GROUP_RAWID                                   ");
+                sb.Append("   FROM " + modelMstTblName + " A                       ");
+                sb.Append("        JOIN LOCATION_MST_PP B                          ");
+                sb.Append("          ON B.RAWID = A.LOCATION_RAWID                 ");
+                sb.Append("        JOIN AREA_MST_PP C                              ");
+                sb.Append("          ON C.RAWID = A.AREA_RAWID                     ");
+                sb.Append("  WHERE 1 = 1                                           ");
+
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
+                {
+                    sb.Append("    AND A.RAWID IN (SELECT MODEL_RAWID                   ");
+                    sb.Append("                     FROM " + modelConfigMstTblName + " ");
+                    //sb.Append("                    WHERE RAWID = :vMODEL_CONFIG_RAWID) ");
+                    //llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
+
+                    ArrayList arrRawIds = new ArrayList(((string)llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]).Split(';'));
+                    string spcModelList = _commondata.MakeVariablesList(arrRawIds);
+                    sb.AppendFormat(" WHERE RAWID IN ({0}))", spcModelList);
+                }
+
+                dsTemp = this.Query(sb.ToString(), llstCondition);
+                llstCondition.Clear();
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    return dsReturn;
+                }
+                else
+                {
+                    DataTable dtConfig = dsTemp.Tables[0].Copy();
+                    dtConfig.TableName = modelMstTblName;
+
+                    dsReturn.Tables.Add(dtConfig);
+
+                    if (dsTemp.Tables.Count > 0 && dsTemp.Tables[0].Rows.Count > 0)
+                    {
+                        groupRawid = dsTemp.Tables[0].Rows[0][COLUMN.GROUP_RAWID].ToString();
+                    }
+                }
+
+
+                //#01. MODEL_CONFIG_MST_SPC
+                //2009-12-07 bskwon 수정
+                sb.Remove(0, sb.Length);
+
+                sb.Append(" SELECT MCMS.RAWID                                               ");
+                sb.Append("      , MCMS.MODEL_RAWID                                         ");
+                sb.Append("      , MCMS.PARAM_TYPE_CD                                       ");
+                sb.Append("      , MCMS.PARAM_ALIAS                                         ");
+                sb.Append("      , MCMS.MAIN_YN                                             ");
+                sb.Append("      , B.NAME AS PARAM_TYPE                                     ");
+                sb.Append("      , CC.NAME AS MANAGE_TYPE_NAME                              ");
+                sb.Append("   FROM MODEL_CONFIG_MST_SPC MCMS                                ");
+                sb.Append("        LEFT OUTER JOIN (SELECT CODE                             ");
+                sb.Append("                              , NAME                             ");
+                sb.Append("                           FROM CODE_MST_PP                      ");
+                sb.Append("                          WHERE CATEGORY = 'SPC_PARAM_TYPE') B   ");
+                sb.Append("            ON MCMS.PARAM_TYPE_CD = B.CODE                       ");
+                sb.Append("        LEFT OUTER JOIN (SELECT CODE                             ");
+                sb.Append("                              , NAME                             ");
+                sb.Append("                           FROM CODE_MST_PP                      ");
+                sb.Append("                          WHERE CATEGORY = 'SPC_MANAGE_TYPE') CC ");
+                sb.Append("            ON MCMS.MANAGE_TYPE_CD = CC.CODE                     ");
+                sb.Append("  WHERE 1 = 1                                                    ");
+
+
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
+                {
+                    //sb.Append("    AND MCMS.RAWID = :vMODEL_CONFIG_RAWID                        ");
+                    //llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
+                    ArrayList arrRawIds = new ArrayList(((string)llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]).Split(';'));
+                    string spcModelList = _commondata.MakeVariablesList(arrRawIds);
+                    sb.AppendFormat(" AND MCMS.RAWID IN ({0})", spcModelList);
+                }
+
+                sb.Append(" ORDER BY MCMS.RAWID                                             ");
+
+                dsTemp = this.Query(sb.ToString(), llstCondition);
+                llstCondition.Clear();
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    return dsReturn;
+                }
+                else
+                {
+                    DataTable dtConfig = dsTemp.Tables[0].Copy();
+                    dtConfig.TableName = modelConfigMstTblName;
+
+                    dsReturn.Tables.Add(dtConfig);
+                }
+
+                //#02. MODEL_CONFIG_OPT_MST_SPC
+                sb.Remove(0, sb.Length);
+                sb.Append(" SELECT A.MODEL_CONFIG_RAWID                                       ");
+                sb.Append("      ,A.DEFAULT_CHART_LIST                                        ");
+                sb.Append("      , B.NAME AS SPC_PARAM_CATEGORY                               ");
+                sb.Append("      , C.NAME AS SPC_PRIORITY                                     ");
+                sb.Append("   FROM " + modelConfigOptMstTblName + " A                         ");
+                sb.Append("        LEFT OUTER JOIN (SELECT CODE                               ");
+                sb.Append("                              , NAME                               ");
+                sb.Append("                           FROM CODE_MST_PP                        ");
+                sb.Append("                          WHERE CATEGORY = 'SPC_PARAM_CATEGORY') B ");
+                sb.Append("            ON (A.SPC_PARAM_CATEGORY_CD = B.CODE)                  ");
+                sb.Append("        LEFT OUTER JOIN (SELECT CODE                               ");
+                sb.Append("                              , NAME                               ");
+                sb.Append("                           FROM CODE_MST_PP                        ");
+                sb.Append("                          WHERE CATEGORY = 'SPC_PRIOTIRY') C       ");
+                sb.Append("            ON (A.SPC_PRIORITY_CD = C.CODE)                        ");
+                sb.Append("  WHERE 1 = 1                                                      ");
+
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
+                {
+                    //sb.Append("    AND A.MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                ");
+                    //llstCondition.Add("vMODEL_CONFIG_RAWID", _ComUtil.NVL(llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]));
+                    ArrayList arrRawIds = new ArrayList(((string)llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]).Split(';'));
+                    string spcModelList = _commondata.MakeVariablesList(arrRawIds);
+                    sb.AppendFormat(" AND A.MODEL_CONFIG_RAWID IN ({0})", spcModelList);
+                }
+
+                dsTemp = this.Query(sb.ToString(), llstCondition);
+                llstCondition.Clear();
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    return dsReturn;
+                }
+                else
+                {
+                    DataTable dtConfigOPT = dsTemp.Tables[0].Copy();
+                    dtConfigOPT.TableName = modelConfigOptMstTblName;
+
+                    dsReturn.Tables.Add(dtConfigOPT);
+                }
+
+                //#04. MODEL_GROUP_MST_SPC
+                sb.Remove(0, sb.Length);
+                sb.Append(" SELECT RAWID                ");
+                sb.Append("      , LOCATION_RAWID       ");
+                sb.Append("      , AREA_RAWID           ");
+                sb.Append("      , EQP_MODEL            ");
+                sb.Append("      , GROUP_NAME           ");
+                sb.Append("      , CREATE_DTTS          ");
+                sb.Append("      , CREATE_BY            ");
+                sb.Append("      , LAST_UPDATE_DTTS     ");
+                sb.Append("      , LAST_UPDATE_BY       ");
+                sb.Append("   FROM " + modelGroupMstTblName);
+
+                if (String.IsNullOrEmpty(groupRawid))
+                {
+                    sb.Append(string.Format(" WHERE RAWID IS NULL "));
+                }
+                else
+                {
+                    sb.Append(string.Format(" WHERE RAWID = :vRAWID ", groupRawid));
+                    llstCondition.Add("vRAWID", groupRawid);
+                }
+
+                dsTemp = this.Query(sb.ToString(), llstCondition);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    return dsReturn;
+                }
+                else
+                {
+                    DataTable dtGroup = dsTemp.Tables[0].Copy();
+                    dtGroup.TableName = modelGroupMstTblName;
+
+                    if (String.IsNullOrEmpty(groupRawid))
+                    {
+                        if (!dtGroup.Columns.Contains(COLUMN.GROUP_NAME))
+                        {
+                            dtGroup.Columns.Add(COLUMN.GROUP_NAME);
+                        }
+
+                        DataRow dr = dtGroup.NewRow();
+
+                        dr[COLUMN.GROUP_NAME] = Definition.VARIABLE_UNASSIGNED_MODEL;
+                        dtGroup.Rows.Add(dr);
+                    }
+
+                    dsReturn.Tables.Add(dtGroup);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+            finally
+            {
+                if (dsTemp != null)
+                {
+                    dsTemp.Dispose();
+                    dsTemp = null;
+                }
+
+                llstParam.Clear(); llstParam = null;
+                llstCondition.Clear(); llstCondition = null;
+                sb.Remove(0, sb.Length); sb = null;
+            }
+
+            return dsReturn;
+        }
     }
 }

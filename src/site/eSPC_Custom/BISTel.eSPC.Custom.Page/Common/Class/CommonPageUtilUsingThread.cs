@@ -16,6 +16,7 @@ using System.Runtime.Serialization;
 using System.IO.Compression;
 using System.Collections;
 using Newtonsoft.Json;
+//using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Page.Common.Class
 {

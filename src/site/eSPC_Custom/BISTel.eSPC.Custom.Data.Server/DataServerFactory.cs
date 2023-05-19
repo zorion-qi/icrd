@@ -95,7 +95,7 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //    server = new BISTel.eSPC.Data.Server.Report.ATTProcessCapabilityData();
                 //    break;
                 case "CommonData":
-                    server = new BISTel.eSPC.Data.Server.Common.CommonData();
+                    server = new BISTel.eSPC.Custom.Data.Server.Common.CommonData();
                     break;
                 //case "ConditionData":
                 //    server = new BISTel.eSPC.Data.Server.Common.ConditionData();
@@ -150,6 +150,15 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //    break;
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Modeling.MultiSPCModelData();
+                    break;
+                case "MultiConditionData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Common.MultiConditionData();
+                    break;
+                case "MultiSPCControlChartData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Report.MultiSPCControlChartData();
+                    break;
+                case "ProcessCapabilityData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Report.ProcessCapabilityData();
                     break;
                 default:
                     break;
@@ -175,7 +184,7 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //    server = new BISTel.eSPC.Data.Server.Report.ATTProcessCapabilityData();
                 //    break;
                 case "CommonData":
-                    server = new BISTel.eSPC.Data.Server.Common.CommonData();
+                    server = new BISTel.eSPC.Custom.Data.Server.Common.CommonData();
                     break;
                 //case "ConditionData":
                 //    server = new BISTel.eSPC.Data.Server.Common.ConditionData();
@@ -231,6 +240,15 @@ namespace BISTel.eSPC.Custom.Data.Server
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Modeling.MultiSPCModelData();
                     break;
+                case "MultiConditionData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Common.MultiConditionData();
+                    break;
+                case "MultiSPCControlChartData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Report.MultiSPCControlChartData();
+                    break;
+                case "ProcessCapabilityData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Report.ProcessCapabilityData();
+                    break;
                 default:
                     break;
             }
@@ -255,7 +273,7 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //    server = new BISTel.eSPC.Data.Server.Gauss.Report.ATTProcessCapabilityData();
                 //    break;
                 case "CommonData":
-                    server = new BISTel.eSPC.Data.Server.Gauss.Common.CommonData();
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Common.CommonData();
                     break;
                 //case "ConditionData":
                 //    server = new BISTel.eSPC.Data.Server.Gauss.Common.ConditionData();
@@ -310,6 +328,15 @@ namespace BISTel.eSPC.Custom.Data.Server
                 //    break;
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Gauss.Modeling.MultiSPCModelData();
+                    break;
+                case "MultiConditionData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Common.MultiConditionData();
+                    break;
+                case "MultiSPCControlChartData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Report.MultiSPCControlChartData();
+                    break;
+                case "ProcessCapabilityData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Report.ProcessCapabilityData();
                     break;
                 default:
                     break;

@@ -116,7 +116,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BISTel.eSPC.Custom.Business.Server\BISTel.eSPC.Custom.Business.Server.csproj">
-      <Project>{cd800e54-c835-46d6-8d44-6e104fab30e1}</Project>
+      <Project>{93a2f825-3fb5-4515-9c33-91fd511870fb}</Project>
       <Name>BISTel.eSPC.Custom.Business.Server</Name>
     </ProjectReference>
     <ProjectReference Include="..\BISTel.eSPC.Custom.Data.Server\BISTel.eSPC.Custom.Data.Server.csproj">

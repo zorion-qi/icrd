@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -18,10 +18,33 @@
       <s:element name="GetPreConnectionResponse">
         <s:complexType />
       </s:element>
+      <s:element name="GetCodeData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sCategory" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCodeDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCodeDataResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetVirtualGroupList">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="lineRawid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="areaRawids" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEqpModel" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -40,11 +63,7 @@
         </s:complexType>
       </s:element>
       <s:element name="GetRuleNoList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
+        <s:complexType />
       </s:element>
       <s:element name="GetRuleNoListResponse">
         <s:complexType>
@@ -61,11 +80,7 @@
         </s:complexType>
       </s:element>
       <s:element name="GetRuleInfo">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
+        <s:complexType />
       </s:element>
       <s:element name="GetRuleInfoResponse">
         <s:complexType>
@@ -84,7 +99,7 @@
       <s:element name="GetModelMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -105,7 +120,7 @@
       <s:element name="GetModelConfigMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -126,7 +141,7 @@
       <s:element name="GetModelConfigOptMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -147,7 +162,7 @@
       <s:element name="GetModelContextMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -168,7 +183,7 @@
       <s:element name="GetModelRuleMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -189,7 +204,7 @@
       <s:element name="GetModelRuleOptMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -210,7 +225,7 @@
       <s:element name="GetModelSuspensionMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -231,7 +246,7 @@
       <s:element name="GetConfigPmRecalcMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -252,7 +267,12 @@
       <s:element name="SaveSPCModelSpecData">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="saveDtJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dtRuleJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dtRuleOptJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="changeItems" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -266,7 +286,10 @@
       <s:element name="RefreshSPCModelSpecData">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="arrRawIDJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="arrMainYNJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="changeItems" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -277,21 +300,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="GetDataTableBytes">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="method" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetDataTableBytesResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetDataTableBytesResult" type="s:base64Binary" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
       <s:element name="GetSpcMultipeMaxImportCount">
         <s:complexType />
       </s:element>
@@ -299,6 +307,111 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="GetSpcMultipeMaxImportCountResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCContextList_Multi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCContextList_MultiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCContextList_MultiResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelDatabyChartIDs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelDatabyChartIDsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCModelDatabyChartIDsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMultiSPCControlChartData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMultiSPCControlChartDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMultiSPCControlChartDataResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUseNormalValuebyChartIDs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUseNormalValuebyChartIDsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUseNormalValuebyChartIDsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOCAPCommentList_New">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOCAPCommentList_NewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOCAPCommentList_NewResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -315,6 +428,12 @@
   </wsdl:message>
   <wsdl:message name="GetPreConnectionSoapOut">
     <wsdl:part name="parameters" element="tns:GetPreConnectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCodeDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCodeData" />
+  </wsdl:message>
+  <wsdl:message name="GetCodeDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCodeDataResponse" />
   </wsdl:message>
   <wsdl:message name="GetVirtualGroupListSoapIn">
     <wsdl:part name="parameters" element="tns:GetVirtualGroupList" />
@@ -394,17 +513,41 @@
   <wsdl:message name="RefreshSPCModelSpecDataSoapOut">
     <wsdl:part name="parameters" element="tns:RefreshSPCModelSpecDataResponse" />
   </wsdl:message>
-  <wsdl:message name="GetDataTableBytesSoapIn">
-    <wsdl:part name="parameters" element="tns:GetDataTableBytes" />
-  </wsdl:message>
-  <wsdl:message name="GetDataTableBytesSoapOut">
-    <wsdl:part name="parameters" element="tns:GetDataTableBytesResponse" />
-  </wsdl:message>
   <wsdl:message name="GetSpcMultipeMaxImportCountSoapIn">
     <wsdl:part name="parameters" element="tns:GetSpcMultipeMaxImportCount" />
   </wsdl:message>
   <wsdl:message name="GetSpcMultipeMaxImportCountSoapOut">
     <wsdl:part name="parameters" element="tns:GetSpcMultipeMaxImportCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCContextList_MultiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCContextList_Multi" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCContextList_MultiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCContextList_MultiResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelDatabyChartIDsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCModelDatabyChartIDs" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelDatabyChartIDsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCModelDatabyChartIDsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMultiSPCControlChartDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMultiSPCControlChartData" />
+  </wsdl:message>
+  <wsdl:message name="GetMultiSPCControlChartDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMultiSPCControlChartDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUseNormalValuebyChartIDsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUseNormalValuebyChartIDs" />
+  </wsdl:message>
+  <wsdl:message name="GetUseNormalValuebyChartIDsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUseNormalValuebyChartIDsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOCAPCommentList_NewSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOCAPCommentList_New" />
+  </wsdl:message>
+  <wsdl:message name="GetOCAPCommentList_NewSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOCAPCommentList_NewResponse" />
   </wsdl:message>
   <wsdl:portType name="eSPCCustomWebServiceSoap">
     <wsdl:operation name="HelloWorld">
@@ -414,6 +557,10 @@
     <wsdl:operation name="GetPreConnection">
       <wsdl:input message="tns:GetPreConnectionSoapIn" />
       <wsdl:output message="tns:GetPreConnectionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeData">
+      <wsdl:input message="tns:GetCodeDataSoapIn" />
+      <wsdl:output message="tns:GetCodeDataSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetVirtualGroupList">
       <wsdl:input message="tns:GetVirtualGroupListSoapIn" />
@@ -467,13 +614,29 @@
       <wsdl:input message="tns:RefreshSPCModelSpecDataSoapIn" />
       <wsdl:output message="tns:RefreshSPCModelSpecDataSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="GetDataTableBytes">
-      <wsdl:input message="tns:GetDataTableBytesSoapIn" />
-      <wsdl:output message="tns:GetDataTableBytesSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="GetSpcMultipeMaxImportCount">
       <wsdl:input message="tns:GetSpcMultipeMaxImportCountSoapIn" />
       <wsdl:output message="tns:GetSpcMultipeMaxImportCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCContextList_Multi">
+      <wsdl:input message="tns:GetSPCContextList_MultiSoapIn" />
+      <wsdl:output message="tns:GetSPCContextList_MultiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelDatabyChartIDs">
+      <wsdl:input message="tns:GetSPCModelDatabyChartIDsSoapIn" />
+      <wsdl:output message="tns:GetSPCModelDatabyChartIDsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiSPCControlChartData">
+      <wsdl:input message="tns:GetMultiSPCControlChartDataSoapIn" />
+      <wsdl:output message="tns:GetMultiSPCControlChartDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUseNormalValuebyChartIDs">
+      <wsdl:input message="tns:GetUseNormalValuebyChartIDsSoapIn" />
+      <wsdl:output message="tns:GetUseNormalValuebyChartIDsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOCAPCommentList_New">
+      <wsdl:input message="tns:GetOCAPCommentList_NewSoapIn" />
+      <wsdl:output message="tns:GetOCAPCommentList_NewSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="eSPCCustomWebServiceSoap" type="tns:eSPCCustomWebServiceSoap">
@@ -489,6 +652,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPreConnection">
       <soap:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeData">
+      <soap:operation soapAction="http://tempuri.org/GetCodeData" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -613,8 +785,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetDataTableBytes">
-      <soap:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
+    <wsdl:operation name="GetSpcMultipeMaxImportCount">
+      <soap:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -622,8 +794,44 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetSpcMultipeMaxImportCount">
-      <soap:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
+    <wsdl:operation name="GetSPCContextList_Multi">
+      <soap:operation soapAction="http://tempuri.org/GetSPCContextList_Multi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelDatabyChartIDs">
+      <soap:operation soapAction="http://tempuri.org/GetSPCModelDatabyChartIDs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiSPCControlChartData">
+      <soap:operation soapAction="http://tempuri.org/GetMultiSPCControlChartData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUseNormalValuebyChartIDs">
+      <soap:operation soapAction="http://tempuri.org/GetUseNormalValuebyChartIDs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOCAPCommentList_New">
+      <soap:operation soapAction="http://tempuri.org/GetOCAPCommentList_New" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -645,6 +853,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPreConnection">
       <soap12:operation soapAction="http://tempuri.org/GetPreConnection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeData">
+      <soap12:operation soapAction="http://tempuri.org/GetCodeData" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -769,8 +986,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetDataTableBytes">
-      <soap12:operation soapAction="http://tempuri.org/GetDataTableBytes" style="document" />
+    <wsdl:operation name="GetSpcMultipeMaxImportCount">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -778,8 +995,44 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetSpcMultipeMaxImportCount">
-      <soap12:operation soapAction="http://tempuri.org/GetSpcMultipeMaxImportCount" style="document" />
+    <wsdl:operation name="GetSPCContextList_Multi">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCContextList_Multi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelDatabyChartIDs">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCModelDatabyChartIDs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiSPCControlChartData">
+      <soap12:operation soapAction="http://tempuri.org/GetMultiSPCControlChartData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUseNormalValuebyChartIDs">
+      <soap12:operation soapAction="http://tempuri.org/GetUseNormalValuebyChartIDs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOCAPCommentList_New">
+      <soap12:operation soapAction="http://tempuri.org/GetOCAPCommentList_New" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
