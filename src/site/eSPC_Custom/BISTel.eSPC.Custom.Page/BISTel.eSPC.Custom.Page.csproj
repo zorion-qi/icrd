@@ -172,6 +172,11 @@
     <Compile Include="Report\MultiSPCChartUC.Designer.cs">
       <DependentUpon>MultiSPCChartUC.cs</DependentUpon>
     </Compile>
+    <Compile Include="Web References\eSPCCustomWebService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Common\BaseChart.resx">
@@ -212,10 +217,6 @@
       <Project>{81ad3a15-6fbf-480a-af50-debe8c5ef3f0}</Project>
       <Name>BISTel.eSPC.Custom.Data.Server</Name>
     </ProjectReference>
-    <ProjectReference Include="..\BISTel.eSPC.Custom.FacadeCallWS\BISTel.eSPC.Custom.FacadeCallWS.csproj">
-      <Project>{b703f22a-e104-4501-9a7a-f375d57d6413}</Project>
-      <Name>BISTel.eSPC.Custom.FacadeCallWS</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
@@ -224,14 +225,36 @@
     <WebReferences Include="Web References\" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.wsdl" />
+    <None Include="Web References\eSPCCustomWebService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bullet_01.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\eSPCCustomWebService\</RelPath>
+      <UpdateFromURL>http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

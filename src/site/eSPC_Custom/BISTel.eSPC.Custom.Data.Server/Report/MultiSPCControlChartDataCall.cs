@@ -13,6 +13,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Report
 {
     public class MultiSPCControlChartDataCall : DataBase
     {
+        public MultiSPCControlChartDataCall()
+            : base("ESPC_CUSTOM")
+        {
+        }
+
+        public MultiSPCControlChartDataCall(string dbName)
+            : base("ESPC_CUSTOM")
+        {
+        }
+
         CommonData _commondata = new CommonData();
         public virtual DataSet GetSPCControlChartToDayData(byte[] baData)
         {
@@ -640,5 +650,186 @@ namespace BISTel.eSPC.Custom.Data.Server.Report
 
             return ds;
         }
+
+        public int GetTheNumberOfSubConfigOfModel(string modelConfigRawid, bool isATT)
+        {
+            //ATT에 따른 변화 부분, KBLEE, START
+            string modelConfigMstTblName = string.Empty;
+
+            if (isATT)
+            {
+                modelConfigMstTblName = TABLE.MODEL_CONFIG_ATT_MST_SPC;
+            }
+            else
+            {
+                modelConfigMstTblName = TABLE.MODEL_CONFIG_MST_SPC;
+            }
+            //ATT에 따른 변화 부분, KBLEE, END
+
+            string query =
+                @" SELECT COUNT(1) 
+                   FROM " + modelConfigMstTblName +
+                @" WHERE MODEL_RAWID = (SELECT MODEL_RAWID 
+                                        FROM " + modelConfigMstTblName +
+                 "                      WHERE RAWID = :vRAWID) ";
+
+            LinkedList llstCondition = new LinkedList();
+
+            try
+            {
+                llstCondition.Add("vRAWID", modelConfigRawid);
+
+                DataSet ds = base.Query(query, llstCondition);
+
+                if (ds.Tables[0].Rows.Count != 0)
+                {
+                    return int.Parse(ds.Tables[0].Rows[0][0].ToString()) - 1;
+                }
+                else
+                {
+                    return 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return -1;
+        }
+
+        public DataSet FindAnnotationOCAP(byte[] baData)
+        {
+            DataSet ds = new DataSet();
+            string sqlQuery = string.Empty;
+
+            try
+            {
+                LinkedList llstData = new LinkedList();
+                LinkedList llstCondition = new LinkedList();
+                SortedList llOCAPRAWID = new SortedList();
+                string sOCAPRAWID = "";
+                llstData.SetSerialData(baData);
+
+                sqlQuery = @"   SELECT RAWID
+                                  FROM OOC_TRX_SPC
+                                 WHERE RAWID IN ({0})
+                                   AND MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID
+                                   AND OOC_DTTS >= TO_TIMESTAMP(:vSTART_DTTS, 'yyyy-MM-dd HH24:MI:SS.FF3')
+                                   AND OOC_DTTS <= TO_TIMESTAMP(:vEND_DTTS, 'yyyy-MM-dd HH24:MI:SS.FF3')
+                                   AND (OOC_CAUSE IS NOT NULL
+                                     OR  OOC_PROBLEM IS NOT NULL
+                                     OR  OOC_SOLUTION IS NOT NULL
+                                     OR  OOC_COMMENT IS NOT NULL) ";
+
+                if (llstData[Definition.DynamicCondition_Condition_key.OCAP_RAWID] != null)
+                {
+                    llOCAPRAWID = (SortedList)llstData[Definition.DynamicCondition_Condition_key.OCAP_RAWID];
+                }
+
+                llstCondition.Add("vMODEL_CONFIG_RAWID", llstData[Definition.DynamicCondition_Condition_key.MODEL_CONFIG_RAWID]);
+                llstCondition.Add("vSTART_DTTS", llstData[Definition.DynamicCondition_Condition_key.START_DTTS].ToString());
+                llstCondition.Add("vEND_DTTS", llstData[Definition.DynamicCondition_Condition_key.END_DTTS].ToString());
+
+                if (llOCAPRAWID.Count > 1000)
+                {
+                    int iTemp = 0;
+                    ArrayList arrsOCAPRawID = new ArrayList();
+
+                    for (int i = 0; i < llOCAPRAWID.Count; i++)
+                    {
+                        sOCAPRAWID += "," + llOCAPRAWID.GetKey(i).ToString();
+                        iTemp++;
+
+                        if (iTemp == 990)
+                        {
+                            arrsOCAPRawID.Add(sOCAPRAWID);
+                            iTemp = 0;
+                            sOCAPRAWID = "";
+                        }
+                    }
+
+                    if (sOCAPRAWID.Length > 0)
+                    {
+                        arrsOCAPRawID.Add(sOCAPRAWID);
+                    }
+
+                    for (int j = 0; j < arrsOCAPRawID.Count; j++)
+                    {
+                        DataSet dsTemp = base.Query(string.Format(sqlQuery, arrsOCAPRawID[j].ToString().Substring(1)), llstCondition);
+                        ds.Merge(dsTemp);
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < llOCAPRAWID.Count; i++)
+                    {
+                        sOCAPRAWID += "," + llOCAPRAWID.GetKey(i).ToString();
+                    }
+
+                    sOCAPRAWID = sOCAPRAWID.Substring(1);
+                    ds = base.Query(string.Format(sqlQuery, sOCAPRAWID), llstCondition);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
+
+        public DataSet GetSPCReCalculationAfterPM(byte[] buffer)
+        {
+            DataSet ds = new DataSet();
+
+            try
+            {
+                LinkedList listData = new LinkedList();
+                listData.SetSerialData(buffer);
+
+                string rawID = listData[Definition.COL_MODEL_CONFIG_RAWID].ToString();
+                string chartType = listData[Definition.COL_CHART_TYPE].ToString();
+                DateTime startDateTime = (DateTime)listData[Definition.COL_PM_CALC_START_DTTS];
+                DateTime endDateTime = (DateTime)listData[Definition.COL_PM_CALC_END_DTTS];
+
+                StringBuilder sbQuery = new StringBuilder();
+                sbQuery.Append(" SELECT PM_CALC_START_DTTS                                                     ");
+                sbQuery.Append("      , PM_CALC_END_DTTS                                                       ");
+                sbQuery.Append("   FROM DATA_PMRECALC_TRX_SPC                                                  ");
+                sbQuery.Append("  WHERE PM_CALC_COMPLETE_YN = 'Y'                                              ");
+                sbQuery.Append("    AND PM_CALC_START_DTTS IS NOT NULL                                         ");
+                sbQuery.Append("    AND MODEL_CONFIG_RAWID = :vMODEL_CONFIG_RAWID                              ");
+                sbQuery.Append("    AND CHART_TYPE         = :vCHART_TYPE                                      ");
+                sbQuery.Append("    AND (PM_CALC_START_DTTS   BETWEEN :vSTART_DTTS_1     AND :vEND_DTTS_1      ");
+                sbQuery.Append("         OR  PM_CALC_END_DTTS BETWEEN :vSTART_DTTS_2     AND :vEND_DTTS_2      ");
+                sbQuery.Append("         OR  :vSTART_DTTS_3   BETWEEN PM_CALC_START_DTTS AND PM_CALC_END_DTTS  ");
+                sbQuery.Append("         OR  :vEND_DTTS_3     BETWEEN PM_CALC_START_DTTS AND PM_CALC_END_DTTS) ");
+                sbQuery.Append(" ORDER BY PM_CALC_START_DTTS ASC                                               ");
+
+                LinkedList llstCondition = new LinkedList();
+                llstCondition.Add("vMODEL_CONFIG_RAWID", rawID);
+                llstCondition.Add("vCHART_TYPE", chartType);
+                llstCondition.Add("vSTART_DTTS_1", startDateTime);
+                llstCondition.Add("vEND_DTTS_1", endDateTime);
+                llstCondition.Add("vSTART_DTTS_2", startDateTime);
+                llstCondition.Add("vEND_DTTS_2", endDateTime);
+                llstCondition.Add("vSTART_DTTS_3", startDateTime);
+                llstCondition.Add("vEND_DTTS_3", endDateTime);
+
+                ds = base.Query(sbQuery.ToString(), llstCondition);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
     }
 }

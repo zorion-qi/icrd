@@ -5,7 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.Services;
-using BISTel.eSPC.Data.Server.Common;
+//using BISTel.eSPC.Data.Server.Common;
 using System.Collections;
 using Newtonsoft.Json;
 using BISTel.eSPC.Custom.Business.Server;
@@ -427,6 +427,142 @@ namespace eSPCCustomWebService
 
             return this._ds;
         }
+
+
+        #region Copy From SPC Product
+        [WebMethod]
+        public DataSet GetCodeDataByte(byte[] baData)
+        {
+            CommonData server = (CommonData)DataServerFactory.GetInstance().GetDataServer("CommonData");
+
+            try
+            {
+                this._ds = server.QueryCodeData(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCModel(byte[] param)
+        {
+            try
+            {
+                MultiConditionData server = (MultiConditionData)DataServerFactory.GetInstance().GetDataServer("MultiConditionData");
+                this._ds = server.GetSPCModel(param);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetOperationID(byte[] baData)
+        {
+            ProcessCapabilityData server = (ProcessCapabilityData)DataServerFactory.GetInstance().GetDataServer("ProcessCapabilityData");
+            try
+            {
+                this._ds = server.GetOperationID(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public int GetTheNumberOfSubConfigOfModel(string modelConfigRawid)
+        {
+            MultiSPCControlChartData server = (MultiSPCControlChartData)DataServerFactory.GetInstance().GetDataServer("MultiSPCControlChartData");
+
+            try
+            {
+                return server.GetTheNumberOfSubConfigOfModel(modelConfigRawid);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return -1;
+        }
+
+        [WebMethod]
+        public DataSet FindAnnotationOCAP(byte[] param)
+        {
+            DataSet dsReturn = null;
+            MultiSPCControlChartData server = (MultiSPCControlChartData)DataServerFactory.GetInstance().GetDataServer("MultiSPCControlChartData");
+
+            try
+            {
+                dsReturn = server.FindAnnotationOCAP(param);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return dsReturn;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCReCalculationAfterPM(byte[] buffer)
+        {
+            MultiSPCControlChartData server = (MultiSPCControlChartData)DataServerFactory.GetInstance().GetDataServer("MultiSPCControlChartData");
+
+            try
+            {
+                this._ds = server.GetSPCReCalculationAfterPM(buffer);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public bool IsPassedCompress(byte[] baData)
+        {
+            BISTel.eSPC.Custom.Business.Server.Report.MultiSPCControlChartBiz bizControlChart = new BISTel.eSPC.Custom.Business.Server.Report.MultiSPCControlChartBiz();
+            bool isPassedComp = true;
+            try
+            {
+                isPassedComp = bizControlChart.IsPassedCompress(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return isPassedComp;
+        }
+
+        [WebMethod]
+        public DataSet GetLastTRXDataDTTs(string modelConfigRawid)
+        {
+            DataSet dsResult = new DataSet();
+            BISTel.eSPC.Custom.Business.Server.Report.MultiSPCControlChartBiz bizControlChart = new BISTel.eSPC.Custom.Business.Server.Report.MultiSPCControlChartBiz();
+            try
+            {
+                dsResult = bizControlChart.GetLastTRXDataDTTs(modelConfigRawid);
+            }
+            catch
+            {
+            }
+            return dsResult;
+        }
+        #endregion
+
         #endregion
     }
 }

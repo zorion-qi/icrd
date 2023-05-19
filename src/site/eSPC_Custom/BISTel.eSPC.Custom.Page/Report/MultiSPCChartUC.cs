@@ -10,8 +10,8 @@ using System.Windows.Forms;
 using BISTel.PeakPerformance.Client.BaseUserCtrl;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using BISTel.PeakPerformance.Client.DataHandler;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCWebService;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
+//using BISTel.eSPC.Custom.FacadeCallWS.eSPCWebService;
+//using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 using BISTel.eSPC.Common;
 using BISTel.PeakPerformance.Client.BISTelControl;
 using System.Collections;
@@ -34,8 +34,8 @@ namespace BISTel.eSPC.Custom.Page.Report
     public partial class MultiSPCChartUC : BasePageUCtrl
     {
         #region ::: Field
-        eSPCWebService _wsSPC = null;
-        eSPCCustomWebService _customWsSPC = null;
+        //eSPCWebService _wsSPC = null;
+        eSPCCustomWebService.eSPCCustomWebService _customWsSPC = null;
         Initialization mInitialization;
         MultiLanguageHandler mMHandler;
         CommonUtility mComUtil;
@@ -135,8 +135,8 @@ namespace BISTel.eSPC.Custom.Page.Report
             this.mComUtil = new CommonUtility();
             //this.mBSpreadUtil = new BSpreadUtility();
             this.mMHandler = MultiLanguageHandler.getInstance();
-            this._wsSPC = new WebServiceController<eSPCWebService>().Create();
-            this._customWsSPC = new WebServiceController<eSPCCustomWebService>().Create();
+            //this._wsSPC = new WebServiceController<eSPCWebService>().Create();
+            this._customWsSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             this.mInitialization = new Initialization();
             //this._dataManager = new SourceDataManager();
             this.mInitialization.InitializePath();
@@ -297,6 +297,7 @@ namespace BISTel.eSPC.Custom.Page.Report
 
         public void InitializeChart()
         {
+            MsgShow("Loading Chart...");
             try
             {
                 if (this.lstChartVariable.Count > 0)
@@ -371,7 +372,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             catch (Exception ex)
             {
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-                EESProgressBar.CloseProgress(this);
+                //EESProgressBar.CloseProgress(this);
             }
             finally
             {
@@ -599,12 +600,12 @@ namespace BISTel.eSPC.Custom.Page.Report
         {
             try
             {
-                if (this.lstChartVariable == null || this.lstChartVariable.Any() == false)
+                if (this.lstChartVariable == null || this.lstChartVariable.Any() == false || this.CheckNoChart())
                 {
                     MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
                     return;
                 }
-
+               
                 if (name.ToUpper() == Definition.ButtonKey.SELECT_CHART_TO_VIEW)
                 {
                     this.ClickButtonChartView();
@@ -1142,7 +1143,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             DialogResult result = chartViewPop.ShowDialog(this);
             if (result == DialogResult.OK)
             {
-                EESProgressBar.ShowProgress(this, "DRAWING CHART", false);
+                //EESProgressBar.ShowProgress(this, "DRAWING CHART", false);
                 this.mllstAllChart.Clear();
                 this.mllstAllChart = chartViewPop.llstResultListChart;
                 this.includingToggleData = false;
@@ -1267,7 +1268,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     ll.Add(Definition.COL_PM_CALC_END_DTTS, ChartVariable.dateTimeEnd);
 
                     // Query
-                    DataSet ds = this._wsSPC.GetSPCReCalculationAfterPM(ll.GetSerialData());
+                    DataSet ds = this._customWsSPC.GetSPCReCalculationAfterPM(ll.GetSerialData());
                     if ((ds != null) && (ds.Tables != null) && (ds.Tables[0].Rows != null) && (ds.Tables[0].Rows.Count > 0))
                     {
                         foreach (DataRow row in ds.Tables[0].Rows)
@@ -1342,7 +1343,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             LinkedList lk = new LinkedList();
             lk.Add(Definition.CONDITION_KEY_CATEGORY, Definition.CODE_CATEGORY_CONTROL_CHART);
             lk.Add(Definition.CONDITION_KEY_USE_YN, "Y");
-            this.mDSChart = this._wsSPC.GetCodeData(lk.GetSerialData());
+            this.mDSChart = this._customWsSPC.GetCodeDataByte(lk.GetSerialData());
         }
 
         private void RefreshTogglePoint()
@@ -1528,6 +1529,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     }
                 }
 
+                bool noOcapDataFlag = true;
                 //Stopwatch stopwatch = new Stopwatch();
                 foreach (var mChartVariable in this.lstChartVariable)
                 {
@@ -1564,11 +1566,12 @@ namespace BISTel.eSPC.Custom.Page.Report
                             {
                                 this.lklDataSet.Add(mChartVariable.MODEL_CONFIG_RAWID, ds);
                             }
-                            DataBind(mChartVariable, ds);
+
+                            DataBind(mChartVariable, ds, ref noOcapDataFlag);
                         }
                         else
                         {
-                            MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                            //MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
 
                             //if (_isDataLimitApplied)
                             //{
@@ -1580,11 +1583,11 @@ namespace BISTel.eSPC.Custom.Page.Report
                     }
                     else
                     {
-                        _isPassedComp = _wsSPC.IsPassedCompress(mllstChartSearchData.GetSerialData());
+                        _isPassedComp = this._customWsSPC.IsPassedCompress(mllstChartSearchData.GetSerialData());
                         if (this.lklDataSet.Contains(mChartVariable.MODEL_CONFIG_RAWID))
                         {
                             var d = (DataSet)this.lklDataSet[mChartVariable.MODEL_CONFIG_RAWID];
-                            DataBind(mChartVariable, d);
+                            DataBind(mChartVariable, d, ref noOcapDataFlag);
                         }                       
                     }
 
@@ -1597,6 +1600,13 @@ namespace BISTel.eSPC.Custom.Page.Report
                     //    stopwatch.ElapsedMilliseconds));
 
                     //stopwatch.Stop();
+                }
+
+                if (noOcapDataFlag)
+                {
+                    EESProgressBar.CloseProgress(this);
+                    MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    this.Focus();
                 }
 
                 this.InitializePage();
@@ -1623,7 +1633,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             }
         }
 
-        private void DataBind(ChartInterface mChartVariable , DataSet _ds)
+        private void DataBind(ChartInterface mChartVariable , DataSet _ds,ref bool flag)
         {
             Stopwatch stopwatch = new Stopwatch();
             stopwatch.Start();
@@ -1635,12 +1645,12 @@ namespace BISTel.eSPC.Custom.Page.Report
             DataSet mDTParsingDataSet = new DataSet();
             DataSet dsParsingDataOriginal = new DataSet();
 
-            if (DataUtil.IsNullOrEmptyDataSet(_ds))
-            {
-                EESProgressBar.CloseProgress(this);
-                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
-                this.Focus();
-            }
+            //if (DataUtil.IsNullOrEmptyDataSet(_ds))
+            //{
+            //    EESProgressBar.CloseProgress(this);
+            //    //MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+            //    this.Focus();
+            //}
 
             this.dictParamTypeCd.TryGetValue(mChartVariable.MODEL_CONFIG_RAWID, out string sParamTypeCd);
             if(sParamTypeCd == "MET")
@@ -1657,8 +1667,8 @@ namespace BISTel.eSPC.Custom.Page.Report
                 LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_End");
                 if (DataUtil.IsNullOrEmptyDataTable(mDTParsingData))
                 {
-                    EESProgressBar.CloseProgress(this);
-                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    //EESProgressBar.CloseProgress(this);
+                    //MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
 
                     //if (_isDataLimitApplied)
                     //{
@@ -1667,6 +1677,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                 }
                 else
                 {
+                    flag = false;
                     mDTChartData = DataUtil.DataTableImportRow(mDTParsingData.Select(null, Definition.CHART_COLUMN.TIME));
                 }
             }
@@ -1687,8 +1698,8 @@ namespace BISTel.eSPC.Custom.Page.Report
                     LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_End");
                     if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal))
                     {
-                        EESProgressBar.CloseProgress(this);
-                        MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                        //EESProgressBar.CloseProgress(this);
+                        //MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
 
                         //if (_isDataLimitApplied)
                         //{
@@ -1696,6 +1707,10 @@ namespace BISTel.eSPC.Custom.Page.Report
                         //}
 
                         return;
+                    }
+                    else
+                    {
+                        flag = false;
                     }
 
                     mDTChartData = dsParsingDataOriginal.Tables[0];   //DATA, TEMPDATA, SUMTEMP
@@ -1716,7 +1731,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     LogHandler.ClientLogWrite("DataBind_CLOBnBLOBParsingRaw_End");
                     if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal) && mChartVariable.CHART_PARENT_MODE == CHART_PARENT_MODE.MODELING)
                     {
-                        DataSet DTTSTemp = _wsSPC.GetLastTRXDataDTTs(mChartVariable.MODEL_CONFIG_RAWID);
+                        DataSet DTTSTemp = this._customWsSPC.GetLastTRXDataDTTs(mChartVariable.MODEL_CONFIG_RAWID);
 
                         string temp = "";
                         foreach (DataRow dr in DTTSTemp.Tables[0].Rows)
@@ -1726,6 +1741,7 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                         if (temp.Length != 0)
                         {
+                            flag = false;
                             double dSearchPeriod = mChartVariable.searchPeriod;
 
                             foreach (DataRow dr in DTTSTemp.Tables[0].Rows)
@@ -1748,16 +1764,16 @@ namespace BISTel.eSPC.Custom.Page.Report
                         }
                         else
                         {
-                            EESProgressBar.CloseProgress(this);
-                            MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                            //EESProgressBar.CloseProgress(this);
+                            //MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
                             return;
                         }
                     }
 
                     if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal))
                     {
-                        EESProgressBar.CloseProgress(this);
-                        MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                        //EESProgressBar.CloseProgress(this);
+                        //MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
 
                         //if (_isDataLimitApplied)
                         //{
@@ -1765,6 +1781,10 @@ namespace BISTel.eSPC.Custom.Page.Report
                         //}
 
                         return;
+                    }
+                    else
+                    {
+                        flag = false;
                     }
 
                     mDTChartData = dsParsingDataOriginal.Tables[0];   //DATA, TEMPDATA, SUMTEMP
@@ -1782,8 +1802,8 @@ namespace BISTel.eSPC.Custom.Page.Report
 
             if (DataUtil.IsNullOrEmptyDataTable(mDTChartData))
             {
-                this.MsgClose();
-                MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                //this.MsgClose();
+                //MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
 
                 //if (_isDataLimitApplied)
                 //{
@@ -1792,6 +1812,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             }
             else
             {
+                flag = false;
                 //mDTParsingData.Dispose();
                 MemoryTool.DataTableRelease(ref mDTParsingData);
 
@@ -2078,9 +2099,9 @@ namespace BISTel.eSPC.Custom.Page.Report
                     //_dsOcapComment = _wsSPC.GetOCAPCommentList_New(baData);
                     LogHandler.ClientLogWrite("DataBind_GetOCAPCommentList_New_Begin");
                     //how to improve_2
-                    _wsSPC.GetOCAPCommentList_NewCompleted -= _wsSPC_GetOCAPCommentList_NewCompleted;
-                    _wsSPC.GetOCAPCommentList_NewCompleted += _wsSPC_GetOCAPCommentList_NewCompleted;
-                    _wsSPC.GetOCAPCommentList_NewAsync(baData);
+                    this._customWsSPC.GetOCAPCommentList_NewCompleted -= _wsSPC_GetOCAPCommentList_NewCompleted;
+                    this._customWsSPC.GetOCAPCommentList_NewCompleted += _wsSPC_GetOCAPCommentList_NewCompleted;
+                    this._customWsSPC.GetOCAPCommentList_NewAsync(baData);
                 }
 
                 //this._isNormalChart = _wsSPC.GetUseNormalValuebyChartID(this.mllstChartSearchData.GetSerialData());              
@@ -2118,7 +2139,7 @@ namespace BISTel.eSPC.Custom.Page.Report
 
         }
 
-        private void _wsSPC_GetOCAPCommentList_NewCompleted(object sender, FacadeCallWS.eSPCWebService.GetOCAPCommentList_NewCompletedEventArgs e)
+        private void _wsSPC_GetOCAPCommentList_NewCompleted(object sender, eSPCCustomWebService.GetOCAPCommentList_NewCompletedEventArgs e)
         {
             LogHandler.ClientLogWrite("DataBind_GetOCAPCommentList_New_End");
             try
@@ -2178,7 +2199,7 @@ namespace BISTel.eSPC.Custom.Page.Report
         {
             ArrayList result = new ArrayList();
 
-            int iChart = 1;
+            int iChart = 0;
             foreach (var chartVariable in this.lstChartVariable)
             {
                 var lklOpt = (LinkedList)this.lklChartOptions[chartVariable.MODEL_CONFIG_RAWID];
@@ -2190,7 +2211,11 @@ namespace BISTel.eSPC.Custom.Page.Report
             result.Add(iChart);
 
             int iHeight = 300;
-            if (iChart > 1)
+            if (iChart == 1)
+            {
+                iHeight = this.pnlChart.Height;
+            }
+            else if (iChart > 1)
             {
                 iHeight = this.pnlChart.Height / 2;
                 this.pnlChart.Height = iChart * iHeight;
@@ -2698,6 +2723,18 @@ namespace BISTel.eSPC.Custom.Page.Report
             mi.Name = "Toggle Off";
             mi.Click += new EventHandler(ToggleOff);
             baseChart.ContextMenu.MenuItems.Add(mi);
+        }
+
+        private bool CheckNoChart()
+        {
+            for (int idxCtlCnt = this.pnlChart.Controls.Count - 1; idxCtlCnt >= 0; idxCtlCnt--)
+            {
+                if (this.pnlChart.Controls[idxCtlCnt].GetType() == typeof(DefaultChart))
+                {
+                    return false;
+                }
+            }
+            return true;
         }
         #endregion
     }

@@ -17,7 +17,7 @@ using BISTel.PeakPerformance.Client.DataHandler;
 
 using BISTel.eSPC.Common;
 using BISTel.eSPC.Condition.Controls.Default;
-using BISTel.eSPC.FacadeCallWS.eSPCWebService;
+//using BISTel.eSPC.FacadeCallWS.eSPCWebService;
 using BISTel.eSPC.Custom.Condition.Controls;
 
 namespace BISTel.eSPC.Custom.Condition.Report
@@ -46,7 +46,8 @@ namespace BISTel.eSPC.Custom.Condition.Report
         BSpreadUtility _bspreadutility;
         CommonUtility _ComUtil;
         MultiLanguageHandler _mlthandler;
-        eSPCWebService _wsSPC;
+        //eSPCWebService _wsSPC;
+        eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
         SessionData _SessionData;
 
 
@@ -155,7 +156,7 @@ namespace BISTel.eSPC.Custom.Condition.Report
 
         public void InitializeVariable()
         {
-            this._wsSPC = new WebServiceController<eSPCWebService>().Create();
+            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             this._mlthandler = MultiLanguageHandler.getInstance();
             this._Initialization = new Initialization();
             this._Initialization.InitializePath();
@@ -453,7 +454,7 @@ namespace BISTel.eSPC.Custom.Condition.Report
         {
             LinkedList mllstData = new LinkedList();
             //mllstData.Add(Definition.DynamicCondition_Condition_key.OPERATION_TYPE, argParamTYPE);            
-            this.mDSOperation = _wsSPC.GetOperationID(mllstData.GetSerialData());
+            this.mDSOperation = this._wsCustomSPC.GetOperationID(mllstData.GetSerialData());
         }
 
         private string GetOperationDesc(string argOperationID)

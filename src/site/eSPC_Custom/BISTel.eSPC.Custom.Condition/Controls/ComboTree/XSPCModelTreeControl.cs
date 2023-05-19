@@ -16,7 +16,7 @@ using BISTel.PeakPerformance.Client.DataHandler;
 
 using BISTel.eSPC.Common;
 using BISTel.eSPC.Custom.Condition.Controls.Tree;
-using BISTel.eSPC.FacadeCallWS.eSPCWebService;
+//using BISTel.eSPC.FacadeCallWS.eSPCWebService;
 using BISTel.eSPC.Condition.Controls;
 
 namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
@@ -26,7 +26,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
     /// </summary>
     public class XSPCModelTreeControl : IAddChildNodeToDCTreeView
     {
-        private eSPCWebService _spcWebService = null;
+        private eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
         private LinkedList _llstParent = null;
 
         private BTreeView _btvCondition = null;
@@ -49,7 +49,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
         /// 
         public void SetDCTree(BTreeView btv)
         {
-            this._spcWebService = new WebServiceController<eSPCWebService>().Create();
+            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             this._mlthandler = MultiLanguageHandler.getInstance();
 
             _btvCondition = btv;
@@ -76,7 +76,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
             llstCondtion.Add(Definition.CONDITION_KEY_USE_YN, "Y");
             //llstCondtion.Add(Definition.CONDITION_KEY_DEFAULT_COL, "Y");
 
-            DataSet dsModelLevel = this._spcWebService.GetCodeData(llstCondtion.GetSerialData());
+            DataSet dsModelLevel = this._wsCustomSPC.GetCodeDataByte(llstCondtion.GetSerialData());
 
             if (DSUtil.CheckRowCount(dsModelLevel))
             {

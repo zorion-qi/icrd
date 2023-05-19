@@ -105,6 +105,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls
             this.bSpread1.UseStatusColor = false;
             this.bSpread1.UseWidthMemory = true;
             this.bSpread1.WhenDeleteUseModify = false;
+            this.bSpread1.CellClick += new FarPoint.Win.Spread.CellClickEventHandler(this.bSpread_CellClick);
             bSpread1_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
             bSpread1_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
             bSpread1_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();

@@ -1,5 +1,7 @@
 ﻿using BISTel.eSPC.Common;
 using BISTel.PeakPerformance.Client.BISTelControl;
+using BISTel.PeakPerformance.Client.CommonLibrary;
+using FarPoint.Win.Spread;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -108,6 +110,32 @@ namespace BISTel.eSPC.Custom.Condition.Controls
                         this.bSpread1.ActiveSheet.SetValue(i, 0, true);
                     }
                 }
+            }
+        }
+
+        public void bSpread_CellClick(object sender, FarPoint.Win.Spread.CellClickEventArgs e)
+        {
+            try
+            {
+                if (e.Button == MouseButtons.Left && e.Column == 0)
+                {
+                    var selectRange = this.bSpread1.ActiveSheet.GetSelection(0);
+                    if (selectRange == null)
+                        return;
+                    bool bChecked = Convert.ToBoolean(this.bSpread1.GetCellValue(e.Row, e.Column)) == true;
+                    ArrayList selectCheckedIds = new ArrayList(), selectUnCheckedIds = new ArrayList();
+                    for (int j = 0; j < selectRange.RowCount; j++)
+                    {
+                        int idxRow = selectRange.Row + j;
+                        if (e.Row != idxRow)
+                            this.bSpread1.ActiveSheet.Cells[idxRow, e.Column].Value = !bChecked;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MSGHandler.DisplayMessage(MSGType.Error, ex.Message, null, null, true);
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
         }
     }

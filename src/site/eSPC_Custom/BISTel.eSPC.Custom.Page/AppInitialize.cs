@@ -4,7 +4,7 @@ using System.Text;
 using System.Windows.Forms;
 using BISTel.PeakPerformance.Client.EESInterface;
 using BISTel.PeakPerformance.Client.DataHandler;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
+//using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Page
 {
@@ -12,7 +12,7 @@ namespace BISTel.eSPC.Custom.Page
     {
         public void MakeSession()
         {
-            eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
+            eSPCCustomWebService.eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             ws.GetPreConnection();
         }
 

@@ -1,6 +1,6 @@
 ﻿using BISTel.eSPC.Common;
 using BISTel.eSPC.Custom.Data.Server.Report;
-using BISTel.eSPC.Data.Server.Common;
+using BISTel.eSPC.Custom.Data.Server.Common;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using System;
 using System.Collections.Generic;
@@ -14,14 +14,14 @@ namespace BISTel.eSPC.Custom.Business.Server.Report
     public class MultiSPCControlChartBiz : DataBase
     {
         private MultiSPCControlChartData _dacData;
-        //private CommonData _commonData;
+        private CommonData _commonData;
 
-        public MultiSPCControlChartBiz()
+        public MultiSPCControlChartBiz() : base("ESPC_CUSTOM")
         {
             //this._dacData = new BISTel.eSPC.Data.Server.Report.SPCControlChartData();
             //this._commonData = new BISTel.eSPC.Data.Server.Common.CommonData();
             this._dacData = (MultiSPCControlChartData)BISTel.eSPC.Custom.Data.Server.DataServerFactory.GetInstance().GetDataServer("MultiSPCControlChartData");
-            //this._commonData = (CommonData)DataServerFactory.GetInstance().GetDataServer("CommonData");
+            this._commonData = (CommonData)BISTel.eSPC.Custom.Data.Server.DataServerFactory.GetInstance().GetDataServer("CommonData");
         }
 
         public DataSet GetMultiSPCControlChartData(byte[] baData)
@@ -235,5 +235,73 @@ namespace BISTel.eSPC.Custom.Business.Server.Report
             return dsReturn;
         }
 
+        public bool IsPassedCompress(byte[] baData)
+        {
+            bool isPassedComp = true;
+
+            LinkedList llstData = new LinkedList();
+            string strSQL = "";
+
+            llstData.Add("vPROPERTY", "SPC_DATA_COMP_TIME");
+            strSQL = " SELECT PROPERTY_VALUE FROM CONFIG_PROPERTY_MST_PP WHERE PROPERTY_NAME = :vPROPERTY ";
+            DataSet dsTemp = base.Query(strSQL, llstData);
+
+            if (dsTemp != null && dsTemp.Tables != null && dsTemp.Tables[0].Rows.Count > 0)
+            {
+                try
+                {
+                    int idxTemp = Convert.ToInt32(dsTemp.Tables[0].Rows[0][0].ToString());
+                    //strSQL = "SELECT TRUNC((SYSDATE - TRUNC(SYSDATE, 'DD')) * 24) FROM DUAL";
+                    DateTime dtNow = DateTime.Now;
+                    int idxCurrent = dtNow.Hour;
+
+                    //dsTemp = base.Query(strSQL);
+                    //if (dsTemp != null && dsTemp.Tables != null && dsTemp.Tables[0].Rows.Count > 0)
+                    //{
+                    try
+                    {
+                        //int idxCurrent = Convert.ToInt32(dsTemp.Tables[0].Rows[0][0].ToString());
+
+                        if (idxCurrent >= idxTemp)
+                        {
+                            isPassedComp = true;
+                        }
+                        else
+                        {
+                            isPassedComp = false;
+                        }
+                    }
+                    catch
+                    {
+                        isPassedComp = true;
+                    }
+                    //}
+                }
+                catch
+                {
+                    isPassedComp = true;
+                }
+            }
+            else
+            {
+                isPassedComp = true;
+            }
+
+            return isPassedComp;
+        }
+
+        public DataSet GetLastTRXDataDTTs(string modelConfigRawid)
+        {
+            DataSet dsResult = new DataSet();
+            try
+            {
+                dsResult = _commonData.GetLastTRXDataDTTs(modelConfigRawid);
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+            return dsResult;
+        }
     }
 }

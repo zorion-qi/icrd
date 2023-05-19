@@ -18,7 +18,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BISTel.eSPC.Custom.Page.Modeling;
 using System.Diagnostics;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
+//using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Page.Popup
 {
@@ -68,7 +68,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
 
         //private bool _validatePass = true;
         MultiLanguageHandler _mlthandler;
-        eSPCCustomWebService _wsCustomSPC;
+        eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC;
         //eSPCWebService.eSPCWebService _wsSPC;
         private bool _bUseProhibitedWords = false;
         private const int AUTO_COLUMN_COUNT = 2;
@@ -102,7 +102,7 @@ namespace BISTel.eSPC.Custom.Page.Popup
 
             if (this._wsCustomSPC == null)
             {
-                this._wsCustomSPC = new WebServiceController<eSPCCustomWebService>().Create();
+                this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             }
 
             this.checkBoxNew.Visible = false;

@@ -13,9 +13,8 @@ using BISTel.PeakPerformance.Client.BISTelControl;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition;
 using BISTel.PeakPerformance.Client.DataHandler;
 using BISTel.eSPC.Common;
-using BISTel.eSPC.FacadeCallWS.eSPCWebService;
+//using BISTel.eSPC.FacadeCallWS.eSPCWebService;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.ProgressBar;
-using BISTel.eSPC.Custom.FacadeCallWS.eSPCCustomWebService;
 
 namespace BISTel.eSPC.Custom.Condition.Report
 {
@@ -46,8 +45,8 @@ namespace BISTel.eSPC.Custom.Condition.Report
 
         int iRestrictSampleDays = Definition.RESTRICT_SAMPLE_DAYS;
 
-        eSPCWebService _wsSPC = null;
-        eSPCCustomWebService _wsCustomSPC = null;
+        //eSPCWebService _wsSPC = null;
+        eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
         CommonUtility _comUtil;
 
         SPCStruct.ChartConditionContextList strucContextList;
@@ -70,8 +69,8 @@ namespace BISTel.eSPC.Custom.Condition.Report
 
         public SPCChartConditionNew()
         {
-            this._wsSPC = new WebServiceController<eSPCWebService>().Create();
-            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService>().Create();
+            //this._wsSPC = new WebServiceController<eSPCWebService>().Create();
+            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             this._mlthandler = MultiLanguageHandler.getInstance();
             this._comUtil = new CommonUtility();
             this._Initialization = new Initialization();
@@ -192,7 +191,7 @@ namespace BISTel.eSPC.Custom.Condition.Report
         {
             LinkedList llCondition = new LinkedList();
             llCondition.Add(Definition.CONDITION_KEY_CATEGORY, "SPC_CONTROL_CHART_COUNT_LIMIT");
-            DataSet dsCountLimit = this._wsSPC.GetCodeData(llCondition.GetSerialData());
+            DataSet dsCountLimit = this._wsCustomSPC.GetCodeDataByte(llCondition.GetSerialData());
             if (DataUtil.IsNullOrEmptyDataSet(dsCountLimit) == false)
             {
                 DataTable dtCountLimit = dsCountLimit.Tables[0];

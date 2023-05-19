@@ -30,7 +30,8 @@ namespace BISTel.eSPC.Custom.Page.Common
 {
     public partial class BaseChart : BasePageUCtrl
     {
-        FacadeCallWS.eSPCWebService.eSPCWebService _wsSPC = null;
+        //FacadeCallWS.eSPCWebService.eSPCWebService _wsSPC = null;
+        eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
         public MultiLanguageHandler _mlthandler;
         Color COLOR_SERIES_SYNC = Color.Gold;
         SourceDataManager _dataManager = null;
@@ -177,7 +178,8 @@ namespace BISTel.eSPC.Custom.Page.Common
             this._Initialization.InitializePath();
             this._lstRawColumn = new List<string>();
             this._chartUtil = new ChartUtility();
-            this._wsSPC = new WebServiceController<FacadeCallWS.eSPCWebService.eSPCWebService>().Create();
+            //this._wsSPC = new WebServiceController<FacadeCallWS.eSPCWebService.eSPCWebService>().Create();
+            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             this.bchkModuleID.IsIncludeAll = true;
             this._usePmRecalculation = bool.Parse(new CommonUtility().NVL(Configuration.getInstance().CustomConfig("spc_use_pm_recalculation"), "false", true));
         }
@@ -690,8 +692,11 @@ namespace BISTel.eSPC.Custom.Page.Common
         {
             try
             {
+                //MsgShow("Loading Chart...");
+
                 if (this.DataManager.RawDataTableOriginal.Rows.Count < 1)
                 {
+                    MsgClose();
                     return false;
                 }
 
@@ -814,11 +819,22 @@ namespace BISTel.eSPC.Custom.Page.Common
             }
             catch (Exception ex)
             {
-                MsgClose();
                 this.SPCChart.ClearChart();
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
                 return false;
             }
+            //finally
+            //{
+            //    try
+            //    {
+            //        MsgClose();
+            //    }
+            //    catch (Exception)
+            //    {
+
+            //    }
+                
+            //}
         }
 
 
@@ -1750,18 +1766,39 @@ namespace BISTel.eSPC.Custom.Page.Common
 
             //SortedList sl = new SortedList();
             LinkedList llstChart = new LinkedList();
-            foreach (Control chart in pnlParent.Controls)
-            {
-                chart.Height = iHeight;
-                if (btitpnl.Name.Equals(chart.Name))
-                {
-                    chart.Dock = System.Windows.Forms.DockStyle.Top;
-                }
-                else
-                    chart.Visible = true;
+            //foreach (Control chart in pnlParent.Controls)
+            //{
+            //    chart.Height = iHeight;
+            //    if (btitpnl.Name.Equals(chart.Name))
+            //    {
+            //        chart.Dock = System.Windows.Forms.DockStyle.Top;
+            //    }
+            //    else
+            //        chart.Visible = true;
 
-                llstChart.Add(chart.Name, chart);
+            //    llstChart.Add(chart.Name, chart);
+            //}
+
+            string chartId = this.GetChartId(btitpnl.Title);
+            for (int i = 0; i < this.pnlParent.Controls.Count; i++)
+            {
+                if (this.pnlParent.Controls[i].GetType().BaseType == typeof(BaseChart))
+                {
+                    BaseChart chart = (BaseChart)this.pnlParent.Controls[i];
+                    chart.Height = iHeight;
+                    string pId = this.GetChartId(chart.Title);
+                    if (chartId.Equals(pId) && btitpnl.Name.Equals(chart.Name))
+                    {
+                        chart.Dock = System.Windows.Forms.DockStyle.Top;
+                    }
+                    else
+                    {
+                        chart.Visible = true;
+                    }
+                    llstChart.Add(chart.Title, chart);
+                }
             }
+
             this.pnlParent.Controls.Clear();
             for (int i = 0; i < llstChart.Count; i++)
             {
@@ -1773,24 +1810,58 @@ namespace BISTel.eSPC.Custom.Page.Common
         public void bTitlePanel1_MaximizedPanel(object sender, System.EventArgs e)
         {
             BTitlePanel btitpnl = (BTitlePanel)sender;
-            foreach (Control chart in pnlParent.Controls)
-            {
-                if (btitpnl.Name.Equals(chart.Name))
-                {
-                    chart.Visible = true;
-                    chart.Dock = System.Windows.Forms.DockStyle.Fill;
-                    btitpnl.Dock = System.Windows.Forms.DockStyle.Fill;
-                }
-                else
-                {
-                    chart.Visible = false;
-                    //chart.Dock = System.Windows.Forms.DockStyle.None;
-                }
+            //foreach (Control chart in pnlParent.Controls)
+            //{
+            //    if (btitpnl.Name.Equals(chart.Name))
+            //    {
+            //        chart.Visible = true;
+            //        chart.Dock = System.Windows.Forms.DockStyle.Fill;
+            //        btitpnl.Dock = System.Windows.Forms.DockStyle.Fill;
+            //    }
+            //    else
+            //    {
+            //        chart.Visible = false;
+            //        //chart.Dock = System.Windows.Forms.DockStyle.None;
+            //    }
 
+            //}
+
+            string chartId = this.GetChartId(btitpnl.Title);
+            for (int i = 0; i < this.pnlParent.Controls.Count; i++)
+            {
+                if (this.pnlParent.Controls[i].GetType().BaseType == typeof(BaseChart))
+                {
+                    BaseChart chart = (BaseChart)this.pnlParent.Controls[i];
+                    string pId = this.GetChartId(chart.Title);
+                    if (chartId.Equals(pId) && btitpnl.Name.Equals(chart.Name))
+                    {
+                        chart.Visible = true;
+                        chart.Dock = System.Windows.Forms.DockStyle.Fill;
+                        btitpnl.Dock = System.Windows.Forms.DockStyle.Fill;
+                    }
+                    else
+                    {
+                        chart.Visible = false;
+                    }
+                }
             }
+                
         }
 
-
+        private string GetChartId(string title)
+        {
+            if (string.IsNullOrEmpty(title) == false)
+            {
+                var arrTitle = title.Split(':');
+                if (arrTitle.Length == 2)
+                {
+                    int iLen = arrTitle[1].Length;
+                    if (iLen > 1)
+                        return arrTitle[1].Substring(0, iLen - 1);
+                }
+            }
+            return string.Empty;
+        }
         #endregion
 
 
@@ -2039,7 +2110,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             //spcConifgPopup.GROUP_NAME = this.GROUP_NAME;
             if (this.mChartVariable.MAIN_YN.ToUpper() == "Y")
             {
-                if (0 < _wsSPC.GetTheNumberOfSubConfigOfModel(this.mChartVariable.MODEL_CONFIG_RAWID))
+                if (0 < this._wsCustomSPC.GetTheNumberOfSubConfigOfModel(this.mChartVariable.MODEL_CONFIG_RAWID))
                     spcConifgPopup.HAS_SUBCONFIGS = true;
                 else
                     spcConifgPopup.HAS_SUBCONFIGS = false;
@@ -2563,7 +2634,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                     this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.END_DTTS, CommonPageUtil.EndDate(mChartVariable.dateTimeEnd.ToString(Definition.DATETIME_FORMAT)));
                     this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.MODEL_CONFIG_RAWID, mChartVariable.MODEL_CONFIG_RAWID);
                     this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.OCAP_RAWID, lnkOCAPData);
-                    DataSet dsTemp = _wsSPC.FindAnnotationOCAP(mllstChartSearchData.GetSerialData());
+                    DataSet dsTemp = this._wsCustomSPC.FindAnnotationOCAP(mllstChartSearchData.GetSerialData());
 
                     if (dsTemp != null && dsTemp.Tables != null && dsTemp.Tables[0].Rows.Count > 0)
                     {
@@ -2718,7 +2789,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                 if (llstTmpOcapComment != null && llstTmpOcapComment.Count > 0)
                 {
                     byte[] baData = llstTmpOcapComment.GetSerialData();
-                    var _dsOcapComment = _wsSPC.GetOCAPCommentList_New(baData);
+                    var _dsOcapComment = this._wsCustomSPC.GetOCAPCommentList_New(baData);
                     if (_dsOcapComment != null)
                         this.mChartVariable.dtOCAP = _dsOcapComment.Tables[0];
                 }

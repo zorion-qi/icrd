@@ -1,5 +1,5 @@
 ﻿using BISTel.eSPC.Common;
-using BISTel.eSPC.Data.Server.Common;
+//using BISTel.eSPC.Data.Server.Common;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using System;
 using System.Collections;
@@ -15,8 +15,13 @@ namespace BISTel.eSPC.Custom.Data.Server.Common
     {
         CommonData _commondata = new CommonData();
         public MultiConditionData()
+            : base("ESPC_CUSTOM")
         {
-            this._sbQuery = new StringBuilder(4096);
+        }
+
+        public MultiConditionData(string dbName)
+            : base("ESPC_CUSTOM")
+        {
         }
 
         public DataSet GetSPCContextList_Multi(byte[] baData)
@@ -167,5 +172,188 @@ namespace BISTel.eSPC.Custom.Data.Server.Common
 
             return ds;
         }
+
+        
+        public DataSet GetOperationID(byte[] baData)
+        {
+            DataSet ds = new DataSet();
+            DataSet dstemp = new DataSet();
+            string strSQL = string.Empty;
+            string strWhere = string.Empty;
+            CommonData commondata = new CommonData();
+            int DescriptionCount = 0;
+
+            try
+            {
+                LinkedList llstData = new LinkedList();
+                LinkedList llstCondition = new LinkedList();
+                llstData.SetSerialData(baData);
+
+                dstemp = commondata.GetTableSchemaInfo("OPERATION_ID");
+
+                //table이 없을 때
+                if (dstemp.Tables[0].Rows.Count == 0)
+                {
+                    strSQL = @" SELECT '' AS OPERATION_ID
+                                     , '' AS DESCRIPTION  
+                                  FROM SYS_DUMMY ";
+                    ds = base.Query(strSQL);
+                }
+                else
+                {
+                    foreach (DataRow dr in dstemp.Tables[0].Rows)
+                    {
+                        if (dr["COLUMN_NAME"].ToString() == Definition.DynamicCondition_Condition_key.CODE_DESCRIPTION)
+                        {
+                            DescriptionCount++;
+                        }
+                    }
+                    //table도 있고 description column도 있을 때
+                    if (DescriptionCount > 0)
+                    {
+                        if (llstData[Definition.DynamicCondition_Condition_key.OPERATION_TYPE] != null)
+                        {
+                            llstCondition.Add("vOPERATION_TYPE", llstData[Definition.DynamicCondition_Condition_key.OPERATION_TYPE].ToString());
+                            strWhere = " AND OPERATION_TYPE = :vOPERATION_TYPE";
+                        }
+
+                        if (llstData[Definition.DynamicCondition_Condition_key.OPERATION_ID] != null)
+                        {
+                            llstCondition.Add("vOPERATION_ID", llstData[Definition.DynamicCondition_Condition_key.OPERATION_ID].ToString());
+                            strWhere = " AND OPERATION_ID = :vOPERATION_ID";
+                        }
+
+                        if (llstData.Contains(Definition.CONDITION_KEY_SEARCH_OPERATION_ID))
+                        {
+                            string sOperationID = llstData[Definition.CONDITION_KEY_SEARCH_OPERATION_ID].ToString();
+                            strWhere += string.Format(" AND (OPERATION_ID LIKE '%{0}%' OR DESCRIPTION LIKE '%{1}%')", sOperationID, sOperationID);
+                        }
+
+
+                        strSQL =
+                            @" SELECT OPERATION_ID
+                                    , OPERATION_ID||' '||DESCRIPTION AS DESCRIPTION
+                                 FROM OPERATION_ID
+                                WHERE 1=1
+                                {0}
+                            ORDER BY OPERATION_ID ";
+
+                        ds = base.Query(string.Format(strSQL, strWhere), llstCondition);
+                    }
+                    //table은 있는데 description column 없을 때
+                    else
+                    {
+                        if (llstData[Definition.DynamicCondition_Condition_key.OPERATION_TYPE] != null)
+                        {
+                            llstCondition.Add("vOPERATION_TYPE", llstData[Definition.DynamicCondition_Condition_key.OPERATION_TYPE].ToString());
+                            strWhere = " AND OPERATION_TYPE = :vOPERATION_TYPE";
+                        }
+
+                        if (llstData[Definition.DynamicCondition_Condition_key.OPERATION_ID] != null)
+                        {
+                            llstCondition.Add("vOPERATION_ID", llstData[Definition.DynamicCondition_Condition_key.OPERATION_ID].ToString());
+                            strWhere = " AND OPERATION_ID = :vOPERATION_ID";
+                        }
+
+                        if (llstData.Contains(Definition.CONDITION_KEY_SEARCH_OPERATION_ID))
+                        {
+                            string sOperationID = llstData[Definition.CONDITION_KEY_SEARCH_OPERATION_ID].ToString();
+                            strWhere += string.Format(" AND (OPERATION_ID like '%{0}%' or DESCRIPTION like '%{1}%')", sOperationID, sOperationID);
+                        }
+
+                        strSQL = @" SELECT OPERATION_ID
+                                         , OPERATION_ID||' '||'-'  AS DESCRIPTION
+                                      FROM OPERATION_ID
+                                     WHERE 1=1
+                                       {0}
+                                 ORDER BY OPERATION_ID ";
+
+                        ds = base.Query(string.Format(strSQL, strWhere), llstCondition);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
+        public DataSet GetSPCModel(byte[] baData)
+        {
+            DataSet ds = null;
+
+            try
+            {
+                LinkedList llstData = new LinkedList();
+                llstData.SetSerialData(baData);
+
+                LinkedList whereFieldData = new LinkedList();
+
+                StringBuilder sbQuery = new StringBuilder();
+                sbQuery.Append(" SELECT                                                            ");
+                sbQuery.Append("       DISTINCT MMS.RAWID                                          ");
+                sbQuery.Append("              , MMS.SPC_MODEL_NAME                                 ");
+                sbQuery.Append("              , MMS.LOCATION_RAWID                                 ");
+                sbQuery.Append("              , MMS.AREA_RAWID                                     ");
+                sbQuery.Append("              , MMS.DESCRIPTION                                    ");
+                sbQuery.Append("              , MMS.EQP_MODEL                                      ");
+                sbQuery.Append("              , MMS.GROUP_RAWID                                    ");
+                sbQuery.Append("              , MCMS.CHART_MODE_CD                                 ");
+                sbQuery.Append("              , MCMS.CHART_MODE                                    ");
+                sbQuery.Append("   FROM MODEL_MST_SPC MMS                                          ");
+                sbQuery.Append("      , (SELECT MODEL_RAWID                                        ");
+                sbQuery.Append("              , COALESCE(CHART_MODE_CD, 'NOT DEFINED') AS CHART_MODE_CD ");
+                sbQuery.Append("              , COALESCE(NAME, 'NOT DEFINED') AS CHART_MODE             ");
+                sbQuery.Append("              , PARAM_TYPE_CD                                      ");
+                sbQuery.Append("           FROM MODEL_CONFIG_MST_SPC A                             ");
+                sbQuery.Append("                LEFT OUTER JOIN                                    ");
+                sbQuery.Append("                    CODE_MST_PP B                                  ");
+                sbQuery.Append("                ON B.CODE     = A.CHART_MODE_CD                    ");
+                sbQuery.Append("               AND B.CATEGORY = 'SPC_CHART_MODE'                   ");
+                sbQuery.Append("          WHERE A.MAIN_YN = 'Y') MCMS                              ");
+                sbQuery.Append("  WHERE MMS.RAWID          = MCMS.MODEL_RAWID                      ");
+                sbQuery.Append("    AND MMS.LOCATION_RAWID = :vLINE_RAWID                          ");
+
+                whereFieldData.Add("vLINE_RAWID", llstData[Definition.CONDITION_KEY_LINE_RAWID].ToString());
+
+                if (llstData[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    sbQuery.AppendFormat(" AND MMS.AREA_RAWID In ({0}) ", llstData[Definition.CONDITION_KEY_AREA_RAWID].ToString());
+                }
+
+                if (llstData[Definition.DynamicCondition_Condition_key.PARAM_TYPE_CD] != null)
+                {
+                    sbQuery.AppendFormat(" AND MCMS.PARAM_TYPE_CD NOT IN ('{0}')", llstData[Definition.DynamicCondition_Condition_key.PARAM_TYPE_CD].ToString());
+                }
+
+                if (llstData["FILTER"] != null)
+                {
+                    if (llstData["FILTER"].ToString().Trim().Length > 0)
+                    {
+                        sbQuery.AppendFormat(" AND UPPER(MMS.SPC_MODEL_NAME) LIKE '%{0}%' ESCAPE '\\' ", llstData["FILTER"].ToString().ToUpper().Replace("_", "\\_"));
+                    }
+                }
+
+                if (llstData[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string sEQPModel = llstData[Definition.CONDITION_KEY_EQP_MODEL].ToString();
+                    if (sEQPModel.Length > 0 && sEQPModel.Replace("'", "").Length > 0)
+                    {
+                        sbQuery.AppendFormat(" AND MMS.EQP_MODEL IN ({0}) ", sEQPModel);
+                    }
+                }
+                sbQuery.Append(" ORDER BY MMS.SPC_MODEL_NAME ASC ");
+                ds = base.Query(sbQuery.ToString(), whereFieldData);
+            }
+            catch (Exception ex)
+            {
+                BISTel.PeakPerformance.Client.CommonLibrary.LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            return ds;
+        }
+
     }
 }

@@ -45,5 +45,26 @@ namespace BISTel.eSPC.Custom.Data.Server.Report
 
             return ds;
         }
+
+        public virtual int GetTheNumberOfSubConfigOfModel(string modelConfigRawid)
+        {
+            int iResult = dataCall.GetTheNumberOfSubConfigOfModel(modelConfigRawid, false);
+
+            return iResult;
+        }
+
+        public virtual DataSet FindAnnotationOCAP(byte[] baData)
+        {
+            DataSet dsResult = dataCall.FindAnnotationOCAP(baData);
+
+            return dsResult;
+        }
+
+        public virtual DataSet GetSPCReCalculationAfterPM(byte[] buffer)
+        {
+            DataSet ds = dataCall.GetSPCReCalculationAfterPM(buffer);
+
+            return ds;
+        }
     }
 }
