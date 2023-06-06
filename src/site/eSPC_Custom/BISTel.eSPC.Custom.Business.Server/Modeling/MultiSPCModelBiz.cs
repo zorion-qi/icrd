@@ -13,7 +13,7 @@ namespace BISTel.eSPC.Custom.Business.Server.Modeling
     public class MultiSPCModelBiz
     {
 
-        public bool RefreshSPCModelSpecData(ArrayList arrRawID, ArrayList arrMainYN, string userId, string changeItems)
+        public bool RefreshSPCModelSpecData(byte[] param)
         {
 
             bool bResult = true;
@@ -24,7 +24,20 @@ namespace BISTel.eSPC.Custom.Business.Server.Modeling
 
             try
             {
+
                 LinkedList llstParam = new LinkedList();
+                llstParam.SetSerialData(param);
+
+                ArrayList arrRawID = new ArrayList(); ArrayList arrMainYN = new ArrayList(); 
+                if (llstParam.Contains(COLUMN.RAWID))
+                {
+                    arrRawID = (ArrayList)llstParam[COLUMN.RAWID];
+                }
+
+                if (llstParam.Contains(COLUMN.MAIN_YN))
+                {
+                    arrMainYN = (ArrayList)llstParam[COLUMN.MAIN_YN];
+                }
 
                 if (arrRawID != null && arrMainYN != null && arrRawID.Count == arrMainYN.Count)
                 {
@@ -48,8 +61,8 @@ namespace BISTel.eSPC.Custom.Business.Server.Modeling
                     llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sMainConfigRawID);
                     llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_Y);
                     llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, userId);
-                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, changeItems);
+                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
+                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
 
                     MsgInterfaceBusiness msgBussiness = new MsgInterfaceBusiness();
                     msgBussiness.SetSPCModel(llstCondition.GetSerialData());
@@ -62,8 +75,8 @@ namespace BISTel.eSPC.Custom.Business.Server.Modeling
                     llstCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sSubConfigRawID);
                     llstCondition.Add(Definition.CONDITION_KEY_MAIN_YN, Definition.VARIABLE_N);
                     llstCondition.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, userId);
-                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, changeItems);
+                    llstCondition.Add(Definition.CONDITION_KEY_USER_ID, llstParam[COLUMN.USER_ID].ToString());
+                    llstCondition.Add(Definition.CONDITION_KEY_CHANGED_ITEMS, llstParam[COLUMN.CHANGED_ITEMS].ToString());
 
                     MsgInterfaceBusiness msgBussiness = new MsgInterfaceBusiness();
                     msgBussiness.SetSPCModel(llstCondition.GetSerialData());

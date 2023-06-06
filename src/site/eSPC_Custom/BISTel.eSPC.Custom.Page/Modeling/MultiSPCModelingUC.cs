@@ -1197,7 +1197,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 //Search data from WebService
                 //AsyncCallHandler ach = new AsyncCallHandler(EESProgressBar.AsyncCallManager);
                 //_dsSPCModeData = (DataSet)ach.SendWait(this, "GetMultiSPCModelData", new object[] { _llstSearchCondition }, Timeout.Infinite);
-                _dsSPCModeData = GetMultiSPCModelData(_arrSPCModelRawId);
+                LinkedList lnkLst = new LinkedList();
+                lnkLst.Add(Definition.CONDITION_KEY_MODEL_RAWID, this._arrSPCModelRawId);
+                _dsSPCModeData = GetMultiSPCModelData(lnkLst.GetSerialData());
 
                 stopwatch.Stop();
 
@@ -2058,10 +2060,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-        public DataSet GetMultiSPCModelData(ArrayList param)
+        public DataSet GetMultiSPCModelData(byte[] param)
         {
 
-            LogHandler.ClientLogWrite(string.Format("Process=[Searching],searchCondition Count=[{0}]", param.Count));
             //MSGHandler.DisplayMessage(MSGType.Information, string.Format("Process=[Searching],searchCondition Count=[{0}]", searchCondition.Count));
             //return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelDataNew(searchCondition.GetSerialData());
             return BISTel.eSPC.Custom.Page.Common.Class.CommonPageUtilUsingThread.GetMultiSPCModelData(this._wsSPCCustom, param);
@@ -2927,12 +2928,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     arrTempSpecMainYN.Add(bsprData.ActiveSheet.Cells[i, this._ColIdx_MAIN_YN].Value);
                 }
 
-                string arrTempSpecRawIDJsonStr = JsonConvert.SerializeObject(arrTempSpecRawID);
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecRawIDJsonStr：", arrTempSpecRawIDJsonStr);
-                string arrTempSpecMainYNJsonStr = JsonConvert.SerializeObject(arrTempSpecMainYN);
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecRawIDJsonStr：", arrTempSpecMainYNJsonStr);
+                LinkedList lnkLst = new LinkedList();
+                lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                lnkLst.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
 
-                bool bResult = _wsSPCCustom.RefreshSPCModelSpecData(arrTempSpecRawIDJsonStr, arrTempSpecMainYNJsonStr, this.sessionData.UserId, "Config,Limit");
+                bool bResult = _wsSPCCustom.RefreshSPCModelSpecData(lnkLst.GetSerialData());
                 if (!bResult)
                 {
                     base.MsgClose();
@@ -3507,26 +3509,25 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         }
 
                     }
+                    LinkedList lnkLst = new LinkedList();
+                    lnkLst.Add(TABLE.DATA_SAVE_UPDATE, dt);
+                    lnkLst.Add(TABLE.MODEL_RULE_MST_SPC, dtRule);
+                    lnkLst.Add(TABLE.MODEL_RULE_OPT_MST_SPC, dtRuleOpt);
+                    lnkLst.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
+                    lnkLst.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
+                    lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
 
-                    //lnkLst.Add(TABLE.MODEL_RULE_MST_SPC, dtRule);
-                    //lnkLst.Add(TABLE.MODEL_RULE_OPT_MST_SPC, dtRuleOpt);
-                    string saveDtJsonStr = JsonConvert.SerializeObject(dt);
-                    string dtRuleJsonStr = JsonConvert.SerializeObject(dtRule);
-                    string dtRuleOptJsonStr = JsonConvert.SerializeObject(dtRuleOpt);
-
-                    LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", saveDtJsonStr);
-                    LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", dtRuleJsonStr);
-                    LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleOptJsonStr：", dtRuleOptJsonStr);
-
-                    bResult = this._wsSPCCustom.SaveSPCModelSpecData(saveDtJsonStr, dtRuleJsonStr, dtRuleOptJsonStr, popup.COMMENT, popup.CHANGED_ITEMS, this.sessionData.UserId);
+                    bResult = this._wsSPCCustom.SaveSPCModelSpecData(lnkLst.GetSerialData());
 
                     if (bResult)
                     {
-                        string arrTempSpecRawIDJsonStr = JsonConvert.SerializeObject(arrTempSpecRawID);
-                        string arrTempSpecMainYNJsonStr = JsonConvert.SerializeObject(arrTempSpecMainYN);
-                        LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecRawIDJsonStr：", arrTempSpecRawIDJsonStr);
-                        LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecMainYNJsonStr：", arrTempSpecMainYNJsonStr);
-                        bResult = this._wsSPCCustom.RefreshSPCModelSpecData(arrTempSpecRawIDJsonStr, arrTempSpecMainYNJsonStr, this.sessionData.UserId, "Config,Limit");
+
+                        LinkedList lnkLstRefresh = new LinkedList();
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                        lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                        bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
                     }
 
                     if (!bResult)

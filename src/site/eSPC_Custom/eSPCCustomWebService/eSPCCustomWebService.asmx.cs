@@ -116,15 +116,13 @@ namespace eSPCCustomWebService
 
         #region Multiple SPC Model
         [WebMethod]
-        public DataTable GetModelMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                _dt = server.GetModelMstSpc_Multi((ArrayList)param);
+                _dt = server.GetModelMstSpc_Multi(param);
             }
             catch (Exception ex)
             {
@@ -134,13 +132,11 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
-        public DataTable GetModelConfigMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelConfigMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetModelConfigMstSpc_Multi(param);
             }
@@ -153,13 +149,11 @@ namespace eSPCCustomWebService
 
 
         [WebMethod]
-        public DataTable GetModelConfigOptMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetModelConfigOptMstSpc_Multi(param);
             }
@@ -171,13 +165,11 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
-        public DataTable GetModelContextMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelContextMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetModelContextMstSpc_Multi(param);
             }
@@ -189,13 +181,11 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
-        public DataTable GetModelRuleMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelRuleMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetModelRuleMstSpc_Multi(param);
             }
@@ -207,13 +197,11 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
-        public DataTable GetModelRuleOptMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetModelRuleOptMstSpc_Multi(param);
             }
@@ -225,13 +213,11 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
-        public DataTable GetModelSuspensionMstSpc_Multi(string paramJsonStr)
+        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetModelSuspensionMstSpc_Multi(param);
             }
@@ -244,13 +230,11 @@ namespace eSPCCustomWebService
         
 
         [WebMethod]
-        public DataTable GetConfigPmRecalcMstSpc_Multi(string paramJsonStr)
+        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
         {
             DataTable _dt = new DataTable();
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
-                ArrayList param = JsonConvert.DeserializeObject<ArrayList>(paramJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 _dt = server.GetConfigPmRecalcMstSpc_Multi(param);
             }
@@ -264,19 +248,13 @@ namespace eSPCCustomWebService
 
 
         [WebMethod]
-        public bool SaveSPCModelSpecData(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId)
+        public bool SaveSPCModelSpecData(byte[] param)
         {
             bool bResult = false;
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", saveDtJsonStr);
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", dtRuleJsonStr);
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleOptJsonStr：", dtRuleOptJsonStr);
-                DataTable saveDt = JsonConvert.DeserializeObject<DataTable>(saveDtJsonStr);
-                DataTable dtRule = JsonConvert.DeserializeObject<DataTable>(dtRuleJsonStr);
-                DataTable dtRuleOpt = JsonConvert.DeserializeObject<DataTable>(dtRuleOptJsonStr);
                 MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
-                bResult = server.SaveSPCModelSpecData(saveDt, dtRule, dtRuleOpt, comment, changeItems, userId);
+                bResult = server.SaveSPCModelSpecData(param);
             }
             catch (Exception ex)
             {
@@ -287,18 +265,18 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
-        public bool RefreshSPCModelSpecData(string arrRawIDJsonStr, string arrMainYNJsonStr, string userId, string changeItems)
+        public bool RefreshSPCModelSpecData(byte[] param)
         {
             bool bResult = false;
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", arrRawIDJsonStr);
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", arrMainYNJsonStr);
-                ArrayList arrRawID = JsonConvert.DeserializeObject<ArrayList>(arrRawIDJsonStr);
-                ArrayList arrMainYN = JsonConvert.DeserializeObject<ArrayList>(arrMainYNJsonStr);
+                //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", arrRawIDJsonStr);
+                //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", arrMainYNJsonStr);
+                //ArrayList arrRawID = JsonConvert.DeserializeObject<ArrayList>(arrRawIDJsonStr);
+                //ArrayList arrMainYN = JsonConvert.DeserializeObject<ArrayList>(arrMainYNJsonStr);
                 //MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz biz = new BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz();
-                bResult = biz.RefreshSPCModelSpecData(arrRawID, arrMainYN, userId, changeItems);
+                bResult = biz.RefreshSPCModelSpecData(param);
             }
             catch (Exception ex)
             {

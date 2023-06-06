@@ -192,14 +192,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return ds;
         }
 
-        public DataTable GetModelMstSpc_Multi(ArrayList alCodeList)
+        public DataTable GetModelMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
+            LinkedList llstParam = new LinkedList();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 //#00. MODEL_MST_SPC
                 sb.Append(" SELECT RAWID            ");
                 sb.Append("      , SPC_MODEL_NAME   ");
@@ -215,8 +218,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("   FROM " + TABLE.MODEL_MST_SPC);
                 sb.Append("  WHERE 1 = 1            ");
 
-                if (alCodeList != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
                     string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" AND RAWID IN ({0}) ", sCodeList));
                 }
@@ -239,14 +243,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelConfigMstSpc_Multi(ArrayList alCodeList)
+        public DataTable GetModelConfigMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
+            LinkedList llstParam = new LinkedList();
             LinkedList llstCondition = new LinkedList();
             DataTable dtReturn = new DataTable();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
                 sb.Append("");
                 sb.Append("SELECT   MCMS.RAWID ,");
@@ -295,8 +302,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" FROM  MODEL_CONFIG_MST_SPC MCMS");
                 sb.Append("     WHERE  1 = 1");
 
-                if (alCodeList != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
                     string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" AND MCMS.MODEL_RAWID IN ({0}) ", sCodeList));
                 }
@@ -324,14 +332,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelConfigOptMstSpc_Multi(ArrayList param)
+        public DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             DataSet dsTemp = null;
+            LinkedList llstParam = new LinkedList();
             DataTable dtReturn = new DataTable();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
                 sb.Append(" SELECT A.RAWID                                                      ");
                 sb.Append("      , A.MODEL_CONFIG_RAWID                                         ");
@@ -356,12 +367,14 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                          WHERE CATEGORY = 'SPC_PRIOTIRY') C         ");
                 sb.Append("            ON (A.SPC_PRIORITY_CD = C.CODE)                          ");
                 sb.Append("  WHERE 1 = 1                                                        ");
-                if (param != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
+
                     sb.Append("    AND A.MODEL_CONFIG_RAWID IN (SELECT RAWID                        ");
                     sb.Append("                                   FROM MODEL_CONFIG_MST_SPC         ");
 
-                    string sCodeList = MakeVariablesListStr(param);
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
                 }
 
@@ -385,14 +398,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelContextMstSpc_Multi(ArrayList param)
+        public DataTable GetModelContextMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
+            LinkedList llstParam = new LinkedList();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
 
                 sb.Append(" SELECT MCMS.RAWID                                                      ");
@@ -419,11 +435,12 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("           FROM CODE_MST_PP                                             ");
                 sb.Append("          WHERE CATEGORY = 'SPC_CONTEXT_TYPE') AA                       ");
                 sb.Append("  WHERE MCMS.CONTEXT_KEY = AA.CODE                                      ");
-                if (param != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
                     sb.Append("    AND MCMS.MODEL_CONFIG_RAWID IN (SELECT RAWID                        ");
                     sb.Append("                                      FROM MODEL_CONFIG_MST_SPC         ");
-                    string sCodeList = MakeVariablesListStr(param);
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
                 }
 
@@ -448,14 +465,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelRuleMstSpc_Multi(ArrayList param)
+        public DataTable GetModelRuleMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
+            LinkedList llstParam = new LinkedList();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
                 sb.Append(" SELECT A.RAWID                                                                           ");
                 sb.Append("      , A.MODEL_CONFIG_RAWID                                                              ");
@@ -472,12 +492,13 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("        LEFT OUTER JOIN " + TABLE.RULE_MST_SPC + " B                                      ");
                 sb.Append("          ON A.SPC_RULE_NO = B.SPC_RULE_NO                                                ");
                 sb.Append("  WHERE 1 = 1                                                                             ");
-                if (param != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
                     sb.Append("    AND A.MODEL_CONFIG_RAWID IN (SELECT RAWID                                             ");
                     sb.Append("                                   FROM " + TABLE.MODEL_CONFIG_MST_SPC + "                ");
 
-                    string sCodeList = MakeVariablesListStr(param);
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
                 }
 
@@ -504,14 +525,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
         
 
-        public DataTable GetModelRuleOptMstSpc_Multi(ArrayList param)
+        public DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
+            LinkedList llstParam = new LinkedList();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
 
                 sb.Append(" SELECT A.RAWID                                                                             ");
@@ -544,9 +568,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                                    FROM " + TABLE.MODEL_RULE_MST_SPC + " MRM                             ");
                 sb.Append("                                         JOIN " + TABLE.MODEL_CONFIG_MST_SPC + " MCM                      ");
                 sb.Append("                                           ON MRM.MODEL_CONFIG_RAWID = MCM.RAWID            ");
-                if (param != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
-                    string sCodeList = MakeVariablesListStr(param);
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" AND MCM.MODEL_RAWID IN ({0}) ", sCodeList));
                 }
                 sb.Append("                                    WHERE 1 = 1                                             ");
@@ -584,14 +609,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetModelSuspensionMstSpc_Multi(ArrayList param)
+        public DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
+            LinkedList llstParam = new LinkedList();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
                 sb.Append(" SELECT RAWID                                                            ");
                 sb.Append("      , SPC_RULE_GROUP                                                   ");
@@ -602,12 +630,13 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("      , MANUAL_SUSPENSION_DTTS                                           ");
                 sb.Append("   FROM MODEL_SUSPENSION_MST_SPC                                         ");
                 sb.Append("  WHERE 1 = 1                                                            ");
-                if (param != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
                     sb.Append("    AND MODEL_CONFIG_RAWID IN (SELECT RAWID                              ");
                     sb.Append("                                 FROM " + TABLE.MODEL_CONFIG_MST_SPC + " ");
 
-                    string sCodeList = MakeVariablesListStr(param);
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) )", sCodeList));
                 }
 
@@ -631,14 +660,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dtReturn;
         }
 
-        public DataTable GetConfigPmRecalcMstSpc_Multi(ArrayList param)
+        public DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
         {
             StringBuilder sb = new StringBuilder();
             DataSet dsTemp = null;
             DataTable dtReturn = new DataTable();
+            LinkedList llstParam = new LinkedList();
 
             try
             {
+                llstParam.SetSerialData(param);
+
                 sb.Remove(0, sb.Length);
 
                 sb.Append(" SELECT MODEL_CONFIG_RAWID                                                                       ");
@@ -665,11 +697,12 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append("                            AND DPTS.PM_CALC_END_DTTS IS NOT NULL                                ");
                 sb.Append("          WHERE 1 = 1                                                                            ");
 
-                if (param != null)
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
                 {
                     sb.Append("            AND MPMS.MODEL_CONFIG_RAWID IN (SELECT RAWID                                         ");
                     sb.Append("                                              FROM MODEL_CONFIG_MST_SPC                          ");
-                    string sCodeList = MakeVariablesListStr(param);
+                    var alCodeList = (ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID];
+                    string sCodeList = MakeVariablesListStr(alCodeList);
                     sb.Append(string.Format(" WHERE MODEL_RAWID IN ({0}) ))", sCodeList));
                 }
                 sb.Append("  WHERE RNK = 1                                                                                  ");
@@ -838,16 +871,33 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return bReturn;
         }
 
-        public bool SaveSPCModelSpecData(DataTable saveDt, DataTable dtRule, DataTable dtRuleOpt, string comment, string changeItems, string userId)
+        public bool SaveSPCModelSpecData(byte[] param)
         {
             bool bReturn = true;
 
             ArrayList arrTempSpecRawID = new ArrayList();
 
+            string userId = "";
+            string comment = "";
+            string changeItems = "";
+
             base.BeginTrans();
 
             try
             {
+
+                LinkedList llstParam = new LinkedList();
+                llstParam.SetSerialData(param);
+
+
+                DataTable saveDt = (DataTable)llstParam[TABLE.DATA_SAVE_UPDATE];
+                DataTable dtRule = (DataTable)llstParam[TABLE.MODEL_RULE_MST_SPC];
+                DataTable dtRuleOpt = (DataTable)llstParam[TABLE.MODEL_RULE_OPT_MST_SPC];
+                userId = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
+                comment = llstParam[COLUMN.SAVE_COMMENT].ToString();
+                changeItems = llstParam[COLUMN.CHANGED_ITEMS].ToString();
+
+                //DataTable saveDt, DataTable dtRule, DataTable dtRuleOpt,string comment,string changeItems,string userId
                 for (int i = 0; i < saveDt.Rows.Count; i++)
                 {
                     arrTempSpecRawID.Add(saveDt.Rows[i][COLUMN.RAWID].ToString());
