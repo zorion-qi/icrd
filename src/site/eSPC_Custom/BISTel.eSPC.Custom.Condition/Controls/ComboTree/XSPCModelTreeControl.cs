@@ -293,7 +293,7 @@ namespace BISTel.eSPC.Custom.Condition.Controls.ComboTree
 
             //ESPC_EQPMODEL
             DataTable dtEqpModel = null;
-            if (_llstParent.Contains(Definition.DynamicCondition_Search_key.AREA))
+            if (_llstParent.Contains(Definition.DynamicCondition_Search_key.EQPMODEL))
             {
                 dtEqpModel = (DataTable)_llstParent[Definition.DynamicCondition_Search_key.EQPMODEL];
                 this._sEqpModel = DataUtil.GetConditionKeyDataList(dtEqpModel, DCUtil.VALUE_FIELD);

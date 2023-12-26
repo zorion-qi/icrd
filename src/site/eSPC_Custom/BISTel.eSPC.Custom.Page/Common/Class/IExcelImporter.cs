@@ -72,7 +72,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                 sbKey.Remove(0, sbKey.Length);
                 foreach (DictionaryEntry item in htColumnList)
                 {
-                    if (bsprTemp.ActiveSheet.Columns[(int)item.Value].Label == (string)item.Key)
+                    if (bsprTemp.ActiveSheet.Columns[(int)item.Value].DataField == (string)item.Key)
                     {
                         sbKey.AppendFormat("{0}=", (string)item.Key);
                         sText = bsprTemp.ActiveSheet.GetText(rowIndex, (int)item.Value);
@@ -130,7 +130,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                 DataRow row = dtTemp.NewRow();
                 foreach (DictionaryEntry item in htColumnList)
                 {
-                    if (bsprTemp.ActiveSheet.Columns[(int)item.Value].Label == (string)item.Key)
+                    if (bsprTemp.ActiveSheet.Columns[(int)item.Value].DataField == (string)item.Key)
                     {
                         sText = bsprTemp.ActiveSheet.GetText(rowIndex, (int)item.Value);
                         row[(string)item.Key] = sText;

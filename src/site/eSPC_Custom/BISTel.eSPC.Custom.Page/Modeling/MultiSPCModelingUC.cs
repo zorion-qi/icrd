@@ -858,7 +858,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             for (int i = 0; i < this.bsprData.ActiveSheet.ColumnCount; i++)
             {
-                string colName = this.bsprData.ActiveSheet.Columns[i].Label;
+                string colName = this.bsprData.ActiveSheet.Columns[i].DataField;
 
                 importer.DuplicateCheckColum.Add(colName, i);
 
