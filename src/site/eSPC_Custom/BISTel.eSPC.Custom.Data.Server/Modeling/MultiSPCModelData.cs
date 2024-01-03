@@ -47,42 +47,42 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return _dataCall.GetRuleInfo();
         }
 
-        public virtual DataTable GetModelMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelConfigMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelConfigMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelConfigMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelConfigOptMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelConfigOptMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelConfigOptMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelContextMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelContextMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelContextMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelRuleMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelRuleMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelRuleMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelRuleOptMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelRuleOptMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelRuleOptMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetModelSuspensionMstSpc_Multi(byte[] param)
+        public virtual DataTable GetModelSuspensionMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetModelSuspensionMstSpc_Multi(param);
         }
 
-        public virtual DataTable GetConfigPmRecalcMstSpc_Multi(byte[] param)
+        public virtual DataTable GetConfigPmRecalcMstSpc_Multi(ArrayList param)
         {
             return _dataCall.GetConfigPmRecalcMstSpc_Multi(param);
         }
@@ -92,7 +92,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         //    return _dataCall.GetDataTableBytes(method, param);
         //}
 
-        public bool SaveSPCModelSpecData(byte[] param)
+        //public bool SaveSPCModelSpecData(byte[] param)
+        public bool SaveSPCModelSpecData(DataTable saveDt, DataTable dtRule, DataTable dtRuleOpt, string comment, string changeItems, string userId)
         {
 
             bool bResult = true;
@@ -102,7 +103,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             try
             {
-                bResult = _dataCall.SaveSPCModelSpecData(param);
+                //bResult = _dataCall.SaveSPCModelSpecData(param);
+                bResult = _dataCall.SaveSPCModelSpecData(saveDt, dtRule, dtRuleOpt, comment, changeItems, userId);
             }
             catch (Exception ex)
             {

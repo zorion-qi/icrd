@@ -30,7 +30,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
         /// </summary>
         /// <param name="param"></param>
         /// <returns></returns>
-        public static DataSet GetMultiSPCModelData(eSPCCustomWebService.eSPCCustomWebService ws, byte[] param)
+        public static DataSet GetMultiSPCModelData(eSPCCustomWebService.eSPCCustomWebService ws, ArrayList param)
         {
             DataSet dsReturn = new DataSet();
             List<Task<DataTable>> lstTask = new List<Task<DataTable>>();
@@ -87,61 +87,76 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
 
         }
 
-        public static void GetModelMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-
-            Task<DataTable> task = Task.Run(() => _ws.GetModelMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetModelConfigMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelConfigMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
             //ws.Timeout = 300000;
-            Task<DataTable> task = Task.Run(() => _ws.GetModelConfigMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelConfigMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetModelConfigOptMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelConfigOptMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => _ws.GetModelConfigOptMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelConfigOptMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetModelContextMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelContextMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => _ws.GetModelContextMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelContextMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetModelRuleMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelRuleMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => _ws.GetModelRuleMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelRuleMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetModelRuleOptMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelRuleOptMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService.eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => _ws.GetModelRuleOptMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelRuleOptMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetModelSuspensionMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetModelSuspensionMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => _ws.GetModelSuspensionMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetModelSuspensionMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
-        public static void GetConfigPmRecalcMstSpc_Multi(DataSet dsReturn, byte[] param, List<Task<DataTable>> lstTask)
+        public static void GetConfigPmRecalcMstSpc_Multi(DataSet dsReturn, ArrayList param, List<Task<DataTable>> lstTask)
         {
             //eSPCCustomWebService ws = new WebServiceController<eSPCCustomWebService>().Create();
-            Task<DataTable> task = Task.Run(() => _ws.GetConfigPmRecalcMstSpc_Multi(param));
+            string paramJsonStr = JsonConvert.SerializeObject(param);
+            //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "paramJsonStr：", paramJsonStr);
+            Task<DataTable> task = Task.Run(() => _ws.GetConfigPmRecalcMstSpc_Multi(paramJsonStr));
             lstTask.Add(task);
         }
 
