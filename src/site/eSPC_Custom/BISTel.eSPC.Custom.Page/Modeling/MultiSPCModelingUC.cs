@@ -3530,6 +3530,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", saveDtJsonStr);
                     //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", dtRuleJsonStr);
                     //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleOptJsonStr：", dtRuleOptJsonStr);
+                    bResult = this._wsSPCCustom.SaveSPCModelSpecData(saveDtJsonStr, dtRuleJsonStr, dtRuleOptJsonStr, popup.COMMENT, popup.CHANGED_ITEMS, this.sessionData.UserId);
                     if (bResult)
                     {
 
