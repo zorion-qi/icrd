@@ -1584,11 +1584,9 @@ namespace BISTel.eSPC.Custom.Page.Report
                     else
                     {
                         _isPassedComp = this._customWsSPC.IsPassedCompress(mllstChartSearchData.GetSerialData());
-                        if (this.lklDataSet.Contains(mChartVariable.MODEL_CONFIG_RAWID))
-                        {
-                            var d = (DataSet)this.lklDataSet[mChartVariable.MODEL_CONFIG_RAWID];
-                            DataBind(mChartVariable, d, ref noOcapDataFlag);
-                        }                       
+                        //修复BUG
+                        var d = (DataSet)this.lklDataSet[mChartVariable.MODEL_CONFIG_RAWID];
+                        DataBind(mChartVariable, d, ref noOcapDataFlag);
                     }
 
 
