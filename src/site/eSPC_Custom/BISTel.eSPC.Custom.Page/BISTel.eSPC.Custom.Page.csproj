@@ -49,6 +49,9 @@
     <Reference Include="BISTel.PeakPerformance.Client.CommonLibrary">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonLibrary.dll</HintPath>
     </Reference>
+    <Reference Include="BISTel.PeakPerformance.Client.CommonUtil">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.CommonUtil.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.PeakPerformance.Client.DataAsyncHandler">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.PeakPerformance.Client.DataAsyncHandler.dll</HintPath>
     </Reference>
@@ -177,6 +180,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="Web References\eSPCWebService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Common\BaseChart.resx">
@@ -236,6 +244,11 @@
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Web References\eSPCWebService\eSPCWebService.wsdl" />
+    <None Include="Web References\eSPCWebService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bullet_01.gif" />
@@ -252,9 +265,23 @@
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
     </WebReferenceUrl>
+    <WebReferenceUrl Include="http://localhost:8002/eSPCWebService/eSPCWebService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\eSPCWebService\</RelPath>
+      <UpdateFromURL>http://localhost:8002/eSPCWebService/eSPCWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\eSPCCustomWebService\eSPCCustomWebService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\eSPCWebService\eSPCWebService.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

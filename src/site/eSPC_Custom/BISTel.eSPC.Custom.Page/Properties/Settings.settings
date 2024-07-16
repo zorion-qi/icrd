@@ -3,7 +3,10 @@
   <Profiles />
   <Settings>
     <Setting Name="BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService" Type="(Web Service URL)" Scope="Application">
-      <Value Profile="(Default)">http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx</Value>
+      <Value Profile="(Default)">http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx</Value>
+    </Setting>
+    <Setting Name="BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://localhost:8002/eSPCWebService/eSPCWebService.asmx</Value>
     </Setting>
   </Settings>
 </SettingsFile>
