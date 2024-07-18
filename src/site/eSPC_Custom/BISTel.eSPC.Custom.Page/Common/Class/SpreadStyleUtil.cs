@@ -18,6 +18,9 @@ namespace BISTel.eSPC.Custom.Page.Common.Class
 
         public partial class SpreadComboCheckBoxList : BCheckCombo, IEmbeddedControlSupport
         {
+
+            public int RowIndex { get; set; }
+
             //public SpreadComboCheckBoxList()
             //{
             //    InitializeComponent();

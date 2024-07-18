@@ -208,7 +208,10 @@
             this.bSpreadDetail.UseWidthMemory = true;
             this.bSpreadDetail.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
             this.bSpreadDetail.WhenDeleteUseModify = false;
+            this.bSpreadDetail.LeaveCell += new FarPoint.Win.Spread.LeaveCellEventHandler(this.bSpreadDetail_LeaveCell);
+            this.bSpreadDetail.CellClick += new FarPoint.Win.Spread.CellClickEventHandler(this.bSpreadDetail_CellClick);
             this.bSpreadDetail.ComboSelChange += new FarPoint.Win.Spread.EditorNotifyEventHandler(this.bSpreadDetail_ComboSelChange);
+            this.bSpreadDetail.KeyDown += new System.Windows.Forms.KeyEventHandler(this.bSpreadDetail_KeyDown);
             bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
             bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
             bSpreadDetail_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();

@@ -259,7 +259,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private string[] _ruleListColumns, _ruleNos, _Ocaps, _alarmLevels;
         private bool _selectChartIdChanged = false;
         private ArrayList _selectChartIdArray;
-        private LinkedList _ruleInfoLink, _ruleOptInfoLink;
+        private LinkedList _ruleInfoLink, _ruleOptInfoLink, _ocapControlLink;
         private DataSet _dsOcap, _dsAlarmLevel, _dsRuleNo, _dsRuleInfo;
         private const string _lockColume = "'Center line','LCL','UCL','USL','LSL','UTL','LTL','zone A','zone B','zone C','lambda'";
         private const string _unlockColumeSC = "'60','61','62','63'";
@@ -2424,6 +2424,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //bool bChecked = this.bsprData.ActiveSheet.GetText(iRow, (int)iColIdx.SELECT).Equals(Definition.VARIABLE_TRUE);
 
             //if (!bChecked)
+            _ocapControlLink = new LinkedList();
             foreach (string sConfigRawID in senderInfo[1])
             {
                 if (!_selectChartIdArray.Contains(sConfigRawID))
@@ -2516,10 +2517,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 var uuidN = Guid.NewGuid().ToString("N"); // e0a953c3ee6040eaa9fae2b667060e09   
                 if (this.bSpreadDetail.ActiveSheet.GetControl(uuidN) != null)
+                {
                     this.bSpreadDetail.ActiveSheet.RemoveControl(uuidN);
+                    _ocapControlLink.Remove(uuidN);
+                }
                 SpreadStyleUtil.SpreadComboCheckBoxList ocapComboCheckBoxList = new SpreadStyleUtil.SpreadComboCheckBoxList();
                 ocapComboCheckBoxList.Name = uuidN;
                 ocapComboCheckBoxList.DataSource = items;
+                ocapComboCheckBoxList.BSpreadDefine = bSpreadDetail;
                 ocapComboCheckBoxList.Dock = DockStyle.Fill;
                 ocapComboCheckBoxList.ValueMember = "CODE";
                 ocapComboCheckBoxList.DisplayMember = "CODE";
@@ -2528,7 +2533,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ocapComboCheckBoxList.TextChanged += new EventHandler(ocapComboCheckBoxList_TextChanged);
                 ocapComboCheckBoxList.Width = (int)bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.OCAP].Width;
                 ocapComboCheckBoxList.Tag = this.bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.OCAP];
-                this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, i, (int)iDetailColIdx.OCAP);
+                ocapComboCheckBoxList.RowIndex = i;
+                //this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, i, (int)iDetailColIdx.OCAP);
+                _ocapControlLink.Add(uuidN, ocapComboCheckBoxList);
                 bSpreadDetail.ActiveSheet.Rows[i].Tag = uuidN;
 
                 string alarmLevel = bSpreadDetail.ActiveSheet.Cells[i, (int)iDetailColIdx.ALARM_LEVEL].Text;
@@ -2543,6 +2550,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 bSpreadDetail.ActiveSheet.RemoveRows(rowindex, 1);
             }
 
+        }
+
+        private void ocapComboCheckBoxList_VisibleChanged(object sender, EventArgs e)
+        {
+            BCheckCombo cbo = sender as BCheckCombo;
+            if (cbo.Visible == false)
+            {
+                cbo.VisibleChanged -= new EventHandler(ocapComboCheckBoxList_VisibleChanged);
+                this.bSpreadDetail.ActiveSheet.RemoveControl(cbo.Name);
+            }
         }
 
         private void ocapComboCheckBoxList_TextChanged(object sender, EventArgs e)
@@ -2568,17 +2585,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     _dictExpand[chartId.ToString()] = bExpand ? false : true;
                 }
 
-                //if (iStart == -1)
-                //    iStart = mainIdx;
-                //else
-                //    iEnd = mainIdx;
-
-                //if (iEnd >= iStart + 2)
-                //{
-                //    this.bsprData.ActiveSheet.Rows[iStart + 1, iEnd - 1].Visible = bExpand;
-                //    iStart = iEnd;
-                //}
-
                 int iSubCount = dt.Select(string.Format("MAIN_YN='N' AND {0}='{1}'", COLUMN.MODEL_RAWID, modeId), MAIN_SPREAD_SORT_RULE).Length;
                 if (iSubCount == 0)
                     continue;
@@ -2589,8 +2595,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.ActiveSheet.Rows[iStart, iEnd].Visible = bExpand;
             }
 
-            //if (bExpand == false && iEnd <= this.bsprData.ActiveSheet.RowCount - 2)
-            //    this.bsprData.ActiveSheet.Rows[iEnd + 1, this.bsprData.ActiveSheet.RowCount - 1].Visible = false;
         }
 
         private void ExpandAll(bool bExpand)
@@ -3598,7 +3602,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 var uuidN = Guid.NewGuid().ToString("N"); // e0a953c3ee6040eaa9fae2b667060e09   
                 if (this.bSpreadDetail.ActiveSheet.GetControl(uuidN) != null)
+                {
                     this.bSpreadDetail.ActiveSheet.RemoveControl(uuidN);
+                    _ocapControlLink.Remove(uuidN);
+                }
 
 
                 SpreadStyleUtil.SpreadComboCheckBoxList ocapComboCheckBoxList = new SpreadStyleUtil.SpreadComboCheckBoxList();
@@ -3612,7 +3619,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ocapComboCheckBoxList.TextChanged += new EventHandler(ocapComboCheckBoxList_TextChanged);
                 ocapComboCheckBoxList.Width = (int)bSpreadDetail.ActiveSheet.Columns[(int)iDetailColIdx.OCAP].Width;
                 ocapComboCheckBoxList.Tag = this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.OCAP];
-                this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, rowcount, (int)iDetailColIdx.OCAP);
+                ocapComboCheckBoxList.RowIndex = rowcount;
+                //this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, rowcount, (int)iDetailColIdx.OCAP);
+                _ocapControlLink.Add(uuidN, ocapComboCheckBoxList);
                 string alarmLevel = bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.ALARM_LEVEL].Text;
                 SpreadStyleUtil.GetComboBoxCellTypeByValue(this.bSpreadDetail.ActiveSheet.Cells[rowcount, (int)iDetailColIdx.ALARM_LEVEL], _alarmLevels, _alarmLevels, alarmLevel);
                 bSpreadDetail.ActiveSheet.Rows[rowcount].Tag = uuidN;
@@ -3627,7 +3636,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     if (chk != null && "TRUE".Equals(chk.ToString().ToUpper()))
                     {
                         var uuidN = bSpreadDetail.ActiveSheet.Rows[i].Tag.ToString();
-                        bSpreadDetail.ActiveSheet.RemoveControl(uuidN.ToString());
+                        bSpreadDetail.ActiveSheet.RemoveControl(uuidN);
                         bSpreadDetail.ActiveSheet.RemoveRows(i, 1);
                     }
                 }
@@ -5114,6 +5123,32 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             finally
             {
                 EESProgressBar.CloseProgress(this);
+            }
+        }
+
+        private void bSpreadDetail_LeaveCell(object sender, LeaveCellEventArgs e)
+        {
+            Console.WriteLine(e);
+        }
+
+        private void bSpreadDetail_KeyDown(object sender, KeyEventArgs e)
+        {
+            Console.WriteLine(e);
+        }
+
+        private void bSpreadDetail_CellClick(object sender, CellClickEventArgs e)
+        {
+
+            if (e.Column == (int)iDetailColIdx.OCAP)
+            {
+                string uuidN = this.bSpreadDetail.ActiveSheet.Rows[e.Row].Tag.ToString();
+
+                SpreadStyleUtil.SpreadComboCheckBoxList ocapComboCheckBoxList = (SpreadStyleUtil.SpreadComboCheckBoxList)_ocapControlLink[uuidN];
+                ocapComboCheckBoxList.VisibleChanged -= new EventHandler(ocapComboCheckBoxList_VisibleChanged);
+                this.bSpreadDetail.ActiveSheet.RemoveControl(ocapComboCheckBoxList);
+                this.bSpreadDetail.ActiveSheet.AddControl(ocapComboCheckBoxList, e.Row, (int)iDetailColIdx.OCAP);
+                //ocapComboCheckBoxList.Visible = true;
+                ocapComboCheckBoxList.VisibleChanged += new EventHandler(ocapComboCheckBoxList_VisibleChanged);
             }
         }
 
