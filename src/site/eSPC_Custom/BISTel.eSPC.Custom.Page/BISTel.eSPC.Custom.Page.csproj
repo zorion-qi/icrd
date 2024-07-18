@@ -118,10 +118,20 @@
     <Compile Include="Common\BaseChart.designer.cs">
       <DependentUpon>BaseChart.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\BSpreadCustom.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Common\Class\BigDataTableHelper.cs" />
     <Compile Include="Common\Class\CommonPageUtilUsingThread.cs" />
+    <Compile Include="Common\Class\SpreadFilterCustom.cs" />
     <Compile Include="Common\Class\SpreadStyleUtil.cs" />
     <Compile Include="Common\Class\IExcelImporter.cs" />
+    <Compile Include="Common\Controls\FilterBoxCustom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Controls\FilterBoxCustom.Designer.cs">
+      <DependentUpon>FilterBoxCustom.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\DefaultChart.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -247,17 +257,16 @@
     <None Include="Web References\eSPCWebService\eSPCWebService.wsdl" />
     <None Include="Web References\eSPCWebService\Reference.map">
       <Generator>MSDiscoCodeGenerator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\bullet_01.gif" />
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx">
+    <WebReferenceUrl Include="http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\eSPCCustomWebService\</RelPath>
-      <UpdateFromURL>http://localhost:8002/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
+      <UpdateFromURL>http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>
@@ -265,10 +274,10 @@
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService</CachedSettingsPropName>
     </WebReferenceUrl>
-    <WebReferenceUrl Include="http://localhost:8002/eSPCWebService/eSPCWebService.asmx">
+    <WebReferenceUrl Include="http://localhost:8000/eSPCWebService/eSPCWebService.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\eSPCWebService\</RelPath>
-      <UpdateFromURL>http://localhost:8002/eSPCWebService/eSPCWebService.asmx</UpdateFromURL>
+      <UpdateFromURL>http://localhost:8000/eSPCWebService/eSPCWebService.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

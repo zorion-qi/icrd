@@ -43,7 +43,7 @@
             this.pnlSPCBase = new System.Windows.Forms.Panel();
             this.btpnlRule = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.bSpreadDetail = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
+            this.bSpreadDetail = new BISTel.eSPC.Custom.Page.Common.BSpreadCustom();
             this.bSpreadDetail_Sheet = new FarPoint.Win.Spread.SheetView();
             this.bbtnListRule = new BISTel.PeakPerformance.Client.BISTelControl.BButtonList();
             this.splitter1 = new System.Windows.Forms.Splitter();
@@ -208,10 +208,7 @@
             this.bSpreadDetail.UseWidthMemory = true;
             this.bSpreadDetail.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
             this.bSpreadDetail.WhenDeleteUseModify = false;
-            this.bSpreadDetail.LeaveCell += new FarPoint.Win.Spread.LeaveCellEventHandler(this.bSpreadDetail_LeaveCell);
-            this.bSpreadDetail.CellClick += new FarPoint.Win.Spread.CellClickEventHandler(this.bSpreadDetail_CellClick);
             this.bSpreadDetail.ComboSelChange += new FarPoint.Win.Spread.EditorNotifyEventHandler(this.bSpreadDetail_ComboSelChange);
-            this.bSpreadDetail.KeyDown += new System.Windows.Forms.KeyEventHandler(this.bSpreadDetail_KeyDown);
             bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
             bSpreadDetail_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
             bSpreadDetail_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
@@ -1008,8 +1005,8 @@
         private PeakPerformance.Client.BISTelControl.BTitlePanel btpnlRule;
         private System.Windows.Forms.Panel panel2;
         private PeakPerformance.Client.BISTelControl.BButtonList bbtnListRule;
-        private PeakPerformance.Client.BISTelControl.BSpread bSpreadDetail;
         private FarPoint.Win.Spread.SheetView bSpreadDetail_Sheet;
         private System.Windows.Forms.Splitter splitter1;
+        private Common.BSpreadCustom bSpreadDetail;
     }
 }
