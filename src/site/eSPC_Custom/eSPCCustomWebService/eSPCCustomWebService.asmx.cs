@@ -286,19 +286,36 @@ namespace eSPCCustomWebService
             return bResult;
         }
 
+        //[WebMethod]
+        //public bool RefreshSPCModelSpecData(string arrRawIDJsonStr, string arrMainYNJsonStr, string userId, string changeItems)
+        //{
+        //    bool bResult = false;
+        //    try
+        //    {
+        //        LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", arrRawIDJsonStr);
+        //        LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", arrMainYNJsonStr);
+        //        ArrayList arrRawID = JsonConvert.DeserializeObject<ArrayList>(arrRawIDJsonStr);
+        //        ArrayList arrMainYN = JsonConvert.DeserializeObject<ArrayList>(arrMainYNJsonStr);
+        //        //MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+        //        BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz biz = new BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz();
+        //        bResult = biz.RefreshSPCModelSpecData(arrRawID, arrMainYN, userId, changeItems);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+        //        return false;
+        //    }
+        //    return bResult;
+        //}
+
         [WebMethod]
-        public bool RefreshSPCModelSpecData(string arrRawIDJsonStr, string arrMainYNJsonStr, string userId, string changeItems)
+        public bool RefreshSPCModelSpecData(byte[] baData)
         {
             bool bResult = false;
             try
             {
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "saveDtJsonStr：", arrRawIDJsonStr);
-                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "dtRuleJsonStr：", arrMainYNJsonStr);
-                ArrayList arrRawID = JsonConvert.DeserializeObject<ArrayList>(arrRawIDJsonStr);
-                ArrayList arrMainYN = JsonConvert.DeserializeObject<ArrayList>(arrMainYNJsonStr);
-                //MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
                 BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz biz = new BISTel.eSPC.Custom.Business.Server.Modeling.MultiSPCModelBiz();
-                bResult = biz.RefreshSPCModelSpecData(arrRawID, arrMainYN, userId, changeItems);
+                bResult = biz.RefreshSPCModelSpecData(baData);
             }
             catch (Exception ex)
             {
@@ -563,6 +580,170 @@ namespace eSPCCustomWebService
         }
         #endregion
 
+        #endregion
+
+        #region ICEM new Require
+
+        [WebMethod]
+        public DataSet GetTraceModelingStatusSummary(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetTraceModelingStatusSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetTraceModelingStatusDetailSummary(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetTraceModelingStatusDetailSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetTraceDataBlobCount(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetTraceDataBlobCount(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet DeleteTraceModelInfo(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.DeleteTraceModelInfo(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetLatestFaultTrxData(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetLatestFaultTrxData(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCModelingStatusSummary(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetSPCModelingStatusSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCModelingDetailStatusSummary(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetSPCModelingDetailStatusSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCDataCount(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.GetSPCDataCount(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet DeleteSPCModelInfo(byte[] baData)
+        {
+            ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+            try
+            {
+                this._ds = server.DeleteSPCModelInfo(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public bool RefreshTraceModelSpecData(byte[] baData)
+        {
+            bool bResult = false;
+            try
+            {
+                BISTel.eSPC.Custom.Business.Server.Modeling.TraceModelBiz biz = new BISTel.eSPC.Custom.Business.Server.Modeling.TraceModelBiz();
+                bResult = biz.RefreshTraceModelSpecData(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+                return false;
+            }
+            return bResult;
+        }
         #endregion
     }
 }

@@ -132,11 +132,18 @@
     <Compile Include="Common\Controls\FilterBoxCustom.Designer.cs">
       <DependentUpon>FilterBoxCustom.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\CustomDefine.cs" />
     <Compile Include="Common\DefaultChart.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Common\DefaultChart.designer.cs">
       <DependentUpon>DefaultChart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\DatePeriodPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\DatePeriodPopup.designer.cs">
+      <DependentUpon>DatePeriodPopup.cs</DependentUpon>
     </Compile>
     <Compile Include="Common\Popup\ChangeXAxisPopup.cs">
       <SubType>Form</SubType>
@@ -149,6 +156,12 @@
     </Compile>
     <Compile Include="Common\Popup\ZoomPopup.designer.cs">
       <DependentUpon>ZoomPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modeling\ModelingStatusUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modeling\ModelingStatusUC.Designer.cs">
+      <DependentUpon>ModelingStatusUC.cs</DependentUpon>
     </Compile>
     <Compile Include="Modeling\MultiSPCModelingUC.cs">
       <SubType>UserControl</SubType>
@@ -167,6 +180,12 @@
     </Compile>
     <Compile Include="Popup\ImportSPCModel.Designer.cs">
       <DependentUpon>ImportSPCModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Popup\SaveConfirmPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Popup\SaveConfirmPopup.designer.cs">
+      <DependentUpon>SaveConfirmPopup.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
@@ -203,11 +222,17 @@
     <EmbeddedResource Include="Common\DefaultChart.resx">
       <DependentUpon>DefaultChart.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\DatePeriodPopup.resx">
+      <DependentUpon>DatePeriodPopup.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Common\Popup\ChangeXAxisPopup.resx">
       <DependentUpon>ChangeXAxisPopup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Popup\ZoomPopup.resx">
       <DependentUpon>ZoomPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modeling\ModelingStatusUC.resx">
+      <DependentUpon>ModelingStatusUC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Modeling\MultiSPCModelingUC.resx">
       <DependentUpon>MultiSPCModelingUC.cs</DependentUpon>
@@ -217,6 +242,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Popup\ImportSPCModel.resx">
       <DependentUpon>ImportSPCModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Popup\SaveConfirmPopup.resx">
+      <DependentUpon>SaveConfirmPopup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

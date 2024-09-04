@@ -16,7 +16,6 @@
   </menu>
   <menu name="Report" func="ESPC_REPROT" visible="T" >
     <item name="SPC Control Chart" func="SPC_CONTROL_CHART" property="SPC_SELECT_CHART_TO_VIEW,SPC_CALC,SPC_CONFIGURATION,SPC_DEFAULT_CHART,SPC_CHART_DATA,OCAP_MODIFY,SPC_CUSTOM_CONTEXT,SPC_FIND_ANNOTATION,SAVE,FILTER,SPC_SHOW_EXCLUDED"   dll="DLLS/eSPC/BISTel.eSPC.Page.dll" classname="BISTel.eSPC.Page.Report.SPCChartUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/HELP/SPC_UG_Eng.pdf"/>
-	<item name="Multi SPC Control Chart" func="SPC_CONTROL_MULTI_CHART" property=""   dll="DLLS/eSPC_Custom/BISTel.eSPC.Custom.Page.dll" classname="BISTel.eSPC.Custom.Page.Report.MultiSPCChartUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/HELP/SPC_UG_Eng.pdf"/>
     <item name="SPC MET Control Chart" func="SPC_MET_CONTROL_CHART" property="SPC_SELECT_CHART_TO_VIEW,SPC_CALC,SPC_CONFIGURATION,SPC_DEFAULT_CHART,SPC_CHART_DATA,OCAP_MODIFY,SPC_CUSTOM_CONTEXT,SPC_FIND_ANNOTATION,SAVE,FILTER,SPC_SHOW_EXCLUDED"   dll="DLLS/eSPC/BISTel.eSPC.Page.dll" classname="BISTel.eSPC.Page.Report.MET.SPCChartUC" visible="N" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/HELP/SPC_UG_Eng.pdf"/>
     <item name="SPC ATT Control Chart" func="SPC_ATT_CONTROL_CHART" property="SPC_SELECT_CHART_TO_VIEW,SPC_CALC,SPC_CONFIGURATION,SPC_DEFAULT_CHART,SPC_CHART_DATA,OCAP_MODIFY,SPC_CUSTOM_CONTEXT,SPC_FIND_ANNOTATION,SAVE,FILTER,SPC_SHOW_EXCLUDED"   dll="DLLS/eSPC/BISTel.eSPC.Page.dll" classname="BISTel.eSPC.Page.ATT.Report.SPCChartUC" visible="N" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/HELP/SPC_UG_Eng.pdf"/>
     <item name="Ppk Report" func="SPC_PROCESS_CAPABILITY" property="SPC_VIEW_CHART,SPC_EXPORT,SORT"   dll="DLLS/eSPC/BISTel.eSPC.Page.dll" classname="BISTel.eSPC.Page.Report.ProcessCapabilityUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/HELP/SPC_UG_Eng.pdf"/>
@@ -38,5 +37,8 @@
   </menu>
   <menu name="Quality Control" func="ESPC_QUALITY_CONTROL" visible="F">
     <item name="Standard SPC Model" func="SPC_STANDARD_MODEL" property="SPC_ADD_STANDARD,SPC_SAVE,SPC_EXPORT,SPC_IMPORT,SPC_VIEW_HISTORY,SPC_APP_STATE" dll="DLLS/eSPC/BISTel.eSPC.Page.dll" classname="BISTel.eSPC.Page.QualityControl.StandardModelPUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/Help/SPC_UG_Eng.pdf"/>
+  </menu>
+  <menu name="Custom" func="ESPC_CUSTOM" visible="T">
+    <item name="Modeling Status Summary" func="MODELING_STATUS_SUMMARY" property="SPC_ADD_STANDARD,SPC_SAVE,SPC_EXPORT,SPC_IMPORT,SPC_VIEW_HISTORY,SPC_APP_STATE" dll="DLLS/eSPC_Custom/BISTel.eSPC.Custom.Page.dll" classname="BISTel.eSPC.Custom.Page.Modeling.ModelingStatusUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/Help/SPC_UG_Eng.pdf"/>
   </menu>
 </menus>

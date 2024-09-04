@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BISTel.eSPC.Custom.Page.Common
+{
+    public class CustomDefine
+    {
+        public const string CONDITION_SEARCH_KEY_TYPE = "EFDC_TYPE";
+        public const string CONDITION_SEARCH_KEY_CHART_TYPE = "EFDC_SPC_TYPE";
+        
+        public const string CONDITION_SEARCH_KEY_SITE = "EFDC_SITE";
+        public const string CONDITION_SEARCH_KEY_FAB = "EFDC_FAB";
+        public const string CONDITION_SEARCH_KEY_LINE = "EFDC_LINE";
+        public const string CONDITION_SEARCH_KEY_AREA = "EFDC_AREA";
+        public const string CONDITION_SEARCH_KEY_EQPMODEL = "EFDC_EQPMODEL";
+        public const string CONDITION_SEARCH_KEY_EQP = "EFDC_EQP_ID";
+        public const string CONDITION_SEARCH_KEY_MODULE = "EFDC_MODULENAME";
+        public const string CONDITION_SEARCH_KEY_GROUP_LEVEL = "GROUP_LEVEL";
+
+
+        public const string PAGE_KEY_MODELING_STATUS_UC = "SPC_MODELING_STATUS_SUMMARY_UC";
+        public const string PAGE_KEY_MODELING_STATUS_KEY = "HEADER_MODELING_STATUS_SUMMARY";
+        public const string PAGE_KEY_MODELING_STATUS_FDC_KEY = "HEADER_MODELING_STATUS_SUMMARY_FDC";
+        public const string PAGE_KEY_MODELING_STATUS_SPC_KEY = "HEADER_MODELING_STATUS_SUMMARY_SPC";
+        public const string BUTTONLIST_MODELING_STATUS_SUMMARY = "BTNLIST_MODELING_STATUS_SUMMARY";
+        public const string BUTTONLIST_MODELING_STATUS_SUMMARY_FDC = "BTNLIST_MODELING_STATUS_SUMMARY_FDC";
+        public const string BUTTONLIST_MODELING_STATUS_SUMMARY_SPC = "BTNLIST_MODELING_STATUS_SUMMARY_SPC";
+
+
+        public const string CHART_TYPE_FDC = "FDC";
+        public const string CHART_TYPE_SPC = "SPC";
+
+
+        public const string CHART_SUMMARY_LEVEL_AREA = "AREA";
+        public const string CHART_SUMMARY_LEVEL_MODEL = "Model";
+        public const string CHART_SUMMARY_LEVEL_EQP = "EQP";
+        public const string CHART_SUMMARY_LEVEL_CHAMBER = "Chamber";
+        public const string CHART_SUMMARY_LEVEL_RECIPE = "RECIPE";
+        public const string CHART_SUMMARY_LEVEL_SPC_MODEL_GROUP = "SPC Model Group";
+        public const string CHART_SUMMARY_LEVEL_MODEL_GROUP = "MODEL_GROUP";
+
+        public const string CONDITION_KEY_FORCE_REFRESH_YN = "FORCE_REFRESH_YN";
+    }
+}
