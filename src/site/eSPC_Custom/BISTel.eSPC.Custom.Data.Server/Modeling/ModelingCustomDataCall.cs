@@ -1099,5 +1099,36 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             return dsResult;
         }
+
+
+        public DataSet GetLatestOocTrxData(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                LinkedList queryParam = new LinkedList();
+                llstParam.SetSerialData(param);
+                sb.Append(" SELECT * FROM (                                             ");
+                sb.Append(" SELECT MODEL_CONFIG_RAWID,OOC_DTTS,RAWID FROM OOC_TRX_SPC   ");
+                sb.Append(" WHERE MODEL_CONFIG_RAWID = :MODEL_CONFIG_RAWID              ");
+                sb.Append(" ORDER BY OOC_DTTS DESC                                      ");
+                sb.Append(" ) WHERE ROWNUM =1                                           ");
+                queryParam.Add("MODEL_CONFIG_RAWID", llstParam["MODEL_CONFIG_RAWID"]);
+                dsReturn = this.Query(sb.ToString(), queryParam);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
     }
 }

@@ -70,6 +70,11 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return _dataCall.DeleteSPCModelInfo(param);
         }
 
+        public virtual DataSet GetLatestOocTrxData(byte[] param)
+        {
+            return _dataCall.GetLatestOocTrxData(param);
+        }
+
 
     }
 }

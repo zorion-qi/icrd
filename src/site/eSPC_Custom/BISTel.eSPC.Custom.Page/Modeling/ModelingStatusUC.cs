@@ -973,21 +973,31 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
 
                 //查找时间最近的一笔数据
-                //DataSet ds = _ws.GetLatestFaultTrxData(llst.GetSerialData());
+                llst.Add("MODEL_CONFIG_RAWID", selChartId[0]);
+                DataSet ds = _ws.GetLatestOocTrxData(llst.GetSerialData());
 
-                //if (!DSUtil.CheckRowCount(ds))
-                //{
-                //    base.MsgClose();
-                //    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA)));
-                //    return;
-                //}
+                string ocapRawid = string.Empty;
+                DateTime startTime = this._startTime, endTime = this._endTime;
+                if (!DSUtil.CheckRowCount(ds))
+                {
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA)));
+                    return;
+                }
+                else
+                {
+                    DateTime oocDtts = (DateTime)ds.Tables[0].Rows[0]["OOC_DTTS"];
+                    ocapRawid = ds.Tables[0].Rows[0]["RAWID"].ToString();
+                    startTime = oocDtts.AddHours(-12.0);
+                    endTime = oocDtts.AddHours(12.0);
+                }
 
                 //Link Trace Data
                 LinkedList pageInfo = new LinkedList();
                 pageInfo.Add(Definition.PAGE_LINK_CODE.SPC_MODEL_RAWID, selChartId[0]);
-                pageInfo.Add(Definition.PAGE_LINK_CODE.SPC_OCAP_RAWID, string.Empty);
-                pageInfo.Add(Definition.PAGE_LINK_CODE.START_DTTS, this._startTime);
-                pageInfo.Add(Definition.PAGE_LINK_CODE.END_DTTS, this._endTime);
+                pageInfo.Add(Definition.PAGE_LINK_CODE.SPC_OCAP_RAWID, ocapRawid);
+                pageInfo.Add(Definition.PAGE_LINK_CODE.START_DTTS, startTime);
+                pageInfo.Add(Definition.PAGE_LINK_CODE.END_DTTS, endTime);
                 pageInfo.Add(Definition.PAGE_LINK_CODE.MESSAGE_TYPE, Definition.PAGE_LINK_CODE.SHOW_SPC_CHART);
                 SendMessage("SPC_CONTROL_CHART", true, pageInfo, GetHashCode());
 

@@ -744,6 +744,21 @@ namespace eSPCCustomWebService
             }
             return bResult;
         }
+
+        [WebMethod]
+        public DataSet GetLatestOocTrxData(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetLatestOocTrxData(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
         #endregion
     }
 }
