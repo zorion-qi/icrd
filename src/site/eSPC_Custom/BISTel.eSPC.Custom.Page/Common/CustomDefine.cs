@@ -43,5 +43,12 @@ namespace BISTel.eSPC.Custom.Page.Common
         public const string CHART_SUMMARY_LEVEL_MODEL_GROUP = "MODEL_GROUP";
 
         public const string CONDITION_KEY_FORCE_REFRESH_YN = "FORCE_REFRESH_YN";
+
+
+        public const string CODE_CONFIG_MODELING_STATUS = "MODELING_STATUS_CONFIG";
+        public const string MODELING_STATUS_SHOW_DETAIL_LIMIT = "SHOW_DETAIL_LIMIT";
+        public const string MODELING_STATUS_FDC_REFRESH_COUNT_LIMIT = "FDC_REFRESH_COUNT";
+        public const string MODELING_STATUS_SPC_REFRESH_COUNT_LIMIT = "SPC_REFRESH_COUNT";
+        public const string MODELING_STATUS_REFRESH_INTERVAL = "REFRESH_INTERVAL";
     }
 }
