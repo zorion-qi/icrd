@@ -40,5 +40,6 @@
   </menu>
   <menu name="Custom" func="ESPC_CUSTOM" visible="T">
     <item name="Modeling Status Summary" func="MODELING_STATUS_SUMMARY" property="SPC_ADD_STANDARD,SPC_SAVE,SPC_EXPORT,SPC_IMPORT,SPC_VIEW_HISTORY,SPC_APP_STATE" dll="DLLS/eSPC_Custom/BISTel.eSPC.Custom.Page.dll" classname="BISTel.eSPC.Custom.Page.Modeling.ModelingStatusUC" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/Help/SPC_UG_Eng.pdf"/>
+    <item name="Model Runing Summary" func="MODEL_RUNING_SUMMARY" property="SPC_ADD_STANDARD,SPC_SAVE,SPC_EXPORT,SPC_IMPORT,SPC_VIEW_HISTORY,SPC_APP_STATE" dll="DLLS/eSPC_Custom/BISTel.eSPC.Custom.Page.dll" classname="BISTel.eSPC.Custom.Page.Report.ModelRuningSummary" visible="Y" mymenu="Y" icon="sample_icon_01.gif" onlyone="N" helpurl="Application/eSPC/Help/SPC_UG_Eng.pdf"/>
   </menu>
 </menus>

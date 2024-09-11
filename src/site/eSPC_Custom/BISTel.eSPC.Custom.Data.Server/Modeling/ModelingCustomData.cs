@@ -75,6 +75,35 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return _dataCall.GetLatestOocTrxData(param);
         }
 
+        public virtual DataSet GetTraceModelRuningSummary(byte[] param)
+        {
+            return _dataCall.GetTraceModelRuningSummary(param);
+        }
+
+        public virtual DataSet GetTraceModelDetailRuningSummary(byte[] param)
+        {
+            return _dataCall.GetTraceModelDetailRuningSummary(param);
+        }
+
+        public virtual DataSet GetTraceModelDetailLOWRuningSummary(byte[] param)
+        {
+            return _dataCall.GetTraceModelDetailLOWRuningSummary(param);
+        }
+
+        public virtual DataSet GetSpcModelRuningSummary(byte[] param)
+        {
+            return _dataCall.GetSpcModelRuningSummary(param);
+        }
+
+        public virtual DataSet GetSpcModelDetailRuningSummary(byte[] param)
+        {
+            return _dataCall.GetSpcModelDetailRuningSummary(param);
+        }
+
+        public virtual DataSet GetSpcModelDetailLOWRuningSummary(byte[] param)
+        {
+            return _dataCall.GetSpcModelDetailLOWRuningSummary(param);
+        }
 
     }
 }
