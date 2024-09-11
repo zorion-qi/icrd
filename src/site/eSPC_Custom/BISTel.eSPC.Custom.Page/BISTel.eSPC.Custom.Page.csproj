@@ -37,6 +37,9 @@
     <Reference Include="BISTel.eSPC.Common">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Common.dll</HintPath>
     </Reference>
+    <Reference Include="BISTel.eSPC.FacadeCallWS">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.eSPC.FacadeCallWS.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.eSPC.Page">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Page.dll</HintPath>
     </Reference>
@@ -175,6 +178,12 @@
     <Compile Include="Modeling\SPCCustomModelSavePopup.designer.cs">
       <DependentUpon>SPCCustomModelSavePopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Modeling\SPCModelingUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modeling\SPCModelingUC.Designer.cs">
+      <DependentUpon>SPCModelingUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Popup\ImportSPCModel.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -239,6 +248,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Modeling\SPCCustomModelSavePopup.resx">
       <DependentUpon>SPCCustomModelSavePopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modeling\SPCModelingUC.resx">
+      <DependentUpon>SPCModelingUC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Popup\ImportSPCModel.resx">
       <DependentUpon>ImportSPCModel.cs</DependentUpon>

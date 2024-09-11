@@ -39,3 +39,17 @@ D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-cl
 D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.application
 D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe
 D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.pdb
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.AssemblyReference.cache
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.Properties.Resources.resources
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.StartForm_V3.resources
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.GenerateResource.cache
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.pdb
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe.config
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe.manifest
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.application
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.exe
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\bin\Debug\EESDataManager.pdb
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.csproj.CoreCompileInputs.cache
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.exe.manifest
+D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\EESMain\src\EESDataManager\obj\Debug\EESDataManager.application

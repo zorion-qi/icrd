@@ -13,8 +13,8 @@
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <IsWebBootstrapper>true</IsWebBootstrapper>
-    <ManifestCertificateThumbprint>798E261B3F5A13407F676525F6A31159782AEC49</ManifestCertificateThumbprint>
-    <ManifestKeyFile>bistelcert_20200306-20230423.pfx</ManifestKeyFile>
+    <ManifestCertificateThumbprint>8A09A4A06AF75715F7C33B3715EE8626849CD42B</ManifestCertificateThumbprint>
+    <ManifestKeyFile>futurefabsign20221028-20251029.pfx</ManifestKeyFile>
     <GenerateManifests>true</GenerateManifests>
     <SignManifests>true</SignManifests>
     <StartupObject>
@@ -166,6 +166,7 @@
     </Compile>
     <None Include="app.config" />
     <None Include="bistelcert_20200306-20230423.pfx" />
+    <None Include="futurefabsign20221028-20251029.pfx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
