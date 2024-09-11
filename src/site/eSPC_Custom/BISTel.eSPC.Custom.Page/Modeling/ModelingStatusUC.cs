@@ -23,9 +23,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 	public partial class ModelingStatusUC : BasePageUCtrl
 	{
 
-		#region ::Const
-        #endregion
-
         #region ::Field
         private string _chartType = "FDC";
         private MultiLanguageHandler _mlthandler;
@@ -566,7 +563,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (check.ToUpper().Equals("TRUE"))
                         {
-                            selGroupItem.Add(bsprData.ActiveSheet.Cells[i, _iGroupValueColIndex].Value.ToString());
+                            object groupVal = bsprData.ActiveSheet.Cells[i, _iGroupValueColIndex].Value;
+
+                            if (groupVal == null)
+                            {
+                                selGroupItem.Add("UNDEFINE");
+                            }
+                            else
+                            {
+                                selGroupItem.Add(groupVal.ToString());
+                            }
                             string chartCount = bsprData.ActiveSheet.Cells[i, _iChartCountColIndex].Value.ToString();
 
                             selChartCount += Int32.Parse(chartCount);
@@ -853,9 +859,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     deleteFlag = MSGHandler.DialogQuestionResult("GENERAL_ASK_REMOVE", null, MessageBoxButtons.YesNo) == DialogResult.Yes;
                 }
 
-                //foreach (object obj in finalData)
+                if (!deleteFlag)
+                {
+                    return;
+                }
+
                 for (int i = 0; i < finalData.Count; i++)
                 {
+
                     LinkedList llst = (LinkedList)finalData[i];
                     ArrayList selChartId = GetItemInfo(ref llst, "SEL_CHART_ID");
                     ArrayList traceModelRefreshInfo = GetItemInfo(ref llst, "TRACE_REFRESH_INFO");
@@ -863,64 +874,66 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     ArrayList modelRawid = GetItemInfo(ref llst, "SPC_MODEL_RAWID");
                     ArrayList subChartId = GetItemInfo(ref llst, "SPC_SUB_CHART_ID");
 
-                    if (deleteFlag)
+                    if (selChartId.Count <= 0)
                     {
-                        base.MsgShow("Delete Data...");
-                        DataSet dsResult = null;
-                        LinkedList llstData = new LinkedList();
-                        llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                        if (CustomDefine.CHART_TYPE_FDC.Equals(this._chartType))
-                        {
-                            llstData.Add("CHART_ID", selChartId);
-                            dsResult = _ws.DeleteTraceModelInfo(llstData.GetSerialData());
-                        }
-                        else
-                        {
-                            if (modelRawid.Count > 0)
-                                llstData.Add(Definition.CONDITION_KEY_MODEL_RAWID, modelRawid);
-                            if (subChartId.Count > 0)
-                                llstData.Add("MODEL_CONFIG_RAWID", subChartId);
-                            dsResult = _ws.DeleteSPCModelInfo(llstData.GetSerialData());
-                        }
+                        continue;
+                    }
 
-                        if (DSUtil.GetResultSucceed(dsResult) == 0)
+                    base.MsgShow("Delete Data...");
+                    DataSet dsResult = null;
+                    LinkedList llstData = new LinkedList();
+                    llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                    if (CustomDefine.CHART_TYPE_FDC.Equals(this._chartType))
+                    {
+                        llstData.Add("CHART_ID", selChartId);
+                        dsResult = _ws.DeleteTraceModelInfo(llstData.GetSerialData());
+                    }
+                    else
+                    {
+                        if (modelRawid.Count > 0)
+                            llstData.Add(Definition.CONDITION_KEY_MODEL_RAWID, modelRawid);
+                        if (subChartId.Count > 0)
+                            llstData.Add("MODEL_CONFIG_RAWID", subChartId);
+                        dsResult = _ws.DeleteSPCModelInfo(llstData.GetSerialData());
+                    }
+
+                    if (DSUtil.GetResultSucceed(dsResult) == 0)
+                    {
+                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                        return;
+                    }
+
+
+                    for (int j = 0; j < traceModelRefreshInfo.Count; j++)
+                    {
+                        ((LinkedList)traceModelRefreshInfo[i]).Add(CustomDefine.CONDITION_KEY_FORCE_REFRESH_YN, forceRefresh ? Definition.VARIABLE_Y : Definition.VARIABLE_N);
+                    }
+
+                    if (CustomDefine.CHART_TYPE_FDC.Equals(this._chartType))
+                    {
+                        LinkedList lnkLst = new LinkedList();
+                        lnkLst.Add("MessageInformData", traceModelRefreshInfo);
+                        bool bResult = _ws.RefreshTraceModelSpecData(lnkLst.GetSerialData());
+                        if (!bResult)
                         {
-                            MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                            base.MsgClose();
+                            MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("SPC Model Refresh Failed！"));
                             return;
                         }
-
-
-                        for (int j = 0; j < traceModelRefreshInfo.Count; j++)
+                    }
+                    else
+                    {
+                        LinkedList lnkLst = new LinkedList();
+                        lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                        lnkLst.Add(Definition.CONDITION_KEY_FUNCTION, "remove");
+                        lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, selChartId);
+                        lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, mainYn);
+                        bool bResult = _ws.RefreshSPCModelSpecData(lnkLst.GetSerialData());
+                        if (!bResult)
                         {
-                            ((LinkedList)traceModelRefreshInfo[i]).Add(CustomDefine.CONDITION_KEY_FORCE_REFRESH_YN, forceRefresh ? Definition.VARIABLE_Y : Definition.VARIABLE_N);
-                        }
-
-                        if (CustomDefine.CHART_TYPE_FDC.Equals(this._chartType))
-                        {
-                            LinkedList lnkLst = new LinkedList();
-                            lnkLst.Add("MessageInformData", traceModelRefreshInfo);
-                            bool bResult = _ws.RefreshTraceModelSpecData(lnkLst.GetSerialData());
-                            if (!bResult)
-                            {
-                                base.MsgClose();
-                                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("SPC Model Refresh Failed！"));
-                                return;
-                            }
-                        }
-                        else
-                        {
-                            LinkedList lnkLst = new LinkedList();
-                            lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                            lnkLst.Add(Definition.CONDITION_KEY_FUNCTION, "remove");
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, selChartId);
-                            lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, mainYn);
-                            bool bResult = _ws.RefreshSPCModelSpecData(lnkLst.GetSerialData());
-                            if (!bResult)
-                            {
-                                base.MsgClose();
-                                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("SPC Model Refresh Failed！"));
-                                return;
-                            }
+                            base.MsgClose();
+                            MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("SPC Model Refresh Failed！"));
+                            return;
                         }
                     }
 
@@ -929,11 +942,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         try
                         {
                             System.Threading.Thread.Sleep(this._refreshInterval);
-                        }catch(Exception)
+                        }
+                        catch (Exception)
                         {
 
                         }
                     }
+
                 }
                 this.ClickDetailSearchButton();
 

@@ -759,6 +759,98 @@ namespace eSPCCustomWebService
             }
             return this._ds;
         }
+
+
+        [WebMethod]
+        public DataSet GetTraceModelRuningSummary(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetTraceModelRuningSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+
+        [WebMethod]
+        public DataSet GetTraceModelDetailRuningSummary(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetTraceModelDetailRuningSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetTraceModelDetailLOWRuningSummary(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetTraceModelDetailLOWRuningSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSpcModelRuningSummary(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetSpcModelRuningSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSpcModelDetailRuningSummary(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetSpcModelDetailRuningSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSpcModelDetailLOWRuningSummary(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetSpcModelDetailLOWRuningSummary(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
         #endregion
     }
 }

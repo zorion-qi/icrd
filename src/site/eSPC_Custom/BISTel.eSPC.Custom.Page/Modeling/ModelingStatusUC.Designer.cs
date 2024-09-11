@@ -134,8 +134,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bTitlePanel1.IsSelected = false;
             this.bTitlePanel1.Key = "";
             this.bTitlePanel1.Location = new System.Drawing.Point(3, 3);
-            this.bTitlePanel1.MaxControlName = "";
-            this.bTitlePanel1.MaxResizable = false;
+            this.bTitlePanel1.MaxControlName = "ModelingStatusUC";
+            this.bTitlePanel1.MaxResizable = true;
             this.bTitlePanel1.MaxVisibleStateForMaxNormal = false;
             this.bTitlePanel1.Name = "bTitlePanel1";
             this.bTitlePanel1.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
@@ -683,8 +683,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bTitlePanel2.IsSelected = false;
             this.bTitlePanel2.Key = "";
             this.bTitlePanel2.Location = new System.Drawing.Point(400, 3);
-            this.bTitlePanel2.MaxControlName = "";
-            this.bTitlePanel2.MaxResizable = false;
+            this.bTitlePanel2.MaxControlName = "ModelingStatusUC";
+            this.bTitlePanel2.MaxResizable = true;
             this.bTitlePanel2.MaxVisibleStateForMaxNormal = false;
             this.bTitlePanel2.Name = "bTitlePanel2";
             this.bTitlePanel2.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);

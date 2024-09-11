@@ -315,7 +315,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sb.Append(" PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,EQP_PARAM_ALIAS,SPEC_UNIT_CD,SPEC_TYPE_CD,INPUT_TYPE_CD,      ");
                     sb.Append(" ACTIVATE_YN,IDLE_CHECK_YN,SPEC_MODEL_GROUP_RAWID,DESCRIPTION,CREATE_DTTS,CREATE_BY,                ");
                     sb.Append(" LAST_UPDATE_DTTS,LAST_UPDATE_BY,FD_TYPE_CD,AUTO_SPEC_ENABLED_YN,CTT_SPEC_RAWID)                    ");
-                    sb.Append(" SELECT SEQ_EQP_TRACE_SPEC_HST_FDC.nextval,to_char(SYSDATE,'yyyy-MM-dd hh24:mi:ss') SPEC_VERSION,   ");
+                    sb.Append(" SELECT SEQ_EQP_TRACE_SPEC_HST_FDC.nextval,to_char(SYSDATE,'yyyy-MM-dd hh24:mi:ss.')||TO_CHAR(ROWNUM,'FM0000') SPEC_VERSION,   ");
                     sb.Append(" 'D' HST_TYPE_CD,RAWID SPEC_MST_RAWID,EQP_MODULE_ID,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,           ");
                     sb.Append(" EQP_PARAM_ALIAS,SPEC_UNIT_CD,SPEC_TYPE_CD,INPUT_TYPE_CD,ACTIVATE_YN,IDLE_CHECK_YN,                 ");
                     sb.Append(" SPEC_MODEL_GROUP_RAWID,DESCRIPTION,CREATE_DTTS,CREATE_BY,SYSDATE,:LAST_UPDATE_BY,          ");
@@ -335,7 +335,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sb.Append(" SHIFT_ENABLED_YN,COMPOSITE,CREATE_DTTS,CREATE_BY,LAST_UPDATE_DTTS,LAST_UPDATE_BY,    ");
                     sb.Append(" DESCRIPTION,INPUT_TYPE_CD,END_SETTLING_TIME,US_FAULT_LEVEL_CD,UC_FAULT_LEVEL_CD,     ");
                     sb.Append(" LC_FAULT_LEVEL_CD,LS_FAULT_LEVEL_CD,OCAP_ENABLED)                                    ");
-                    sb.Append(" SELECT SEQ_EQP_TRACE_MTSPEC_HST_FDC.nextval RAWID,to_char(SYSDATE,'yyyy-MM-dd hh24:mi:ss') SPEC_VERSION,'D' HST_TYPE_CD,   ");
+                    sb.Append(" SELECT SEQ_EQP_TRACE_MTSPEC_HST_FDC.nextval RAWID,to_char(SYSDATE,'yyyy-MM-dd hh24:mi:ss.')||TO_CHAR(ROWNUM,'FM0000') SPEC_VERSION,'D' HST_TYPE_CD,   ");
                     sb.Append(" EQP_TRACE_SPEC_RAWID SPEC_MST_RAWID,EQP_TRACE_SPEC_RAWID,BAND_ORDER,INTERLOCK_YN,     ");
                     sb.Append(" TARGET,UHL,USL,UCL,LCL,LSL,LHL,START_SETTLING_TIME,ACTIVATION_TIME,FAULT_RULE_X,      ");
                     sb.Append(" FAULT_RULE_Y,DRIFT_ENABLED_YN,SHIFT_ENABLED_YN,COMPOSITE,CREATE_DTTS,CREATE_BY,       ");
@@ -356,7 +356,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sb.Append(" USL,UCL,LCL,LSL,LHL,DRIFT_ENABLED_YN,SHIFT_ENABLED_YN,COMPOSITE,US_FAULT_LEVEL_CD,    ");
                     sb.Append(" UC_FAULT_LEVEL_CD,LC_FAULT_LEVEL_CD,LS_FAULT_LEVEL_CD,OCAP_ENABLED)                   ");
                     sb.Append(" SELECT SEQ_TRACE_PATTERN_HST_FDC.nextval RAWID,                                       ");
-                    sb.Append(" to_char(SYSDATE,'yyyy-MM-dd hh24:mi:ss') SPEC_VERSION,'D' HST_TYPE_CD,                ");
+                    sb.Append(" to_char(SYSDATE,'yyyy-MM-dd hh24:mi:ss.')||TO_CHAR(ROWNUM,'FM0000') SPEC_VERSION,'D' HST_TYPE_CD,                ");
                     sb.Append(" EQP_TRACE_SPEC_RAWID SPEC_MST_RAWID,EQP_TRACE_SPEC_RAWID,INTERLOCK_YN,FAULT_RULE_X,   ");
                     sb.Append(" FAULT_RULE_Y,START_SETTLING_TIME,ACTIVATION_TIME,PATTERN_DATA,CREATE_DTTS,CREATE_BY,  ");
                     sb.Append(" SYSDATE,:LAST_UPDATE_BY,DESCRIPTION,INPUT_TYPE_CD,PATTERN_TYPE_CD,            ");
@@ -479,7 +479,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
                 sb.Append(" WITH MODEL_INFO AS (                                                                          ");
                 sb.Append(" 	SELECT A.*,B.AREA,C.GROUP_NAME FROM MODEL_MST_SPC A JOIN AREA_MST_PP B ON A.AREA_RAWID = B.RAWID       ");
-                sb.Append(" 	JOIN MODEL_GROUP_MST_SPC C ON A.GROUP_RAWID = C.RAWID        ");
+                sb.Append(" 	LEFT JOIN MODEL_GROUP_MST_SPC C ON A.GROUP_RAWID = C.RAWID  WHERE 1=1      ");
                 if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
                 {
                     string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
@@ -508,7 +508,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 }
                 sb.Append(" ),                                                                                            ");
                 sb.Append(" MODEL_CONFIG AS(                                                                              ");
-                sb.Append(" 	SELECT B.*,A.AREA,A.AREA_RAWID,A.EQP_MODEL,A.SPC_MODEL_NAME,A.GROUP_NAME,A.GROUP_RAWID    ");
+                sb.Append(" 	SELECT B.*,A.AREA,A.AREA_RAWID,A.EQP_MODEL,A.SPC_MODEL_NAME,NVL(A.GROUP_NAME,'UNDEFINE') GROUP_NAME,A.GROUP_RAWID    ");
                 sb.Append(" 	FROM MODEL_INFO A JOIN MODEL_CONFIG_MST_SPC B ON A.RAWID = B.MODEL_RAWID                  ");
                 sb.Append(" ),                                                                                            ");
                 sb.Append(" GROUP_ITEM AS(                                                                                ");
@@ -623,22 +623,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
                 sb.Append(" WITH MODEL_INFO AS (                                                                          ");
                 sb.Append(" 	SELECT A.*,B.AREA,C.GROUP_NAME FROM MODEL_MST_SPC A JOIN AREA_MST_PP B ON A.AREA_RAWID = B.RAWID       ");
-                sb.Append(" 	JOIN MODEL_GROUP_MST_SPC C ON A.GROUP_RAWID = C.RAWID        ");
+                sb.Append(" 	LEFT JOIN MODEL_GROUP_MST_SPC C ON A.GROUP_RAWID = C.RAWID  WHERE 1=1       ");
+
+                
+
                 if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
                 {
                     string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
                     if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
                     {
                         sb.AppendFormat(" AND A.LOCATION_RAWID IN ({0}) ", line);
-                    }
-                }
-
-                if (llstParam["GROUP_RAWID"] != null)
-                {
-                    string group = _commondata.MakeVariablesList((ArrayList)llstParam["GROUP_RAWID"]);
-                    if (!string.IsNullOrEmpty(group) && !group.Equals(Definition.VARIABLE_ALL))
-                    {
-                        sb.AppendFormat(" AND A.GROUP_RAWID IN ({0}) ", group);
                     }
                 }
 
@@ -659,9 +653,39 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         sb.AppendFormat(" AND A.EQP_MODEL IN ({0}) ", eqpModel);
                     }
                 }
+
+                if (llstParam["GROUP_RAWID"] != null)
+                {
+                    bool isContainUndefine = false;
+                    ArrayList groupArray = (ArrayList)llstParam["GROUP_RAWID"];
+
+                    if (groupArray.Contains("UNDEFINE"))
+                    {
+                        isContainUndefine = true;
+                        groupArray.Remove("UNDEFINE");
+                    }
+                    StringBuilder groupWhere = new StringBuilder();
+                    if (groupArray.Count > 0)
+                    {
+                        string group = _commondata.MakeVariablesList((ArrayList)llstParam["GROUP_RAWID"]);
+                        groupWhere.AppendFormat(" A.GROUP_RAWID IN ({0}) ", group);
+                    }
+
+                    if (isContainUndefine)
+                    {
+                        if (groupWhere.Length > 0)
+                        {
+                            groupWhere.Append(" OR ");
+                        }
+
+                        groupWhere.Append(" TRIM(A.GROUP_RAWID) IS NULL ");
+                    }
+
+                    sb.AppendFormat("AND ( {0} )", groupWhere);
+                }
                 sb.Append(" ),                                                                                            ");
                 sb.Append(" MODEL_CONFIG AS(                                                                              ");
-                sb.Append(" 	SELECT B.*,A.AREA,A.AREA_RAWID,A.EQP_MODEL,A.SPC_MODEL_NAME,A.GROUP_NAME,A.GROUP_RAWID    ");
+                sb.Append(" 	SELECT B.*,A.AREA,A.AREA_RAWID,A.EQP_MODEL,A.SPC_MODEL_NAME,NVL(A.GROUP_NAME,'UNDEFINE') GROUP_NAME,A.GROUP_RAWID    ");
                 sb.Append(" 	FROM MODEL_INFO A JOIN MODEL_CONFIG_MST_SPC B ON A.RAWID = B.MODEL_RAWID                  ");
                 sb.Append(" ),                                                                                            ");
                 sb.Append(" DETAIL_CONFIG AS(                                                                             ");
@@ -741,10 +765,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 }
                 sb.Append(" 	A.SPC_MODEL_NAME,A.RAWID,A.PARAM_ALIAS,A.MAIN_YN,A.INTERLOCK_YN,                          ");
                 sb.Append(" 	A.ACTIVATION_YN,A.RAW_UCL, A.RAW_LCL,A.UPPER_SPEC,A.LOWER_SPEC,                           ");
-                sb.Append("     LISTAGG(DISTINCT b.CONTEXT_KEY || ':' || b.CONTEXT_VALUE ,                                ");
-                sb.Append("     ',') WITHIN GROUP ( ORDER BY b.CONTEXT_KEY) AS CONTEXT_INFO,                              ");
-                sb.Append("     LISTAGG(DISTINCT D.SPC_RULE_NO || ':' || D.OCAP_LIST,                                     ");
-                sb.Append("     ',') WITHIN GROUP ( ORDER BY D.SPC_RULE_NO, D.OCAP_LIST) AS RULE_INFO                     ");
+
+                sb.Append("     ' ' AS CONTEXT_INFO,                              ");
+                sb.Append("     ' ' AS RULE_INFO                     ");
+
+
+                //sb.Append("     LISTAGG(DISTINCT b.CONTEXT_KEY || ':' || b.CONTEXT_VALUE ,                                ");
+                //sb.Append("     ',') WITHIN GROUP ( ORDER BY b.CONTEXT_KEY) AS CONTEXT_INFO,                              ");
+                //sb.Append("     LISTAGG(DISTINCT D.SPC_RULE_NO || ':' || D.OCAP_LIST,                                     ");
+                //sb.Append("     ',') WITHIN GROUP ( ORDER BY D.SPC_RULE_NO, D.OCAP_LIST) AS RULE_INFO                     ");
+
                 sb.Append(" 	FROM MODEL_CONFIG A JOIN MODEL_CONTEXT_MST_SPC B ON A.RAWID = B.MODEL_CONFIG_RAWID        ");
                 sb.Append(" 	JOIN GROUP_ITEM C ON B.MODEL_CONFIG_RAWID = C.RAWID                                       ");
                 sb.Append(" 	JOIN MODEL_RULE_MST_SPC D ON A.RAWID = D.MODEL_CONFIG_RAWID                               ");
@@ -767,10 +797,15 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     }
                     sb.Append(" 	A.SPC_MODEL_NAME,A.RAWID,A.PARAM_ALIAS,                                                   ");
                     sb.Append(" 	A.MAIN_YN,A.INTERLOCK_YN,A.ACTIVATION_YN,A.RAW_UCL, A.RAW_LCL,A.UPPER_SPEC,A.LOWER_SPEC,  ");
-                    sb.Append(" 	LISTAGG(DISTINCT B.CONTEXT_KEY || ':' || B.CONTEXT_VALUE ,                                ");
-                    sb.Append(" 	',') WITHIN GROUP (  ORDER BY B.CONTEXT_KEY) AS CONTEXT_INFO,                             ");
-                    sb.Append(" 	LISTAGG(DISTINCT C.SPC_RULE_NO || ':' || C.OCAP_LIST, ',') WITHIN GROUP (                 ");
-                    sb.Append(" 	ORDER BY C.SPC_RULE_NO, C.OCAP_LIST) AS RULE_INFO                                         ");
+
+
+                    sb.Append(" 	' ' AS CONTEXT_INFO,                             ");
+                    sb.Append(" 	' ' AS RULE_INFO                                         ");
+
+                    //sb.Append(" 	LISTAGG(DISTINCT B.CONTEXT_KEY || ':' || B.CONTEXT_VALUE ,                                ");
+                    //sb.Append(" 	',') WITHIN GROUP (  ORDER BY B.CONTEXT_KEY) AS CONTEXT_INFO,                             ");
+                    //sb.Append(" 	LISTAGG(DISTINCT C.SPC_RULE_NO || ':' || C.OCAP_LIST, ',') WITHIN GROUP (                 ");
+                    //sb.Append(" 	ORDER BY C.SPC_RULE_NO, C.OCAP_LIST) AS RULE_INFO                                         ");
                     sb.Append(" 	FROM MODEL_CONFIG A JOIN MODEL_CONTEXT_MST_SPC B ON A.RAWID = B.MODEL_CONFIG_RAWID        ");
                     sb.Append(" 	JOIN MODEL_RULE_MST_SPC C ON A.RAWID = C.MODEL_CONFIG_RAWID                               ");
                     sb.Append(" 	WHERE B.MODEL_CONFIG_RAWID NOT IN (SELECT RAWID FROM DETAIL_CONFIG)                       ");
@@ -1130,5 +1165,909 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             return dsReturn;
         }
+
+
+        public DataSet GetTraceModelRuningSummary(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                llstParam.SetSerialData(param);
+                string groupColumn = string.Empty;
+                string groupLevel = llstParam["GROUP_LEVEL"].ToString();
+
+                if (Definition.CONDITION_KEY_AREA.Equals(groupLevel))
+                {
+                    groupColumn = groupLevel + " AS GROUP_LEVEL,AREA_RAWID AS GROUP_VALUE";
+                    groupLevel = groupLevel + ",AREA_RAWID";
+                }
+                else if (Definition.COL_CHAMBER.Equals(groupLevel))
+                {
+                    groupColumn = "ALIAS AS GROUP_LEVEL,a.EQP_MODULE_ID AS GROUP_VALUE";
+                    groupLevel = "ALIAS,a.EQP_MODULE_ID";
+                }
+                else if (Definition.COL_RECIPE_ID.Equals(groupLevel))
+                {
+                    groupColumn = "RECIPE_ID AS GROUP_LEVEL,RECIPE_ID AS GROUP_VALUE";
+                    groupLevel = "RECIPE_ID";
+                }
+                else
+                {
+                    groupColumn = groupLevel + " AS GROUP_LEVEL," + groupLevel + " AS GROUP_VALUE";
+                }
+
+                sb.Append(" WITH BASE_DATA AS (                                                  ");
+                sb.Append(" SELECT  SUBSTRATE_ID,                                                  ");
+                sb.Append(groupColumn);
+                sb.Append(" 	,SUM(CASE WHEN COALESCE(A.VALUE, 0) > COALESCE(A.USL, VALUE) OR COALESCE(A.VALUE, 0) < COALESCE(A.LSL, VALUE) THEN 1 ELSE 0 END) OOS,  ");
+                sb.Append(" 	SUM(CASE WHEN (COALESCE(A.VALUE, 0) <= COALESCE(A.USL, VALUE) AND COALESCE(A.VALUE, 0) > COALESCE(A.UCL, VALUE))                     ");
+                sb.Append(" 	OR (COALESCE(A.VALUE, 0) < COALESCE(A.LCL, VALUE) AND COALESCE(A.VALUE, 0) >= COALESCE(A.LSL, VALUE)) THEN 1 ELSE 0 END) AS OOC   ");
+                sb.Append(" FROM EQP_FAULT_TRX_FDC a JOIN EQP_MST_PP b ON a.EQP_MODULE_ID =b.MODULE_ID    ");
+                sb.Append(" JOIN AREA_MST_PP c ON b.AREA_RAWID =c.RAWID                         ");
+                sb.Append(" JOIN EQP_TRACE_SPEC_MST_FDC D ON A.TRACE_MODEL_RAWID =D.RAWID  WHERE 1=1     ");
+
+                // DateTime
+                DateTime dtStartTime = DateTime.Now.AddDays(-1);
+                DateTime dtEndTime = DateTime.Now;
+
+                if (llstParam[Definition.CONDITION_KEY_START_DTTS] != null)
+                {
+                    dtStartTime = (DateTime)llstParam[Definition.CONDITION_KEY_START_DTTS];
+                }
+                if (llstParam[Definition.CONDITION_KEY_END_DTTS] != null)
+                {
+                    dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
+                }
+
+                sb.AppendLine(" AND a.FAULT_DTTS > :START_DTTS ");
+                sb.AppendLine(" AND a.FAULT_DTTS <= :END_DTTS ");
+
+                LinkedList whereFieldData = new LinkedList();
+
+                whereFieldData.Add("START_DTTS", dtStartTime);
+                whereFieldData.Add("END_DTTS", dtEndTime);
+
+
+                if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
+                {
+                    string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
+                    if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.LOCATION_RAWID IN ({0}) ", line);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    string eqpId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_ID]);
+                    if (!string.IsNullOrEmpty(eqpId) && !eqpId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.EQP_ID IN ({0}) ", eqpId);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    string moduleId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_MODULE_ID]);
+                    if (!string.IsNullOrEmpty(moduleId) && !moduleId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND a.MODULE_ID IN ({0}) ", moduleId);
+                    }
+                }
+                sb.Append(" GROUP BY ").Append(groupLevel).Append(",SUBSTRATE_ID");
+                sb.Append(" ) ");
+                sb.Append(" SELECT GROUP_LEVEL,GROUP_VALUE,SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS, ");
+                sb.Append(" SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC FROM BASE_DATA ");
+                sb.Append("  GROUP BY GROUP_LEVEL,GROUP_VALUE ");
+
+
+
+                dsReturn = this.Query(sb.ToString(), whereFieldData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
+        public DataSet GetTraceModelDetailRuningSummary(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            StringBuilder whereSb = new StringBuilder();
+            try
+            {
+                llstParam.SetSerialData(param);
+
+
+                DateTime dtStartTime = DateTime.Now.AddDays(-1);
+                DateTime dtEndTime = DateTime.Now;
+
+                if (llstParam[Definition.CONDITION_KEY_START_DTTS] != null)
+                {
+                    dtStartTime = (DateTime)llstParam[Definition.CONDITION_KEY_START_DTTS];
+                }
+                if (llstParam[Definition.CONDITION_KEY_END_DTTS] != null)
+                {
+                    dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
+                }
+
+                LinkedList whereFieldData = new LinkedList();
+                if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
+                {
+                    string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
+                    if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.LOCATION_RAWID IN ({0}) ", line);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    string eqpId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_ID]);
+                    if (!string.IsNullOrEmpty(eqpId) && !eqpId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_ID IN ({0}) ", eqpId);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    string moduleId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_MODULE_ID]);
+                    if (!string.IsNullOrEmpty(moduleId) && !moduleId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.MODULE_ID IN ({0}) ", moduleId);
+                    }
+                }
+                sb.Append(" WITH WAFER_DATA AS (                                                                                                                  ");
+                sb.Append(" SELECT A.EQP_MODULE_ID,A.SUBSTRATE_ID FROM EQP_TRACE_TRX_FDC A                 ");
+                sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID =C.MODULE_ID                            ");
+                sb.Append(" 	WHERE ((A.START_DTTS >= :vSTART_DTTS_1                        ");
+                sb.Append(" 		AND A.START_DTTS <= :vEND_DTTS_1)                   ");
+                sb.Append(" 		OR (A.START_DTTS >= :vSTART_DTTS_2                    ");
+                sb.Append(" 			AND A.END_DTTS <= :vEND_DTTS_2)               ");
+                sb.Append(" 			OR (A.END_DTTS >= :vSTART_DTTS_3                ");
+                sb.Append(" 				AND A.END_DTTS < :vEND_DTTS_3))          ");
+                whereFieldData.Add("vSTART_DTTS_1", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_1", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_2", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_2", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_3", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_3", dtEndTime);
+                sb.Append(whereSb);
+                sb.Append(" GROUP BY A.EQP_MODULE_ID,A.SUBSTRATE_ID                                            ");
+                sb.Append(" ),                                            ");
+
+                sb.Append(" WAFER_COUNT AS (                                                                                                                  ");
+                sb.Append(" SELECT A.EQP_MODULE_ID,COUNT(1) WAFER_COUNT FROM WAFER_DATA A                 ");
+                sb.Append(" GROUP BY A.EQP_MODULE_ID                                            ");
+                sb.Append(" ),                                            ");
+
+                sb.Append(" BASE_DATA AS (                                                                                                                  ");
+                sb.Append(" SELECT                                                                                                                               ");
+                sb.Append(" 	B.RAWID,A.SUBSTRATE_ID,C.EQP_ID,B.EQP_MODULE_ID,C.ALIAS,                                                                                        ");
+                sb.Append(" 	B.EQP_PARAM_ALIAS,B.PRODUCT_ID,B.EQP_RECIPE_ID,B.EQP_STEP_ID,VALUE,USL,UCL,LCL,LSL,                                              ");
+                sb.Append(" 	CASE WHEN COALESCE(A.VALUE, 0) > COALESCE(A.USL, VALUE) OR COALESCE(A.VALUE, 0) < COALESCE(A.LSL, VALUE) THEN 1 ELSE 0 END OOS,  ");
+                sb.Append(" 	CASE WHEN (COALESCE(A.VALUE, 0) <= COALESCE(A.USL, VALUE) AND COALESCE(A.VALUE, 0) > COALESCE(A.UCL, VALUE))                     ");
+                sb.Append(" 	OR (COALESCE(A.VALUE, 0) < COALESCE(A.LCL, VALUE) AND COALESCE(A.VALUE, 0) >= COALESCE(A.LSL, VALUE)) THEN 1 ELSE 0 END AS OOC   ");
+                sb.Append(" FROM EQP_FAULT_TRX_FDC A                                                                                                             ");
+                sb.Append(" JOIN EQP_TRACE_SPEC_MST_FDC B ON A.TRACE_MODEL_RAWID =B.RAWID                                                                        ");
+                sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID = C.MODULE_ID                                                                                   ");
+                sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                                                                                         ");
+                
+                whereSb.AppendLine(" WHERE a.FAULT_DTTS > :START_DTTS ");
+                whereSb.AppendLine(" AND a.FAULT_DTTS <= :END_DTTS ");
+                whereFieldData.Add("START_DTTS", dtStartTime);
+                whereFieldData.Add("END_DTTS", dtEndTime);
+                sb.Append(whereSb);
+                
+                sb.Append(" ),FAULT_DATA AS (                                                                                             ");
+                sb.Append(" SELECT                                                                                                        ");
+                sb.Append(" 	RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,                    ");
+                sb.Append(" 	CASE WHEN SUM(OOS)>0 THEN 1 ELSE 0 END OOS,CASE WHEN SUM(OOS)<1 AND SUM(OOC)>0 THEN 1 ELSE 0 END  OOC     ");
+                sb.Append(" FROM BASE_DATA                                                                                                ");
+                sb.Append(" GROUP BY RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,SUBSTRATE_ID   ");
+                sb.Append(" ),FAULT_COUNT AS (                                                                                            ");
+                sb.Append(" SELECT                                                                                                        ");
+                sb.Append(" 	RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,                    ");
+                sb.Append(" 	SUM(OOS) OOS_COUNT,SUM(OOC) OOC_COUNT,COUNT(1) FAULT_COUNT FROM FAULT_DATA                               ");
+                sb.Append(" GROUP BY RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID                ");
+                sb.Append(")                                                ");
+
+                sb.Append(" SELECT                                                                                                                               ");
+                sb.Append(" 	RAWID,EQP_ID,FAULT_COUNT.EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,                                           ");
+                sb.Append(" 	 OOS_COUNT,OOC_COUNT,OOS_COUNT+OOC_COUNT AS OOC_OOS_COUNT,                                                ");
+                sb.Append(" 	ROUND(OOS_COUNT*100/WAFER_COUNT,2)||'%' OOS_RATIO,                                                        ");
+                sb.Append(" 	ROUND(OOC_COUNT*100/WAFER_COUNT,2)||'%' OOC_RATIO,                                                         ");
+                sb.Append(" 	ROUND((OOC_COUNT+OOS_COUNT)*100/WAFER_COUNT,2)||'%' OOC_OOS_RATIO                                                         ");
+                sb.Append(" FROM FAULT_COUNT LEFT JOIN  WAFER_COUNT ON FAULT_COUNT.EQP_MODULE_ID=WAFER_COUNT.EQP_MODULE_ID                ");
+                
+                dsReturn = this.Query(sb.ToString(), whereFieldData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
+        public DataSet GetTraceModelDetailLOWRuningSummary(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            StringBuilder whereSb = new StringBuilder();
+            try
+            {
+                llstParam.SetSerialData(param);
+
+                string type = llstParam["DATA_TYPE"].ToString();
+
+                DateTime dtStartTime = DateTime.Now.AddDays(-1);
+                DateTime dtEndTime = DateTime.Now;
+
+                if (llstParam[Definition.CONDITION_KEY_START_DTTS] != null)
+                {
+                    dtStartTime = (DateTime)llstParam[Definition.CONDITION_KEY_START_DTTS];
+                }
+                if (llstParam[Definition.CONDITION_KEY_END_DTTS] != null)
+                {
+                    dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
+                }
+
+                string groupColumn = string.Empty, dataGroupColumn = string.Empty;
+                string groupLevel = llstParam["GROUP_LEVEL"].ToString(), dataGroupLevel = string.Empty;
+                if (Definition.CONDITION_KEY_AREA.Equals(groupLevel))
+                {
+                    groupColumn = groupLevel + " AS GROUP_LEVEL,";
+                    dataGroupColumn = "D.AREA AS GROUP_LEVEL,";
+                    dataGroupLevel = "D.AREA";
+                }
+                else if (Definition.COL_CHAMBER.Equals(groupLevel))
+                {
+                    groupColumn = "ALIAS AS GROUP_LEVEL,";
+                    groupLevel = "ALIAS,EQP_MODULE_ID";
+                    dataGroupColumn = "C.ALIAS AS GROUP_LEVEL,";
+                    dataGroupLevel = "C.ALIAS,A.EQP_MODULE_ID";
+                }
+                else if (Definition.COL_RECIPE_ID.Equals(groupLevel))
+                {
+                    groupColumn = "EQP_RECIPE_ID AS GROUP_LEVEL,";
+                    groupLevel = "EQP_RECIPE_ID";
+                    dataGroupColumn = "A.RECIPE_ID AS GROUP_LEVEL,";
+                    dataGroupLevel = "A.RECIPE_ID";
+                }
+                else
+                {
+                    groupColumn = groupLevel + " AS GROUP_LEVEL,";
+                    dataGroupColumn = groupColumn;
+                    dataGroupLevel = groupLevel;
+                }
+
+                LinkedList whereFieldData = new LinkedList();
+                if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
+                {
+                    string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
+                    if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.LOCATION_RAWID IN ({0}) ", line);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    string eqpId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_ID]);
+                    if (!string.IsNullOrEmpty(eqpId) && !eqpId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_ID IN ({0}) ", eqpId);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    string moduleId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_MODULE_ID]);
+                    if (!string.IsNullOrEmpty(moduleId) && !moduleId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.MODULE_ID IN ({0}) ", moduleId);
+                    }
+                }
+                sb.Append(" WITH WAFER_DATA AS (                                                                                                                  ");
+                sb.Append(" SELECT ").Append(dataGroupColumn).Append(type);
+                sb.Append(" FROM EQP_TRACE_TRX_FDC A                                     ");
+                sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID =C.MODULE_ID            ");
+                sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                 ");
+                sb.Append(" 	WHERE ((A.START_DTTS >= :vSTART_DTTS_1                   ");
+                sb.Append(" 		AND A.START_DTTS <= :vEND_DTTS_1)                    ");
+                sb.Append(" 		OR (A.START_DTTS >= :vSTART_DTTS_2                   ");
+                sb.Append(" 			AND A.END_DTTS <= :vEND_DTTS_2)                  ");
+                sb.Append(" 			OR (A.END_DTTS >= :vSTART_DTTS_3                 ");
+                sb.Append(" 				AND A.END_DTTS < :vEND_DTTS_3))              ");
+                whereFieldData.Add("vSTART_DTTS_1", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_1", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_2", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_2", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_3", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_3", dtEndTime);
+                sb.Append(whereSb);
+                sb.Append(" GROUP BY ").Append(dataGroupLevel).Append(",").Append(type);
+                sb.Append(" ),                                                           ");
+
+                sb.Append(" WAFER_COUNT AS (                                                                                                                  ");
+                sb.Append(" SELECT A.GROUP_LEVEL,COUNT(1) WAFER_COUNT FROM WAFER_DATA A  ");
+                sb.Append(" GROUP BY A.GROUP_LEVEL                                       ");
+                sb.Append(" ),                                                           ");
+
+                sb.Append(" BASE_DATA AS (                                                                                                                  ");
+                sb.Append(" SELECT                                                                                                                               ");
+                sb.Append(" 	B.RAWID,A.").Append(type).Append(",C.EQP_ID,B.EQP_MODULE_ID,C.ALIAS,D.AREA,C.EQP_MODEL,                                                      ");
+                sb.Append(" 	B.EQP_PARAM_ALIAS,B.PRODUCT_ID,B.EQP_RECIPE_ID,B.EQP_STEP_ID,VALUE,USL,UCL,LCL,LSL,                                              ");
+                sb.Append(" 	CASE WHEN COALESCE(A.VALUE, 0) > COALESCE(A.USL, VALUE) OR COALESCE(A.VALUE, 0) < COALESCE(A.LSL, VALUE) THEN 1 ELSE 0 END OOS,  ");
+                sb.Append(" 	CASE WHEN (COALESCE(A.VALUE, 0) <= COALESCE(A.USL, VALUE) AND COALESCE(A.VALUE, 0) > COALESCE(A.UCL, VALUE))                     ");
+                sb.Append(" 	OR (COALESCE(A.VALUE, 0) < COALESCE(A.LCL, VALUE) AND COALESCE(A.VALUE, 0) >= COALESCE(A.LSL, VALUE)) THEN 1 ELSE 0 END AS OOC   ");
+                sb.Append(" FROM EQP_FAULT_TRX_FDC A                                                                                                             ");
+                sb.Append(" JOIN EQP_TRACE_SPEC_MST_FDC B ON A.TRACE_MODEL_RAWID =B.RAWID                                                                        ");
+                sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID = C.MODULE_ID                                                                                   ");
+                sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                                                                                         ");
+
+                whereSb.AppendLine(" WHERE a.FAULT_DTTS > :START_DTTS ");
+                whereSb.AppendLine(" AND a.FAULT_DTTS <= :END_DTTS ");
+                whereFieldData.Add("START_DTTS", dtStartTime);
+                whereFieldData.Add("END_DTTS", dtEndTime);
+                sb.Append(whereSb);
+
+                sb.Append(" ),FAULT_DATA AS (                                                                                             ");
+                sb.Append(" SELECT                                                                                                        ");
+                sb.Append(groupColumn).Append(type).Append(",");
+                sb.Append(" 	CASE WHEN SUM(OOS)>0 THEN 1 ELSE 0 END OOS,CASE WHEN SUM(OOS)<0 AND SUM(OOC)>0 THEN 1 ELSE 0 END  OOC     ");
+                sb.Append(" FROM BASE_DATA                                                                                                ");
+                sb.Append(" GROUP BY ").Append(groupLevel).Append(",").Append(type);
+                sb.Append(" ),FAULT_COUNT AS (                                                                                            ");
+                sb.Append(" SELECT                                                                                                        ");
+                sb.Append(" 	GROUP_LEVEL,SUM(OOS) OOS_COUNT,SUM(OOC) OOC_COUNT,COUNT(1) FAULT_COUNT FROM FAULT_DATA                    ");
+                sb.Append(" GROUP BY GROUP_LEVEL");
+                sb.Append(")                                                ");
+
+                sb.Append(" SELECT                                                                                                                               ");
+                sb.Append(" 	FAULT_COUNT.GROUP_LEVEL,OOS_COUNT,OOC_COUNT,OOS_COUNT+OOC_COUNT AS OOC_OOS_COUNT,                                                ");
+                sb.Append(" 	ROUND(OOS_COUNT*100/WAFER_COUNT,2)||'%' OOS_RATIO,                                                        ");
+                sb.Append(" 	ROUND(OOC_COUNT*100/WAFER_COUNT,2)||'%' OOC_RATIO,                                                         ");
+                sb.Append(" 	ROUND((OOC_COUNT+OOS_COUNT)*100/WAFER_COUNT,2)||'%' OOC_OOS_RATIO                                                         ");
+                sb.Append(" FROM FAULT_COUNT LEFT JOIN  WAFER_COUNT ON FAULT_COUNT.GROUP_LEVEL=WAFER_COUNT.GROUP_LEVEL                ");
+
+                dsReturn = this.Query(sb.ToString(), whereFieldData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
+
+        public DataSet GetSpcModelRuningSummary(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                llstParam.SetSerialData(param);
+                string groupColumn = string.Empty;
+                string groupLevel = llstParam["GROUP_LEVEL"].ToString();
+
+                if (Definition.CONDITION_KEY_AREA.Equals(groupLevel))
+                {
+                    groupColumn = "C." + groupLevel + " AS GROUP_LEVEL,B.AREA_RAWID AS GROUP_VALUE";
+                    groupLevel = "C." + groupLevel + ",b.AREA_RAWID";
+                }
+                else if (Definition.COL_CHAMBER.Equals(groupLevel))
+                {
+                    groupColumn = "b.ALIAS AS GROUP_LEVEL,b.MODULE_ID AS GROUP_VALUE";
+                    groupLevel = "b.ALIAS,b.MODULE_ID";
+                }
+                else if (Definition.COL_RECIPE_ID.Equals(groupLevel))
+                {
+                    groupColumn = "RECIPE_ID AS GROUP_LEVEL,RECIPE_ID AS GROUP_VALUE";
+                    groupLevel = "RECIPE_ID";
+                }
+                else
+                {
+                    groupColumn = "b." + groupLevel + " AS GROUP_LEVEL," + "b." + groupLevel + " AS GROUP_VALUE";
+                    groupLevel = "b." + groupLevel;
+                }
+                sb.Append(" WITH RULE_INFO AS (                                          ");
+                sb.Append(" SELECT rms.SPC_RULE_NO, LISTAGG(roms.OPTION_NAME, ',')       ");
+                sb.Append(" WITHIN GROUP (ORDER BY roms.RULE_OPTION_NO) AS RULE_OPTIONS  ");
+                sb.Append(" FROM RULE_MST_SPC rms LEFT JOIN RULE_OPT_MST_SPC roms        ");
+                sb.Append(" ON roms.RULE_RAWID = rms.RAWID GROUP BY rms.SPC_RULE_NO      ");
+                sb.Append(" ),                                                           ");
+                sb.Append(" BASE_DATA AS (                                               ");
+                sb.Append(" SELECT  SUBSTRATE_ID,                                        ");
+                sb.Append(groupColumn);
+                sb.Append(" 	,SUM(CASE WHEN INSTR(ro.RULE_OPTIONS, 'USL') > 0 OR INSTR(ro.RULE_OPTIONS, 'LSL') > 0 THEN 0 ELSE 1 END) OOC,  ");
+                sb.Append(" 	SUM(CASE WHEN INSTR(ro.RULE_OPTIONS, 'USL') > 0 OR INSTR(ro.RULE_OPTIONS, 'LSL') > 0 THEN 1 ELSE 0 END) OOS   ");
+                sb.Append(" FROM OOC_TRX_SPC a JOIN EQP_MST_PP b ON a.MODULE_ID =b.MODULE_ID    ");
+                sb.Append(" INNER JOIN MODEL_CONFIG_MST_SPC m ON a.MODEL_CONFIG_RAWID = m.RAWID                         ");
+                sb.Append(" JOIN AREA_MST_PP c ON b.AREA_RAWID =c.RAWID                         ");
+                sb.Append(" LEFT JOIN RULE_INFO ro ON a.RULE_NO = ro.SPC_RULE_NO  WHERE 1=1     ");
+
+                // DateTime
+                DateTime dtStartTime = DateTime.Now.AddDays(-1);
+                DateTime dtEndTime = DateTime.Now;
+
+                if (llstParam[Definition.CONDITION_KEY_START_DTTS] != null)
+                {
+                    dtStartTime = (DateTime)llstParam[Definition.CONDITION_KEY_START_DTTS];
+                }
+                if (llstParam[Definition.CONDITION_KEY_END_DTTS] != null)
+                {
+                    dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
+                }
+
+                sb.AppendLine(" AND a.OOC_DTTS > :START_DTTS ");
+                sb.AppendLine(" AND a.OOC_DTTS <= :END_DTTS ");
+
+                LinkedList whereFieldData = new LinkedList();
+
+                whereFieldData.Add("START_DTTS", dtStartTime);
+                whereFieldData.Add("END_DTTS", dtEndTime);
+
+
+                if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
+                {
+                    string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
+                    if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.LOCATION_RAWID IN ({0}) ", line);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    string eqpId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_ID]);
+                    if (!string.IsNullOrEmpty(eqpId) && !eqpId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND b.EQP_ID IN ({0}) ", eqpId);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    string moduleId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_MODULE_ID]);
+                    if (!string.IsNullOrEmpty(moduleId) && !moduleId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND a.MODULE_ID IN ({0}) ", moduleId);
+                    }
+                }
+                sb.Append(" GROUP BY ").Append(groupLevel).Append(",SUBSTRATE_ID");
+                sb.Append(" ) ");
+                sb.Append(" SELECT GROUP_LEVEL,GROUP_VALUE,SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS, ");
+                sb.Append(" SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC FROM BASE_DATA ");
+                sb.Append("  GROUP BY GROUP_LEVEL,GROUP_VALUE ");
+
+
+
+                dsReturn = this.Query(sb.ToString(), whereFieldData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
+        public DataSet GetSpcModelDetailRuningSummary(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            StringBuilder whereSb = new StringBuilder();
+            try
+            {
+                llstParam.SetSerialData(param);
+
+
+                DateTime dtStartTime = DateTime.Now.AddDays(-1);
+                DateTime dtEndTime = DateTime.Now;
+
+                if (llstParam[Definition.CONDITION_KEY_START_DTTS] != null)
+                {
+                    dtStartTime = (DateTime)llstParam[Definition.CONDITION_KEY_START_DTTS];
+                }
+                if (llstParam[Definition.CONDITION_KEY_END_DTTS] != null)
+                {
+                    dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
+                }
+
+                LinkedList whereFieldData = new LinkedList();
+                if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
+                {
+                    string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
+                    if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.LOCATION_RAWID IN ({0}) ", line);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    string eqpId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_ID]);
+                    if (!string.IsNullOrEmpty(eqpId) && !eqpId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_ID IN ({0}) ", eqpId);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    string moduleId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_MODULE_ID]);
+                    if (!string.IsNullOrEmpty(moduleId) && !moduleId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.MODULE_ID IN ({0}) ", moduleId);
+                    }
+                }
+
+                sb.Append(" WITH RULE_INFO AS (                                                                                                             ");
+                sb.Append(" SELECT RMS.SPC_RULE_NO, LISTAGG(ROMS.OPTION_NAME,                                                                               ");
+                sb.Append(" ',') WITHIN GROUP (ORDER BY ROMS.RULE_OPTION_NO) AS RULE_OPTIONS                                                                ");
+                sb.Append(" FROM RULE_MST_SPC RMS LEFT JOIN RULE_OPT_MST_SPC ROMS ON                                                                        ");
+                sb.Append(" 	ROMS.RULE_RAWID = RMS.RAWID GROUP BY RMS.SPC_RULE_NO                                                                        ");
+                sb.Append(" ),                                                                                                                              ");
+                sb.Append(" BASE_DATA AS (                                                                                                                  ");
+                sb.Append(" SELECT SUBSTRATE_ID,RULE_NO,MODEL_CONFIG_RAWID,A.MODULE_ID, AREA AS GROUP_LEVEL                                                 ");
+                sb.Append(" FROM OOC_TRX_SPC A JOIN EQP_MST_PP C ON A.MODULE_ID = C.MODULE_ID                                                               ");
+                sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                                                                                    ");
+
+                sb.AppendLine(" WHERE A.OOC_DTTS > :START_DTTS ");
+                sb.AppendLine(" AND A.OOC_DTTS <= :END_DTTS ");
+                whereFieldData.Add("START_DTTS", dtStartTime);
+                whereFieldData.Add("END_DTTS", dtEndTime);
+                sb.Append(whereSb);
+                sb.Append(" ),MODEL_MODULE_INFO AS (                                                                                                          ");
+                sb.Append(" SELECT MODEL_CONFIG_RAWID,MODULE_ID FROM BASE_DATA GROUP BY MODEL_CONFIG_RAWID,MODULE_ID                                        ");
+                sb.Append(" ),                                                                                                                              ");
+                sb.Append(" TRACE_DATA AS (                                                                                                                 ");
+                sb.Append(" SELECT A.SUBSTRATE_ID,A.EQP_MODULE_ID FROM EQP_TRACE_TRX_FDC A                                                                  ");
+                sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID = C.MODULE_ID                                                                              ");
+                sb.Append(" 	WHERE ((A.START_DTTS >= :vSTART_DTTS_1                        ");
+                sb.Append(" 		AND A.START_DTTS <= :vEND_DTTS_1)                   ");
+                sb.Append(" 		OR (A.START_DTTS >= :vSTART_DTTS_2                    ");
+                sb.Append(" 			AND A.END_DTTS <= :vEND_DTTS_2)               ");
+                sb.Append(" 			OR (A.END_DTTS >= :vSTART_DTTS_3                ");
+                sb.Append(" 				AND A.END_DTTS < :vEND_DTTS_3))          ");
+                whereFieldData.Add("vSTART_DTTS_1", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_1", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_2", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_2", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_3", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_3", dtEndTime); 
+                sb.Append(whereSb); 
+                sb.Append(" GROUP BY A.EQP_MODULE_ID, A.SUBSTRATE_ID                                                                                        ");
+                sb.Append(" ),                                                                                                                              ");
+                sb.Append(" DATA_COUNT AS (                                                                                                                 ");
+                sb.Append(" SELECT MODEL_CONFIG_RAWID,COUNT(1) DATA_COUNT FROM ( SELECT MODEL_CONFIG_RAWID,SUBSTRATE_ID                                     ");
+                sb.Append(" FROM MODEL_MODULE_INFO LEFT JOIN TRACE_DATA ON MODEL_MODULE_INFO.MODULE_ID=TRACE_DATA.EQP_MODULE_ID                             ");
+                sb.Append(" GROUP BY MODEL_CONFIG_RAWID,SUBSTRATE_ID )GROUP BY MODEL_CONFIG_RAWID                                                           ");
+                sb.Append(" ),                                                                                                                              ");
+                sb.Append(" FAULT_DATA AS (                                                                                                                 ");
+                sb.Append(" SELECT MC.RAWID,M.SPC_MODEL_NAME,MC.PARAM_ALIAS ,MC.MAIN_YN ,SUBSTRATE_ID,GROUP_LEVEL,                                          ");
+                sb.Append(" SUM(CASE WHEN INSTR(RO.RULE_OPTIONS, 'USL') > 0 OR INSTR(RO.RULE_OPTIONS, 'LSL') > 0 THEN 0 ELSE 1 END) OOC,                    ");
+                sb.Append(" SUM(CASE WHEN INSTR(RO.RULE_OPTIONS, 'USL') > 0 OR INSTR(RO.RULE_OPTIONS, 'LSL') > 0 THEN 1 ELSE 0 END) OOS                     ");
+                sb.Append(" FROM BASE_DATA A JOIN MODEL_CONFIG_MST_SPC MC ON A.MODEL_CONFIG_RAWID = MC.RAWID                                                ");
+                sb.Append(" JOIN MODEL_MST_SPC M ON MC.MODEL_RAWID =M.RAWID LEFT JOIN RULE_INFO RO ON A.RULE_NO = RO.SPC_RULE_NO                            ");
+                sb.Append(" GROUP BY MC.RAWID,M.SPC_MODEL_NAME,MC.PARAM_ALIAS,MC.MAIN_YN, SUBSTRATE_ID,GROUP_LEVEL	                                        ");
+                sb.Append(" ),                                                                                                                              ");
+                sb.Append(" FAULT_COUNT AS (                                                                                                                ");
+                sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,GROUP_LEVEL,SUM(OOS) OOS_COUNT,SUM(OOC) OOC_COUNT,COUNT(1) FAULT_COUNT FROM (  ");
+                sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,SUBSTRATE_ID,GROUP_LEVEL,                                                      ");
+                sb.Append(" SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS, SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC                                ");
+                sb.Append(" FROM FAULT_DATA GROUP BY RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN ,SUBSTRATE_ID,GROUP_LEVEL                                    ");
+                sb.Append(" )GROUP BY RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,GROUP_LEVEL                                                                 ");
+                sb.Append(" )                                                                                                                               ");
+                sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN ,GROUP_LEVEL,OOS_COUNT,OOC_COUNT,OOS_COUNT + OOC_COUNT AS OOC_OOS_COUNT,       ");
+                sb.Append(" ROUND(OOS_COUNT * 100 / DATA_COUNT, 2)|| '%' OOS_RATIO, ROUND(OOC_COUNT * 100 / DATA_COUNT, 2)|| '%' OOC_RATIO,                 ");
+                sb.Append(" ROUND((OOC_COUNT + OOS_COUNT)* 100 / DATA_COUNT, 2)|| '%' OOC_OOS_RATIO                                                         ");
+                sb.Append(" FROM FAULT_COUNT LEFT JOIN DATA_COUNT ON FAULT_COUNT.RAWID=MODEL_CONFIG_RAWID                                                   ");
+
+
+
+
+                dsReturn = this.Query(sb.ToString(), whereFieldData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
+        public DataSet GetSpcModelDetailLOWRuningSummary(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            StringBuilder whereSb = new StringBuilder();
+            try
+            {
+                llstParam.SetSerialData(param);
+
+                string type = llstParam["DATA_TYPE"].ToString();
+
+                DateTime dtStartTime = DateTime.Now.AddDays(-1);
+                DateTime dtEndTime = DateTime.Now;
+
+                if (llstParam[Definition.CONDITION_KEY_START_DTTS] != null)
+                {
+                    dtStartTime = (DateTime)llstParam[Definition.CONDITION_KEY_START_DTTS];
+                }
+                if (llstParam[Definition.CONDITION_KEY_END_DTTS] != null)
+                {
+                    dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
+                }
+
+                string groupColumn = string.Empty, dataGroupColumn = string.Empty;
+                string groupLevel = llstParam["GROUP_LEVEL"].ToString(), dataGroupLevel = string.Empty;
+                if (Definition.CONDITION_KEY_AREA.Equals(groupLevel))
+                {
+                    groupColumn = groupLevel + " AS GROUP_LEVEL,";
+                    dataGroupColumn = "D.AREA AS GROUP_LEVEL,";
+                    dataGroupLevel = "D.AREA";
+                }
+                else if (Definition.COL_CHAMBER.Equals(groupLevel))
+                {
+                    groupColumn = "ALIAS AS GROUP_LEVEL,";
+                    groupLevel = "ALIAS,EQP_MODULE_ID";
+                    dataGroupColumn = "C.ALIAS AS GROUP_LEVEL,";
+                    dataGroupLevel = "C.ALIAS,A.EQP_MODULE_ID";
+                }
+                else if (Definition.COL_RECIPE_ID.Equals(groupLevel))
+                {
+                    groupColumn = "EQP_RECIPE_ID AS GROUP_LEVEL,";
+                    groupLevel = "EQP_RECIPE_ID";
+                    dataGroupColumn = "A.RECIPE_ID AS GROUP_LEVEL,";
+                    dataGroupLevel = "A.RECIPE_ID";
+                }
+                else
+                {
+                    groupColumn = groupLevel + " AS GROUP_LEVEL,";
+                    dataGroupColumn = "C." + groupColumn;
+                    dataGroupLevel = groupLevel;
+                }
+
+                LinkedList whereFieldData = new LinkedList();
+                if (llstParam[Definition.CONDITION_KEY_LINE_RAWID] != null)
+                {
+                    string line = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_LINE_RAWID]);
+                    if (!string.IsNullOrEmpty(line) && !line.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.LOCATION_RAWID IN ({0}) ", line);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    string eqpId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_ID]);
+                    if (!string.IsNullOrEmpty(eqpId) && !eqpId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.EQP_ID IN ({0}) ", eqpId);
+                    }
+                }
+                if (llstParam[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    string moduleId = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_MODULE_ID]);
+                    if (!string.IsNullOrEmpty(moduleId) && !moduleId.Equals(Definition.VARIABLE_ALL))
+                    {
+                        whereSb.AppendFormat(" AND C.MODULE_ID IN ({0}) ", moduleId);
+                    }
+                }
+                sb.Append(" WITH RULE_INFO AS (                                                                                                             ");
+                sb.Append(" SELECT RMS.SPC_RULE_NO, LISTAGG(ROMS.OPTION_NAME,                                                                               ");
+                sb.Append(" ',') WITHIN GROUP (ORDER BY ROMS.RULE_OPTION_NO) AS RULE_OPTIONS                                                                ");
+                sb.Append(" FROM RULE_MST_SPC RMS LEFT JOIN RULE_OPT_MST_SPC ROMS ON                                                                        ");
+                sb.Append(" 	ROMS.RULE_RAWID = RMS.RAWID GROUP BY RMS.SPC_RULE_NO                                                                        ");
+                sb.Append(" ),                                                                                                                              ");
+                sb.Append(" WAFER_DATA AS (                                                                                                                 ");
+                sb.Append(" SELECT ").Append(dataGroupColumn).Append(type);
+                sb.Append(" FROM EQP_TRACE_TRX_FDC A                                     ");
+                sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID =C.MODULE_ID            ");
+                sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                 ");
+                sb.Append(" 	WHERE ((A.START_DTTS >= :vSTART_DTTS_1                   ");
+                sb.Append(" 		AND A.START_DTTS <= :vEND_DTTS_1)                    ");
+                sb.Append(" 		OR (A.START_DTTS >= :vSTART_DTTS_2                   ");
+                sb.Append(" 			AND A.END_DTTS <= :vEND_DTTS_2)                  ");
+                sb.Append(" 			OR (A.END_DTTS >= :vSTART_DTTS_3                 ");
+                sb.Append(" 				AND A.END_DTTS < :vEND_DTTS_3))              ");
+                whereFieldData.Add("vSTART_DTTS_1", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_1", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_2", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_2", dtEndTime);
+                whereFieldData.Add("vSTART_DTTS_3", dtStartTime);
+                whereFieldData.Add("vEND_DTTS_3", dtEndTime);
+                sb.Append(whereSb);
+                sb.Append(" GROUP BY ").Append(dataGroupLevel).Append(",").Append(type);
+                sb.Append(" ),                                                           ");
+
+                sb.Append(" WAFER_COUNT AS (                                                                                                                  ");
+                sb.Append(" SELECT A.GROUP_LEVEL,COUNT(1) WAFER_COUNT FROM WAFER_DATA A  ");
+                sb.Append(" GROUP BY A.GROUP_LEVEL                                       ");
+                sb.Append(" ),                                                           ");
+
+                sb.Append(" BASE_DATA AS (                                                                                                                  ");
+                sb.Append(" SELECT RULE_NO,MODEL_CONFIG_RAWID,A.MODULE_ID, ").Append(dataGroupColumn).Append(type);
+                sb.Append(" FROM OOC_TRX_SPC A JOIN EQP_MST_PP C ON A.MODULE_ID = C.MODULE_ID                                                               ");
+                sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                                                                                    ");
+
+                sb.AppendLine(" WHERE A.OOC_DTTS > :START_DTTS ");
+                sb.AppendLine(" AND A.OOC_DTTS <= :END_DTTS ");
+                whereFieldData.Add("START_DTTS", dtStartTime);
+                whereFieldData.Add("END_DTTS", dtEndTime);
+                sb.Append(whereSb);
+
+                sb.Append(" ),FAULT_DATA AS (                                                                                             ");
+                sb.Append(" SELECT ").Append(type).Append(",GROUP_LEVEL,                                                                                    ");
+                sb.Append(" SUM(CASE WHEN INSTR(RO.RULE_OPTIONS, 'USL') > 0 OR INSTR(RO.RULE_OPTIONS, 'LSL') > 0 THEN 0 ELSE 1 END) OOC,                    ");
+                sb.Append(" SUM(CASE WHEN INSTR(RO.RULE_OPTIONS, 'USL') > 0 OR INSTR(RO.RULE_OPTIONS, 'LSL') > 0 THEN 1 ELSE 0 END) OOS                     ");
+                sb.Append(" FROM BASE_DATA A JOIN MODEL_CONFIG_MST_SPC MC ON A.MODEL_CONFIG_RAWID = MC.RAWID                                                ");
+                sb.Append(" JOIN MODEL_MST_SPC M ON MC.MODEL_RAWID =M.RAWID LEFT JOIN RULE_INFO RO ON A.RULE_NO = RO.SPC_RULE_NO                            ");
+                sb.Append(" GROUP BY ").Append(type).Append(",GROUP_LEVEL                                                                                   ");
+                sb.Append(" ),FAULT_COUNT AS (                                                                                            ");
+                sb.Append(" SELECT GROUP_LEVEL,                                                                                                             ");
+                sb.Append(" SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS_COUNT, SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC_COUNT                    ");
+                sb.Append(" FROM FAULT_DATA GROUP BY GROUP_LEVEL                                                                                            ");
+                sb.Append(")                                                ");
+
+                sb.Append(" SELECT                                                                                                                               ");
+                sb.Append(" 	FAULT_COUNT.GROUP_LEVEL,OOS_COUNT,OOC_COUNT,OOS_COUNT+OOC_COUNT AS OOC_OOS_COUNT,                                                ");
+                sb.Append(" 	ROUND(OOS_COUNT*100/WAFER_COUNT,2)||'%' OOS_RATIO,                                                        ");
+                sb.Append(" 	ROUND(OOC_COUNT*100/WAFER_COUNT,2)||'%' OOC_RATIO,                                                         ");
+                sb.Append(" 	ROUND((OOC_COUNT+OOS_COUNT)*100/WAFER_COUNT,2)||'%' OOC_OOS_RATIO                                                         ");
+                sb.Append(" FROM FAULT_COUNT LEFT JOIN  WAFER_COUNT ON FAULT_COUNT.GROUP_LEVEL=WAFER_COUNT.GROUP_LEVEL                ");
+
+                dsReturn = this.Query(sb.ToString(), whereFieldData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
     }
 }
