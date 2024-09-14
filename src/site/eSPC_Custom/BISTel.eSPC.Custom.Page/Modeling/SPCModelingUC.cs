@@ -59,7 +59,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private int _ColIdx_PARAM_TYPE_CD = 0;
         private int _ColIdx_RULE_LIST = 0;
-        private int _ColIdx_OCAP_ACTION= 0;
+        private int _ColIdx_OCAP_ACTION = 0;
 
         private int _ColIdx_UPPER_SPEC = 0;
         private int _ColIdx_LOWER_SPEC = 0;
@@ -111,7 +111,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         //SPC-676 ChartDesc
         private int _ColIdx_CHART_DESCRIPTION = 0;
         private string _sSite = string.Empty;
-        private string _sFab  = string.Empty; //SPC-929
+        private string _sFab = string.Empty; //SPC-929
         private string _sLineRawid;
         private string _sLine;
         private string _sAreaRawid;
@@ -136,7 +136,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private bool _importcompleted = true;
 
         ArrayList _arrColConfig;
-        ArrayList _arrColContext; 
+        ArrayList _arrColContext;
         ArrayList _arrColOption;
         ArrayList _arrColAutoCalc;
         ArrayList _arrColRule;
@@ -168,12 +168,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         SPCCopySpec _popUp = null;
         eSPCCustomWebService.eSPCCustomWebService _wsSPCCustom = null;
 
-        //SPC-854 Louisyou  ContextMenu추가
+        //SPC-854 Louisyou  ContextMenu??
         MenuItem fiterHide;
         MenuItem freeze;
         MenuItem unfreeze;
         MenuItem filter;
-       
+
         private bool filterClicked = false;
 
         SpreadFilter _sfilter;
@@ -204,9 +204,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             BISTel.PeakPerformance.Client.CommonLibrary.GlobalDefinition.IsDeveloping = true;
 
-            this.KeyOfPage = this.GetType().FullName; // 필수 입력 (Key값을 받은 후 DC을 Active해주기 때문이다.
+            this.KeyOfPage = this.GetType().FullName; // ?? ?? (Key?? ?? ? DC? Active??? ????.
 
-            if (this.KeyOfPage != null )
+            if (this.KeyOfPage != null)
             {
                 if (this.KeyOfPage == "BISTel.eSPC.Page.Modeling.SPCModelingUC")
                 {
@@ -223,9 +223,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             try
             {
                 bUseComponent = Configuration.GetConfig("configuration/general/componentcondition").GetAttribute("isuse", false);
-                
+
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
@@ -368,7 +368,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dtSPCModelList.Rows.Add(row);
 
                 _llstSearchCondition.Add("SPC MODEL LIST", dtSPCModelList);
-                
+
                 if (ComponentCondition.GetInstance().Contains(Definition.CONDITION_SEARCH_KEY_GROUP_NAME))
                 {
                     DataTable dtGroup = dtTemp.Clone();
@@ -455,7 +455,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         LinkedList llstDynamicCondition = new LinkedList();
         public override void PageSearch(LinkedList llCondition)
         {
-            //초기화
+            //???
             this.InitializePageData();
             llstDynamicCondition = llCondition;
 
@@ -465,12 +465,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _sSite = dtSite.Rows[0][Definition.CONDITION_SEARCH_KEY_DISPLAYDATA].ToString();
             }
 
-            DataTable dtFab = (DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_FAB];            
+            DataTable dtFab = (DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_FAB];
             if (dtFab != null)
             {
-                _sFab = dtFab.Rows[0][Definition.CONDITION_SEARCH_KEY_DISPLAYDATA].ToString();                
+                _sFab = dtFab.Rows[0][Definition.CONDITION_SEARCH_KEY_DISPLAYDATA].ToString();
             }
-            
+
             DataTable dt = ((DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL]);
             while (dt != null && dt.Rows.Count > 1)
             {
@@ -479,7 +479,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             if (!llCondition.Contains(Definition.CONDITION_SEARCH_KEY_AREA))
             {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_AREA",null, null);
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_AREA", null, null);
                 return;
             }
 
@@ -536,7 +536,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         this._sSPCModelRawid = dtSPCModel.Rows[0][DCUtil.VALUE_FIELD].ToString();
                         this._sSPCModelName = dtSPCModel.Rows[0][DCUtil.DISPLAY_FIELD].ToString();
                         this._sEQPModel = dtEQPModel.Rows[0][DCUtil.VALUE_FIELD].ToString();
-                    }                    
+                    }
                 }
             }
             else
@@ -783,7 +783,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                             this.DynaminCondition.RefreshCondition(llstDynamicCondition);
 
-                            //초기화
+                            //???
                             this.ConfigListDataBinding();
 
                             Panel pnlDumy = new Panel();
@@ -801,9 +801,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             finally
             {
                 this.isCallByECOM = false;
-            }                        
+            }
         }
-        
+
         public void InitializeLayout()
         {
             this.bbtnCopyModel.Visible = false;
@@ -831,14 +831,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             if (!this.bsprData.ContextMenu.MenuItems.Contains(filter))
             {
-                //SPC-854 by Louisyou ContextMenu추가
+                //SPC-854 by Louisyou ContextMenu??
                 filter = new MenuItem("Filter");
                 filter.Click += new EventHandler(filter_Click);
                 this.bsprData.ContextMenu.MenuItems.Add(filter);
 
                 freeze = new MenuItem("Freeze");
                 freeze.Click += new EventHandler(freeze_Click);
-                this.bsprData.ContextMenu.MenuItems.Add(freeze);                
+                this.bsprData.ContextMenu.MenuItems.Add(freeze);
             }
             else
             {
@@ -863,7 +863,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.SetFilterVisible(false);
                 }
             }
-            
+
         }
 
         private void InitializeCode()
@@ -895,7 +895,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         this.bbtnList.Items.Add(Definition.ButtonKey.APPLY_STANDARD, true);
                         this.bbtnList.Show();
-                        //apply standard button 젤앞으로.
+                        //apply standard button ????.
                         BImageButton ibtn = this.bbtnList.Items[Definition.ButtonKey.APPLY_STANDARD];
 
                         int index = this.bbtnList.Items.ToArray().Select(s => s.Equals(ibtn)).ToList().FindIndex(s => s.Equals(true));
@@ -982,7 +982,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 return;
             }
-            
+
             if (_sLineRawid == null || _sAreaRawid == null || this._sEQPModel == null)
             {
                 MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SEARCH", null, null);
@@ -1052,7 +1052,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_REGION_SPREAD", null, null);
                 }
             }
-               
+
             else if (name.ToUpper().Equals("ACTIVE"))
             {
                 if (alSelectedRows.Count > 0 && this._ColIdx_ACTIVATION_YN != 0)
@@ -1093,7 +1093,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 spcConifgPopup.CONFIG_MODE = ConfigMode.DEFAULT;
                 spcConifgPopup.AREA_RAWID = this._sAreaRawid;
                 spcConifgPopup.LINE_RAWID = this._sLineRawid;
-                spcConifgPopup.EQP_MODEL = this._sEQPModel;                
+                spcConifgPopup.EQP_MODEL = this._sEQPModel;
 
                 if (isMETModelingPage)
                 {
@@ -1139,9 +1139,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     if (llstDynamicCondition.Contains(Definition.CONDITION_SEARCH_KEY_SPCMODEL))
                     {
                         DataTable dtSPCModel = (DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL];
-                        
+
                         this._sSPCGroupName = spcConifgPopup.GROUP_NAME;
-                        
+
                         dtSPCModel.Rows[0][DCUtil.VALUE_FIELD] = _sSPCModelRawid;
                         dtSPCModel.Rows[0][DCUtil.DISPLAY_FIELD] = _sSPCModelName;
                         dtSPCModel.Rows[0][COLUMN.GROUP_NAME] = _sSPCGroupName;
@@ -1170,7 +1170,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         if (llstDynamicCondition.Contains(Definition.CONDITION_KEY_GROUP_NAME))
                         {
                             DataTable dtSPCGroup = llstDynamicCondition[Definition.CONDITION_KEY_GROUP_NAME] as DataTable;
-                            
+
                             dtSPCGroup.Rows[0][DCUtil.VALUE_FIELD] = _sSPCGroupName;
                             dtSPCGroup.Rows[0][DCUtil.DISPLAY_FIELD] = _sSPCGroupName;
                         }
@@ -1192,7 +1192,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                     this.DynaminCondition.RefreshCondition(llstDynamicCondition);
 
-                    //초기화
+                    //???
                     this.ConfigListDataBinding();
 
                     Panel pnlDumy = new Panel();
@@ -1271,7 +1271,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 spcConfigPopup.EQP_MODEL = this._sEQPModel;
                 spcConfigPopup.GROUP_NAME = this._sSPCGroupName;
                 spcConfigPopup.CONFIG_RAWID = configRawId;
-                spcConfigPopup.ORIGINAL_DATA = this._dtTableOriginal;                
+                spcConfigPopup.ORIGINAL_DATA = this._dtTableOriginal;
 
                 if (isMETModelingPage)
                 {
@@ -1281,15 +1281,15 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     spcConfigPopup.MODELINGTYPE = "TRACE";
                 }
-                
+
                 spcConfigPopup.MAIN_YN = this.bsprData.GetCellText(iRowIndex, (int)iColIdx.MAIN_YN);
 
-                if (this.bsprData.ActiveSheet.RowCount > 1) //SubConfig 존재여부
+                if (this.bsprData.ActiveSheet.RowCount > 1) //SubConfig ????
                     spcConfigPopup.HAS_SUBCONFIGS = true;
 
-                //SPC-1859 Web Link 정보로 SPC Modeling Page를 Open 하는 기능 추가
+                //SPC-1859 Web Link ??? SPC Modeling Page? Open ?? ?? ??
                 spcConfigPopup.IS_CALLBY_ECOM = this.isCallByECOM;
-                
+
                 spcConfigPopup.InitializePopup();
 
                 DialogResult result = spcConfigPopup.ShowDialog();
@@ -1313,7 +1313,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             dtSPCGroup.Rows[0][DCUtil.VALUE_FIELD] = spcConfigPopup.GROUP_NAME;
                             dtSPCGroup.Rows[0][DCUtil.DISPLAY_FIELD] = spcConfigPopup.GROUP_NAME;
                             dtSPCGroup.Rows[0]["CHECKED"] = "F";
-                            
+
                             this.btxtSPCModelName.Text = dtModelMst.Rows[0][COLUMN.SPC_MODEL_NAME].ToString();
                             this._sSPCModelName = dtModelMst.Rows[0][COLUMN.SPC_MODEL_NAME].ToString();
                             this._sSPCGroupName = spcConfigPopup.GROUP_NAME;
@@ -1419,7 +1419,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         this.DynaminCondition.RefreshCondition(llstDynamicCondition);
 
-                        //초기화
+                        //???
 
                         this._sSPCModelRawid = string.Empty;
                         this._sSPCModelName = string.Empty;
@@ -1470,23 +1470,23 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 chartViewPop.GROUP_NAME = this._sSPCGroupName;
                 chartViewPop.ParamTypeCD = this.bsprData.GetCellText(iRowIndex, this._ColIdx_PARAM_TYPE_CD);
 
-                chartViewPop.ChartVariable.CHART_PARENT_MODE = CHART_PARENT_MODE.MODELING;                
+                chartViewPop.ChartVariable.CHART_PARENT_MODE = CHART_PARENT_MODE.MODELING;
                 chartViewPop.ChartVariable.LINE = this._sLine;
                 chartViewPop.ChartVariable.AREA = this._sArea;
                 chartViewPop.ChartVariable.SPC_MODEL = this._sSPCModelName;
                 chartViewPop.ChartVariable.PARAM_ALIAS = sParamAlias;
                 chartViewPop.ChartVariable.MODEL_CONFIG_RAWID = sConfigRawID;
-                
+
                 chartViewPop.InitializePopup();
 
                 chartViewPop.linkTraceDataViewEventPopup -= new eSPC.Page.Common.ChartViewPopup.LinkTraceDataViewEventHandlerPopup(chartViewPop_linkTraceDataViewEventPopup);
                 chartViewPop.linkTraceDataViewEventPopup += new eSPC.Page.Common.ChartViewPopup.LinkTraceDataViewEventHandlerPopup(chartViewPop_linkTraceDataViewEventPopup);
-                
+
                 chartViewPop.ShowDialog(this);
 
-                this._sSPCGroupName = chartViewPop.GROUP_NAME;                
+                this._sSPCGroupName = chartViewPop.GROUP_NAME;
             }
-            //added by enkim 2010.01.14 SPC Model Interlock 일괄 설정.
+            //added by enkim 2010.01.14 SPC Model Interlock ?? ??.
             else if (name.Equals(Definition.ButtonKey.SAVE))
             {
                 if (bsprData.ActiveSheet.RowCount <= 0) return;
@@ -1569,7 +1569,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                     for (int i = 0; i < this._dtTableOriginal.Rows.Count; i++)
                     {
-                        //바뀐 경우만 Check
+                        //?? ??? Check
                         if (_dtTableOriginal.Rows[i][COLUMN.CHART_ID].ToString() == _dtTemp.Rows[i][COLUMN.CHART_ID].ToString() &&
                             (
                                 (
@@ -1587,7 +1587,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                 (
                                     (_dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_TRUE || _dtTableOriginal.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_Y) &&
                                     (_dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_FALSE || _dtTemp.Rows[i][COLUMN.ACTIVATION_YN].ToString() == Definition.VARIABLE_N)
-                                ) 
+                                )
                             )
                            )
                         {
@@ -1649,22 +1649,31 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             this._dtTableOriginal.Rows[i][COLUMN.LOWER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RAW_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RAW_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RAW_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.RAW_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.STD_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.STD_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MA_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MA_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MA_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.MA_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MS_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MS_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MS_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.MS_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MR_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MR_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MR_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.MR_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString()
                             )
@@ -1716,7 +1725,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             arrTempZONE_C_UCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_C_UCL].ToString());
                             arrTempZONE_C_LCL.Add(_dtTemp.Rows[i][COLUMN.ZONE_C_LCL].ToString());
 
-                            if(this._dtTableOriginal.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() != _dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString())
+                            if (this._dtTableOriginal.Rows[i][COLUMN.CHART_DESCRIPTION].ToString() != _dtTemp.Rows[i][COLUMN.CHART_DESCRIPTION].ToString())
                             {
                                 bDescChange = true;
                             }
@@ -1727,22 +1736,31 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             this._dtTableOriginal.Rows[i][COLUMN.LOWER_CONTROL].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_CONTROL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RAW_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RAW_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RAW_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RAW_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.RAW_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.STD_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.STD_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.RANGE_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_MEAN_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_RANGE_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_UCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_LCL].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.EWMA_STD_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MA_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MA_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MA_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MA_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.MA_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MS_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MS_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MS_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MS_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.MS_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MR_UCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_UCL].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.MR_LCL].ToString() != _dtTemp.Rows[i][COLUMN.MR_LCL].ToString() ||
+                            this._dtTableOriginal.Rows[i][COLUMN.MR_CENTER_LINE].ToString() != _dtTemp.Rows[i][COLUMN.MR_CENTER_LINE].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.UPPER_TECHNICAL_LIMIT].ToString() ||
                             this._dtTableOriginal.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString() != _dtTemp.Rows[i][COLUMN.LOWER_TECHNICAL_LIMIT].ToString())
                             {
@@ -1753,20 +1771,20 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
 
                     // SPC-3177                    
-                    if(this.USE_STANDARD_MODEL && (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0))
+                    if (this.USE_STANDARD_MODEL && (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0))
                     {
                         if (!this.isValidByStandardForSave(arrTempRawID, arrTempSpecRawID)) return;
                     }
 
-                    if (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0 )
+                    if (arrTempRawID.Count > 0 || arrTempSpecRawID.Count > 0)
                     {
                         if (arrTempRawID.Count > 0)
                         {
-                            if(arrSuspensionChangeCnt.Count > 0)
+                            if (arrSuspensionChangeCnt.Count > 0)
                             {
                                 changedItems += "AlarmSuspensionConfig,";
                             }
-                            if(arrConfigChangeCnt.Count > 0)
+                            if (arrConfigChangeCnt.Count > 0)
                             {
                                 changedItems += "Config,";
                             }
@@ -1774,7 +1792,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             bool isMainActive = true;
                             for (int i = 0; i < this.bsprData.ActiveSheet.RowCount; i++)
                             {
-                                if ((this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_FALSE || this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_N) && 
+                                if ((this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_FALSE || this.bsprData.GetCellValue(i, this._ColIdx_ACTIVATION_YN).ToString() == Definition.VARIABLE_N) &&
                                     this.bsprData.GetCellText(i, (int)iColIdx.MAIN_YN) == Definition.VARIABLE_Y)
                                 {
                                     isMainActive = false;
@@ -1799,7 +1817,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempRawID);
                             lnkLst.Add(Definition.DynamicCondition_Condition_key.INTERLOCK_YN, arrTempInterlock);
                             lnkLst.Add(Definition.DynamicCondition_Condition_key.ACTIVATION_YN, arrTempActivation);
-                            if(USE_SUSPENSION_YN)
+                            if (USE_SUSPENSION_YN)
                             {
                                 lnkLst.Add(Definition.DynamicCondition_Condition_key.ALARM_SUSPENSION_YN, arrTempAlarmSuspension);
                             }
@@ -1808,9 +1826,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                             bool bResult = true;
 
-                            
+
                             //spc-977
-                            //Spec Limit 변경 없이 Activation, Interlock만 변경된 경우도 comment popup이 필요.  
+                            //Spec Limit ?? ?? Activation, Interlock? ??? ??? comment popup? ??.  
                             if (arrTempSpecRawID.Count < 1)
                             {
                                 SPCModelSavePopup popup = new SPCModelSavePopup(ModifyMode.SUB, "");
@@ -1847,8 +1865,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         {
                             if (bLimitChange)
                                 changedItems += "Limit,";
-                            
-                            if(bDescChange)
+
+                            if (bDescChange)
                                 changedItems += "ETC,";
 
                             LinkedList lnkLst = new LinkedList();
@@ -1898,7 +1916,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             lnkLst.Add(COLUMN.ZONE_C_UCL, arrTempZONE_C_UCL);
                             lnkLst.Add(COLUMN.ZONE_C_LCL, arrTempZONE_C_LCL);
                             lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                            
+
 
                             bool bResult = false;
 
@@ -1913,9 +1931,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                             base.MsgShow(COMMON_MSG.Save_Data);
 
-                            //spc-977 Activation, Interlock y/n 변경이 없고 spec limit 변경만 있는 경우는 앞에서 save message를 보여주지 않으므로 보여주고,
-                            //Limit과 Config가 동시에 변경되는 경우에는 Comment와 Changed Item이 함께 들어가므로 같이 Save함.
-                            if (arrTempRawID.Count >0)
+                            //spc-977 Activation, Interlock y/n ??? ?? spec limit ??? ?? ??? ??? save message? ???? ???? ????,
+                            //Limit? Config? ??? ???? ???? Comment? Changed Item? ?? ????? ?? Save?.
+                            if (arrTempRawID.Count > 0)
                             {
                                 llConfigList.Add(COLUMN.SAVE_COMMENT, popup.COMMENT);
                                 llConfigList.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
@@ -1926,8 +1944,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             lnkLst.Add(COLUMN.CHANGED_ITEMS, popup.CHANGED_ITEMS);
 
                             bResult = this._wsSPC.SaveSPCModelSpecData(lnkLst.GetSerialData());
-                            
-                            if(!bResult)
+
+                            if (!bResult)
                             {
                                 base.MsgClose();
                                 MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
@@ -1937,12 +1955,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         LinkedList llRawid = this.CheckRawidDuplicate(arrTempSpecRawID, arrTempRawID);
 
-                        //SPC-977 한꺼번에 VERSION 올림.
+                        //SPC-977 ???? VERSION ??.
                         bool bVersion = this._wsSPC.SetIncreaseVersion(llRawid.GetSerialData());
 
                         base.MsgClose();
                         MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
-                        
+
                         this.ConfigListDataBinding();
 
                         Panel pnlDumy = new Panel();
@@ -2027,7 +2045,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
 
                 spcConifgPopup.SESSIONDATA = this.sessionData;
-                
+
                 spcConifgPopup.URL = this.URL;
                 spcConifgPopup.PORT = this.Port;
                 spcConifgPopup.CONFIG_MODE = ConfigMode.SAVE_AS;
@@ -2067,7 +2085,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         dtSPCModel.Rows[0][DCUtil.DISPLAY_FIELD] = _sSPCModelName;
                         dtSPCModel.Rows[0][COLUMN.GROUP_NAME] = _sSPCGroupName;
 
-                        if(!dtSPCModel.Columns.Contains(COLUMN.LOCATION_RAWID))
+                        if (!dtSPCModel.Columns.Contains(COLUMN.LOCATION_RAWID))
                         {
                             dtSPCModel.Columns.Add(COLUMN.LOCATION_RAWID);
                         }
@@ -2076,10 +2094,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         {
                             dtSPCModel.Columns.Add(COLUMN.AREA_RAWID);
                         }
-    
+
                         dtSPCModel.Rows[0][COLUMN.LOCATION_RAWID] = _sLineRawid;
                         dtSPCModel.Rows[0][COLUMN.AREA_RAWID] = _sAreaRawid;
-                        
+
                     }
                     else
                     {
@@ -2104,7 +2122,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                     this.DynaminCondition.RefreshCondition(llstDynamicCondition);
 
-                    //초기화
+                    //???
                     this.ConfigListDataBinding();
 
                     Panel pnlDumy = new Panel();
@@ -2117,7 +2135,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 if (bsprData.ActiveSheet.RowCount <= 0) return;
 
                 int iRowIndex = -1;
-                
+
                 ArrayList alCheckRowIndex = this.bsprData.GetCheckedList(0);
 
                 if (alCheckRowIndex.Count == 0)
@@ -2125,7 +2143,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ROW", null, null);
                     return;
                 }
-                else if(alCheckRowIndex.Count ==1)
+                else if (alCheckRowIndex.Count == 1)
                 {
                     iRowIndex = (int)alCheckRowIndex[0];
                     string sConfigRawID = this.bsprData.GetCellText(iRowIndex, (int)iColIdx.CHART_ID);
@@ -2147,7 +2165,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     //SPC-929, KBLEE, END
                     //SPC-812
                     chartCalcPopup._sCalculation = false;
-                    chartCalcPopup.SApplicatioinName = this.ApplicationName;                    
+                    chartCalcPopup.SApplicatioinName = this.ApplicationName;
                     chartCalcPopup.IsMet = this.isMETModelingPage;
 
                     chartCalcPopup.InitializePopup();
@@ -2196,9 +2214,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     SPCMultiCalPop.InitializeMultiPopup();
                     SPCMultiCalPop.ShowDialog(this);
 
-                    this.ConfigListDataBinding();                    
+                    this.ConfigListDataBinding();
                 }
-                
+
             }
 
             else if (name.Equals(Definition.ButtonKey.BTN_HISTORY))
@@ -2274,7 +2292,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 lnkLst.Add(Definition.CONDITION_KEY_MODEL, dsStandard.Tables[0]);
 
                 dsStandard = _wsSPC.FindAndValidationStandardModel(lnkLst.GetSerialData());
-                
+
                 DataRow[] noMatchRows = dsStandard.Tables[0].Select(String.Format("{0}='{1}'", Definition.CONDITION_KEY_RESULT, Definition.VALID_STATE.NO_MATCH));
                 int noMatchCnt = noMatchRows == null ? 0 : noMatchRows.Length;
                 if (dsStandard.Tables[0].Rows.Count > noMatchCnt)
@@ -2294,7 +2312,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             l_failList.Add(rowIdx, chartId);
                             continue;
                         }
-                                               
+
                         try
                         {
                             ManualSpecOverwrite(dr[0], rowIdx);
@@ -2309,7 +2327,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
 
                     StringBuilder messageFormat = new StringBuilder();
-                    messageFormat.Append("Apply "+string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ADD_SPEC_SUCCESS_N), l_successList.Count));
+                    messageFormat.Append("Apply " + string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ADD_SPEC_SUCCESS_N), l_successList.Count));
                     messageFormat.AppendLine().Append(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_TODO_SAVE_OVERWRITE_SPEC));
 
                     this.MsgClose();
@@ -2331,28 +2349,28 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         }
 
         /// <summary>
-        /// 1. Standard 의 USL, LSL 로 Overwrite 한다.
-        /// 2. Spec Overwrite 시 기존 Mean Control / Raw Control Validation 후 보정
+        /// 1. Standard ? USL, LSL ? Overwrite ??.
+        /// 2. Spec Overwrite ? ?? Mean Control / Raw Control Validation ? ??
         /// </summary>
         private void ManualSpecOverwrite(DataRow dr, int rowIndex)
         {
             try
-            { 
-                // 1. Standard 의 USL, LSL 로 Overwrite 한다.
+            {
+                // 1. Standard ? USL, LSL ? Overwrite ??.
                 string usl = dr[Definition.CONDITION_KEY_STANDARD_USL].ToString();
                 string lsl = dr[Definition.CONDITION_KEY_STANDARD_LSL].ToString();
 
                 setManualCellText(rowIndex, _ColIdx_UPPER_SPEC, usl);
                 setManualCellText(rowIndex, _ColIdx_LOWER_SPEC, lsl);
 
-                // 2. Spec Overwrite 시 기존 Mean Control / Raw Control Validation 후 보정
+                // 2. Spec Overwrite ? ?? Mean Control / Raw Control Validation ? ??
                 double std_usl, std_lsl;
                 if (double.TryParse(usl, out std_usl) && double.TryParse(lsl, out std_lsl))
                 {
                     double dTarget = (std_usl + std_lsl) / 2;
-                    this.bsprData.SetCellText(rowIndex, this._ColIdx_TARGET, dTarget.ToString());//target 도 overwrite해줘야한다...
+                    this.bsprData.SetCellText(rowIndex, this._ColIdx_TARGET, dTarget.ToString());//target ? overwrite?????...
 
-                    // 2-1. mean_ucl > std.usl이면 mean_ucl=std.usl업데이트, mean_lcl < std.lsl이면 mean_lcl=std.lsl업데이트        
+                    // 2-1. mean_ucl > std.usl?? mean_ucl=std.usl????, mean_lcl < std.lsl?? mean_lcl=std.lsl????        
                     string mean_ucl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_UPPER_CONTROL].Text;
                     string mean_lcl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_LOWER_CONTROL].Text;
                     double d_m_ucl, d_m_lcl;
@@ -2371,7 +2389,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         d_m_lcl = std_lsl;
                     }
 
-                    // 2-2. raw_ucl > std.usl이면 raw_ucl=std.usl업데이트, raw_lcl < std.lsl이면 raw_lcl=std.lsl업데이트
+                    // 2-2. raw_ucl > std.usl?? raw_ucl=std.usl????, raw_lcl < std.lsl?? raw_lcl=std.lsl????
                     string raw_ucl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_RAW_UCL].Text;
                     string raw_lcl = this.bsprData.ActiveSheet.Cells[rowIndex, _ColIdx_RAW_LCL].Text;
                     double d_r_ucl, d_r_lcl;
@@ -2389,8 +2407,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         d_r_lcl = std_lsl;
                     }
 
-                    // 2-3. Overwrite 후 Lower, Upper비교하고 Validation 통과 되지않으면 Lower, Upper Standard Spec 반영 이경우  Center 도 overwrite.
-                    //      Validatoin 통과되었으나 하나라도 Overwrite된경우, 둘다 값이 있다면 Center변경
+                    // 2-3. Overwrite ? Lower, Upper???? Validation ?? ????? Lower, Upper Standard Spec ?? ???  Center ? overwrite.
+                    //      Validatoin ?????? ???? Overwrite???, ?? ?? ??? Center??
                     if (writeMeanUCL != writeMeanLCL && d_m_ucl < d_m_lcl)
                     {
                         setManualCellText(rowIndex, _ColIdx_UPPER_CONTROL, usl);
@@ -2400,7 +2418,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         double dMeanCenter = (d_m_ucl + d_m_lcl) / 2;
                         this.bsprData.SetCellText(rowIndex, this._ColIdx_CENTER_LINE, dMeanCenter.ToString());
-                    }                    
+                    }
                     else if (writeMeanUCL != writeMeanLCL && !string.IsNullOrEmpty(mean_ucl) && !string.IsNullOrEmpty(mean_lcl))
                     {
                         double dMeanCenter = (d_m_ucl + d_m_lcl) / 2;
@@ -2423,7 +2441,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         this.bsprData.SetCellText(rowIndex, this._ColIdx_RAW_CENTER_LINE, dRawCenter.ToString());
                     }
 
-                    // 2-4. 둘다 Overwrite된경우도 Center 변경
+                    // 2-4. ?? Overwrite???? Center ??
                     if (writeMeanUCL && writeMeanLCL)
                     {
                         double dMeanCenter = (d_m_ucl + d_m_lcl) / 2;
@@ -2434,7 +2452,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         double dRawCenter = (d_r_ucl + d_r_lcl) / 2;
                         this.bsprData.SetCellText(rowIndex, this._ColIdx_RAW_CENTER_LINE, dRawCenter.ToString());
                     }
-                    
+
                 }
             }
             catch (Exception ex)
@@ -2480,7 +2498,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 ds.AcceptChanges();
             }
-            catch(Exception ex) {
+            catch (Exception ex)
+            {
                 throw ex;
             }
 
@@ -2513,7 +2532,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
             finally
             {
-                this.bsprTempForImport.Visible = false;     // FarPoint.Win.Spread.FpSpread OpenExcel() 실행되면, Visible = true로 변경된다. (GrapeCity Spread ver. 12.45.20191.0)
+                this.bsprTempForImport.Visible = false;     // FarPoint.Win.Spread.FpSpread OpenExcel() ????, Visible = true? ????. (GrapeCity Spread ver. 12.45.20191.0)
             }
             if (!importResult)
             {
@@ -2538,7 +2557,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
             if (!IsFound)
             {
-                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_ID_NOT_EXIST", new string[]{rawId}, null);
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_ID_NOT_EXIST", new string[] { rawId }, null);
                 return;
             }
 
@@ -2629,7 +2648,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     rowIndexOfSpread = FindRowIndexOfSheet(row, this.bsprTempForImport.ActiveSheet, this.bsprData.ActiveSheet);
                     if (-1 == rowIndexOfSpread)
                     {
-                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_RAWID_NOT_EXIST", new string[]{rawId}, null);
+                        MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_RAWID_NOT_EXIST", new string[] { rawId }, null);
                         return;
                     }
 
@@ -2730,7 +2749,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private void ConfigListDataBinding()
         {
             try
-            {                
+            {
                 DataTable dt = ((DataTable)llstDynamicCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL]);
                 while (dt != null && dt.Rows.Count > 1)
                 {
@@ -2738,12 +2757,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
 
                 string strParamAlias = "";
-                //초기화
+                //???
                 _llstSearchCondition.Clear();
                 _llstSearchCondition.Add(Definition.CONDITION_KEY_MODEL_RAWID, this._sSPCModelRawid);
                 _llstSearchCondition.Add(Definition.VARIABLE_USE_COMMA, _bUseComma);
 
-                //Louis >> Cancle기능 추가
+                //Louis >> Cancle?? ??
                 EESProgressBar.ShowProgress(this, this._lang.GetMessage(Definition.LOADING_DATA), true);
 
                 AsyncCallHandler ach = new AsyncCallHandler(EESProgressBar.AsyncCallManager);
@@ -2754,7 +2773,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 if (!DSUtil.CheckRowCount(_dsSPCModeData, TABLE.MODEL_MST_SPC))
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_ALREADY_ELIMINATED",new string[]{ _sSPCModelName}, null);
+                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_ALREADY_ELIMINATED", new string[] { _sSPCModelName }, null);
                     return;
                 }
 
@@ -2838,7 +2857,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 int ColIdx_RULE_OCAP_LIST = dtRuleMst.Columns.IndexOf(COLUMN.OCAP_LIST);
 
 
-                //#01. SPC Model Chart List를 위한 Datatable 생성
+                //#01. SPC Model Chart List? ?? Datatable ??
                 DataTable dtSPCModelChartList = new DataTable();
 
                 dtSPCModelChartList.Columns.Add(COLUMN.SELECT, typeof(Boolean));
@@ -2848,7 +2867,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dtSPCModelChartList.Columns.Add(COLUMN.VERSION);
                 dtSPCModelChartList.Columns.Add(MODE);
 
-                //CONTEXT COLUMN 생성
+                //CONTEXT COLUMN ??
                 DataRow[] drConfigs = dtConfig.Select(COLUMN.MAIN_YN + " = 'Y'", COLUMN.RAWID);
 
                 if (drConfigs != null && drConfigs.Length > 0)
@@ -2861,41 +2880,54 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                 }
 
-                //MODEL 정보 COLUMN 생성
+                //MODEL ?? COLUMN ??
                 dtSPCModelChartList.Columns.Add(RULE_LIST);
                 dtSPCModelChartList.Columns.Add(OCAP_ACTION);
                 dtSPCModelChartList.Columns.Add(COLUMN.CHART_DESCRIPTION);
                 dtSPCModelChartList.Columns.Add(COLUMN.UPPER_SPEC);
                 dtSPCModelChartList.Columns.Add(COLUMN.LOWER_SPEC);
+                dtSPCModelChartList.Columns.Add(COLUMN.TARGET);
                 dtSPCModelChartList.Columns.Add(COLUMN.UPPER_CONTROL);
                 dtSPCModelChartList.Columns.Add(COLUMN.LOWER_CONTROL);
+                dtSPCModelChartList.Columns.Add(COLUMN.CENTER_LINE);
+
                 dtSPCModelChartList.Columns.Add(COLUMN.RAW_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.RAW_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.RAW_CENTER_LINE);
+
 
                 //added by enkim 2010.06.17  visible and edit column.
                 dtSPCModelChartList.Columns.Add(COLUMN.STD_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.STD_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.STD_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.RANGE_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.RANGE_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.RANGE_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.MA_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.MA_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.MA_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.MS_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.MS_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.MS_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.MR_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.MR_LCL);
+                dtSPCModelChartList.Columns.Add(COLUMN.MR_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.UPPER_TECHNICAL_LIMIT);
                 dtSPCModelChartList.Columns.Add(COLUMN.LOWER_TECHNICAL_LIMIT);
                 //added end
 
                 dtSPCModelChartList.Columns.Add(COLUMN.PARAM_TYPE_CD);
                 dtSPCModelChartList.Columns.Add(COLUMN.INTERLOCK_YN);
-                if(USE_SUSPENSION_YN)
+                if (USE_SUSPENSION_YN)
                 {
                     dtSPCModelChartList.Columns.Add(COLUMN.ALARM_SUSPENSION);
                 }
@@ -2907,17 +2939,17 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
 
                 //added by enkim 2010.06.17  invisible colum
-                dtSPCModelChartList.Columns.Add(COLUMN.TARGET);
-                dtSPCModelChartList.Columns.Add(COLUMN.CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.RAW_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.STD_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.RANGE_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.MA_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.MS_CENTER_LINE);
-                dtSPCModelChartList.Columns.Add(COLUMN.MR_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.TARGET);
+                
+                //dtSPCModelChartList.Columns.Add(COLUMN.RAW_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.STD_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.RANGE_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.EWMA_MEAN_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.EWMA_RANGE_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.EWMA_STD_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.MA_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.MS_CENTER_LINE);
+                //dtSPCModelChartList.Columns.Add(COLUMN.MR_CENTER_LINE);
                 dtSPCModelChartList.Columns.Add(COLUMN.STD);
                 dtSPCModelChartList.Columns.Add(COLUMN.ZONE_A_UCL);
                 dtSPCModelChartList.Columns.Add(COLUMN.ZONE_A_LCL);
@@ -2927,7 +2959,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dtSPCModelChartList.Columns.Add(COLUMN.ZONE_C_LCL);
 
                 //added end
-                
+
                 this._ColIdx_CHART_ID = dtSPCModelChartList.Columns.IndexOf(COLUMN.CHART_ID);
                 this._ColIdx_PARAM_ALIAS = dtSPCModelChartList.Columns.IndexOf(COLUMN.PARAM_ALIAS);
                 this._ColIdx_VERSION = dtSPCModelChartList.Columns.IndexOf(COLUMN.VERSION);
@@ -3005,7 +3037,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                 }
 
-                //#02. CONFIG MST에 생성된 CONTEXT COLUMN에 Data 입력
+                //#02. CONFIG MST? ??? CONTEXT COLUMN? Data ??
                 foreach (DataRow drConfig in dtConfig.Rows)
                 {
                     DataRow drChartList = dtSPCModelChartList.NewRow();
@@ -3013,7 +3045,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     drChartList[_ColIdx_CHART_ID] = drConfig[ColIdx_CONFIG_RAWID].ToString();
                     drChartList[_ColIdx_PARAM_ALIAS] = drConfig[ColIdx_CONFIG_PARAM_ALIAS].ToString();
                     drChartList[_ColIdx_MAIN_YN] = drConfig[ColIdx_CONFIG_MAIN_YN].ToString();
-                    //#Version이 Null 또는 Empty인 경우 대비 Check Logic 추가
+                    //#Version? Null ?? Empty? ?? ?? Check Logic ??
                     if (!string.IsNullOrEmpty(drConfig[ColIdx_CONFIG_VERSION].ToString()))
                     {
                         drChartList[_ColIdx_VERSION] = (1 + Convert.ToDouble(drConfig[ColIdx_CONFIG_VERSION].ToString()) / 100).ToString("N2");
@@ -3034,7 +3066,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                     foreach (DataRow drContext in drContexts)
                     {
-                        //2009-11-27 bskwon 추가 : Sub Model 상속 구조가 아닌경우 예외처리
+                        //2009-11-27 bskwon ?? : Sub Model ?? ??? ???? ????
                         if (!dtSPCModelChartList.Columns.Contains(drContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString()))
                         {
                             dtSPCModelChartList.Columns.Add(drContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString());
@@ -3043,18 +3075,21 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         drChartList[drContext[CoLIdx_CONTEXT_CONTEXT_KEY_NAME].ToString()] = drContext[CoLIdx_CONTEXT_CONTEXT_VALUE].ToString();
                     }
 
-                    //MODEL 정보                
+                    //MODEL ??                
                     drChartList[_ColIdx_CHART_DESCRIPTION] = drConfig[ColIdx_CONFIG_CHART_DESCRIPTON].ToString();
                     drChartList[_ColIdx_UPPER_SPEC] = drConfig[ColIdx_CONFIG_UPPER_SPEC].ToString();
                     drChartList[_ColIdx_LOWER_SPEC] = drConfig[ColIdx_CONFIG_LOWER_SPEC].ToString();
+                    drChartList[_ColIdx_TARGET] = drConfig[ColIdx_CONFIG_TARGET].ToString();
                     drChartList[_ColIdx_UPPER_CONTROL] = drConfig[ColIdx_CONFIG_UPPER_CONTROL].ToString();
                     drChartList[_ColIdx_LOWER_CONTROL] = drConfig[ColIdx_CONFIG_LOWER_CONTROL].ToString();
+                    drChartList[_ColIdx_CENTER_LINE] = drConfig[ColIdx_CONFIG_CENTER_LINE].ToString();
                     drChartList[_ColIdx_RAW_UCL] = drConfig[ColIdx_CONFIG_RAW_UCL].ToString();
                     drChartList[_ColIdx_RAW_LCL] = drConfig[ColIdx_CONFIG_RAW_LCL].ToString();
+                    drChartList[_ColIdx_RAW_CENTER_LINE] = drConfig[ColIdx_CONFIG_RAW_CENTER_LINE].ToString();
                     drChartList[_ColIdx_PARAM_TYPE_CD] = drConfig[ColIdx_CONFIG_PARAM_TYPE_CD].ToString();
                     drChartList[_ColIdx_INTERLOCK_YN] = _ComUtil.NVL(drConfig[ColIdx_CONFIG_INTERLOCK_YN], "N", true) == "Y" ? true : false;
 
-                    if(USE_SUSPENSION_YN)
+                    if (USE_SUSPENSION_YN)
                     {
                         drChartList[_ColIdx_ALARM_SUSPENSION] = _ComUtil.NVL(drConfig[ColIdx_CONFIG_ALARM_SUSPENSION], "N", true) == "Y" ? true : false;
                     }
@@ -3068,14 +3103,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     //added by enkim 2010.06.17
                     drChartList[_ColIdx_STD_UCL] = drConfig[ColIdx_CONFIG_STD_UCL].ToString();
                     drChartList[_ColIdx_STD_LCL] = drConfig[ColIdx_CONFIG_STD_LCL].ToString();
+                    drChartList[_ColIdx_STD_CENTER_LINE] = drConfig[ColIdx_CONFIG_STD_CENTER_LINE].ToString();
                     drChartList[_ColIdx_RANGE_UCL] = drConfig[ColIdx_CONFIG_RANGE_UCL].ToString();
                     drChartList[_ColIdx_RANGE_LCL] = drConfig[ColIdx_CONFIG_RANGE_LCL].ToString();
+                    drChartList[_ColIdx_RANGE_CENTER_LINE] = drConfig[ColIdx_CONFIG_RANGE_CENTER_LINE].ToString();
                     drChartList[_ColIdx_EWMA_MEAN_UCL] = drConfig[ColIdx_CONFIG_EWMA_M_UCL].ToString();
                     drChartList[_ColIdx_EWMA_MEAN_LCL] = drConfig[ColIdx_CONFIG_EWMA_M_LCL].ToString();
+                    drChartList[_ColIdx_EWMA_MEAN_CENTER_LINE] = drConfig[ColIdx_CONFIG_EWMA_M_CENTER_LINE].ToString();
                     drChartList[_ColIdx_EWMA_RANGE_UCL] = drConfig[ColIdx_CONFIG_EWMA_R_UCL].ToString();
                     drChartList[_ColIdx_EWMA_RANGE_LCL] = drConfig[ColIdx_CONFIG_EWMA_R_LCL].ToString();
+                    drChartList[_ColIdx_EWMA_RANGE_CENTER_LINE] = drConfig[ColIdx_CONFIG_EWMA_R_CENTER_LINE].ToString();
                     drChartList[_ColIdx_EWMA_STD_UCL] = drConfig[ColIdx_CONFIG_EWMA_S_UCL].ToString();
                     drChartList[_ColIdx_EWMA_STD_LCL] = drConfig[ColIdx_CONFIG_EWMA_S_LCL].ToString();
+                    drChartList[_ColIdx_EWMA_STD_CENTER_LINE] = drConfig[ColIdx_CONFIG_EWMA_S_CENTER_LINE].ToString();
                     drChartList[_ColIdx_MA_UCL] = drConfig[ColIdx_CONFIG_MA_UCL].ToString();
                     drChartList[_ColIdx_MA_LCL] = drConfig[ColIdx_CONFIG_MA_LCL].ToString();
                     drChartList[_ColIdx_MS_UCL] = drConfig[ColIdx_CONFIG_MS_UCL].ToString();
@@ -3114,7 +3154,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             if (i == 0)
                             {
                                 drChartList[_ColIdx_RULE_LIST] = string.Format("RULE{0}", drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO]);
-                                drChartList[_ColIdx_OCAP_ACTION] = string.Format("[{0},{1}]",drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][ColIdx_RULE_OCAP_LIST]);
+                                drChartList[_ColIdx_OCAP_ACTION] = string.Format("[{0},{1}]", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][ColIdx_RULE_OCAP_LIST]);
                             }
                             else
                             {
@@ -3127,18 +3167,18 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                     drChartList[_ColIdx_RULE_LIST] = string.Format("{0};RULE{1}", drChartList[_ColIdx_RULE_LIST], drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO]);
                                 }
 
-                                drChartList[_ColIdx_OCAP_ACTION] = string.Format("{0},[RULE{1},{2}]", drChartList[_ColIdx_OCAP_ACTION], drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO],drRuleMsts[i][ColIdx_RULE_OCAP_LIST]);
+                                drChartList[_ColIdx_OCAP_ACTION] = string.Format("{0},[RULE{1},{2}]", drChartList[_ColIdx_OCAP_ACTION], drRuleMsts[i][ColIdx_RULE_SPC_RULE_NO], drRuleMsts[i][ColIdx_RULE_OCAP_LIST]);
                             }
                         }
                     }
 
                     dtSPCModelChartList.Rows.Add(drChartList);
-                }                              
+                }
 
                 dtSPCModelChartList.AcceptChanges();
 
                 this._dtTableOriginal = dtSPCModelChartList;
-                
+
                 bsprData.ClearHead();
                 bsprData.UseEdit = true;
                 bsprData.UseHeadColor = true;
@@ -3147,7 +3187,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 for (int i = 0; i < dtSPCModelChartList.Columns.Count; i++)
                 {
                     string sColumn = dtSPCModelChartList.Columns[i].ColumnName.ToString();
-                    
+
                     if (i == (int)iColIdx.SELECT || i == _ColIdx_ACTIVATION_YN || i == _ColIdx_INTERLOCK_YN || i == _ColIdx_ALARM_SUSPENSION)
                     {
                         this.bsprData.AddHead(i, sColumn, sColumn, 50, 20, null, null, null, ColumnAttribute.Null, ColumnType.CheckBox, null, null, null, false, true);
@@ -3157,8 +3197,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         this.bsprData.AddHead(i, "MEAN_UCL", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
                     }
                     else if (i == _ColIdx_LOWER_CONTROL)
-                    {                        
+                    {
                         this.bsprData.AddHead(i, "MEAN_LCL", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
+                    }
+                    else if (i == _ColIdx_CENTER_LINE)
+                    {
+                        this.bsprData.AddHead(i, "MEAN_CENTER_LINE", sColumn, 90, -1, null, null, null, ColumnAttribute.Null, ColumnType.Null, null, null, null, false, true);
                     }
                     else
                     {
@@ -3170,7 +3214,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 this.bsprData.DataSet = dtSPCModelChartList;
 
-                this.bsprData.Locked = true;                
+                this.bsprData.Locked = true;
                 this.bsprData.ActiveSheet.Columns[(int)iColIdx.SELECT].Locked = false;
                 this.bsprData.ActiveSheet.Columns[_ColIdx_CHART_DESCRIPTION, _ColIdx_LOWER_TECHNICAL_LIMIT].Locked = false;
                 this.bsprData.ActiveSheet.Columns[_ColIdx_ACTIVATION_YN].Locked = false;
@@ -3179,10 +3223,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     this.bsprData.ActiveSheet.Columns[_ColIdx_ALARM_SUSPENSION].Locked = false;
                 }
-                
-                this.bsprData.ActiveSheet.Columns[(int)iColIdx.PARAM_ALIAS].Visible = false;                                
+
+                this.bsprData.ActiveSheet.Columns[(int)iColIdx.PARAM_ALIAS].Visible = false;
                 this.bsprData.ActiveSheet.Columns[this._ColIdx_PARAM_TYPE_CD].Visible = false;
-                this.bsprData.ActiveSheet.Columns[this._ColIdx_TARGET, this.bsprData.ActiveSheet.Columns.Count - 1].Visible = false;
+                //this.bsprData.ActiveSheet.Columns[this._ColIdx_TARGET, this.bsprData.ActiveSheet.Columns.Count - 1].Visible = false;
 
                 //## Adjust column size
                 float preferredColumnWidth = 0;
@@ -3194,13 +3238,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         continue;
                     }
 
-                    if(cIdx == _ColIdx_SELECT)
+                    if (cIdx == _ColIdx_SELECT)
                     {
                         this.bsprData.ActiveSheet.Columns[cIdx].Width = 50;
                         continue;
                     }
 
-                    if(cIdx == _ColIdx_CHART_ID)
+                    if (cIdx == _ColIdx_CHART_ID)
                     {
                         this.bsprData.ActiveSheet.Columns[cIdx].Width = 75;
                         continue;
@@ -3217,13 +3261,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         this.bsprData.ActiveSheet.Columns[cIdx].Width = 150;
                         continue;
                     }
-                    
-                    if (cIdx == _ColIdx_UPPER_SPEC || cIdx == _ColIdx_LOWER_SPEC || 
+
+                    if (cIdx == _ColIdx_UPPER_SPEC || cIdx == _ColIdx_LOWER_SPEC ||
                         cIdx == _ColIdx_UPPER_CONTROL || cIdx == _ColIdx_LOWER_CONTROL ||
-                        cIdx == _ColIdx_RAW_UCL || cIdx == _ColIdx_RAW_LCL || 
-                        cIdx == _ColIdx_STD_UCL || cIdx == _ColIdx_STD_LCL || 
+                        cIdx == _ColIdx_RAW_UCL || cIdx == _ColIdx_RAW_LCL ||
+                        cIdx == _ColIdx_STD_UCL || cIdx == _ColIdx_STD_LCL ||
                         cIdx == _ColIdx_RANGE_UCL || cIdx == _ColIdx_RANGE_LCL ||
-                        cIdx == _ColIdx_EWMA_STD_UCL || cIdx == _ColIdx_EWMA_STD_LCL || 
+                        cIdx == _ColIdx_EWMA_STD_UCL || cIdx == _ColIdx_EWMA_STD_LCL ||
                         cIdx == _ColIdx_MA_UCL || cIdx == _ColIdx_MA_LCL ||
                         cIdx == _ColIdx_MS_UCL || cIdx == _ColIdx_MS_LCL ||
                         cIdx == _ColIdx_MR_UCL || cIdx == _ColIdx_MR_LCL ||
@@ -3273,7 +3317,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 this.SetPropertyModelInfomation(-1);
 
-                //MAIN은 첫번째 ROW에 배치하고 ROW HIGHLIGHT
+                //MAIN? ??? ROW? ???? ROW HIGHLIGHT
                 if (this.bsprData.GetCellText(0, (int)iColIdx.MAIN_YN).Equals("Y"))
                 {
                     this.bsprData.ActiveSheet.Rows[0].BackColor = Color.LightGreen; //Color.LemonChiffon;
@@ -3298,12 +3342,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
                     MSGHandler.DisplayMessage(MSGType.Error, ex.Message, null, null, true);
                 }
-                
+
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
             }
             finally
             {
-                EESProgressBar.CloseProgress(this);                
+                EESProgressBar.CloseProgress(this);
             }
         }
 
@@ -3496,7 +3540,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (!e.ColumnHeader && !e.RowHeader)
             {
                 this.SetPropertyModelInfomation(e.Row);
-                
+
                 if (e.Button == MouseButtons.Right)
                 {
                     this.bsprData.ActiveSheet.SetActiveCell(e.Row, e.Column);
@@ -3554,7 +3598,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             fiterHide = new MenuItem("Filter_Hide");
                             fiterHide.Click += new EventHandler(filter_Click);
                             this.bsprData.ContextMenu.MenuItems.Add(filter);
-                            
+
                         }
                         else if (this.bsprData.ContextMenu.MenuItems.Contains(filter))
                         {
@@ -3629,29 +3673,50 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                     }
 
-                    string sUSL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_UPPER_SPEC].Text.Trim();
-                    string sUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_UPPER_CONTROL].Text.Trim();
-                    string sRawUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_UCL].Text.Trim();
                     string sLSL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_LOWER_SPEC].Text.Trim();
+                    string sUSL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_UPPER_SPEC].Text.Trim();
+                    string sTarget = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_TARGET].Text.Trim();
+
+                    string sUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_UPPER_CONTROL].Text.Trim();
                     string sLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_LOWER_CONTROL].Text.Trim();
+                    string sCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_CENTER_LINE].Text.Trim();
+
                     string sRawLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_LCL].Text.Trim();
+                    string sRawUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_UCL].Text.Trim();
+                    string sRawCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_CENTER_LINE].Text.Trim();
 
                     string sRangeUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RANGE_UCL].Text.Trim();
                     string sRangeLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RANGE_LCL].Text.Trim();
+                    string sRangeCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RANGE_CENTER_LINE].Text.Trim();
+
                     string sSTDUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_STD_UCL].Text.Trim();
                     string sSTDLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_STD_LCL].Text.Trim();
+                    string sSTDCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_STD_CENTER_LINE].Text.Trim();
+
                     string sEWMAMEANUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_MEAN_UCL].Text.Trim();
                     string sEWMAMEANLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_MEAN_LCL].Text.Trim();
+                    string sEWMAMEANCENTER = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_MEAN_CENTER_LINE].Text.Trim();
+
                     string sEWMARANGEUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_RANGE_UCL].Text.Trim();
                     string sEWMARANGELCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_RANGE_LCL].Text.Trim();
+                    string sEWMARANGECENTER = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_RANGE_CENTER_LINE].Text.Trim();
+
                     string sEWMASTDUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_STD_UCL].Text.Trim();
                     string sEWMASTDLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_STD_LCL].Text.Trim();
+                    string sEWMASTDCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_STD_CENTER_LINE].Text.Trim();
+
                     string sMAUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MA_UCL].Text.Trim();
                     string sMALCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MA_LCL].Text.Trim();
+                    string sMACenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MA_CENTER_LINE].Text.Trim();
+
                     string sMSUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MS_UCL].Text.Trim();
                     string sMSLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MS_LCL].Text.Trim();
+                    string sMSCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MS_CENTER_LINE].Text.Trim();
+
                     string sMRUCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MR_UCL].Text.Trim();
                     string sMRLCL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MR_LCL].Text.Trim();
+                    string sMRCenter = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MR_CENTER_LINE].Text.Trim();
+
                     string sUTL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_UPPER_TECHNICAL_LIMIT].Text.Trim();
                     string sLTL = this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_LOWER_TECHNICAL_LIMIT].Text.Trim();
 
@@ -3665,7 +3730,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "MEAN UCL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN UCL" });
                             return sErrMsg;
                         }
                     }
@@ -3677,7 +3742,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "RAW UCL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "RAW UCL" });
                             return sErrMsg;
                         }
                     }
@@ -3693,7 +3758,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"MEAN LCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN LCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -3705,7 +3770,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"RAW LCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "RAW LCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -3719,7 +3784,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"MEAN UCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN UCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -3731,7 +3796,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"RAW UCL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "RAW UCL", "LSL" });
                             return sErrMsg;
                         }
                     }
@@ -3746,7 +3811,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "MEAN LCL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN LCL" });
                             return sErrMsg;
                         }
                     }
@@ -3772,18 +3837,45 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                         if (dUpper < dLower)
                         {
-                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[]{"USL", "LSL"});
+                            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "LSL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (sTarget.Length == 0)
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_TARGET].Text = dCenter.ToString();
                         }
+
                     }
-                    else
+                    if (sTarget.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_TARGET].Text = "";
+                        double dCenter = double.Parse(sTarget);
+                        if (sLSL.Length > 0)
+                        {
+                            dLower = double.Parse(sLSL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Target", "LSL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sUSL.Length > 0)
+                        {
+                            dUpper = double.Parse(sUSL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Target", "USL" });
+                                return sErrMsg;
+                            }
+                        }
+                        // if (sUSL.Length == 0)
+                        // {
+                        //     sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_NULL", new string[] { "USL" });
+                        // }
+                        // else if (sLSL.Length == 0)
+                        // {
+                        //     sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_NULL", new string[] { "LSL" });
+                        // }
                     }
 
                     if (sRawUCL.Length > 0 && sRawLCL.Length > 0)
@@ -3796,15 +3888,34 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Raw UCL", "Raw LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+
+                    if(sRawCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RAW_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sRawCenter);
+                        if (sRawLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sRawLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Raw Center", "Raw LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sRawUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sRawUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Raw Center", "Raw UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sUCL.Length > 0 && sLCL.Length > 0)
@@ -3817,16 +3928,35 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Mean UCL", "Mean LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if(sCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sCenter);
+                        if (sLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Center", "LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Center", "UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
+                
 
                     if (sSTDUCL.Length > 0 && sSTDLCL.Length > 0)
                     {
@@ -3838,16 +3968,35 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "STD UCL", "STD LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_STD_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_STD_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sSTDCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_STD_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sSTDCenter);
+                        if (sSTDLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sSTDLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "STD Center", "STD LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sSTDUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sSTDUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "STD Center", "STD UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
+                    
 
                     if (sRangeUCL.Length > 0 && sRangeLCL.Length > 0)
                     {
@@ -3859,15 +4008,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Range UCL", "Range LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RANGE_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RANGE_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sRangeCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_RANGE_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sRangeCenter);
+                        if (sRangeLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sRangeLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Range Center", "Range LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sRangeUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sRangeUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Range Center", "Range UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sEWMAMEANUCL.Length > 0 && sEWMAMEANLCL.Length > 0)
@@ -3880,15 +4047,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(Mean) UCL", "EWMA(Mean) LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_MEAN_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_MEAN_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sEWMAMEANCENTER.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_MEAN_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sEWMAMEANCENTER);
+                        if (sEWMAMEANLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sEWMAMEANLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(Mean) Center", "EWMA(Mean) LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sEWMAMEANUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sEWMAMEANUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(Mean) Center", "EWMA(Mean) UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sEWMASTDUCL.Length > 0 && sEWMASTDLCL.Length > 0)
@@ -3901,15 +4086,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(STD) UCL", "EWMA(STD) LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_STD_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_STD_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sEWMASTDCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_STD_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sEWMASTDCenter);
+                        if (sEWMASTDLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sEWMASTDLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(STD) Center", "EWMA(STD) LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sEWMASTDUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sEWMASTDUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(STD) Center", "EWMA(STD) UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sEWMARANGEUCL.Length > 0 && sEWMARANGELCL.Length > 0)
@@ -3922,15 +4125,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(Range) UCL", "EWMA(Range) LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_RANGE_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_RANGE_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sEWMARANGECENTER.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_EWMA_RANGE_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sEWMARANGECENTER);
+                        if (sEWMARANGELCL.Length > 0)
+                        {
+                            dLower = double.Parse(sEWMARANGELCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(Range) Center", "EWMA(Range) LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sEWMARANGEUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sEWMARANGEUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "EWMA(Range) Center", "EWMA(Range) UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sMAUCL.Length > 0 && sMALCL.Length > 0)
@@ -3943,15 +4164,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MA UCL", "MA LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MA_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MA_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sMACenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MA_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sMACenter);
+                        if (sMALCL.Length > 0)
+                        {
+                            dLower = double.Parse(sMALCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MA Center", "MA LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sMAUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sMAUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MA Center", "MA UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sMSUCL.Length > 0 && sMSLCL.Length > 0)
@@ -3964,15 +4203,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MS UCL", "MS LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MS_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MS_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sMSCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MS_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sMSCenter);
+                        if (sMSLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sMSLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MS Center", "MS LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sMSUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sMSUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MS Center", "MS UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     if (sMRUCL.Length > 0 && sMRLCL.Length > 0)
@@ -3985,15 +4242,33 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MR UCL", "MR LCL" });
                             return sErrMsg;
                         }
-                        else
+                        else if (this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MR_CENTER_LINE].Text.Equals(""))
                         {
                             double dCenter = (dUpper + dLower) / 2;
                             this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MR_CENTER_LINE].Text = dCenter.ToString();
                         }
                     }
-                    else
+                    if (sMRCenter.Length > 0)
                     {
-                        this.bsprData.ActiveSheet.Cells[e.Row, this._ColIdx_MR_CENTER_LINE].Text = "";
+                        double dCenter = double.Parse(sMRCenter);
+                        if (sMRLCL.Length > 0)
+                        {
+                            dLower = double.Parse(sMRLCL);
+                            if (dCenter < dLower)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MR Center", "MR LCL" });
+                                return sErrMsg;
+                            }
+                        }
+                        if (sMRUCL.Length > 0)
+                        {
+                            dUpper = double.Parse(sMRUCL);
+                            if (dCenter > dUpper)
+                            {
+                                sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MR Center", "MR UCL" });
+                                return sErrMsg;
+                            }
+                        }
                     }
 
                     #region usl & utl
@@ -4134,14 +4409,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 DataRow[] drRules = dtRule.Select(string.Format("{0} = '{1}'", COLUMN.MODEL_CONFIG_RAWID, sConfigRawID));
 
 
-                //# Category Name 정의
+                //# Category Name ??
                 string sCategoryContext = "1.Context";
                 string sCategoryParameter = "2.Parameter";
                 string sCategoryMasterOption = "3.Master Option";
                 string sCategoryAppliedRule = "4.Applied Rule List";
 
 
-                //#01.SPCModelInfo Class 생성
+                //#01.SPCModelInfo Class ??
                 DynamicCodeGenerator dynamicCodeGen = new DynamicCodeGenerator("BISTel.eSPC.Page.Modeling", "SPCModelInfo");
 
                 dynamicCodeGen.AddReference("System.dll");
@@ -4151,7 +4426,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dynamicCodeGen.AddImports("System.Globalization");
 
 
-                //#02. Expandable Converter Class 생성 후 SPCModelInfo.cs 파일의 Namespace내에 붙임
+                //#02. Expandable Converter Class ?? ? SPCModelInfo.cs ??? Namespace?? ??
                 DynamicCodeGenerator dcGenExConverter = new DynamicCodeGenerator("BISTel.eSPC.Page.Modeling", "ExpandableConverter", "ExpandableObjectConverter");
 
                 CodeParameterDeclarationExpression exParam1 = new CodeParameterDeclarationExpression(typeof(ITypeDescriptorContext), "context");
@@ -4164,7 +4439,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 dynamicCodeGen.AddClass(dcGenExConverter.GetClass());
 
 
-                //#03.Context Property 생성
+                //#03.Context Property ??
                 string sVariableType = string.Empty;
                 string sVariableName = string.Empty;
                 string sVariableValue = string.Empty;
@@ -4190,7 +4465,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
 
 
-                //#04. Parameter Property 생성
+                //#04. Parameter Property ??
                 //Param Name
                 sVariableName = string.Format("_{0}", COLUMN.PARAM_ALIAS);
                 sVariableValue = drConfig[COLUMN.PARAM_ALIAS].ToString();
@@ -4528,7 +4803,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 //this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", propertyGrid, false);
 
-                this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", propertyGrid, true, new Rectangle(Screen.PrimaryScreen.WorkingArea.Width - 250, 100, 250, 500), EESConstants.InformationDock.Right, EESConstants.InformationDock.Left);                
+                this.InvokeMoreInformation(EESConstants.InformationType.UI, true, this.KeyOfPage, "SPC Model Property", propertyGrid, true, new Rectangle(Screen.PrimaryScreen.WorkingArea.Width - 250, 100, 250, 500), EESConstants.InformationDock.Right, EESConstants.InformationDock.Left);
             }
             catch (Exception ex)
             {
@@ -4606,8 +4881,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
         }
 
-        //SPC-854 louis you - ContextMenu 추가 ( filter, FilterHide,freeze,unfreeze)
-                
+        //SPC-854 louis you - ContextMenu ?? ( filter, FilterHide,freeze,unfreeze)
+
         void filter_Click(object sender, EventArgs e)
         {
             this.bsprData.SetFilterVisible(false);
@@ -4649,10 +4924,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 _sfilter.SetColumnFreeze(this.bsprData.ActiveSheet.ActiveColumnIndex);
                 freeze_Count += 1;
             }
-           
+
 
             unfreeze = new MenuItem("UnFreeze");
-            unfreeze.Click +=new EventHandler(unfreeze_Click);
+            unfreeze.Click += new EventHandler(unfreeze_Click);
             if (freeze_Count == 1)
             {
                 this.bsprData.ContextMenu.MenuItems.Add(unfreeze);
@@ -4660,19 +4935,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             this.bsprData.Refresh();
         }
-        
+
         void unfreeze_Click(object sender, EventArgs e)
         {
-            
+
             bsprData.ActiveSheet.FrozenColumnCount = 0;
             _sfilter.SetColumnFreeze(0);
 
-            bsprData.ContextMenu.MenuItems.Remove(unfreeze);            
-            freeze_Count = 0;           
-            
+            bsprData.ContextMenu.MenuItems.Remove(unfreeze);
+            freeze_Count = 0;
+
         }
         //SPC-854 end
-        
+
         //spc-779 by stella
         private void ColumnMappingByItems()
         {
@@ -4683,7 +4958,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _arrColRule = new ArrayList();
             _arrColLimit = new ArrayList();
             _arrColSuspension = new ArrayList();
-            
+
             _arrColConfig.Add(Definition.COPY_MODEL.CONTEXT_INTERLOCK);
             _arrColConfig.Add(Definition.COPY_MODEL.CONTEXT_USE_EXTERNAL_SPEC_LIMIT);
             _arrColConfig.Add(Definition.COPY_MODEL.CONTEXT_AUTO_CALCULATION);
@@ -4718,11 +4993,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _arrColLimit.Add(Definition.COPY_MODEL.LIMIT_ZONE_B);
             _arrColLimit.Add(Definition.COPY_MODEL.LIMIT_ZONE_C);
 
-            if(USE_SUSPENSION_YN)
+            if (USE_SUSPENSION_YN)
             {
                 _arrColSuspension.Add(Definition.COPY_MODEL.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION);
             }
-            
+
             _arrColRule.Add(Definition.COPY_MODEL.RULE_RULE_SELECTION);
 
             _arrColOption.Add(Definition.COPY_MODEL.OPTION_PARAMETER_CATEGORY);
@@ -4731,7 +5006,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _arrColOption.Add(Definition.COPY_MODEL.OPTION_SAMPLE_COUNTS);
             _arrColOption.Add(Definition.COPY_MODEL.OPTION_DAYS);
             _arrColOption.Add(Definition.COPY_MODEL.OPTION_DEFAULT_CHART_TO_SHOW);
-            _arrColOption.Add(Definition.COPY_MODEL.OPTION_CHART_UDC);//2015-03-12 dkshin CHART UDC COLUMN 추가 관련 Data History
+            _arrColOption.Add(Definition.COPY_MODEL.OPTION_CHART_UDC);//2015-03-12 dkshin CHART UDC COLUMN ?? ?? Data History
 
             _arrColAutoCalc.Add(Definition.COPY_MODEL.AUTO_AUTO_CALC_TYPE);
             _arrColAutoCalc.Add(Definition.COPY_MODEL.AUTO_AUTO_CALCULATION_PERIOD);
@@ -4793,7 +5068,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             }
 
             ArrayList alCheckRowIndex = this.bsprData.GetCheckedList((int)iColIdx.SELECT);
-            
+
             if (alCheckRowIndex.Count == 0)
             {
                 MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_TARGET_MODEL", null, null);
@@ -4899,7 +5174,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     string mainYN = this.bsprData.ActiveSheet.Cells[selectedRow, (int)iColIdx.MAIN_YN].Text;
                     bool hasSubConfigs = false;
 
-                    if (this.bsprData.ActiveSheet.RowCount > 1) //SubConfig 존재여부
+                    if (this.bsprData.ActiveSheet.RowCount > 1) //SubConfig ????
                     {
                         hasSubConfigs = true;
                     }
@@ -4909,7 +5184,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
 
                 string changedItems = llCopyModel[COLUMN.CHANGED_ITEMS].ToString();
-                if(String.IsNullOrEmpty(changedItems))
+                if (String.IsNullOrEmpty(changedItems))
                 {
                     MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ITEM", null, null);
                     return;
@@ -5004,7 +5279,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     if (!isSameContextExist && isContextCopyMode)
                     {
                         MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_NO_SAME_CONTEXT", null, null);
-                    }                 
+                    }
                     //SPC-1347, KBLEE, END
 
                     this.ConfigListDataBinding();
@@ -5093,12 +5368,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_ZONE_B, this._popUp.LIMIT_ZONE_B);
             llstConfigurationInfo.Add(Definition.COPY_MODEL.LIMIT_ZONE_C, this._popUp.LIMIT_ZONE_C);
 
-            if(USE_SUSPENSION_YN)
+            if (USE_SUSPENSION_YN)
             {
-                llstConfigurationInfo.Add(Definition.COPY_MODEL.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION, 
+                llstConfigurationInfo.Add(Definition.COPY_MODEL.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION,
                     this._popUp.RULE_ALARM_SUSPENSION_CONFIGURATION_SELECTION);
             }
-           
+
             llstConfigurationInfo.Add(Definition.COPY_MODEL.RULE_RULE_SELECTION,
                                       this._popUp.RULE_RULE_SELECTION);
 
@@ -5113,7 +5388,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_DEFAULT_CHART_TO_SHOW,
                                       this._popUp.OPTION_DEFAULT_CHART_TO_SHOW);
             llstConfigurationInfo.Add(Definition.COPY_MODEL.OPTION_CHART_UDC,
-                                      this._popUp.OPTION_CHART_UDC);//2015-03-12 dkshin CHART UDC COLUMN 추가 관련 Data History
+                                      this._popUp.OPTION_CHART_UDC);//2015-03-12 dkshin CHART UDC COLUMN ?? ?? Data History
 
             llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_AUTO_CALC_TYPE, this._popUp.AUTO_AUTO_CALC_TYPE);
             llstConfigurationInfo.Add(Definition.COPY_MODEL.AUTO_SAMPLE_RAW_PERIOD, this._popUp.AUTO_SAMPLE_RAW_PERIOD);
@@ -5267,7 +5542,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
             }
 
-            if(USE_SUSPENSION_YN)
+            if (USE_SUSPENSION_YN)
             {
                 //AlarmSuspension
                 for (int i = 0; i < llstConfigurationInfo.Count; i++)
@@ -5306,7 +5581,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
             }
 
-            changedItems = changedItems.Length==0 ? changedItems : changedItems.Substring(0, changedItems.Length - 1);
+            changedItems = changedItems.Length == 0 ? changedItems : changedItems.Substring(0, changedItems.Length - 1);
             return changedItems;
         }
 
@@ -5442,7 +5717,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 if (dUpper < dLower)
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_USL_SMALLER_MEAN_UCL", new string[]{targetRawid, "USL", "MEAN UCL"}, null);
+                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_CHART_USL_SMALLER_MEAN_UCL", new string[] { targetRawid, "USL", "MEAN UCL" }, null);
                     return false;
                 }
             }
@@ -5741,7 +6016,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             return llRawid;
         }
 
-        //SPC-1859 Web Link 정보로 SPC Modeling Page를 Open 하는 기능 추가
+        //SPC-1859 Web Link ??? SPC Modeling Page? Open ?? ?? ??
         private void OpenSpcModelingPageCallByECOM(XmlElement request)
         {
             string spcModelConfigRawid = request.GetElementsByTagName("MODEL_CONFIG_RAWID")[0].FirstChild.InnerText;
@@ -5752,7 +6027,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             DataSet ds = _wsSPC.GetSpcModelInfoByKey(llstCondtion.GetSerialData());
             DataTable dtSpcModelInfo = ds.Tables["SPC_MODEL_INFO"];
             DataTable dtSpcModelLevel = ds.Tables["SPC_MODEL_LEVEL"];
-            
+
             if (dtSpcModelInfo != null && dtSpcModelInfo.Rows.Count > 0)
             {
                 DataRow dr = ds.Tables[0].Rows[0];
@@ -5772,40 +6047,40 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 //site
                 DataTable siteDT = DataUtil.addDCValue(
                     DCUtil.MakeDataTableForDCValue(site, site),
-                    new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_SITE},
-                    new string[] {"F", site}
+                    new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_SITE },
+                    new string[] { "F", site }
                 );
                 llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_SITE, siteDT);
 
                 //fab
                 DataTable fabDT = DataUtil.addDCValue(
                     DCUtil.MakeDataTableForDCValue(fab, fab),
-                    new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE},
-                    new string[] {"F", fab, site}
+                    new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE },
+                    new string[] { "F", fab, site }
                 );
                 llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_FAB, fabDT);
 
                 //line
                 DataTable lineDT = DataUtil.addDCValue(
                    DCUtil.MakeDataTableForDCValue(lineRawid, line),
-                   new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE},
-                   new string[] {"F", line, fab, site}
+                   new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE },
+                   new string[] { "F", line, fab, site }
                 );
                 llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_LINE, lineDT);
 
                 //area
                 DataTable areaDT = DataUtil.addDCValue(
                    DCUtil.MakeDataTableForDCValue(areaRawid, area),
-                   new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_AREA, Definition.CONDITION_SEARCH_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE},
-                   new string[] {"T", area, lineRawid, fab, site}
+                   new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_AREA, Definition.CONDITION_SEARCH_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE },
+                   new string[] { "T", area, lineRawid, fab, site }
                 );
                 llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_AREA, areaDT);
 
                 //spc_model_list
                 DataTable spcModelListDT = DataUtil.addDCValue(
                    DCUtil.MakeDataTableForDCValue("SPC MODEL LIST", "SPC MODEL LIST"),
-                   new string[] {Definition.CONDITION_SEARCH_KEY_CHECKED},
-                   new string[] {"F"}
+                   new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED },
+                   new string[] { "F" }
                 );
                 llstCondtion.Add("SPC MODEL LIST", spcModelListDT);
 
@@ -5816,7 +6091,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                    new string[] { "F", "SPC MODEL LIST" }
                 );
                 llstCondtion.Add(Definition.CONDITION_KEY_GROUP_NAME, groupNameDT);
-                
+
                 //spc_model
                 DataTable spcModelDT = DataUtil.addDCValue(
                    DCUtil.MakeDataTableForDCValue(spcModelRawid, spcModelName),
@@ -5836,7 +6111,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     DataTable eqpModelDT = DataUtil.addDCValue(
                        DCUtil.MakeDataTableForDCValue(eqpModel, eqpModel),
                        new string[] { Definition.CONDITION_SEARCH_KEY_CHECKED, Definition.CONDITION_KEY_EQPMODEL, Definition.CONDITION_SEARCH_KEY_AREA, Definition.CONDITION_SEARCH_KEY_LINE, Definition.CONDITION_SEARCH_KEY_FAB, Definition.CONDITION_SEARCH_KEY_SITE },
-                       new string[] { "T", eqpModel, areaRawid, lineRawid, fab, site}
+                       new string[] { "T", eqpModel, areaRawid, lineRawid, fab, site }
                    );
                     llstCondtion.Add(Definition.CONDITION_SEARCH_KEY_EQPMODEL, eqpModelDT);
                 }
@@ -5936,15 +6211,18 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         {
                             srcHasModuleId = true;
                             srcModuleId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        } else if (Definition.CONDITION_KEY_PRODUCT_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
+                        }
+                        else if (Definition.CONDITION_KEY_PRODUCT_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
                         {
                             srcHasProductId = true;
                             srcProductId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        } else if (Definition.CONDITION_KEY_RECIPE_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
+                        }
+                        else if (Definition.CONDITION_KEY_RECIPE_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
                         {
                             srcHasRecipeId = true;
                             srcRecipeId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
-                        } else if (Definition.CONDITION_KEY_STEP_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
+                        }
+                        else if (Definition.CONDITION_KEY_STEP_ID.Equals(dr[Definition.CONDITION_KEY_CONTEXT_KEY]))
                         {
                             srcHasStepId = true;
                             srcStepId = dr[Definition.CONDITION_KEY_CONTEXT_VALUE];
