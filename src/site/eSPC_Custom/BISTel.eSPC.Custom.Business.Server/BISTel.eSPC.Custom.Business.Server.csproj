@@ -38,7 +38,7 @@
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eFDC\BISTel.eFDC.Common.dll</HintPath>
     </Reference>
     <Reference Include="BISTel.eFDC.Data.Server">
-      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\WebService\eFDCWebService\bin\BISTel.eFDC.Data.Server.dll</HintPath>
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.eFDC.Data.Server.dll</HintPath>
     </Reference>
     <Reference Include="BISTel.eSPC.Business.Server">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Business.Server.dll</HintPath>

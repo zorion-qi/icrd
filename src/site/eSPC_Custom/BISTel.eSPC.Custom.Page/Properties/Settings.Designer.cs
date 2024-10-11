@@ -8,13 +8,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using BISTel.PeakPerformance.Client.CommonLibrary;
-
 namespace BISTel.eSPC.Custom.Page.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.10.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.11.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -31,19 +29,17 @@ namespace BISTel.eSPC.Custom.Page.Properties {
         [global::System.Configuration.DefaultSettingValueAttribute("http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx")]
         public string BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService {
             get {
-                //return ((string)(this["BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService"]));
-                return Configuration.getInstance().Webservice_Path("eSPC_Custom") + "eSPCCustomWebService.asmx";
+                return ((string)(this["BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://localhost:8000/eSPCWebService/eSPCWebService.asmx")]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://localhost:8002/eSPCWebService/eSPCWebService.asmx")]
         public string BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService {
             get {
-                //return ((string)(this["BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService"]));
-                return Configuration.getInstance().Webservice_Path("eSPC") + "eSPCWebService.asmx";
+                return ((string)(this["BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService"]));
             }
         }
     }

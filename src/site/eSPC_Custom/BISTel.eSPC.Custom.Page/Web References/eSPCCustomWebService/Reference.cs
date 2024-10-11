@@ -14,17 +14,17 @@
 #pragma warning disable 1591
 
 namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
-    using System;
-    using System.Web.Services;
     using System.Diagnostics;
-    using System.Web.Services.Protocols;
+    using System;
     using System.Xml.Serialization;
     using System.ComponentModel;
+    using System.Web.Services.Protocols;
+    using System.Web.Services;
     using System.Data;
     
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Web.Services.WebServiceBindingAttribute(Name="eSPCCustomWebServiceSoap", Namespace="http://tempuri.org/")]
@@ -89,6 +89,40 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         private System.Threading.SendOrPostCallback IsPassedCompressOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetLastTRXDataDTTsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTraceModelingStatusSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTraceModelingStatusDetailSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTraceDataBlobCountOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback DeleteTraceModelInfoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetLatestFaultTrxDataOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSPCModelingStatusSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSPCModelingDetailStatusSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSPCDataCountOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback DeleteSPCModelInfoOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback RefreshTraceModelSpecDataOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetLatestOocTrxDataOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTraceModelRuningSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTraceModelDetailRuningSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTraceModelDetailLOWRuningSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSpcModelRuningSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSpcModelDetailRuningSummaryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSpcModelDetailLOWRuningSummaryOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -217,6 +251,57 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         public event GetLastTRXDataDTTsCompletedEventHandler GetLastTRXDataDTTsCompleted;
+        
+        /// <remarks/>
+        public event GetTraceModelingStatusSummaryCompletedEventHandler GetTraceModelingStatusSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetTraceModelingStatusDetailSummaryCompletedEventHandler GetTraceModelingStatusDetailSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetTraceDataBlobCountCompletedEventHandler GetTraceDataBlobCountCompleted;
+        
+        /// <remarks/>
+        public event DeleteTraceModelInfoCompletedEventHandler DeleteTraceModelInfoCompleted;
+        
+        /// <remarks/>
+        public event GetLatestFaultTrxDataCompletedEventHandler GetLatestFaultTrxDataCompleted;
+        
+        /// <remarks/>
+        public event GetSPCModelingStatusSummaryCompletedEventHandler GetSPCModelingStatusSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetSPCModelingDetailStatusSummaryCompletedEventHandler GetSPCModelingDetailStatusSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetSPCDataCountCompletedEventHandler GetSPCDataCountCompleted;
+        
+        /// <remarks/>
+        public event DeleteSPCModelInfoCompletedEventHandler DeleteSPCModelInfoCompleted;
+        
+        /// <remarks/>
+        public event RefreshTraceModelSpecDataCompletedEventHandler RefreshTraceModelSpecDataCompleted;
+        
+        /// <remarks/>
+        public event GetLatestOocTrxDataCompletedEventHandler GetLatestOocTrxDataCompleted;
+        
+        /// <remarks/>
+        public event GetTraceModelRuningSummaryCompletedEventHandler GetTraceModelRuningSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetTraceModelDetailRuningSummaryCompletedEventHandler GetTraceModelDetailRuningSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetTraceModelDetailLOWRuningSummaryCompletedEventHandler GetTraceModelDetailLOWRuningSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetSpcModelRuningSummaryCompletedEventHandler GetSpcModelRuningSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetSpcModelDetailRuningSummaryCompletedEventHandler GetSpcModelDetailRuningSummaryCompleted;
+        
+        /// <remarks/>
+        public event GetSpcModelDetailLOWRuningSummaryCompletedEventHandler GetSpcModelDetailLOWRuningSummaryCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/HelloWorld", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -389,24 +474,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelMstSpc_MultiAsync(byte[] param) {
-            this.GetModelMstSpc_MultiAsync(param, null);
+        public void GetModelMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelMstSpc_Multi", new object[] {
-                        param}, this.GetModelMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelMstSpc_MultiOperationCompleted(object arg) {
@@ -418,24 +503,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelConfigMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelConfigMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelConfigMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelConfigMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelConfigMstSpc_MultiAsync(byte[] param) {
-            this.GetModelConfigMstSpc_MultiAsync(param, null);
+        public void GetModelConfigMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelConfigMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelConfigMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelConfigMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelConfigMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelConfigMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelConfigMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelConfigMstSpc_Multi", new object[] {
-                        param}, this.GetModelConfigMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelConfigMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelConfigMstSpc_MultiOperationCompleted(object arg) {
@@ -447,24 +532,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelConfigOptMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelConfigOptMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelConfigOptMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelConfigOptMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelConfigOptMstSpc_MultiAsync(byte[] param) {
-            this.GetModelConfigOptMstSpc_MultiAsync(param, null);
+        public void GetModelConfigOptMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelConfigOptMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelConfigOptMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelConfigOptMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelConfigOptMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelConfigOptMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelConfigOptMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelConfigOptMstSpc_Multi", new object[] {
-                        param}, this.GetModelConfigOptMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelConfigOptMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelConfigOptMstSpc_MultiOperationCompleted(object arg) {
@@ -476,24 +561,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelContextMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelContextMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelContextMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelContextMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelContextMstSpc_MultiAsync(byte[] param) {
-            this.GetModelContextMstSpc_MultiAsync(param, null);
+        public void GetModelContextMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelContextMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelContextMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelContextMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelContextMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelContextMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelContextMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelContextMstSpc_Multi", new object[] {
-                        param}, this.GetModelContextMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelContextMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelContextMstSpc_MultiOperationCompleted(object arg) {
@@ -505,24 +590,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelRuleMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelRuleMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelRuleMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelRuleMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelRuleMstSpc_MultiAsync(byte[] param) {
-            this.GetModelRuleMstSpc_MultiAsync(param, null);
+        public void GetModelRuleMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelRuleMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelRuleMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelRuleMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelRuleMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelRuleMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelRuleMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelRuleMstSpc_Multi", new object[] {
-                        param}, this.GetModelRuleMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelRuleMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelRuleMstSpc_MultiOperationCompleted(object arg) {
@@ -534,24 +619,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelRuleOptMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelRuleOptMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelRuleOptMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelRuleOptMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelRuleOptMstSpc_MultiAsync(byte[] param) {
-            this.GetModelRuleOptMstSpc_MultiAsync(param, null);
+        public void GetModelRuleOptMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelRuleOptMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelRuleOptMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelRuleOptMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelRuleOptMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelRuleOptMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelRuleOptMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelRuleOptMstSpc_Multi", new object[] {
-                        param}, this.GetModelRuleOptMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelRuleOptMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelRuleOptMstSpc_MultiOperationCompleted(object arg) {
@@ -563,24 +648,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetModelSuspensionMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetModelSuspensionMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetModelSuspensionMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetModelSuspensionMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetModelSuspensionMstSpc_MultiAsync(byte[] param) {
-            this.GetModelSuspensionMstSpc_MultiAsync(param, null);
+        public void GetModelSuspensionMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetModelSuspensionMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetModelSuspensionMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetModelSuspensionMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetModelSuspensionMstSpc_MultiOperationCompleted == null)) {
                 this.GetModelSuspensionMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetModelSuspensionMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetModelSuspensionMstSpc_Multi", new object[] {
-                        param}, this.GetModelSuspensionMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetModelSuspensionMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetModelSuspensionMstSpc_MultiOperationCompleted(object arg) {
@@ -592,24 +677,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetConfigPmRecalcMstSpc_Multi", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataTable GetConfigPmRecalcMstSpc_Multi([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public System.Data.DataTable GetConfigPmRecalcMstSpc_Multi(string paramJsonStr) {
             object[] results = this.Invoke("GetConfigPmRecalcMstSpc_Multi", new object[] {
-                        param});
+                        paramJsonStr});
             return ((System.Data.DataTable)(results[0]));
         }
         
         /// <remarks/>
-        public void GetConfigPmRecalcMstSpc_MultiAsync(byte[] param) {
-            this.GetConfigPmRecalcMstSpc_MultiAsync(param, null);
+        public void GetConfigPmRecalcMstSpc_MultiAsync(string paramJsonStr) {
+            this.GetConfigPmRecalcMstSpc_MultiAsync(paramJsonStr, null);
         }
         
         /// <remarks/>
-        public void GetConfigPmRecalcMstSpc_MultiAsync(byte[] param, object userState) {
+        public void GetConfigPmRecalcMstSpc_MultiAsync(string paramJsonStr, object userState) {
             if ((this.GetConfigPmRecalcMstSpc_MultiOperationCompleted == null)) {
                 this.GetConfigPmRecalcMstSpc_MultiOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetConfigPmRecalcMstSpc_MultiOperationCompleted);
             }
             this.InvokeAsync("GetConfigPmRecalcMstSpc_Multi", new object[] {
-                        param}, this.GetConfigPmRecalcMstSpc_MultiOperationCompleted, userState);
+                        paramJsonStr}, this.GetConfigPmRecalcMstSpc_MultiOperationCompleted, userState);
         }
         
         private void OnGetConfigPmRecalcMstSpc_MultiOperationCompleted(object arg) {
@@ -621,24 +706,34 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SaveSPCModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public bool SaveSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public bool SaveSPCModelSpecData(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId) {
             object[] results = this.Invoke("SaveSPCModelSpecData", new object[] {
-                        param});
+                        saveDtJsonStr,
+                        dtRuleJsonStr,
+                        dtRuleOptJsonStr,
+                        comment,
+                        changeItems,
+                        userId});
             return ((bool)(results[0]));
         }
         
         /// <remarks/>
-        public void SaveSPCModelSpecDataAsync(byte[] param) {
-            this.SaveSPCModelSpecDataAsync(param, null);
+        public void SaveSPCModelSpecDataAsync(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId) {
+            this.SaveSPCModelSpecDataAsync(saveDtJsonStr, dtRuleJsonStr, dtRuleOptJsonStr, comment, changeItems, userId, null);
         }
         
         /// <remarks/>
-        public void SaveSPCModelSpecDataAsync(byte[] param, object userState) {
+        public void SaveSPCModelSpecDataAsync(string saveDtJsonStr, string dtRuleJsonStr, string dtRuleOptJsonStr, string comment, string changeItems, string userId, object userState) {
             if ((this.SaveSPCModelSpecDataOperationCompleted == null)) {
                 this.SaveSPCModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSaveSPCModelSpecDataOperationCompleted);
             }
             this.InvokeAsync("SaveSPCModelSpecData", new object[] {
-                        param}, this.SaveSPCModelSpecDataOperationCompleted, userState);
+                        saveDtJsonStr,
+                        dtRuleJsonStr,
+                        dtRuleOptJsonStr,
+                        comment,
+                        changeItems,
+                        userId}, this.SaveSPCModelSpecDataOperationCompleted, userState);
         }
         
         private void OnSaveSPCModelSpecDataOperationCompleted(object arg) {
@@ -650,24 +745,24 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefreshSPCModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public bool RefreshSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+        public bool RefreshSPCModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
             object[] results = this.Invoke("RefreshSPCModelSpecData", new object[] {
-                        param});
+                        baData});
             return ((bool)(results[0]));
         }
         
         /// <remarks/>
-        public void RefreshSPCModelSpecDataAsync(byte[] param) {
-            this.RefreshSPCModelSpecDataAsync(param, null);
+        public void RefreshSPCModelSpecDataAsync(byte[] baData) {
+            this.RefreshSPCModelSpecDataAsync(baData, null);
         }
         
         /// <remarks/>
-        public void RefreshSPCModelSpecDataAsync(byte[] param, object userState) {
+        public void RefreshSPCModelSpecDataAsync(byte[] baData, object userState) {
             if ((this.RefreshSPCModelSpecDataOperationCompleted == null)) {
                 this.RefreshSPCModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefreshSPCModelSpecDataOperationCompleted);
             }
             this.InvokeAsync("RefreshSPCModelSpecData", new object[] {
-                        param}, this.RefreshSPCModelSpecDataOperationCompleted, userState);
+                        baData}, this.RefreshSPCModelSpecDataOperationCompleted, userState);
         }
         
         private void OnRefreshSPCModelSpecDataOperationCompleted(object arg) {
@@ -1082,6 +1177,499 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTraceModelingStatusSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetTraceModelingStatusSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetTraceModelingStatusSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelingStatusSummaryAsync(byte[] baData) {
+            this.GetTraceModelingStatusSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelingStatusSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetTraceModelingStatusSummaryOperationCompleted == null)) {
+                this.GetTraceModelingStatusSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTraceModelingStatusSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetTraceModelingStatusSummary", new object[] {
+                        baData}, this.GetTraceModelingStatusSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetTraceModelingStatusSummaryOperationCompleted(object arg) {
+            if ((this.GetTraceModelingStatusSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTraceModelingStatusSummaryCompleted(this, new GetTraceModelingStatusSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTraceModelingStatusDetailSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetTraceModelingStatusDetailSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetTraceModelingStatusDetailSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelingStatusDetailSummaryAsync(byte[] baData) {
+            this.GetTraceModelingStatusDetailSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelingStatusDetailSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetTraceModelingStatusDetailSummaryOperationCompleted == null)) {
+                this.GetTraceModelingStatusDetailSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTraceModelingStatusDetailSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetTraceModelingStatusDetailSummary", new object[] {
+                        baData}, this.GetTraceModelingStatusDetailSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetTraceModelingStatusDetailSummaryOperationCompleted(object arg) {
+            if ((this.GetTraceModelingStatusDetailSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTraceModelingStatusDetailSummaryCompleted(this, new GetTraceModelingStatusDetailSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTraceDataBlobCount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetTraceDataBlobCount([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetTraceDataBlobCount", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTraceDataBlobCountAsync(byte[] baData) {
+            this.GetTraceDataBlobCountAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetTraceDataBlobCountAsync(byte[] baData, object userState) {
+            if ((this.GetTraceDataBlobCountOperationCompleted == null)) {
+                this.GetTraceDataBlobCountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTraceDataBlobCountOperationCompleted);
+            }
+            this.InvokeAsync("GetTraceDataBlobCount", new object[] {
+                        baData}, this.GetTraceDataBlobCountOperationCompleted, userState);
+        }
+        
+        private void OnGetTraceDataBlobCountOperationCompleted(object arg) {
+            if ((this.GetTraceDataBlobCountCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTraceDataBlobCountCompleted(this, new GetTraceDataBlobCountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteTraceModelInfo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet DeleteTraceModelInfo([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("DeleteTraceModelInfo", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DeleteTraceModelInfoAsync(byte[] baData) {
+            this.DeleteTraceModelInfoAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void DeleteTraceModelInfoAsync(byte[] baData, object userState) {
+            if ((this.DeleteTraceModelInfoOperationCompleted == null)) {
+                this.DeleteTraceModelInfoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteTraceModelInfoOperationCompleted);
+            }
+            this.InvokeAsync("DeleteTraceModelInfo", new object[] {
+                        baData}, this.DeleteTraceModelInfoOperationCompleted, userState);
+        }
+        
+        private void OnDeleteTraceModelInfoOperationCompleted(object arg) {
+            if ((this.DeleteTraceModelInfoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DeleteTraceModelInfoCompleted(this, new DeleteTraceModelInfoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetLatestFaultTrxData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetLatestFaultTrxData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetLatestFaultTrxData", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetLatestFaultTrxDataAsync(byte[] baData) {
+            this.GetLatestFaultTrxDataAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetLatestFaultTrxDataAsync(byte[] baData, object userState) {
+            if ((this.GetLatestFaultTrxDataOperationCompleted == null)) {
+                this.GetLatestFaultTrxDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetLatestFaultTrxDataOperationCompleted);
+            }
+            this.InvokeAsync("GetLatestFaultTrxData", new object[] {
+                        baData}, this.GetLatestFaultTrxDataOperationCompleted, userState);
+        }
+        
+        private void OnGetLatestFaultTrxDataOperationCompleted(object arg) {
+            if ((this.GetLatestFaultTrxDataCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetLatestFaultTrxDataCompleted(this, new GetLatestFaultTrxDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSPCModelingStatusSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSPCModelingStatusSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSPCModelingStatusSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSPCModelingStatusSummaryAsync(byte[] baData) {
+            this.GetSPCModelingStatusSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSPCModelingStatusSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetSPCModelingStatusSummaryOperationCompleted == null)) {
+                this.GetSPCModelingStatusSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSPCModelingStatusSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetSPCModelingStatusSummary", new object[] {
+                        baData}, this.GetSPCModelingStatusSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetSPCModelingStatusSummaryOperationCompleted(object arg) {
+            if ((this.GetSPCModelingStatusSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSPCModelingStatusSummaryCompleted(this, new GetSPCModelingStatusSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSPCModelingDetailStatusSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSPCModelingDetailStatusSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSPCModelingDetailStatusSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSPCModelingDetailStatusSummaryAsync(byte[] baData) {
+            this.GetSPCModelingDetailStatusSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSPCModelingDetailStatusSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetSPCModelingDetailStatusSummaryOperationCompleted == null)) {
+                this.GetSPCModelingDetailStatusSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSPCModelingDetailStatusSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetSPCModelingDetailStatusSummary", new object[] {
+                        baData}, this.GetSPCModelingDetailStatusSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetSPCModelingDetailStatusSummaryOperationCompleted(object arg) {
+            if ((this.GetSPCModelingDetailStatusSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSPCModelingDetailStatusSummaryCompleted(this, new GetSPCModelingDetailStatusSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSPCDataCount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSPCDataCount([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSPCDataCount", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSPCDataCountAsync(byte[] baData) {
+            this.GetSPCDataCountAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSPCDataCountAsync(byte[] baData, object userState) {
+            if ((this.GetSPCDataCountOperationCompleted == null)) {
+                this.GetSPCDataCountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSPCDataCountOperationCompleted);
+            }
+            this.InvokeAsync("GetSPCDataCount", new object[] {
+                        baData}, this.GetSPCDataCountOperationCompleted, userState);
+        }
+        
+        private void OnGetSPCDataCountOperationCompleted(object arg) {
+            if ((this.GetSPCDataCountCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSPCDataCountCompleted(this, new GetSPCDataCountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteSPCModelInfo", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet DeleteSPCModelInfo([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("DeleteSPCModelInfo", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DeleteSPCModelInfoAsync(byte[] baData) {
+            this.DeleteSPCModelInfoAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void DeleteSPCModelInfoAsync(byte[] baData, object userState) {
+            if ((this.DeleteSPCModelInfoOperationCompleted == null)) {
+                this.DeleteSPCModelInfoOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteSPCModelInfoOperationCompleted);
+            }
+            this.InvokeAsync("DeleteSPCModelInfo", new object[] {
+                        baData}, this.DeleteSPCModelInfoOperationCompleted, userState);
+        }
+        
+        private void OnDeleteSPCModelInfoOperationCompleted(object arg) {
+            if ((this.DeleteSPCModelInfoCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DeleteSPCModelInfoCompleted(this, new DeleteSPCModelInfoCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefreshTraceModelSpecData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool RefreshTraceModelSpecData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("RefreshTraceModelSpecData", new object[] {
+                        baData});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void RefreshTraceModelSpecDataAsync(byte[] baData) {
+            this.RefreshTraceModelSpecDataAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void RefreshTraceModelSpecDataAsync(byte[] baData, object userState) {
+            if ((this.RefreshTraceModelSpecDataOperationCompleted == null)) {
+                this.RefreshTraceModelSpecDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefreshTraceModelSpecDataOperationCompleted);
+            }
+            this.InvokeAsync("RefreshTraceModelSpecData", new object[] {
+                        baData}, this.RefreshTraceModelSpecDataOperationCompleted, userState);
+        }
+        
+        private void OnRefreshTraceModelSpecDataOperationCompleted(object arg) {
+            if ((this.RefreshTraceModelSpecDataCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.RefreshTraceModelSpecDataCompleted(this, new RefreshTraceModelSpecDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetLatestOocTrxData", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetLatestOocTrxData([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetLatestOocTrxData", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetLatestOocTrxDataAsync(byte[] baData) {
+            this.GetLatestOocTrxDataAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetLatestOocTrxDataAsync(byte[] baData, object userState) {
+            if ((this.GetLatestOocTrxDataOperationCompleted == null)) {
+                this.GetLatestOocTrxDataOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetLatestOocTrxDataOperationCompleted);
+            }
+            this.InvokeAsync("GetLatestOocTrxData", new object[] {
+                        baData}, this.GetLatestOocTrxDataOperationCompleted, userState);
+        }
+        
+        private void OnGetLatestOocTrxDataOperationCompleted(object arg) {
+            if ((this.GetLatestOocTrxDataCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetLatestOocTrxDataCompleted(this, new GetLatestOocTrxDataCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTraceModelRuningSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetTraceModelRuningSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetTraceModelRuningSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelRuningSummaryAsync(byte[] baData) {
+            this.GetTraceModelRuningSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelRuningSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetTraceModelRuningSummaryOperationCompleted == null)) {
+                this.GetTraceModelRuningSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTraceModelRuningSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetTraceModelRuningSummary", new object[] {
+                        baData}, this.GetTraceModelRuningSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetTraceModelRuningSummaryOperationCompleted(object arg) {
+            if ((this.GetTraceModelRuningSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTraceModelRuningSummaryCompleted(this, new GetTraceModelRuningSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTraceModelDetailRuningSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetTraceModelDetailRuningSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetTraceModelDetailRuningSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelDetailRuningSummaryAsync(byte[] baData) {
+            this.GetTraceModelDetailRuningSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelDetailRuningSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetTraceModelDetailRuningSummaryOperationCompleted == null)) {
+                this.GetTraceModelDetailRuningSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTraceModelDetailRuningSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetTraceModelDetailRuningSummary", new object[] {
+                        baData}, this.GetTraceModelDetailRuningSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetTraceModelDetailRuningSummaryOperationCompleted(object arg) {
+            if ((this.GetTraceModelDetailRuningSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTraceModelDetailRuningSummaryCompleted(this, new GetTraceModelDetailRuningSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTraceModelDetailLOWRuningSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetTraceModelDetailLOWRuningSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetTraceModelDetailLOWRuningSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelDetailLOWRuningSummaryAsync(byte[] baData) {
+            this.GetTraceModelDetailLOWRuningSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetTraceModelDetailLOWRuningSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetTraceModelDetailLOWRuningSummaryOperationCompleted == null)) {
+                this.GetTraceModelDetailLOWRuningSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTraceModelDetailLOWRuningSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetTraceModelDetailLOWRuningSummary", new object[] {
+                        baData}, this.GetTraceModelDetailLOWRuningSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetTraceModelDetailLOWRuningSummaryOperationCompleted(object arg) {
+            if ((this.GetTraceModelDetailLOWRuningSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTraceModelDetailLOWRuningSummaryCompleted(this, new GetTraceModelDetailLOWRuningSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcModelRuningSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSpcModelRuningSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSpcModelRuningSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSpcModelRuningSummaryAsync(byte[] baData) {
+            this.GetSpcModelRuningSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSpcModelRuningSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetSpcModelRuningSummaryOperationCompleted == null)) {
+                this.GetSpcModelRuningSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSpcModelRuningSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetSpcModelRuningSummary", new object[] {
+                        baData}, this.GetSpcModelRuningSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetSpcModelRuningSummaryOperationCompleted(object arg) {
+            if ((this.GetSpcModelRuningSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSpcModelRuningSummaryCompleted(this, new GetSpcModelRuningSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcModelDetailRuningSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSpcModelDetailRuningSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSpcModelDetailRuningSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSpcModelDetailRuningSummaryAsync(byte[] baData) {
+            this.GetSpcModelDetailRuningSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSpcModelDetailRuningSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetSpcModelDetailRuningSummaryOperationCompleted == null)) {
+                this.GetSpcModelDetailRuningSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSpcModelDetailRuningSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetSpcModelDetailRuningSummary", new object[] {
+                        baData}, this.GetSpcModelDetailRuningSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetSpcModelDetailRuningSummaryOperationCompleted(object arg) {
+            if ((this.GetSpcModelDetailRuningSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSpcModelDetailRuningSummaryCompleted(this, new GetSpcModelDetailRuningSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcModelDetailLOWRuningSummary", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSpcModelDetailLOWRuningSummary([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSpcModelDetailLOWRuningSummary", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSpcModelDetailLOWRuningSummaryAsync(byte[] baData) {
+            this.GetSpcModelDetailLOWRuningSummaryAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSpcModelDetailLOWRuningSummaryAsync(byte[] baData, object userState) {
+            if ((this.GetSpcModelDetailLOWRuningSummaryOperationCompleted == null)) {
+                this.GetSpcModelDetailLOWRuningSummaryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSpcModelDetailLOWRuningSummaryOperationCompleted);
+            }
+            this.InvokeAsync("GetSpcModelDetailLOWRuningSummary", new object[] {
+                        baData}, this.GetSpcModelDetailLOWRuningSummaryOperationCompleted, userState);
+        }
+        
+        private void OnGetSpcModelDetailLOWRuningSummaryOperationCompleted(object arg) {
+            if ((this.GetSpcModelDetailLOWRuningSummaryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSpcModelDetailLOWRuningSummaryCompleted(this, new GetSpcModelDetailLOWRuningSummaryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         public new void CancelAsync(object userState) {
             base.CancelAsync(userState);
         }
@@ -1101,11 +1689,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void HelloWorldCompletedEventHandler(object sender, HelloWorldCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class HelloWorldCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1127,15 +1715,15 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetPreConnectionCompletedEventHandler(object sender, System.ComponentModel.AsyncCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetCodeDataCompletedEventHandler(object sender, GetCodeDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCodeDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1157,11 +1745,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetVirtualGroupListCompletedEventHandler(object sender, GetVirtualGroupListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetVirtualGroupListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1183,11 +1771,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetRuleNoListCompletedEventHandler(object sender, GetRuleNoListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetRuleNoListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1209,11 +1797,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetRuleInfoCompletedEventHandler(object sender, GetRuleInfoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetRuleInfoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1235,11 +1823,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelMstSpc_MultiCompletedEventHandler(object sender, GetModelMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1261,11 +1849,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelConfigMstSpc_MultiCompletedEventHandler(object sender, GetModelConfigMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelConfigMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1287,11 +1875,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelConfigOptMstSpc_MultiCompletedEventHandler(object sender, GetModelConfigOptMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelConfigOptMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1313,11 +1901,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelContextMstSpc_MultiCompletedEventHandler(object sender, GetModelContextMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelContextMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1339,11 +1927,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelRuleMstSpc_MultiCompletedEventHandler(object sender, GetModelRuleMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelRuleMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1365,11 +1953,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelRuleOptMstSpc_MultiCompletedEventHandler(object sender, GetModelRuleOptMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelRuleOptMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1391,11 +1979,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetModelSuspensionMstSpc_MultiCompletedEventHandler(object sender, GetModelSuspensionMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetModelSuspensionMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1417,11 +2005,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetConfigPmRecalcMstSpc_MultiCompletedEventHandler(object sender, GetConfigPmRecalcMstSpc_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetConfigPmRecalcMstSpc_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1443,11 +2031,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void SaveSPCModelSpecDataCompletedEventHandler(object sender, SaveSPCModelSpecDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SaveSPCModelSpecDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1469,11 +2057,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void RefreshSPCModelSpecDataCompletedEventHandler(object sender, RefreshSPCModelSpecDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RefreshSPCModelSpecDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1495,11 +2083,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetSpcMultipeMaxImportCountCompletedEventHandler(object sender, GetSpcMultipeMaxImportCountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSpcMultipeMaxImportCountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1521,11 +2109,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetSPCContextList_MultiCompletedEventHandler(object sender, GetSPCContextList_MultiCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSPCContextList_MultiCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1547,11 +2135,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetSPCModelDatabyChartIDsCompletedEventHandler(object sender, GetSPCModelDatabyChartIDsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSPCModelDatabyChartIDsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1573,11 +2161,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetMultiSPCControlChartDataCompletedEventHandler(object sender, GetMultiSPCControlChartDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetMultiSPCControlChartDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1599,11 +2187,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetUseNormalValuebyChartIDsCompletedEventHandler(object sender, GetUseNormalValuebyChartIDsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetUseNormalValuebyChartIDsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1625,11 +2213,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetOCAPCommentList_NewCompletedEventHandler(object sender, GetOCAPCommentList_NewCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetOCAPCommentList_NewCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1651,11 +2239,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetCodeDataByteCompletedEventHandler(object sender, GetCodeDataByteCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetCodeDataByteCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1677,11 +2265,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetSPCModelCompletedEventHandler(object sender, GetSPCModelCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSPCModelCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1703,11 +2291,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetOperationIDCompletedEventHandler(object sender, GetOperationIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetOperationIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1729,11 +2317,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetTheNumberOfSubConfigOfModelCompletedEventHandler(object sender, GetTheNumberOfSubConfigOfModelCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetTheNumberOfSubConfigOfModelCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1755,11 +2343,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void FindAnnotationOCAPCompletedEventHandler(object sender, FindAnnotationOCAPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class FindAnnotationOCAPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1781,11 +2369,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetSPCReCalculationAfterPMCompletedEventHandler(object sender, GetSPCReCalculationAfterPMCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSPCReCalculationAfterPMCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1807,11 +2395,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void IsPassedCompressCompletedEventHandler(object sender, IsPassedCompressCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class IsPassedCompressCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1833,11 +2421,11 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetLastTRXDataDTTsCompletedEventHandler(object sender, GetLastTRXDataDTTsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.4084.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetLastTRXDataDTTsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -1845,6 +2433,448 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         private object[] results;
         
         internal GetLastTRXDataDTTsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTraceModelingStatusSummaryCompletedEventHandler(object sender, GetTraceModelingStatusSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTraceModelingStatusSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTraceModelingStatusSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTraceModelingStatusDetailSummaryCompletedEventHandler(object sender, GetTraceModelingStatusDetailSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTraceModelingStatusDetailSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTraceModelingStatusDetailSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTraceDataBlobCountCompletedEventHandler(object sender, GetTraceDataBlobCountCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTraceDataBlobCountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTraceDataBlobCountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void DeleteTraceModelInfoCompletedEventHandler(object sender, DeleteTraceModelInfoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DeleteTraceModelInfoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DeleteTraceModelInfoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetLatestFaultTrxDataCompletedEventHandler(object sender, GetLatestFaultTrxDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetLatestFaultTrxDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetLatestFaultTrxDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSPCModelingStatusSummaryCompletedEventHandler(object sender, GetSPCModelingStatusSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSPCModelingStatusSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSPCModelingStatusSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSPCModelingDetailStatusSummaryCompletedEventHandler(object sender, GetSPCModelingDetailStatusSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSPCModelingDetailStatusSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSPCModelingDetailStatusSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSPCDataCountCompletedEventHandler(object sender, GetSPCDataCountCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSPCDataCountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSPCDataCountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void DeleteSPCModelInfoCompletedEventHandler(object sender, DeleteSPCModelInfoCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DeleteSPCModelInfoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DeleteSPCModelInfoCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void RefreshTraceModelSpecDataCompletedEventHandler(object sender, RefreshTraceModelSpecDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class RefreshTraceModelSpecDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal RefreshTraceModelSpecDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetLatestOocTrxDataCompletedEventHandler(object sender, GetLatestOocTrxDataCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetLatestOocTrxDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetLatestOocTrxDataCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTraceModelRuningSummaryCompletedEventHandler(object sender, GetTraceModelRuningSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTraceModelRuningSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTraceModelRuningSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTraceModelDetailRuningSummaryCompletedEventHandler(object sender, GetTraceModelDetailRuningSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTraceModelDetailRuningSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTraceModelDetailRuningSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetTraceModelDetailLOWRuningSummaryCompletedEventHandler(object sender, GetTraceModelDetailLOWRuningSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTraceModelDetailLOWRuningSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTraceModelDetailLOWRuningSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSpcModelRuningSummaryCompletedEventHandler(object sender, GetSpcModelRuningSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSpcModelRuningSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSpcModelRuningSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSpcModelDetailRuningSummaryCompletedEventHandler(object sender, GetSpcModelDetailRuningSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSpcModelDetailRuningSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSpcModelDetailRuningSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSpcModelDetailLOWRuningSummaryCompletedEventHandler(object sender, GetSpcModelDetailLOWRuningSummaryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSpcModelDetailLOWRuningSummaryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSpcModelDetailLOWRuningSummaryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
