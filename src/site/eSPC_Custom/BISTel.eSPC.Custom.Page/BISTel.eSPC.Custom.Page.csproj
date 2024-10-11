@@ -123,6 +123,7 @@
     </Compile>
     <Compile Include="Common\Class\BigDataTableHelper.cs" />
     <Compile Include="Common\Class\CommonPageUtilUsingThread.cs" />
+    <Compile Include="Common\Class\DataTableExtend.cs" />
     <Compile Include="Common\Class\SpreadFilterCustom.cs" />
     <Compile Include="Common\Class\SpreadStyleUtil.cs" />
     <Compile Include="Common\Class\IExcelImporter.cs" />
@@ -267,10 +268,6 @@
     <ProjectReference Include="..\BISTel.eSPC.Custom.Condition\BISTel.eSPC.Custom.Condition.csproj">
       <Project>{5d25319e-e407-450c-b3e4-3914cbcc313f}</Project>
       <Name>BISTel.eSPC.Custom.Condition</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\BISTel.eSPC.Custom.Data.Server\BISTel.eSPC.Custom.Data.Server.csproj">
-      <Project>{81ad3a15-6fbf-480a-af50-debe8c5ef3f0}</Project>
-      <Name>BISTel.eSPC.Custom.Data.Server</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,684 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="MODEL_RUNING_SUMMARY" sourcename="MODEL_RUNING_SUMMARY_UC" pagename="Model Runing Summary">
+    <Buttons key="BTNLIST_MODEL_RUNING_SUMMARY">
+      <button index="0">
+        <ButtonKey>BTN_SPC_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key="BTNLIST_MODEL_RUNING_SUMMARY_FDC">
+      <button index="0">
+        <ButtonKey>BTN_SPC_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>LINK_TRACE_DATA</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+    <Buttons key ="BTNLIST_MODEL_RUNING_SUMMARY_SPC">
+      <button index="0">
+        <ButtonKey>BTN_SPC_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>LINK_SPC_CONTROL_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+	<Header key="HEADER_MODEL_RUNING_SUMMARY_FDC">
+      <Column index="0">
+        <HeaderKey>SPC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SEL</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>50</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+	  <Column index = "1">
+		<HeaderKey>CHART_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAWID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "2">
+		<HeaderKey>EQP_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>EQP_ID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "3">
+		<HeaderKey>MODULE_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>EQP_MODULE_ID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "4">
+		<HeaderKey>MODULE_ALIAS</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>ALIAS</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "5">
+		<HeaderKey>PARAMETER_ALIAS</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>EQP_PARAM_ALIAS</Field><!--defined on RMSColumnDefinition -->
+		<Width>120</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "6">
+		<HeaderKey>RECIPE_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>EQP_RECIPE_ID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "7">
+		<HeaderKey>PRODUCT_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>PRODUCT_ID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "8">
+		<HeaderKey>STEP_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>EQP_STEP_ID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "9">
+		<HeaderKey>OOC_COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "10">
+		<HeaderKey>OOC_RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "11">
+		<HeaderKey>OOS_COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOS_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "12">
+		<HeaderKey>OOS_RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOS_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "13">
+		<HeaderKey>OOC_OOS COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_OOS_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "14">
+		<HeaderKey>OOC_OOS RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_OOS_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	</Header>
+	<Header key="HEADER_MODEL_RUNING_SUMMARY_SPC">
+      <Column index="0">
+        <HeaderKey>SPC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SEL</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>50</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+	  <Column index = "1">
+		<HeaderKey>CHART_ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible>
+		<Field>RAWID</Field>
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "2">
+		<HeaderKey>MODEL_NAME</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>SPC_MODEL_NAME</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "3">
+		<HeaderKey>PARAMETER_ALIAS</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>PARAM_ALIAS</Field><!--defined on RMSColumnDefinition -->
+		<Width>120</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "4">
+		<HeaderKey>MAIN_YN</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>MAIN_YN</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "5">
+		<HeaderKey>CONTEXT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>CONTEXT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "6">
+		<HeaderKey>OOC_COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "7">
+		<HeaderKey>OOC_RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "8">
+		<HeaderKey>OOS_COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOS_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "9">
+		<HeaderKey>OOS_RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOS_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "10">
+		<HeaderKey>OOC_OOS COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_OOS_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "11">
+		<HeaderKey>OOC_OOS RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_OOS_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	</Header>
+	<Header key="HEADER_MODEL_RUNING_SUMMARY_DETAIL">
+      <Column index="0">
+        <HeaderKey>SPC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SEL</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+	  <Column index="1">
+        <HeaderKey>GROUP_LEVEL</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>GROUP_LEVEL</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>100</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>NULL</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+	  <Column index = "2">
+		<HeaderKey>OOC_COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "3">
+		<HeaderKey>OOC_RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "4">
+		<HeaderKey>OOS_COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOS_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "5">
+		<HeaderKey>OOS_RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOS_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "6">
+		<HeaderKey>OOC_OOS COUNT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_OOS_COUNT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "7">
+		<HeaderKey>OOC_OOS RATIO</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>OOC_OOS_RATIO</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+    </Header>
+  </page>
+</Settings>

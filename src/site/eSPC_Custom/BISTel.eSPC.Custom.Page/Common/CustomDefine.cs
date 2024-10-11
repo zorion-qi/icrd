@@ -8,6 +8,9 @@ namespace BISTel.eSPC.Custom.Page.Common
 {
     public class CustomDefine
     {
+
+        public const int WEBSERVICE_TIMEOUT = 300000;
+
         public const string CONDITION_SEARCH_KEY_TYPE = "EFDC_TYPE";
         public const string CONDITION_SEARCH_KEY_CHART_TYPE = "EFDC_SPC_TYPE";
         
@@ -18,6 +21,7 @@ namespace BISTel.eSPC.Custom.Page.Common
         public const string CONDITION_SEARCH_KEY_EQPMODEL = "EFDC_EQPMODEL";
         public const string CONDITION_SEARCH_KEY_EQP = "EFDC_EQP_ID";
         public const string CONDITION_SEARCH_KEY_MODULE = "EFDC_MODULENAME";
+        public const string CONDITION_SEARCH_KEY_MODULE_TYPE = "MODULE_TYPE";
         public const string CONDITION_SEARCH_KEY_GROUP_LEVEL = "GROUP_LEVEL";
 
 
@@ -42,6 +46,7 @@ namespace BISTel.eSPC.Custom.Page.Common
         public const string CHART_TYPE_FDC = "FDC";
         public const string CHART_TYPE_SPC = "SPC";
 
+        public const string FCONDITION_CD_MODULE_ID = "MO";
 
         public const string CHART_SUMMARY_LEVEL_AREA = "AREA";
         public const string CHART_SUMMARY_LEVEL_MODEL = "Model";
@@ -59,5 +64,7 @@ namespace BISTel.eSPC.Custom.Page.Common
         public const string MODELING_STATUS_FDC_REFRESH_COUNT_LIMIT = "FDC_REFRESH_COUNT";
         public const string MODELING_STATUS_SPC_REFRESH_COUNT_LIMIT = "SPC_REFRESH_COUNT";
         public const string MODELING_STATUS_REFRESH_INTERVAL = "REFRESH_INTERVAL";
+        public const string MODELING_STATUS_DATA_COUNT_BATCH = "DATA_COUNT_BATCH";
+        public const string MODELING_STATUS_SHOW_CONTEXT_RULE_YN = "SHOW_CONTEXT_RULE_YN";
     }
 }

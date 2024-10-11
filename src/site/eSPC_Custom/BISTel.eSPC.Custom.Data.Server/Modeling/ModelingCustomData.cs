@@ -60,6 +60,26 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return _dataCall.GetSPCModelingDetailStatusSummary(param);
         }
 
+        public virtual DataSet GetSpcContextInfo(byte[] param)
+        {
+            return _dataCall.GetSpcContextInfo(param);
+        }
+
+        public virtual DataSet GetSpcContextInfoByOoc(byte[] param)
+        {
+            return _dataCall.GetSpcContextInfoByOoc(param);
+        }
+
+        public virtual DataSet IsExistSpcModelConfigInfoByOoc(byte[] param)
+        {
+            return _dataCall.IsExistSpcModelConfigInfoByOoc(param);
+        }
+
+        public virtual DataSet GetSpcRuleListInfo(byte[] param)
+        {
+            return _dataCall.GetSpcRuleListInfo(param);
+        }
+
         public virtual DataSet GetSPCDataCount(byte[] param)
         {
             return _dataCall.GetSPCDataCount(param);
@@ -89,6 +109,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         {
             return _dataCall.GetTraceModelDetailLOWRuningSummary(param);
         }
+        public virtual DataSet GetSpcModelRuningSummary_ModelConfigRawid(byte[] param)
+        {
+            return _dataCall.GetSpcModelRuningSummary_ModelConfigRawid(param);
+        }
 
         public virtual DataSet GetSpcModelRuningSummary(byte[] param)
         {
@@ -100,9 +124,30 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return _dataCall.GetSpcModelDetailRuningSummary(param);
         }
 
+        public virtual DataSet GetSPCModelWaferCount(byte[] param)
+        {
+            return _dataCall.GetSPCModelWaferCount(param);
+        }
+        
+
         public virtual DataSet GetSpcModelDetailLOWRuningSummary(byte[] param)
         {
             return _dataCall.GetSpcModelDetailLOWRuningSummary(param);
+        }
+
+        public virtual DataSet DeleteMainSPCModelInfo(byte[] param)
+        {
+            return _dataCall.DeleteMainSPCModelInfo(param);
+        }
+
+        public virtual DataSet DeleteSubSPCModelInfo(byte[] param)
+        {
+            return _dataCall.DeleteSubSPCModelInfo(param);
+        }
+
+        public virtual DataSet DeleteMainSubSPCModelInfo(byte[] param)
+        {
+            return _dataCall.DeleteMainSubSPCModelInfo(param);
         }
 
     }

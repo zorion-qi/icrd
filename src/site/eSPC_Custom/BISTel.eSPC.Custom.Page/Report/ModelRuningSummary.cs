@@ -1,5 +1,6 @@
 ﻿using BISTel.eSPC.Common;
 using BISTel.eSPC.Custom.Page.Common;
+using BISTel.eSPC.Custom.Page.Common.Class;
 using BISTel.PeakPerformance.Client.BaseUserCtrl;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using BISTel.PeakPerformance.Client.DataHandler;
@@ -45,6 +46,8 @@ namespace BISTel.eSPC.Custom.Page.Report
         private int _iDetailStepIdColIndex = -1;
         private string _groupLevel;
         private LinkedList _llCondition;
+        private string _showContextRuleYN = "N";
+        private DataSet _ds_ContextRule;
 
         #endregion
 
@@ -131,6 +134,7 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                 if (!hasPermission)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage(Definition.MSG_KEY_GENERAL_NOT_ENOUGHT_SUFFICIENT), null, null, true);
                     return;
                 }
@@ -177,12 +181,25 @@ namespace BISTel.eSPC.Custom.Page.Report
             {
                 this._ws = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             }
-
+            _ws.Timeout = CustomDefine.WEBSERVICE_TIMEOUT;
         }
 
         private void InitializeVariable()
         {
-            
+            DataSet ds = _ws.GetCodeData(CustomDefine.CODE_CONFIG_MODELING_STATUS);
+            if (DSUtil.CheckRowCount(ds))
+            {
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                {
+                    string code = ds.Tables[0].Rows[i][Definition.VARIABLE_CODE].ToString();
+                    string name = ds.Tables[0].Rows[i][Definition.VARIABLE_NAME].ToString();
+
+                    if (CustomDefine.MODELING_STATUS_SHOW_CONTEXT_RULE_YN.Equals(code))
+                    {
+                        this._showContextRuleYN = name;
+                    }
+                }
+            }
         }
 
         private void loadSummaryLevelItem()
@@ -317,7 +334,7 @@ namespace BISTel.eSPC.Custom.Page.Report
         /// 查询
         /// </summary>
         /// <param name="llstData"></param>
-        private void ClickSearchButton(LinkedList llstData)
+        private void ClickSearchButton(LinkedList llstData, bool searchChartYN = true)
         {
 
             try
@@ -326,8 +343,11 @@ namespace BISTel.eSPC.Custom.Page.Report
                 this.btChartSummaryData.ChartClear();
                 this.bsprWaferData.ClearData();
                 this.bsprLotData.ClearData();
-                this.InitializeDetailDataButton(this._chartType);
-                this.InitializeDetailBSpread(this._chartType);
+                if (searchChartYN)
+                {
+                    this.InitializeDetailDataButton(this._chartType);
+                    this.InitializeDetailBSpread(this._chartType);
+                }
                 this._lnklstSearchCondition = llstData;
 
                 LinkedList searchParam = new LinkedList();
@@ -432,26 +452,27 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                     this._groupLevel = GetSummaryLevel();
                     searchParam.Add(CustomDefine.CONDITION_SEARCH_KEY_GROUP_LEVEL, this._groupLevel);
-                    DataSet ds = null, ds_chart = null, ds_lot = null, ds_wafer = null;
+                    DataSet ds_group = new DataSet(), ds_chart = new DataSet(), ds_lot = new DataSet(), ds_wafer = new DataSet(), ds_final = new DataSet();
                     if (CustomDefine.CHART_TYPE_FDC.Equals(this._chartType))
                     {
-                        ds = _ws.GetTraceModelRuningSummary(searchParam.GetSerialData());
-                        ds_chart = _ws.GetTraceModelDetailRuningSummary(searchParam.GetSerialData());
-                        searchParam.Add("DATA_TYPE", "LOT_ID");
-                        ds_lot = _ws.GetTraceModelDetailLOWRuningSummary(searchParam.GetSerialData());
-                        searchParam["DATA_TYPE"] = "SUBSTRATE_ID";
-                        ds_wafer = _ws.GetTraceModelDetailLOWRuningSummary(searchParam.GetSerialData());
+                        ds_final = TraceModelQueryMultiThreadHandle(searchParam, searchChartYN);
                     }
                     else
                     {
-                        ds = _ws.GetSpcModelRuningSummary(searchParam.GetSerialData());
-                        ds_chart = _ws.GetSpcModelDetailRuningSummary(searchParam.GetSerialData());
-                        searchParam.Add("DATA_TYPE", "LOT_ID");
-                        ds_lot = _ws.GetSpcModelDetailLOWRuningSummary(searchParam.GetSerialData());
-                        searchParam["DATA_TYPE"] = "SUBSTRATE_ID";
-                        ds_wafer = _ws.GetSpcModelDetailLOWRuningSummary(searchParam.GetSerialData());
+                        ds_final = SPCModelQueryMultiThreadHandle(searchParam, searchChartYN);
                     }
-                    if (!DSUtil.CheckRowCount(ds))
+
+
+                    if (DSUtil.CheckRowCount(ds_final))
+                    {
+                        ds_group.Tables.Add(ds_final.Tables["DT_GROUP"].Copy());
+                        if (searchChartYN)
+                            ds_chart.Tables.Add(ds_final.Tables["DT_CHART"].Copy());
+                        ds_lot.Tables.Add(ds_final.Tables["DT_LOT"].Copy());
+                        ds_wafer.Tables.Add(ds_final.Tables["DT_WAFER"].Copy());
+                    }
+
+                    if (!DSUtil.CheckRowCount(ds_group))
                     {
                         base.MsgClose();
                         MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA)));
@@ -472,16 +493,16 @@ namespace BISTel.eSPC.Custom.Page.Report
                     oosSummaryBarInfo.ShowInLegend = true;
                     oosSummaryBarInfo.Color = Color.Red;
 
-                    for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
+                    for (int i = 0; i < ds_group.Tables[0].Rows.Count; i++)
                     {
-                        oocSummaryBarInfo.Add(Double.Parse(ds.Tables[0].Rows[i]["OOC"].ToString()), ds.Tables[0].Rows[i]["GROUP_LEVEL"].ToString());
-                        oosSummaryBarInfo.Add(Double.Parse(ds.Tables[0].Rows[i]["OOS"].ToString()), ds.Tables[0].Rows[i]["GROUP_LEVEL"].ToString());
+                        oocSummaryBarInfo.Add(Double.Parse(ds_group.Tables[0].Rows[i]["OOC"].ToString()), ds_group.Tables[0].Rows[i]["GROUP_LEVEL"].ToString());
+                        oosSummaryBarInfo.Add(Double.Parse(ds_group.Tables[0].Rows[i]["OOS"].ToString()), ds_group.Tables[0].Rows[i]["GROUP_LEVEL"].ToString());
                     }
 
                     btChartSummaryData.Series.Add(oocSummaryBarInfo);
                     btChartSummaryData.Series.Add(oosSummaryBarInfo);
-
-                    bsprChartData.DataSet = ds_chart;
+                    if (searchChartYN)
+                        bsprChartData.DataSet = ds_chart;
                     bsprLotData.DataSet = ds_lot;
                     bsprWaferData.DataSet = ds_wafer;
 
@@ -489,14 +510,370 @@ namespace BISTel.eSPC.Custom.Page.Report
                 }
                 else
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_NO_SELECTED_ROW)));
                 }
             }
             catch (Exception ex)
             {
-                MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
                 base.MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
             }
+        }
+
+        private DataSet TraceModelQueryMultiThreadHandle(LinkedList searchParam, bool searchChartYN = true)
+        {
+            DataSet dsReturn = new DataSet();
+            List<Task<DataTable>> lstTask = new List<Task<DataTable>>();
+            try
+            {
+                Task<DataTable> task_group = Task.Run(() =>
+                {
+                    DataTable dt = new DataTable();
+                    LinkedList llst = new LinkedList();
+                    llst.SetSerialData(searchParam.GetSerialData());
+                    DataSet ds = _ws.GetTraceModelRuningSummary(llst.GetSerialData());
+                    if (DSUtil.CheckRowCount(ds))
+                    {
+                        dt = ds.Tables[0].Copy();
+                        dt.TableName = "DT_GROUP";
+                    }
+                    return dt;
+                });
+
+                lstTask.Add(task_group);
+
+                if (searchChartYN)
+                {
+                    Task<DataTable> task_chart = Task.Run(() =>
+                    {
+                        DataTable dt = new DataTable();
+                        LinkedList llst = new LinkedList();
+                        llst.SetSerialData(searchParam.GetSerialData());
+                        DataSet ds = _ws.GetTraceModelDetailRuningSummary(llst.GetSerialData());
+                        if (DSUtil.CheckRowCount(ds))
+                        {
+                            dt = ds.Tables[0].Copy();
+                            dt.TableName = "DT_CHART";
+                        }
+                        return dt;
+                    });
+                    lstTask.Add(task_chart);
+                }
+
+                Task<DataTable> task_lot = Task.Run(() =>
+                {
+                    DataTable dt = new DataTable();
+                    LinkedList llst = new LinkedList();
+                    llst.SetSerialData(searchParam.GetSerialData());
+                    llst.Add("DATA_TYPE", "LOT_ID");
+                    DataSet ds = _ws.GetTraceModelDetailLOWRuningSummary(llst.GetSerialData());
+                    if (DSUtil.CheckRowCount(ds))
+                    {
+                        dt = ds.Tables[0].Copy();
+                        dt.TableName = "DT_LOT";
+                    }
+                    return dt;
+                });
+                lstTask.Add(task_lot);
+
+                Task<DataTable> task_wafer = Task.Run(() =>
+                {
+                    DataTable dt = new DataTable();
+                    LinkedList llst = new LinkedList();
+                    llst.SetSerialData(searchParam.GetSerialData());
+                    llst.Add("DATA_TYPE", "SUBSTRATE_ID");
+                    DataSet ds = _ws.GetTraceModelDetailLOWRuningSummary(llst.GetSerialData());
+                    if (DSUtil.CheckRowCount(ds))
+                    {
+                        dt = ds.Tables[0].Copy();
+                        dt.TableName = "DT_WAFER";
+                    }
+                    return dt;
+                });
+                lstTask.Add(task_wafer);
+
+                lock (lstTask)
+                {
+                    Task.WaitAll(lstTask.ToArray());
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+                throw ex;
+            }
+            finally
+            {
+                for (int s = 0; s < lstTask.Count; s++)
+                {
+                    if (lstTask[s].Status != TaskStatus.Faulted && lstTask[s].Result != null)
+                    {
+                        string tableName = lstTask[s].Result.TableName;
+                        if (dsReturn.Tables.Contains(tableName))
+                        {
+                            dsReturn.Tables[tableName].Merge(lstTask[s].Result);
+                        }
+                        else
+                        {
+                            dsReturn.Tables.Add(lstTask[s].Result);
+                        }
+                    }
+
+                    lstTask[s].Dispose();
+                    lstTask[s] = null;
+                }
+
+                lstTask.Clear();
+                lstTask = null;
+            }
+            return dsReturn;
+        }
+
+        private DataSet SPCModelQueryMultiThreadHandle(LinkedList searchParam, bool searchChartYN = true)
+        {
+            DataSet dsReturn = new DataSet();
+            List<Task<DataTable>> lstTask = new List<Task<DataTable>>();
+            try
+            {
+                DataSet modelConfig = _ws.IsExistSpcModelConfigInfoByOoc(searchParam.GetSerialData());
+
+                if (!DSUtil.CheckRowCount(modelConfig))
+                {
+                    return dsReturn;
+                }
+                
+                if (searchChartYN)
+                {
+                    Task<DataTable> task_chart = Task.Run(() =>
+                    {
+                        DataTable dt = new DataTable();
+                        DataSet dsReturn_tmp = new DataSet();
+                        List<Task<DataTable>> lstTaskTmp = new List<Task<DataTable>>();
+
+                        try
+                        {
+                            Task<DataTable> task_chart_data = Task.Run(() =>
+                            {
+                                DataTable dt_tmp = new DataTable();
+                                DataSet ds = _ws.GetSpcModelDetailRuningSummary(searchParam.GetSerialData());
+                                if (DSUtil.CheckRowCount(ds))
+                                {
+                                    dt_tmp = ds.Tables[0].Copy();
+                                    dt_tmp.TableName = "DT_CHART";
+                                }
+                                return dt_tmp;
+                            });
+                            lstTaskTmp.Add(task_chart_data);
+
+                            if ("Y".Equals(this._showContextRuleYN))
+                            {
+                                Task<DataTable> task_context_data = Task.Run(() =>
+                                {
+                                    DataTable dt_tmp = new DataTable();
+                                    DataSet ds = _ws.GetSpcContextInfoByOoc(searchParam.GetSerialData());
+                                    if (DSUtil.CheckRowCount(ds))
+                                    {
+                                        dt_tmp = ds.Tables[0].Copy();
+                                        dt_tmp.TableName = "DT_CONTEXT";
+                                    }
+                                    return dt_tmp;
+                                });
+
+                                lstTaskTmp.Add(task_context_data);
+                            }
+
+                            Task<DataTable> task_wafer_count = Task.Run(() =>
+                            {
+                                DataTable dt_tmp = new DataTable();
+                                DataSet ds = _ws.GetSPCModelWaferCount(searchParam.GetSerialData());
+                                if (DSUtil.CheckRowCount(ds))
+                                {
+                                    dt_tmp = ds.Tables[0].Copy();
+                                    dt_tmp.TableName = "DT_WAFER_COUNT";
+                                }
+                                return dt_tmp;
+                            });
+                            lstTaskTmp.Add(task_wafer_count);
+
+                            lock (lstTaskTmp)
+                            {
+                                Task.WaitAll(lstTaskTmp.ToArray());
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+                            throw ex;
+                        }
+                        finally
+                        {
+                            for (int s = 0; s < lstTaskTmp.Count; s++)
+                            {
+                                if (lstTaskTmp[s].Status != TaskStatus.Faulted && lstTaskTmp[s].Result != null)
+                                {
+                                    string tableName = lstTaskTmp[s].Result.TableName;
+                                    if (dsReturn_tmp.Tables.Contains(tableName))
+                                    {
+                                        dsReturn_tmp.Tables[tableName].Merge(lstTaskTmp[s].Result);
+                                    }
+                                    else
+                                    {
+                                        dsReturn_tmp.Tables.Add(lstTaskTmp[s].Result);
+                                    }
+                                }
+                                lstTaskTmp[s].Dispose();
+                                lstTaskTmp[s] = null;
+                            }
+
+                            lstTaskTmp.Clear();
+                            lstTaskTmp = null;
+                        }
+
+                        if (DSUtil.CheckRowCount(dsReturn_tmp))
+                        {
+                            if ("Y".Equals(this._showContextRuleYN))
+                            {
+                                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "MERGE", "MergeSPCModelWaferCount Start.");
+                                var finalDt = (from a in dsReturn_tmp.Tables["DT_CHART"].AsEnumerable()
+                                               join b in dsReturn_tmp.Tables["DT_WAFER_COUNT"].AsEnumerable()
+                                               on a.Field<Decimal>("RAWID").ToString() equals b.Field<Decimal>("MODEL_CONFIG_RAWID").ToString()
+                                               join c in dsReturn_tmp.Tables["DT_CONTEXT"].AsEnumerable()
+                                               on a.Field<Decimal>("RAWID").ToString() equals c.Field<Decimal>("RAWID").ToString()
+                                               select new
+                                               {
+                                                   RAWID = a["RAWID"],
+                                                   SPC_MODEL_NAME = a["SPC_MODEL_NAME"],
+                                                   PARAM_ALIAS = a["PARAM_ALIAS"],
+                                                   MAIN_YN = a["MAIN_YN"],
+                                                   CONTEXT = c["CONTEXT_INFO"],
+                                                   GROUP_LEVEL = a["GROUP_LEVEL"],
+                                                   OOC_COUNT = a["OOC_COUNT"],
+                                                   OOS_COUNT = a["OOS_COUNT"],
+                                                   OOC_OOS_COUNT = a["OOC_OOS_COUNT"],
+                                                   WAFER_COUNT = b["WAFER_COUNT"],
+                                                   OOC_RATIO = b == null ? "0" : Math.Round(double.Parse(a["OOC_COUNT"].ToString()) * 100 / double.Parse(b["WAFER_COUNT"].ToString()), 2) + "%",
+                                                   OOS_RATIO = b == null ? "0" : Math.Round(double.Parse(a["OOS_COUNT"].ToString()) * 100 / double.Parse(b["WAFER_COUNT"].ToString()), 2) + "%",
+                                                   OOC_OOS_RATIO = b == null ? "0" : Math.Round(double.Parse(a["OOC_OOS_COUNT"].ToString()) * 100 / double.Parse(b["WAFER_COUNT"].ToString()), 2) + "%",
+                                               }).ToList();
+                                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "MERGE", "MergeSPCModelWaferCount End.");
+                                dt = DataTableExtend.ToDataTable(finalDt);
+                                dt.TableName = "DT_CHART";
+                            }
+                            else
+                            {
+                                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "MERGE", "MergeSPCModelWaferCount Start.");
+                                var finalDt = (from a in dsReturn_tmp.Tables["DT_CHART"].AsEnumerable()
+                                               join b in dsReturn_tmp.Tables["DT_WAFER_COUNT"].AsEnumerable()
+                                               on a.Field<Decimal>("RAWID").ToString() equals b.Field<Decimal>("MODEL_CONFIG_RAWID").ToString()
+                                               select new
+                                               {
+                                                   RAWID = a["RAWID"],
+                                                   SPC_MODEL_NAME = a["SPC_MODEL_NAME"],
+                                                   PARAM_ALIAS = a["PARAM_ALIAS"],
+                                                   MAIN_YN = a["MAIN_YN"],
+                                                   GROUP_LEVEL = a["GROUP_LEVEL"],
+                                                   OOC_COUNT = a["OOC_COUNT"],
+                                                   OOS_COUNT = a["OOS_COUNT"],
+                                                   OOC_OOS_COUNT = a["OOC_OOS_COUNT"],
+                                                   WAFER_COUNT = b["WAFER_COUNT"],
+                                                   OOC_RATIO = b == null ? "0" : Math.Round(double.Parse(a["OOC_COUNT"].ToString()) * 100 / double.Parse(b["WAFER_COUNT"].ToString()), 2) + "%",
+                                                   OOS_RATIO = b == null ? "0" : Math.Round(double.Parse(a["OOS_COUNT"].ToString()) * 100 / double.Parse(b["WAFER_COUNT"].ToString()), 2) + "%",
+                                                   OOC_OOS_RATIO = b == null ? "0" : Math.Round(double.Parse(a["OOC_OOS_COUNT"].ToString()) * 100 / double.Parse(b["WAFER_COUNT"].ToString()), 2) + "%",
+                                               }).ToList();
+                                LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "MERGE", "MergeSPCModelWaferCount End.");
+                                dt = DataTableExtend.ToDataTable(finalDt);
+                                dt.TableName = "DT_CHART";
+                            }
+                        }
+                        return dt;
+                    });
+                    lstTask.Add(task_chart);
+                }
+
+                Task<DataTable> task_group = Task.Run(() =>
+                {
+                    DataTable dt = new DataTable();
+                    LinkedList llst = new LinkedList();
+                    llst.SetSerialData(searchParam.GetSerialData());
+                    DataSet ds = _ws.GetSpcModelRuningSummary(llst.GetSerialData());
+                    if (DSUtil.CheckRowCount(ds))
+                    {
+                        dt = ds.Tables[0].Copy();
+                        dt.TableName = "DT_GROUP";
+                    }
+                    return dt;
+                });
+
+                lstTask.Add(task_group);
+
+                Task<DataTable> task_lot = Task.Run(() =>
+                {
+                    DataTable dt = new DataTable();
+                    LinkedList llst = new LinkedList();
+                    llst.SetSerialData(searchParam.GetSerialData());
+                    llst.Add("DATA_TYPE", "LOT_ID");
+                    DataSet ds = _ws.GetSpcModelDetailLOWRuningSummary(llst.GetSerialData());
+                    if (DSUtil.CheckRowCount(ds))
+                    {
+                        dt = ds.Tables[0].Copy();
+                        dt.TableName = "DT_LOT";
+                    }
+                    return dt;
+                });
+                lstTask.Add(task_lot);
+
+                Task<DataTable> task_wafer = Task.Run(() =>
+                {
+                    DataTable dt = new DataTable();
+                    LinkedList llst = new LinkedList();
+                    llst.SetSerialData(searchParam.GetSerialData());
+                    llst.Add("DATA_TYPE", "SUBSTRATE_ID");
+                    DataSet ds = _ws.GetSpcModelDetailLOWRuningSummary(llst.GetSerialData());
+                    if (DSUtil.CheckRowCount(ds))
+                    {
+                        dt = ds.Tables[0].Copy();
+                        dt.TableName = "DT_WAFER";
+                    }
+                    return dt;
+                });
+                lstTask.Add(task_wafer);
+
+                lock (lstTask)
+                {
+                    Task.WaitAll(lstTask.ToArray());
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+                throw ex;
+            }
+            finally
+            {
+                for (int s = 0; s < lstTask.Count; s++)
+                {
+                    if (lstTask[s].Status != TaskStatus.Faulted && lstTask[s].Result != null)
+                    {
+                        string tableName = lstTask[s].Result.TableName;
+                        if (dsReturn.Tables.Contains(tableName))
+                        {
+                            dsReturn.Tables[tableName].Merge(lstTask[s].Result);
+                        }
+                        else
+                        {
+                            dsReturn.Tables.Add(lstTask[s].Result);
+                        }
+                    }
+
+                    lstTask[s].Dispose();
+                    lstTask[s] = null;
+                }
+
+                lstTask.Clear();
+                lstTask = null;
+            }
+            return dsReturn;
         }
 
         private ArrayList GetSelectedKey(DataTable dtSource, string columnName)
@@ -542,6 +919,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             {
                 if (this.bsprChartData.ActiveSheet.RowCount == 0)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA)));
                     return;
                 }
@@ -580,13 +958,15 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                 if (selChartId.Count <= 0)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_NO_SELECTED_ROW)));
                     return;
                 }
 
                 if (selChartId.Count > 1)
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE)));
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE), "FDC Chart"));
                     return;
                 }
 
@@ -631,6 +1011,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             {
                 if (this.bsprChartData.ActiveSheet.RowCount == 0)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA)));
                     return;
                 }
@@ -655,13 +1036,15 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                 if (selChartId.Count <= 0)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_NO_SELECTED_ROW)));
                     return;
                 }
 
                 if (selChartId.Count > 1)
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE)));
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE), "SPC Chart"));
                     return;
                 }
 
@@ -788,7 +1171,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             {
                 if (_llCondition != null)
                 {
-                    this.ClickSearchButton(_llCondition);
+                    this.ClickSearchButton(_llCondition, false);
                 }
             }
             catch (Exception ex)
