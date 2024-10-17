@@ -42,6 +42,10 @@ namespace BISTel.eSPC.Custom.Page.Common
         public const string BUTTONLIST_MODEL_RUNING_SUMMARY_FDC = "BTNLIST_MODEL_RUNING_SUMMARY_FDC";
         public const string BUTTONLIST_MODEL_RUNING_SUMMARY_SPC = "BTNLIST_MODEL_RUNING_SUMMARY_SPC";
 
+        public const string PAGE_KEY_SPC_AUTO_CALCULATE_UC = "SPC_AUTO_CALCULATE_UC";
+        public const string PAGE_KEY_AUTO_CALCULATE_KEY = "HEADER_AUTO_CALCULATE";
+        public const string BTNLIST_AUTO_CALCULATE = "BTNLIST_AUTO_CALCULATE";
+
 
         public const string CHART_TYPE_FDC = "FDC";
         public const string CHART_TYPE_SPC = "SPC";

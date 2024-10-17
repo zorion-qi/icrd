@@ -205,7 +205,7 @@
     <!-- if debug=true, display trace information on exception form. -->
     <exception_form enabled="true" debug="false"/>
     <!-- dbconfig dbType = ORACLE (default) | MSSQL | GAUSS -->
-    <dbconfig dbType="GAUSS" useCustom="false" filefullpath="D:\project\client\icrd-shanghai-spc-client\src\common\eesclient\2.x\Web\src\EESWeb\Configuration\DBInfo_Linux_Gauss.config.txt" dummy="c:\Program Files\BISTel\EES\Configuration\dummy.txt" />
+    <dbconfig dbType="GAUSS" useCustom="false" filefullpath="D:\File\Work.Info\02.HUAWEI\00.ICRD\00.SourceCode\00.Client\icrd-shanghai-spc-client\src\common\eesclient\2.x\Web\src\EESWeb\Configuration\DBInfo_Linux_Gauss.config.txt" dummy="c:\Program Files\BISTel\EES\Configuration\dummy.txt" />
     <!-- linux: http://192.168.7.205/EES/Configuration/DBInfo.config.txt -->
     <!-- filefullpathx86="C:\Program Files (x86)\BISTel\EES\Configuration\DBInfo.config" -->
     <globalization useglobalization="false" datetimeformat="yyyy-MM-dd HH:mm:ss.fff" numberseparator="."></globalization>
@@ -1496,6 +1496,10 @@
     <button name="SEARCH_PERIOD"		                  tooltip="Search Period"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Search.gif" />
     <button name="LINK_TRACE_DATA"		                  tooltip="link Trace Data"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
     <button name="LINK_SPC_CONTROL_CHART"		                  tooltip="link Spc Control Chart"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
+
+    <button name="SPC_CAL_TEMPLATE_SETTING"			        tooltip="Template Setting"        group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_SettingDefaultSPEC.gif" />
+    <button name="SPC_CAL_TEMPLATE_APPLY"			        tooltip="Template Apply"        group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Apply.gif" />
+    <button name="SPC_CAL_DRAW_CHART"		                  tooltip="Draw Chart"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
   </buttonlist>
 
   <styles>
