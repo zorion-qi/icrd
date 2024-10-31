@@ -42,7 +42,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bbtnList = new BISTel.PeakPerformance.Client.BISTelControl.BButtonList();
             this.bTabControl = new BISTel.PeakPerformance.Client.BISTelControl.BTabControl();
             this.Chart1 = new System.Windows.Forms.TabPage();
-            this.calculateChart1 = new BISTel.eSPC.Custom.Page.Common.CalculateChart();
+            this.calculateChart1 = new Common.Controls.CalculateChart();
             bsprData_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
             bsprData_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
             this.tableLayoutPanel1.SuspendLayout();
@@ -175,6 +175,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bsprData.TextTipAppearance = tipAppearance1;
             this.bsprData.UseCheckAll = false;
             this.bsprData.UseCommandIcon = false;
+            this.bsprData.UseEdit = true;
             this.bsprData.UseFilter = false;
             this.bsprData.UseGeneralContextMenu = true;
             this.bsprData.UseHeadColor = true;
@@ -185,6 +186,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bsprData.UseWidthMemory = true;
             this.bsprData.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
             this.bsprData.WhenDeleteUseModify = false;
+            this.bsprData.Change += new FarPoint.Win.Spread.ChangeEventHandler(this.bsprData_Change);
+            this.bsprData.CellClick += new FarPoint.Win.Spread.CellClickEventHandler(this.bsprData_CellClick);
             bsprData_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
             bsprData_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
             bsprData_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
@@ -382,6 +385,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.bbtnList.Name = "bbtnList";
             this.bbtnList.Size = new System.Drawing.Size(794, 25);
             this.bbtnList.TabIndex = 0;
+            this.bbtnList.ButtonClick += new BISTel.PeakPerformance.Client.BISTelControl.ButtonList.ImageDelegate(this.bbtnList_ButtonClick);
             // 
             // bTabControl
             // 
@@ -481,6 +485,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         private FarPoint.Win.Spread.SheetView bsprData_Sheet1;
         private PeakPerformance.Client.BISTelControl.BArrangePanel bArrangePanel3;
         private PeakPerformance.Client.BISTelControl.BButtonList bbtnList;
-        private Common.CalculateChart calculateChart1;
+        private Common.Controls.CalculateChart calculateChart1;
     }
 }

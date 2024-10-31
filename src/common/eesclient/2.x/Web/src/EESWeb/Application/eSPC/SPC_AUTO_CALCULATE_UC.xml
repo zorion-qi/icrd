@@ -1,0 +1,536 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <page key="AUTO_CALCULATE_SUMMARY" sourcename="AUTO_CALCULATE_SUMMARY_UC" pagename="Model Runing Summary">
+    <Buttons key="BTNLIST_AUTO_CALCULATE">
+      <button index="0">
+        <ButtonKey>SPC_CAL_TEMPLATE_SETTING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="1">
+        <ButtonKey>SPC_CAL_TEMPLATE_APPLY</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="2">
+        <ButtonKey>SPC_CAL_DRAW_CHART</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="3">
+        <ButtonKey>SPC_CALC</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="4">
+        <ButtonKey>SPC_SAVE</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+      <button index="5">
+        <ButtonKey>SPC_EXPORT</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
+    </Buttons>
+	<Header key="HEADER_AUTO_CALCULATE">
+      <Column index = "0">
+        <HeaderKey>SPC_V_SELECT</HeaderKey>
+        <HeadName></HeadName>
+        <DefaultVisible>true</DefaultVisible>
+        <!-- defined on RMSColumnDefinition -->
+        <Field>SEL</Field>
+        <!--defined on RMSColumnDefinition -->
+        <Width>50</Width>
+        <MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+      </Column>
+	  <Column index = "1">
+		<HeaderKey>SPC_V_MODIFY</HeaderKey>
+		<HeadName></HeadName>
+		<Field>_MODIFY</Field>
+		<Width>50</Width>
+		<MaxLength>5</MaxLength>
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>READONLY</ColumnAttribute>
+		<ColumnType>MODIFY</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+		<DefaultVisible>true</DefaultVisible>
+	  </Column>
+	  <Column index = "2">
+		<HeaderKey>CHART ID</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAWID</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "3">
+		<HeaderKey>MODEL NAME</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>SPC_MODEL_NAME</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>21</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "4">
+		<HeaderKey>PARAMETER ALIAS</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>PARAM_ALIAS</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>22</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "5">
+		<HeaderKey>MAIN YN</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>MAIN_YN</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>23</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "6">
+		<HeaderKey>CONTEXT</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>CONTEXT</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>24</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "7">
+		<HeaderKey>AutoCal YN</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>AUTOCALC_YN</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "8">
+		<HeaderKey>AutoApply YN</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>AUTO_APPLY_YN</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "9">
+		<HeaderKey>USL EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>UPPER_SPEC</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>27</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "10">
+		<HeaderKey>LSL EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>LOWER_SPEC</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>28</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "11">
+		<HeaderKey>TARGET EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>TARGET</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>28</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "12">
+		<HeaderKey>UCL EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAW_UCL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>29</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "13">
+		<HeaderKey>LCL EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAW_LCL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>30</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "14">
+		<HeaderKey>CENTER</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAW_CENTER_LINE</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>30</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "15">
+		<HeaderKey>APPLY USL</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>APPLY_USL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "16">
+		<HeaderKey>USL Calc</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>UPPER_SPEC_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>32</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "17">
+		<HeaderKey>APPLY LSL</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>APPLY_LSL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "18">
+		<HeaderKey>LSL Calc</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>LOWER_SPEC_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>34</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "19">
+		<HeaderKey>APPLY TARGET</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>APPLY_TARGET</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "20">
+		<HeaderKey>TARGET Calc</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>TARGET_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>34</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "21">
+		<HeaderKey>APPLY UCL</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>APPLY_UCL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "22">
+		<HeaderKey>UCL Calc</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAW_UCL_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>36</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "23">
+		<HeaderKey>APPLY LCL</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>APPLY_LCL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "24">
+		<HeaderKey>LCL Calc</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAW_LCL_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>38</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "25">
+		<HeaderKey>APPLY CENTER</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>APPLY_CENTER</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>20</MaxLength>
+        <!--defined on RMSColumnDefinition -->
+        <SaveTable></SaveTable>
+        <SaveField></SaveField>
+        <SequenceTable></SequenceTable>
+        <ColumnAttribute>NULL</ColumnAttribute>
+        <ColumnType>CHECKBOX</ColumnType>
+        <ColumnData></ColumnData>
+        <CodeGroupText></CodeGroupText>
+        <DefaultValue></DefaultValue>
+        <ComboVisible></ComboVisible>
+        <ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "26">
+		<HeaderKey>LCL Center</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>RAW_CENTER_LINE_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>38</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	</Header>
+  </page>
+</Settings>

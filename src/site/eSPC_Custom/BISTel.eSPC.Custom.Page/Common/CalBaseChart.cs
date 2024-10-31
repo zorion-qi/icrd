@@ -14,24 +14,19 @@ using BISTel.PeakPerformance.Client.BISTelControl.BTeeCharts;
 //modified by enkim 2012.05.21 SPC-851
 using BISTel.PeakPerformance.Client.BISTelControl.BTeeCharts.Styles;
 //modified end SPC-851
-using BISTel.eSPC.Page.Common;
+
 using Steema.TeeChart;
 using Steema.TeeChart.Styles;
 using Steema.TeeChart.Tools;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using BISTel.PeakPerformance.Client.BISTelControl;
 using System.Threading;
-using BISTel.eSPC.Page.Modeling;
-using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition;
-using BISTel.PeakPerformance.Client.DataHandler;
-using BISTel.PeakPerformance.Client.BaseUserCtrl.ProgressBar;
+using BISTel.eSPC.Page.Common;
 
 namespace BISTel.eSPC.Custom.Page.Common
 {
-    public partial class CalculateChartBase : BasePageUCtrl
+    public partial class CalBaseChart : BasePageUCtrl
     {
-        //FacadeCallWS.eSPCWebService.eSPCWebService _wsSPC = null;
-        eSPCCustomWebService.eSPCCustomWebService _wsCustomSPC = null;
         public MultiLanguageHandler _mlthandler;
         Color COLOR_SERIES_SYNC = Color.Gold;
         SourceDataManager _dataManager = null;
@@ -39,16 +34,14 @@ namespace BISTel.eSPC.Custom.Page.Common
         DataTable _dtDataSource = null;
         //DataTable _dtDataSourceOriginal = null; 
         List<string> _lstRawColumn = null;
-
         LinkedList _llstChartSeriesVisibleType = null;
         ChartUtility _chartUtil;
         SortedList _slButtonList = new SortedList();
         SeriesToolTip _stt = new SeriesToolTip();
         LinkedList _llstGroup = new LinkedList();
-        ChartInterface mChartVariable;
+
         List<List<DateTime>> pmStartEndTimeList = new List<List<DateTime>>();
-        LinkedList mllstSearchCondition = new LinkedList();
-        LinkedList mllstChartSearchData = new LinkedList();
+
         DataSet _dsChangeXAxis = null;
         string _legendLocation = Definition.Right;
         string _AxisDateTimeFormat = Definition.DATETIME_FORMAT_yyMMdd;
@@ -92,65 +85,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             get { return _stt; }
         }
 
-        public ChartInterface ChartVariable
-        {
-            get { return mChartVariable; }
-            set { mChartVariable = value; }
-        }
-
-        private LinkedList _lklCondition = null;
-        public LinkedList lklCondition
-        {
-            get { return _lklCondition; }
-            set { _lklCondition = value; }
-        }
-        public LinkedList llstSearchCondition
-        {
-            set
-            {
-                this.mllstSearchCondition = value;
-            }
-            get
-            {
-                return this.mllstSearchCondition;
-            }
-        }
-
-        public LinkedList llstChartSearchData
-        {
-            set
-            {
-                this.mllstChartSearchData = value;
-            }
-            get
-            {
-                return this.mllstChartSearchData;
-            }
-        }
-
-        private DataTable _dtOCAPData = new DataTable();
-        public DataTable DtOCAPData
-        {
-            get { return _dtOCAPData; }
-            set { _dtOCAPData = value; }
-        }
-
-        private int _iValueIndex = -1;
-        public int iValueIndex
-        {
-            get { return _iValueIndex; }
-            set { _iValueIndex = value; }
-        }
-
-
-        private List<string> _lstOcapRawId = new List<string>();
-        public List<string> ListOCAPRawId
-        {
-            get { return _lstOcapRawId; }
-            set { _lstOcapRawId = value; }
-        }
-
-        public CalculateChartBase()
+        public CalBaseChart()
         {
             InitializeComponent();
             InitializeVariable();
@@ -178,8 +113,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             this._Initialization.InitializePath();
             this._lstRawColumn = new List<string>();
             this._chartUtil = new ChartUtility();
-            //this._wsSPC = new WebServiceController<FacadeCallWS.eSPCWebService.eSPCWebService>().Create();
-            this._wsCustomSPC = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
+
             this.bchkModuleID.IsIncludeAll = true;
             this._usePmRecalculation = bool.Parse(new CommonUtility().NVL(Configuration.getInstance().CustomConfig("spc_use_pm_recalculation"), "false", true));
         }
@@ -231,7 +165,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             this.SPCChart.AxisDateTimeFormat = this.AxisDateTimeFormat;
             this.SPCChart.IsUseAutomaticAxisOfTeeChart = true;
             this.SPCChart.IsAutoValueFormatLeftAxis = true;
-            this.SPCChart.IsExponentialFormatLeftAxis = this._Initialization.GetExponentialAxis(this.ParentPagekey);
+            this.SPCChart.IsExponentialFormatLeftAxis = this._Initialization.GetExponentialAxis(Definition.PAGE_KEY_SPC_CONTROL_CHART_UC);
             this.SPCChart.IsUseChartEditor = true;
             this.SPCChart.LegendPosition = Steema.TeeChart.LegendAlignments.Right;
             this.SPCChart.Chart.Axes.DrawBehind = true;
@@ -263,7 +197,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             this.SPCChart.AxisDateTimeFormat = this.AxisDateTimeFormat;
             this.SPCChart.IsUseAutomaticAxisOfTeeChart = true;
             this.SPCChart.IsAutoValueFormatLeftAxis = true;
-            this.SPCChart.IsExponentialFormatLeftAxis = this._Initialization.GetExponentialAxis(this.ParentPagekey);
+            this.SPCChart.IsExponentialFormatLeftAxis = this._Initialization.GetExponentialAxis(Definition.PAGE_KEY_SPC_CONTROL_CHART_UC);
             this.SPCChart.IsUseChartEditor = true;
             this.SPCChart.LegendPosition = Steema.TeeChart.LegendAlignments.Right;
             this.SPCChart.Chart.Axes.DrawBehind = true;
@@ -373,7 +307,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                     DrawChartWithRawSeriesInfoForSumChart();
                 }
                 ChangeSeriesStyleForSumChart();
-            }
+            }           
 
             if (!this.SPCChart.Chart.Axes.Left.Labels.ValueFormat.Contains("E"))
             {
@@ -564,7 +498,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             }
         }
         string[] strArrModuleID;
-
+       
 
         void bchkEQPID_TextChanged(object sender, EventArgs e)
         {
@@ -692,11 +626,8 @@ namespace BISTel.eSPC.Custom.Page.Common
         {
             try
             {
-                //MsgShow("Loading Chart...");
-
                 if (this.DataManager.RawDataTableOriginal.Rows.Count < 1)
                 {
-                    MsgClose();
                     return false;
                 }
 
@@ -741,7 +672,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                             ((ExtremeBFastLine)s).ColorEachLine = false;
                             ((ExtremeBFastLine)s).Pointer.Visible = false;
                             ((ExtremeBFastLine)s).Active = false;
-
+                                                                                                                                                                                                                                                                                                                                                                                       
                             if (s.Title == "RAW")
                             {
                                 ((ExtremeBFastLine)s).LinePen.Width = 1;
@@ -819,22 +750,11 @@ namespace BISTel.eSPC.Custom.Page.Common
             }
             catch (Exception ex)
             {
+                MsgClose();
                 this.SPCChart.ClearChart();
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
                 return false;
             }
-            //finally
-            //{
-            //    try
-            //    {
-            //        MsgClose();
-            //    }
-            //    catch (Exception)
-            //    {
-
-            //    }
-
-            //}
         }
 
 
@@ -1090,7 +1010,7 @@ namespace BISTel.eSPC.Custom.Page.Common
         }
 
         protected virtual void MakeDataSourceToDrawSPCChart(DataRow groupInfo)
-        {
+        {            
             return;
         }
 
@@ -1328,7 +1248,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             System.Diagnostics.Debug.WriteLine("[Diagnostics] worker thread {0}: ** ChangeSeriesStyleForSumChart : {1} ** end - {2}, duration: {3}", Thread.CurrentThread.ManagedThreadId, this.NAME, endDt.ToString("yyyy-MM-dd HH:mm:ss.fff"), endDt - startDt);
             System.Diagnostics.Debug.WriteLine("[Diagnostics]");
         }
-
+        
         private string GetSeriesMultiLanguage(string _seriesName)
         {
             return this._mlthandler.GetVariable(_seriesName);
@@ -1449,18 +1369,18 @@ namespace BISTel.eSPC.Custom.Page.Common
                 {
                     this.Click_ZOOM_IN_Button();
                 }
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_CHANGE_X_AXIS)
-                //{
-                //    this.Click_CHANGE_X_AXIS_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_TOOL_TIP_COMMAND)
-                //{
-                //    this.Click_TOOL_TIP_COMMAND_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SNAP_SHOT)
-                //{
-                //    this.Click_SNAP_SHOT_Button();
-                //}
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_CHANGE_X_AXIS)
+                {
+                    this.Click_CHANGE_X_AXIS_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_TOOL_TIP_COMMAND)
+                {
+                    this.Click_TOOL_TIP_COMMAND_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SNAP_SHOT)
+                {
+                    this.Click_SNAP_SHOT_Button();
+                }
                 else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_LEGEND_VISIBLITY)
                 {
                     this.Click_LEGEND_VISIBLITY_Button();
@@ -1469,82 +1389,66 @@ namespace BISTel.eSPC.Custom.Page.Common
                 {
                     this.Click_LEGEND_ALL_CHECK_Button();
                 }
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SERIES_SHIFT_HORI)
-                //{
-                //    this.Click_SERIES_SHIFT_HORI_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SERIES_SHIFT_VERT)
-                //{
-                //    this.Click_SERIES_SHIFT_VERT_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SAME_START_POINT)
-                //{
-                //    this.Click_SAME_START_POINT_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_DELETE_BLANK)
-                //{
-                //    this.Click_DELETE_BLANK_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_POINT_MARKING)
-                //{
-                //    this.Click_POINT_MARKING_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_VARIATION)
-                //{
-                //    this.Click_VARIATION_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_REALTIME)
-                //{
-                //    this.Click_REALTIME_Button();
-                //}
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_MULTI_TOOL_TIP)
-                //{
-                //    this.Click_MULTI_TOOL_TIP_Button();
-                //}
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SERIES_SHIFT_HORI)
+                {
+                    this.Click_SERIES_SHIFT_HORI_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SERIES_SHIFT_VERT)
+                {
+                    this.Click_SERIES_SHIFT_VERT_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_SAME_START_POINT)
+                {
+                    this.Click_SAME_START_POINT_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_DELETE_BLANK)
+                {
+                    this.Click_DELETE_BLANK_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_POINT_MARKING)
+                {
+                    this.Click_POINT_MARKING_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_VARIATION)
+                {
+                    this.Click_VARIATION_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_REALTIME)
+                {
+                    this.Click_REALTIME_Button();
+                }
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_MULTI_TOOL_TIP)
+                {
+                    this.Click_MULTI_TOOL_TIP_Button();
+                }
                 else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_COPY_CHART)
                 {
                     this.Click_COPY_CHART_Button();
                 }
-                //else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_CHANGE_SERIES_STYLE)
-                //{
-                //    this.Click_CHANGE_SERIES_STYLE_Button();
-                //}
+                else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_CHANGE_SERIES_STYLE)
+                {
+                    this.Click_CHANGE_SERIES_STYLE_Button();
+                }
                 else if (name.ToUpper() == Definition.BUTTON_KEY_CHART_CHANGE_LEGEND_LOCATION)
                 {
                     this.Click_CHANGE_LEGEND_LOCATION_Button();
                 }
-                //else if (name.ToUpper() == "SPC_ZONE_DISPLAY")
-                //{
-                //    this.ClickDisplayZone();
-                //}
+                else if (name.ToUpper() == "SPC_ZONE_DISPLAY")
+                {
+                    this.ClickDisplayZone();
+                }
                 else if (name.ToUpper() == "SPC_NORMALDIST")
                 {
                     this.ClickShowNormalDistribution();
-                }
-                else if (name.ToUpper() == Definition.ButtonKey.CALC)
-                {
-                    this.ClickButtonCalc();
-                }
-                else if (name.ToUpper() == Definition.ButtonKey.CONFIGURATION)
-                {
-                    this.ClickButtonConfiguration();
-                }
-                else if (name.ToUpper() == Definition.ButtonKey.CHART_DATA)
-                {
-                    this.ClickButtonShowChartData();
-                }
-                else if (name.ToUpper() == Definition.ButtonKey.OCAP_MODIFY)
-                {
-                    this.ModifyOCAP();
-                }
-                else if (name.ToUpper() == "SPC_FIND_ANNOTATION")
-                {
-                    this.FindAnnotationOCAP();
                 }
             }
             catch (Exception ex)
             {
                 MSGHandler.DisplayMessage(MSGType.Error, ex.Message);
+            }
+            finally
+            {
+
             }
         }
 
@@ -1580,7 +1484,7 @@ namespace BISTel.eSPC.Custom.Page.Common
 
                 DataSet dsTemp = ((DataSet)sSource.DataSource).Copy();
 
-                NormalDistributionPopup ndp = new NormalDistributionPopup();
+                eSPC.Page.Common.NormalDistributionPopup ndp = new eSPC.Page.Common.NormalDistributionPopup();
                 ndp.Title = "Data Distribution (" + this.Name + ")";
                 if (dsTemp != null && dsTemp.Tables.Count > 0)
                 {
@@ -1639,7 +1543,7 @@ namespace BISTel.eSPC.Custom.Page.Common
                         }
                     }
 
-                    if (sZone == null)
+                    if(sZone == null)
                     {
                         return;
                     }
@@ -1766,39 +1670,18 @@ namespace BISTel.eSPC.Custom.Page.Common
 
             //SortedList sl = new SortedList();
             LinkedList llstChart = new LinkedList();
-            //foreach (Control chart in pnlParent.Controls)
-            //{
-            //    chart.Height = iHeight;
-            //    if (btitpnl.Name.Equals(chart.Name))
-            //    {
-            //        chart.Dock = System.Windows.Forms.DockStyle.Top;
-            //    }
-            //    else
-            //        chart.Visible = true;
-
-            //    llstChart.Add(chart.Name, chart);
-            //}
-
-            string chartId = this.GetChartId(btitpnl.Title);
-            for (int i = 0; i < this.pnlParent.Controls.Count; i++)
+            foreach (Control chart in pnlParent.Controls)
             {
-                if (this.pnlParent.Controls[i].GetType().BaseType == typeof(BaseChart))
+                chart.Height = iHeight;
+                if (btitpnl.Name.Equals(chart.Name))
                 {
-                    BaseChart chart = (BaseChart)this.pnlParent.Controls[i];
-                    chart.Height = iHeight;
-                    string pId = this.GetChartId(chart.Title);
-                    if (chartId.Equals(pId) && btitpnl.Name.Equals(chart.Name))
-                    {
-                        chart.Dock = System.Windows.Forms.DockStyle.Top;
-                    }
-                    else
-                    {
-                        chart.Visible = true;
-                    }
-                    llstChart.Add(chart.Title, chart);
+                    chart.Dock = System.Windows.Forms.DockStyle.Top;
                 }
-            }
+                else
+                    chart.Visible = true;
 
+                llstChart.Add(chart.Name, chart);
+            }
             this.pnlParent.Controls.Clear();
             for (int i = 0; i < llstChart.Count; i++)
             {
@@ -1810,58 +1693,24 @@ namespace BISTel.eSPC.Custom.Page.Common
         public void bTitlePanel1_MaximizedPanel(object sender, System.EventArgs e)
         {
             BTitlePanel btitpnl = (BTitlePanel)sender;
-            //foreach (Control chart in pnlParent.Controls)
-            //{
-            //    if (btitpnl.Name.Equals(chart.Name))
-            //    {
-            //        chart.Visible = true;
-            //        chart.Dock = System.Windows.Forms.DockStyle.Fill;
-            //        btitpnl.Dock = System.Windows.Forms.DockStyle.Fill;
-            //    }
-            //    else
-            //    {
-            //        chart.Visible = false;
-            //        //chart.Dock = System.Windows.Forms.DockStyle.None;
-            //    }
-
-            //}
-
-            string chartId = this.GetChartId(btitpnl.Title);
-            for (int i = 0; i < this.pnlParent.Controls.Count; i++)
+            foreach (Control chart in pnlParent.Controls)
             {
-                if (this.pnlParent.Controls[i].GetType().BaseType == typeof(BaseChart))
+                if (btitpnl.Name.Equals(chart.Name))
                 {
-                    BaseChart chart = (BaseChart)this.pnlParent.Controls[i];
-                    string pId = this.GetChartId(chart.Title);
-                    if (chartId.Equals(pId) && btitpnl.Name.Equals(chart.Name))
-                    {
-                        chart.Visible = true;
-                        chart.Dock = System.Windows.Forms.DockStyle.Fill;
-                        btitpnl.Dock = System.Windows.Forms.DockStyle.Fill;
-                    }
-                    else
-                    {
-                        chart.Visible = false;
-                    }
+                    chart.Visible = true;
+                    chart.Dock = System.Windows.Forms.DockStyle.Fill;
+                    btitpnl.Dock = System.Windows.Forms.DockStyle.Fill;
                 }
-            }
+                else
+                {
+                    chart.Visible = false;
+                    //chart.Dock = System.Windows.Forms.DockStyle.None;
+                }
 
+            }
         }
 
-        private string GetChartId(string title)
-        {
-            if (string.IsNullOrEmpty(title) == false)
-            {
-                var arrTitle = title.Split(':');
-                if (arrTitle.Length == 2)
-                {
-                    int iLen = arrTitle[1].Length;
-                    if (iLen > 1)
-                        return arrTitle[1].Substring(0, iLen - 1);
-                }
-            }
-            return string.Empty;
-        }
+
         #endregion
 
 
@@ -2061,742 +1910,6 @@ namespace BISTel.eSPC.Custom.Page.Common
                 this._legendLocation = Definition.Right;
             }
         }
-
-
-        private void ClickButtonCalc()
-        {
-            if (this._lklCondition == null)
-                return;
-
-            MsgShow(COMMON_MSG.Query_Data);
-
-            ChartCalculationPopup chartCalcPopup = new ChartCalculationPopup();
-            chartCalcPopup.URL = this.URL;
-            chartCalcPopup.SessionData = this.sessionData;
-            chartCalcPopup.SModelConfigRawID = this.mChartVariable.MODEL_CONFIG_RAWID;
-            //SPC-929, KBLEE, START
-            chartCalcPopup.SSite = (string)this._lklCondition["Site"];
-            chartCalcPopup.SFab = (string)this._lklCondition["Fab"];
-            chartCalcPopup.SLine = (string)this._lklCondition["Line"];
-            chartCalcPopup.SArea = (string)this._lklCondition["Area"];
-            chartCalcPopup.SLineRawId = (string)this._lklCondition["LineRawID"];
-            chartCalcPopup.SAreaRawId = (string)this._lklCondition["AreaRawID"];
-            chartCalcPopup.SEQPModel = (string)this._lklCondition["EQPModel"];
-            chartCalcPopup.SApplicatioinName = this.ApplicationName;
-            //SPC-929, KBLEE, END
-            chartCalcPopup.InitializePopup();
-
-            MsgClose();
-
-            chartCalcPopup.ShowDialog(this);
-        }
-
-        private void ClickButtonConfiguration()
-        {
-            if (this._lklCondition == null)
-                return;
-
-            MsgShow(COMMON_MSG.Query_Data);
-
-            SPCConfigurationPopup spcConifgPopup = new SPCConfigurationPopup();
-            spcConifgPopup.SESSIONDATA = this.sessionData;
-            spcConifgPopup.URL = this.URL;
-            spcConifgPopup.PORT = this.Port;
-            spcConifgPopup.CONFIG_MODE = ConfigMode.MODIFY;
-            spcConifgPopup.CONFIG_RAWID = this.mChartVariable.MODEL_CONFIG_RAWID;
-            spcConifgPopup.MAIN_YN = this.mChartVariable.MAIN_YN;
-            spcConifgPopup.LINE_RAWID = (string)this._lklCondition["LineRawID"];
-            spcConifgPopup.AREA_RAWID = (string)this._lklCondition["AreaRawID"];
-            //spcConifgPopup.GROUP_NAME = this.GROUP_NAME;
-            if (this.mChartVariable.MAIN_YN.ToUpper() == "Y")
-            {
-                if (0 < this._wsCustomSPC.GetTheNumberOfSubConfigOfModel(this.mChartVariable.MODEL_CONFIG_RAWID))
-                    spcConifgPopup.HAS_SUBCONFIGS = true;
-                else
-                    spcConifgPopup.HAS_SUBCONFIGS = false;
-            }
-
-            spcConifgPopup.MODELINGTYPE = "TRACE";
-            //spcConifgPopup.GROUP_NAME = _sGroupName;
-            spcConifgPopup.CHART_ID = this.mChartVariable.MODEL_CONFIG_RAWID;
-            spcConifgPopup.InitializePopup();
-
-            MsgClose();
-
-            DialogResult result = spcConifgPopup.ShowDialog(this);
-            if (result == DialogResult.OK)
-            {
-
-                if (this.mllstSearchCondition.Contains(Definition.CONDITION_SEARCH_KEY_SPCMODEL))
-                {
-                    DataTable dtModelMst = spcConifgPopup.SPCMODELDATA_DATASET.Tables[TABLE.MODEL_MST_SPC];
-
-                    DataTable dtSPCModel = (DataTable)this.mllstSearchCondition[Definition.CONDITION_SEARCH_KEY_SPCMODEL];
-
-                    dtSPCModel.Rows[0][COLUMN.GROUP_NAME] = spcConifgPopup.GROUP_NAME;
-
-                    DataTable dtSPCGroup = (DataTable)mllstSearchCondition[Definition.CONDITION_KEY_GROUP_NAME];
-
-                    dtSPCGroup.Rows[0][DCUtil.VALUE_FIELD] = spcConifgPopup.GROUP_NAME;
-                    dtSPCGroup.Rows[0][DCUtil.DISPLAY_FIELD] = spcConifgPopup.GROUP_NAME;
-                    dtSPCGroup.Rows[0]["CHECKED"] = "T";
-
-                    //this._sGroupName = spcConifgPopup.GROUP_NAME;
-
-                    this.RefreshConditions(mllstSearchCondition);
-                }
-
-                //this.GROUP_NAME = spcConifgPopup.GROUP_NAME;
-                spcConifgPopup.Dispose();
-            }
-
-        }
-
-        private void ClickButtonShowChartData()
-        {
-            MsgShow(COMMON_MSG.Query_Data);
-
-            ChartDataPopup chartDataPop = new ChartDataPopup { URL = this.URL, SessionData = this.sessionData };
-            chartDataPop.AddParamData(this.mChartVariable.dtParamData);
-
-            if (this.mParamTypeCd != "MET")
-            {
-                if (mChartVariable.dtParseRawData != null)
-                {
-                    chartDataPop.isVisibleRawData = true;
-                    chartDataPop.AddRawData(this.mChartVariable.dtParseRawData);
-                }
-            }
-
-            chartDataPop.InitializePopup(this.mChartVariable.lstRawColumn);
-
-            MsgClose();
-
-            DialogResult result = chartDataPop.ShowDialog(this);
-            if (result == DialogResult.OK)
-            {
-                chartDataPop.Dispose();
-            }
-        }
-
-
-        private void FindAnnotationOCAP()
-        {
-            try
-            {
-                EESProgressBar.ShowProgress(this, "Finding the annotated OCAP Data", false);
-
-                bool isExistAnnotatedOCAP = false;
-                //BaseChart baseChart = null;
-                SortedList lnkOCAPData = new SortedList();
-                string sOCAPRAWID = "";
-                Series sOCAPSeries = null;
-
-                sOCAPRAWID = "";
-                lnkOCAPData.Clear();
-                //baseChart = (BaseChart)this.pnlChart.Controls[i];
-
-                this.SPCChart.PointCrossLine.PointHighLightOff();
-
-                if (this.SPCChart.Chart.Series.Count > 0)
-                {
-                    for (int n = 0; n < this.SPCChart.Chart.Series.Count; n++)
-                    {
-                        if (this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.AVG ||
-                            this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.RAW ||
-                            this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.STDDEV ||
-                            this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.RANGE ||
-                            this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.MA ||
-                            this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.MR ||
-                            this.SPCChart.Chart.Series[n].Title == Definition.CHART_COLUMN.MSD)
-                        {
-                            sOCAPSeries = this.SPCChart.Chart.Series[n];
-                        }
-                    }
-                }
-
-                bool bRawOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.RAW_OCAP_LIST);
-                bool bMeanOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.MEAN_OCAP_LIST);
-                bool bStdOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.STDDEV_OCAP_LIST);
-                bool bRangeOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.RANGE_OCAP_LIST);
-                bool bMaOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.MA_OCAP_LIST);
-                bool bMsOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.MSD_OCAP_LIST);
-                bool bMrOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.MR_OCAP_LIST);
-                bool bEwmaMeanOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.EWMAMEAN_OCAP_LIST);
-                bool bEwmaStdOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.EWMASTDDEV_OCAP_LIST);
-                bool bEwmaRangeOcap = this.dtDataSource.Columns.Contains(Definition.CHART_COLUMN.EWMARANGE_OCAP_LIST);
-
-
-                for (int j = 0; j < this.dtDataSource.Rows.Count; j++)
-                {
-                    string sTempOcapRawID = string.Empty;
-
-                    switch (this.Name)
-                    {
-                        case Definition.CHART_TYPE.RAW:
-                            if (bRawOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.RAW_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.RAW_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                if (this.dtDataSource.Columns.Contains(CommonChart.COLUMN_NAME_SEQ_INDEX) && !String.IsNullOrEmpty(this.dtDataSource.Rows[j][CommonChart.COLUMN_NAME_SEQ_INDEX].ToString()))
-                                                {
-                                                    if (j.ToString() != this.dtDataSource.Rows[j][CommonChart.COLUMN_NAME_SEQ_INDEX].ToString())
-                                                    {
-                                                        lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                                    }
-                                                    else
-                                                    {
-                                                        lnkOCAPData.Add(sArrTemp[l], this.dtDataSource.Rows[j][CommonChart.COLUMN_NAME_SEQ_INDEX].ToString());
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                                }
-
-                                            }
-                                            else
-                                            {
-                                                if (this.dtDataSource.Columns.Contains(CommonChart.COLUMN_NAME_SEQ_INDEX) && !String.IsNullOrEmpty(this.dtDataSource.Rows[j][CommonChart.COLUMN_NAME_SEQ_INDEX].ToString()))
-                                                {
-                                                    if (j.ToString() != this.dtDataSource.Rows[j][CommonChart.COLUMN_NAME_SEQ_INDEX].ToString())
-                                                    {
-                                                        lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                                    }
-                                                    else
-                                                    {
-                                                        lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + this.dtDataSource.Rows[j][Definition.CHART_COLUMN.DTSOURCEID].ToString();
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                                }
-
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-
-                            break;
-
-                        case Definition.CHART_TYPE.XBAR:
-                            if (bMeanOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MEAN_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MEAN_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.STDDEV:
-                            if (bStdOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.STDDEV_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.STDDEV_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.RANGE:
-                            if (bRangeOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.RANGE_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.RANGE_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.MA:
-                            if (bMaOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MA_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MA_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.MSD:
-                            if (bMsOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MSD_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MSD_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.MR:
-                            if (bMrOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MR_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.MR_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.EWMA_MEAN:
-                            if (bEwmaMeanOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.EWMAMEAN_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.EWMAMEAN_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.EWMA_RANGE:
-                            if (bEwmaRangeOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.EWMARANGE_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.EWMARANGE_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-
-                        case Definition.CHART_TYPE.EWMA_STDDEV:
-                            if (bEwmaStdOcap)
-                            {
-                                sTempOcapRawID = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.EWMASTDDEV_OCAP_LIST].ToString().Replace(";", "").Replace(",", "").Replace("^", "").TrimEnd();
-                                if (!string.IsNullOrEmpty(sTempOcapRawID))
-                                {
-                                    sTempOcapRawID = null;
-                                    string[] arr = this.dtDataSource.Rows[j][Definition.CHART_COLUMN.EWMASTDDEV_OCAP_LIST].ToString().Split('^');
-                                    string sRawid = string.Empty;
-                                    for (int k = 0; k < arr.Length; k++)
-                                    {
-                                        if (string.IsNullOrEmpty(arr[k])) continue;
-                                        sRawid += "," + arr[k];
-                                    }
-
-                                    sOCAPRAWID += sRawid;
-                                    string[] sArrTemp = sRawid.Split(',');
-                                    for (int l = 0; l < sArrTemp.Length; l++)
-                                    {
-                                        if (sArrTemp[l].Length > 0)
-                                        {
-                                            if (!lnkOCAPData.Contains(sArrTemp[l]))
-                                            {
-                                                lnkOCAPData.Add(sArrTemp[l], j.ToString());
-                                            }
-                                            else
-                                            {
-                                                lnkOCAPData[sArrTemp[l]] = lnkOCAPData[sArrTemp[l]].ToString() + "," + j.ToString();
-                                            }
-                                        }
-                                    }
-                                    sArrTemp = null;
-                                }
-                            }
-                            break;
-                    }
-                }
-
-                if (lnkOCAPData.Count > 0)
-                {
-                    this.mllstChartSearchData.Clear();
-
-                    this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.START_DTTS, CommonPageUtil.StartDate(mChartVariable.dateTimeStart.ToString(Definition.DATETIME_FORMAT)));
-                    this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.END_DTTS, CommonPageUtil.EndDate(mChartVariable.dateTimeEnd.ToString(Definition.DATETIME_FORMAT)));
-                    this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.MODEL_CONFIG_RAWID, mChartVariable.MODEL_CONFIG_RAWID);
-                    this.mllstChartSearchData.Add(Definition.DynamicCondition_Condition_key.OCAP_RAWID, lnkOCAPData);
-                    DataSet dsTemp = this._wsCustomSPC.FindAnnotationOCAP(mllstChartSearchData.GetSerialData());
-
-                    if (dsTemp != null && dsTemp.Tables != null && dsTemp.Tables[0].Rows.Count > 0)
-                    {
-                        isExistAnnotatedOCAP = true;
-                        ArrayList arrAnnotationIdx = new ArrayList();
-                        List<int> lsAnnotationIdxTemp = new List<int>();
-                        List<List<int>> lsAnnotationIdx = new List<List<int>>();
-                        for (int m = 0; m < dsTemp.Tables[0].Rows.Count; m++)
-                        {
-                            if (lnkOCAPData.Contains(dsTemp.Tables[0].Rows[m][0].ToString()))
-                            {
-                                string stridxTemp = lnkOCAPData[dsTemp.Tables[0].Rows[m][0].ToString()].ToString();
-                                string[] strArridxTemp = stridxTemp.Split(',');
-                                for (int k = 0; k < strArridxTemp.Length; k++)
-                                {
-                                    int idxTemp = Convert.ToInt32(strArridxTemp[k]);
-                                    if (!arrAnnotationIdx.Contains(idxTemp))
-                                    {
-                                        arrAnnotationIdx.Add(idxTemp);
-                                        lsAnnotationIdxTemp.Add(idxTemp);
-                                    }
-                                }
-                                stridxTemp = null;
-                                strArridxTemp = null;
-                            }
-                        }
-
-                        Annotation ann = null;
-
-                        for (int idxtool = 0; idxtool < this.SPCChart.Chart.Tools.Count; idxtool++)
-                        {
-                            if (this.SPCChart.Chart.Tools[idxtool].GetType() == typeof(Steema.TeeChart.Tools.Annotation))
-                            {
-                                ann = (Annotation)this.SPCChart.Chart.Tools[idxtool];
-                            }
-                        }
-
-                        if (ann != null)
-                        {
-                            ann.Active = false;
-                        }
-
-                        arrAnnotationIdx = null;
-                        SeriesInfo si = this.SPCChart.GetSeriesInfo(sOCAPSeries);
-                        List<SeriesInfo> lsSeries = new List<SeriesInfo>();
-                        lsSeries.Add(si);
-
-                        lsAnnotationIdx.Add(lsAnnotationIdxTemp);
-
-                        this.SPCChart.PointCrossLine.PointHighLightOn(lsSeries, lsAnnotationIdx);
-                        this.SPCChart.PointCrossLine.PointHighLightSeries[0].SeriesColor = Color.Green;
-
-                        ((BISTel.PeakPerformance.Client.BISTelControl.BTeeCharts.Styles.ExtremeBFastPoints)this.SPCChart.PointCrossLine.PointHighLightSeries[0].Series).LinePen.Visible = false;
-                        ((BISTel.PeakPerformance.Client.BISTelControl.BTeeCharts.Styles.ExtremeBFastPoints)this.SPCChart.PointCrossLine.PointHighLightSeries[0].Series).Pointer.HorizSize = 4;
-                        ((BISTel.PeakPerformance.Client.BISTelControl.BTeeCharts.Styles.ExtremeBFastPoints)this.SPCChart.PointCrossLine.PointHighLightSeries[0].Series).Pointer.VertSize = 4;
-                        ((BISTel.PeakPerformance.Client.BISTelControl.BTeeCharts.Styles.ExtremeBFastPoints)this.SPCChart.PointCrossLine.PointHighLightSeries[0].Series).Pointer.InflateMargins = true;
-
-                        if (ann != null)
-                        {
-                            ann.Active = true;
-                        }
-                        //end
-
-                    }
-                }
-
-                if (!isExistAnnotatedOCAP)
-                {
-                    EESProgressBar.CloseProgress(this);
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_NO_ANNOTATE_OCAP", null, null);
-                }
-            }
-            catch (Exception ex)
-            {
-                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
-                EESProgressBar.CloseProgress(this);
-            }
-            finally
-            {
-                EESProgressBar.CloseProgress(this);
-            }
-        }
-
-        private void ModifyOCAP()
-        {
-            if (iValueIndex == -1)
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_INFO_CLICK_SERIES));
-                return;
-            }
-
-            string strRawid = GetOCAPRawID(this._dtOCAPData, iValueIndex);
-            string[] arr = strRawid.Split(';');
-            string sRawid = string.Empty;
-            for (int i = 0; i < arr.Length; i++)
-            {
-                if (string.IsNullOrEmpty(arr[i])) continue;
-                sRawid += arr[i] + ",";
-            }
-            if (sRawid.EndsWith(",")) sRawid = sRawid.Substring(0, sRawid.Length - 1);
-
-            if (string.IsNullOrEmpty(sRawid))
-            {
-                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
-                return;
-            }
-
-            BISTel.eSPC.Page.OCAP.OCAPDetailsPopup popupOCAP = new BISTel.eSPC.Page.OCAP.OCAPDetailsPopup();
-            popupOCAP.BSHOWVIEWCHARTBUTTON = false;
-            popupOCAP.ChartVariable = (ChartInterface)ChartVariable.Clone();
-            popupOCAP.ChartVariable.CHART_PARENT_MODE = CHART_PARENT_MODE.OCAP;
-            popupOCAP.ChartVariable.OPERATION_ID = this._dtOCAPData.Columns.Contains(Definition.COL_OPERATION_ID) ? this._dtOCAPData.Columns[Definition.COL_OPERATION_ID].ToString() : string.Empty;
-            popupOCAP.ChartVariable.PRODUCT_ID = this._dtOCAPData.Columns.Contains(Definition.COL_PRODUCT_ID) ? this._dtOCAPData.Columns[Definition.COL_PRODUCT_ID].ToString() : string.Empty;
-            popupOCAP.ChartVariable.llstInfoCondition = CommonPageUtilUsingThread.GetOCAPParameter(_dataManager.ParsingRawDataTable, iValueIndex);
-            popupOCAP.ChartVariable.OCAPRawID = sRawid;
-            popupOCAP.PopUpType = enum_PopupType.Modify;
-            popupOCAP.SessionData = this.sessionData;
-            popupOCAP.URL = this.URL;
-            popupOCAP.InitializePopup();
-
-            if (popupOCAP.DialogResult != DialogResult.Cancel)
-            {
-                popupOCAP.ShowDialog(this);
-
-                if (popupOCAP.DialogResult == DialogResult.OK)
-                {
-                    popupOCAP.Dispose();
-                }
-
-                var llstTmpOcapComment = new LinkedList();
-                llstTmpOcapComment.Add(Definition.CONDITION_KEY_OOC_TRX_SPC_RAWID, _lstOcapRawId.ToArray());
-
-                if (this.mllstSearchCondition[Definition.DynamicCondition_Search_key.DATETIME_FROM] != null)
-                {
-                    DataTable dt = (DataTable)this.mllstSearchCondition[Definition.DynamicCondition_Search_key.DATETIME_FROM];
-                    llstTmpOcapComment.Add(Definition.CONDITION_KEY_START_DTTS, (DateTime.Parse(dt.Rows[0][Definition.DynamicCondition_Condition_key.VALUEDATA].ToString()).AddHours(-12)).ToString(Definition.DATETIME_FORMAT_MS));
-                }
-                else if (this.mChartVariable.dateTimeStart != null && this.mChartVariable.dateTimeStart.ToString(Definition.DATETIME_FORMAT).Length > 0)
-                {
-                    llstTmpOcapComment.Add(Definition.CONDITION_KEY_START_DTTS, (this.mChartVariable.dateTimeStart.AddHours(-12)).ToString(Definition.DATETIME_FORMAT_MS));
-                }
-                if (this.mllstSearchCondition[Definition.DynamicCondition_Search_key.DATETIME_TO] != null)
-                {
-                    DataTable dt = (DataTable)this.mllstSearchCondition[Definition.DynamicCondition_Search_key.DATETIME_TO];
-                    llstTmpOcapComment.Add(Definition.CONDITION_KEY_END_DTTS, (DateTime.Parse(dt.Rows[0][Definition.DynamicCondition_Condition_key.VALUEDATA].ToString()).AddHours(12)).ToString(Definition.DATETIME_FORMAT_MS));
-                }
-                else if (this.mChartVariable.dateTimeEnd != null && this.mChartVariable.dateTimeEnd.ToString(Definition.DATETIME_FORMAT).Length > 0)
-                {
-                    llstTmpOcapComment.Add(Definition.CONDITION_KEY_END_DTTS, (this.mChartVariable.dateTimeEnd.AddHours(12)).ToString(Definition.DATETIME_FORMAT_MS));
-                }
-
-                if (llstTmpOcapComment != null && llstTmpOcapComment.Count > 0)
-                {
-                    byte[] baData = llstTmpOcapComment.GetSerialData();
-                    var _dsOcapComment = this._wsCustomSPC.GetOCAPCommentList_New(baData);
-                    if (_dsOcapComment != null)
-                        this.mChartVariable.dtOCAP = _dsOcapComment.Tables[0];
-                }
-            }
-        }
-
-
         #endregion
 
 
@@ -3185,55 +2298,6 @@ namespace BISTel.eSPC.Custom.Page.Common
             return bRtn;
         }
         #endregion
-
-        private string GetOCAPRawID(DataTable dt, int rowIndex)
-        {
-            string strRawid = string.Empty;
-            if (dt.Columns.Contains(Definition.CHART_COLUMN.OCAP_RAWID))
-                strRawid = dt.Rows[0][Definition.CHART_COLUMN.OCAP_RAWID].ToString();
-
-            if (string.IsNullOrEmpty(strRawid))
-            {
-
-                switch (this.Name)
-                {
-                    case Definition.CHART_TYPE.RAW:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.RAW_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.XBAR:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.MEAN_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.RANGE:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.RANGE_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.STDDEV:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.STDDEV_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.MA:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.MA_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.MSD:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.MSD_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.MR:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.MR_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.EWMA_MEAN:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.EWMAMEAN_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.EWMA_RANGE:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.EWMARANGE_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-                    case Definition.CHART_TYPE.EWMA_STDDEV:
-                        strRawid = dt.Rows[0][Definition.CHART_COLUMN.EWMASTDDEV_OCAP_LIST].ToString().Replace("^", ";");
-                        break;
-
-                }
-
-            }
-
-            return strRawid;
-        }
 
         private void bbtnTimeDisplay_Click(object sender, EventArgs e)
         {
@@ -3889,5 +2953,6 @@ namespace BISTel.eSPC.Custom.Page.Common
             if (_dataManager != null)
                 _dataManager.ReleaseData();
         }
+        
     }
 }

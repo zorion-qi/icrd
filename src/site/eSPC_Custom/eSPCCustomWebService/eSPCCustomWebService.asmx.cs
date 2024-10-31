@@ -481,6 +481,38 @@ namespace eSPCCustomWebService
         }
 
         [WebMethod]
+        public DataSet GetGroupList(byte[] param)
+        {
+            try
+            {
+                MultiConditionData server = (MultiConditionData)DataServerFactory.GetInstance().GetDataServer("MultiConditionData");
+                this._ds = server.GetGroupList(param);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSPCModelOfLines(string[] lineRawid, string[] areaRawid, string eqpModelName, string paramTypeCD, string filterValue)
+        {
+            try
+            {
+                MultiConditionData server = (MultiConditionData)DataServerFactory.GetInstance().GetDataServer("MultiConditionData");
+                this._ds = server.GetSPCModelOfLines(lineRawid, areaRawid, eqpModelName, paramTypeCD, filterValue);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+
+            return this._ds;
+        }
+
+        [WebMethod]
         public DataSet GetOperationID(byte[] baData)
         {
             ProcessCapabilityData server = (ProcessCapabilityData)DataServerFactory.GetInstance().GetDataServer("ProcessCapabilityData");
@@ -990,6 +1022,54 @@ namespace eSPCCustomWebService
                 EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
             }
             return this._ds;
+        }
+        #endregion
+
+        #region SPC Auto Calculate 
+        [WebMethod]
+        public DataSet GetSpcAutoCalculateConfig(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetSpcAutoCalculateConfig(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet CreateOrUpdateSpcAutoCalculateConfig(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.CreateOrUpdateSpcAutoCalculateConfig(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public bool SaveSPCModelConfigData(byte[] baData)
+        {
+            bool result = false;
+            try
+            {
+                MultiSPCModelData server = (MultiSPCModelData)DataServerFactory.GetInstance().GetDataServer("MultiSPCModelData");
+                result = server.SaveSPCModelConfigData(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return result;
         }
         #endregion
     }

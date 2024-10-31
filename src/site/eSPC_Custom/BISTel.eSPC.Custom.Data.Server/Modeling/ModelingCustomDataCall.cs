@@ -1862,7 +1862,6 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             StringBuilder sb = new StringBuilder();
             try
             {
-                string modelConfigRawid = string.Empty;
                 LinkedList queryParam = new LinkedList();
                 llstParam.SetSerialData(param);
                 sb.Append(" SELECT B.RAWID ,                                                  ");
@@ -1896,6 +1895,15 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
                     {
                         sb.AppendFormat(" AND A.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+
+                if (llstParam["MODEL_CONFIG_RAWID"] != null)
+                {
+                    string modelConfigRawid = Common.CommonUtil.MakeVariablesNumberList((ArrayList)llstParam["MODEL_CONFIG_RAWID"]);
+                    if (!string.IsNullOrEmpty(modelConfigRawid) && !modelConfigRawid.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND B.RAWID IN ({0}) ", modelConfigRawid);
                     }
                 }
                 sb.Append(" GROUP BY b.RAWID                                                  ");
@@ -4378,5 +4386,120 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             return dsReturn;
         }
 
+
+        #region SPC Auto Calculate 
+        public DataSet GetSpcAutoCalculateConfig(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                string modelConfigRawid = string.Empty;
+                LinkedList queryParam = new LinkedList();
+                llstParam.SetSerialData(param);
+                sb.Append(" SELECT                                                                                            ");
+                sb.Append(" 	MCMS.RAWID , MCMS.MODEL_RAWID , MCMS.MAIN_YN ,                                                ");
+                sb.Append(" 	DECODE(MCMS.INTERLOCK_YN,'Y',TRUE,FALSE) INTERLOCK_YN , DECODE(MCMS.ACTIVATION_YN,'Y',TRUE,FALSE) ACTIVATION_YN, DECODE(MCMS.AUTOCALC_YN,'Y',TRUE,FALSE) AUTOCALC_YN,                                    ");
+                sb.Append(" 	DECODE(NVL(MARS.AUTO_APPLY_YN,'Y'),'Y',TRUE,FALSE) AUTO_APPLY_YN, MMS.SPC_MODEL_NAME, MCMS.PARAM_ALIAS , MCMS.CHART_DESCRIPTION ,           ");
+                sb.Append(" 	TRUNC(MCMS.UPPER_SPEC,16) AS UPPER_SPEC, TRUNC(MCMS.LOWER_SPEC,16) AS LOWER_SPEC,             ");
+                sb.Append(" 	TRUNC(MCMS.TARGET,16) AS TARGET, TRUNC(MCMS.RAW_UCL,16) AS RAW_UCL,                           ");
+                sb.Append(" 	TRUNC(MCMS.RAW_LCL,16) AS RAW_LCL, TRUNC(MCMS.RAW_CENTER_LINE,16) AS RAW_CENTER_LINE,         ");
+                sb.Append(" 	TRUNC(MARS.UPPER_SPEC,16) AS UPPER_SPEC_CAL, TRUNC(MARS.LOWER_SPEC,16) AS LOWER_SPEC_CAL,     ");
+                sb.Append(" 	TRUNC(MARS.TARGET,16) AS TARGET_CAL, TRUNC(MARS.RAW_UCL,16) AS RAW_UCL_CAL,                   ");
+                sb.Append(" 	TRUNC(MARS.RAW_LCL,16) AS RAW_LCL_CAL, TRUNC(MARS.RAW_CENTER_LINE,16) AS RAW_CENTER_LINE_CAL  ");
+                sb.Append(" FROM MODEL_MST_SPC MMS JOIN MODEL_CONFIG_MST_SPC MCMS ON MMS.RAWID = MCMS.MODEL_RAWID             ");
+                sb.Append(" LEFT JOIN MODEL_AUTOCALC_RESULT_SPC MARS ON MCMS.RAWID=MARS.MODEL_CONFIG_RAWID                    ");
+                //sb.Append(" WHERE MMS.RAWID IN ('241')                                                                        ");
+                if (llstParam[Definition.CONDITION_KEY_MODEL_RAWID] != null)
+                {
+                    string modelRawid = Common.CommonUtil.MakeVariablesNumberList((ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_RAWID]);
+                    if (!string.IsNullOrEmpty(modelRawid) && !modelRawid.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" WHERE MMS.RAWID IN ({0}) ", modelRawid);
+                    }
+                }
+                sb.Append(" ORDER BY MCMS.MODEL_RAWID, MCMS.MAIN_YN DESC, MCMS.RAWID                                          ");
+                
+
+                if (llstParam[Definition.CONDITION_KEY_AREA_RAWID] != null)
+                {
+                    string area = Common.CommonUtil.MakeVariablesNumberList((ArrayList)llstParam[Definition.CONDITION_KEY_AREA_RAWID]);
+                    if (!string.IsNullOrEmpty(area) && !area.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND A.AREA_RAWID IN ({0}) ", area);
+                    }
+                }
+
+                if (llstParam[Definition.CONDITION_KEY_EQP_MODEL] != null)
+                {
+                    string eqpModel = _commondata.MakeVariablesList((ArrayList)llstParam[Definition.CONDITION_KEY_EQP_MODEL]);
+                    if (!string.IsNullOrEmpty(eqpModel) && !eqpModel.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND A.EQP_MODEL IN ({0}) ", eqpModel);
+                    }
+                }
+                dsReturn = this.Query(sb.ToString(), queryParam);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+        
+        public DataSet CreateOrUpdateSpcAutoCalculateConfig(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                base.BeginTrans();
+                string modelConfigRawid = string.Empty;
+                llstParam.SetSerialData(param);
+                ArrayList modelConfig = (ArrayList)llstParam["MODEL_CONFIG_RAWID"];
+                ArrayList autoApplyYn = (ArrayList)llstParam["AUTO_APPLY_YN"];
+                string userId = llstParam["USER_ID"].ToString();
+                sb.Append(" MERGE INTO MODEL_AUTOCALC_RESULT_SPC X                                                                                       ");
+                sb.Append(" USING (SELECT :MODEL_CONFIG_RAWID AS MODEL_CONFIG_RAWID,:AUTO_APPLY_YN AUTO_APPLY_YN,:USER_ID AS USER_ID FROM SYS_DUMMY) Y   ");
+                sb.Append(" ON (X.MODEL_CONFIG_RAWID = Y.MODEL_CONFIG_RAWID)                                                                             ");
+                sb.Append(" WHEN MATCHED THEN                                                                                                            ");
+                sb.Append(" 	UPDATE SET X.AUTO_APPLY_YN=Y.AUTO_APPLY_YN,X.LAST_UPDATE_DTTS=SYSDATE,X.LAST_UPDATE_BY=Y.USER_ID                         ");
+                sb.Append(" WHEN NOT MATCHED THEN                                                                                                        ");
+                sb.Append(" 	INSERT (X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTO_APPLY_YN,X.CREATE_DTTS,X.CREATE_BY)                                          ");
+                sb.Append(" 	VALUES(SEQ_MODEL_AUTOCALC_RESULT_SPC.NEXTVAL,Y.MODEL_CONFIG_RAWID,Y.AUTO_APPLY_YN,SYSTIMESTAMP,Y.USER_ID)                     ");
+                for(int i = 0;i< modelConfig.Count; i++)
+                {
+                    LinkedList queryParam = new LinkedList();
+                    queryParam.Add("MODEL_CONFIG_RAWID", modelConfig[i]);
+                    queryParam.Add("AUTO_APPLY_YN", autoApplyYn[i]);
+                    queryParam.Add("USER_ID", userId);
+                    dsReturn = this.Query(sb.ToString(), queryParam);
+                }
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    base.RollBack();
+                }
+            }
+            catch (Exception ex)
+            {
+                base.RollBack();
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            base.Commit();
+
+            return dsReturn;
+        }
+        #endregion
     }
 }

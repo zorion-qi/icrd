@@ -29,7 +29,8 @@ namespace BISTel.eSPC.Custom.Page.Properties {
         [global::System.Configuration.DefaultSettingValueAttribute("http://localhost:8000/eSPCCustomWebService/eSPCCustomWebService.asmx")]
         public string BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService {
             get {
-                return ((string)(this["BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService"]));
+                //return ((string)(this["BISTel_eSPC_Custom_Page_eSPCCustomWebService_eSPCCustomWebService"]));
+                return BISTel.PeakPerformance.Client.CommonLibrary.Configuration.getInstance().Webservice_Path("eSPC_Custom") + "eSPCCustomWebService.asmx";
             }
         }
         
@@ -39,7 +40,8 @@ namespace BISTel.eSPC.Custom.Page.Properties {
         [global::System.Configuration.DefaultSettingValueAttribute("http://localhost:8002/eSPCWebService/eSPCWebService.asmx")]
         public string BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService {
             get {
-                return ((string)(this["BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService"]));
+                //return ((string)(this["BISTel_eSPC_Custom_Page_eSPCWebService_eSPCWebService"]));
+                return BISTel.PeakPerformance.Client.CommonLibrary.Configuration.getInstance().Webservice_Path("eSPC") + "eSPCWebService.asmx";
             }
         }
     }

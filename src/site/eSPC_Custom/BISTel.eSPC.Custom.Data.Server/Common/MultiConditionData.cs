@@ -355,5 +355,120 @@ namespace BISTel.eSPC.Custom.Data.Server.Common
             return ds;
         }
 
+        public DataSet GetGroupList(byte[] param, bool isATT = false)
+        {
+            DataSet dsResult = null;
+            LinkedList llParam = new LinkedList();
+            llParam.SetSerialData(param);
+
+            LinkedList llWhereField = new LinkedList();
+            llWhereField.Add("vLOCATION_RAWID", llParam[COLUMN.LINE_RAWID].ToString());
+            llWhereField.Add("vAREA_RAWID", llParam[COLUMN.AREA_RAWID].ToString());
+
+            //ATT에 따른 처리 by KBLEE, Start
+            string modelGroupMstTblName = string.Empty;
+
+            if (isATT)
+            {
+                modelGroupMstTblName = TABLE.MODEL_GROUP_ATT_MST_SPC;
+            }
+            else
+            {
+                modelGroupMstTblName = TABLE.MODEL_GROUP_MST_SPC;
+            }
+            //ATT에 따른 처리 by KBLEE, End
+
+            try
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.Append(" SELECT RAWID                             ");
+                sb.Append("      , LOCATION_RAWID                    ");
+                sb.Append("      , AREA_RAWID                        ");
+                sb.Append("      , EQP_MODEL                         ");
+                sb.Append("      , GROUP_NAME                        ");
+                sb.Append("   FROM " + modelGroupMstTblName);
+                sb.Append("  WHERE LOCATION_RAWID = :vLOCATION_RAWID ");
+                sb.Append("    AND AREA_RAWID     = :vAREA_RAWID     ");
+
+                if (llParam.Contains(COLUMN.EQP_MODEL))
+                {
+                    sb.Append(" AND EQP_MODEL =:vEQP_MODEL ");
+                    llWhereField.Add("vEQP_MODEL", llParam[COLUMN.EQP_MODEL].ToString().Replace("'", string.Empty));
+                }
+
+                sb.Append(" ORDER BY GROUP_NAME ASC ");
+
+                dsResult = base.Query(sb.ToString(), llWhereField);
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            return dsResult;
+        }
+
+        public DataSet GetSPCModelOfLines(string[] lineRawid, string[] areaRawid, string eqpModelName, string paramTypeCD, string filterValue)
+        {
+            DataSet ds = null;
+
+            try
+            {
+                if (lineRawid.Length == 0 || areaRawid.Length == 0
+                    || lineRawid.Length != areaRawid.Length)
+                    return null;
+
+                StringBuilder sb = new StringBuilder();
+                sb.Append(" SELECT                                                            ");
+                sb.Append("       DISTINCT MMS.RAWID                                          ");
+                sb.Append("              , MMS.SPC_MODEL_NAME                                 ");
+                sb.Append("              , MMS.LOCATION_RAWID                                 ");
+                sb.Append("              , MMS.AREA_RAWID                                     ");
+                sb.Append("              , MMS.DESCRIPTION                                    ");
+                sb.Append("              , MMS.EQP_MODEL                                      ");
+                sb.Append("              , MMS.GROUP_RAWID                                    ");
+                sb.Append("              , MCMS.CHART_MODE_CD                                 ");
+                sb.Append("              , MCMS.CHART_MODE                                    ");
+                sb.Append("   FROM MODEL_MST_SPC MMS                                          ");
+                sb.Append("      , (SELECT MODEL_RAWID                                        ");
+                sb.Append("              , COALESCE(CHART_MODE_CD, 'NOT DEFINED') AS CHART_MODE_CD ");
+                sb.Append("              , COALESCE(NAME, 'NOT DEFINED') AS CHART_MODE             ");
+                sb.Append("           FROM     MODEL_CONFIG_MST_SPC A                         ");
+                sb.Append("                LEFT OUTER JOIN                                    ");
+                sb.Append("                    CODE_MST_PP B                                  ");
+                sb.Append("                ON A.CHART_MODE_CD = B.CODE                        ");
+                sb.Append("               AND B.CATEGORY = 'SPC_CHART_MODE'                   ");
+                sb.Append("          WHERE A.MAIN_YN = 'Y') MCMS                              ");
+                sb.Append("  WHERE MMS.RAWID = MCMS.MODEL_RAWID                               ");
+                sb.Append("    AND (                                                          ");
+
+                for (int i = 0; i < lineRawid.Length; i++)
+                {
+                    if (i != 0)
+                        sb.Append("OR ");
+                    sb.Append("(MMS.LOCATION_RAWID = '" + lineRawid[i] + "' AND MMS.AREA_RAWID = '" + areaRawid[i] + "')");
+                }
+                sb.Append(")");
+
+                if (!string.IsNullOrEmpty(filterValue))
+                {
+                    sb.AppendFormat(" AND UPPER(MMS.SPC_MODEL_NAME) LIKE '%{0}%' ESCAPE '\\' ", filterValue.ToUpper().Replace("_", "\\_"));
+                }
+
+                if (!string.IsNullOrEmpty(eqpModelName))
+                {
+                    sb.AppendFormat(" AND MMS.EQP_MODEL IN ({0}) ", eqpModelName);
+                }
+                sb.Append(" ORDER BY MMS.SPC_MODEL_NAME ASC ");
+                ds = base.Query(sb.ToString());
+            }
+            catch (Exception ex)
+            {
+                BISTel.PeakPerformance.Client.CommonLibrary.LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            return ds;
+        }
+
     }
 }

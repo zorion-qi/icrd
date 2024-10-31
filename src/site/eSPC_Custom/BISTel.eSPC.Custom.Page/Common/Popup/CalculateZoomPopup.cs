@@ -16,7 +16,7 @@ namespace BISTel.eSPC.Custom.Page.Common
 {
     public partial class CalculateZoomPopup : BasePopupFrm
     {
-        CalculateChartBase _baseChart;
+        CalBaseChart _baseChart;
         BaseCalcChart _baseCalcChart;
         BaseRawChart _baseRawChart;
         BaseRawChartView _baseRawChartView;
@@ -51,7 +51,7 @@ namespace BISTel.eSPC.Custom.Page.Common
             set { _spc_chart_type = value; }
         }
 
-        public CalculateChartBase BaseChart
+        public CalBaseChart BaseChart
         {
             get { return _baseChart; }
             set { _baseChart = value; }

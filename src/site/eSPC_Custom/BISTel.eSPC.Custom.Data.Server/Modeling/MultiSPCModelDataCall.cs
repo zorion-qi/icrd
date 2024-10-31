@@ -1667,5 +1667,273 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             return dsReturn;
         }
+
+
+        #region SPC Auto Calculate 
+        public bool SaveSPCModelConfigData(byte[] param)
+        {
+
+            bool bReturn = true;
+            base.BeginTrans();
+            try
+            {
+
+                LinkedList llstParam = new LinkedList();
+                llstParam.SetSerialData(param);
+                ArrayList saveDt = (ArrayList)llstParam[TABLE.DATA_SAVE_UPDATE];
+                string userId = llstParam[Definition.CONDITION_KEY_USER_ID].ToString();
+                string changeItems = llstParam[COLUMN.CHANGED_ITEMS].ToString();
+                string isAutoCalConfig = llstParam["IS_AUTO_CAL_CONFIG"].ToString();
+                for (int i = 0; i < saveDt.Count; i++)
+                {
+                    LinkedList llstFieldData = (LinkedList)saveDt[i];
+                    base.Insert("MODEL_CONFIG_MST_SPC_TEMP", llstFieldData);
+                    if (base.ErrorMessage.Length > 0)
+                    {
+                        bReturn = false;
+                        return false;
+                    }
+                }
+
+                StringBuilder sqlBuilder = new StringBuilder();
+                if (Definition.VARIABLE_N.Equals(isAutoCalConfig))
+                {
+                    //Update  MODEL_CONFIG_MST_SPC
+                    sqlBuilder.Append(" MERGE INTO MODEL_CONFIG_MST_SPC X                                                                               ");
+                    sqlBuilder.Append(" USING (SELECT * FROM MODEL_CONFIG_MST_SPC_TEMP) Y                                                           ");
+                    sqlBuilder.Append(" ON (X.RAWID = Y.RAWID)                                                                                          ");
+                    sqlBuilder.Append(" WHEN MATCHED THEN                                                                                               ");
+                    sqlBuilder.Append("   UPDATE SET                                                                                                    ");
+                    sqlBuilder.Append("   X.UPPER_SPEC = Y.UPPER_SPEC,X.LOWER_SPEC = Y.LOWER_SPEC, X.RAW_UCL = Y.RAW_UCL,X.RAW_LCL = Y.RAW_LCL,         ");
+                    sqlBuilder.Append("   X.TARGET = Y.TARGET,X.RAW_CENTER_LINE = Y.RAW_CENTER_LINE,X.AUTOCALC_YN = Y.AUTOCALC_YN,          ");
+                    sqlBuilder.Append("   X.CHANGED_ITEMS = '").Append(changeItems).Append("',X.LAST_UPDATE_BY = '").Append(userId).Append("',");
+                    sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
+
+                    base.Query(sqlBuilder.ToString());
+
+                    //Update  MODEL_CONFIG_MST_SPC
+                    sqlBuilder.Clear();
+                    sqlBuilder.Append(" MERGE INTO MODEL_AUTOCALC_RESULT_SPC X                                               ");
+                    sqlBuilder.Append(" USING (SELECT RAWID,AUTO_APPLY_YN FROM MODEL_CONFIG_MST_SPC_TEMP) Y                  ");
+                    sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                               ");
+                    sqlBuilder.Append(" WHEN MATCHED THEN                                                                    ");
+                    sqlBuilder.Append("   UPDATE SET                                                                         ");
+                    sqlBuilder.Append("   X.AUTO_APPLY_YN = Y.AUTO_APPLY_YN, ");
+                    sqlBuilder.Append("   X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP  ");
+                    sqlBuilder.Append(" WHEN NOT MATCHED THEN                                                                                    ");
+                    sqlBuilder.Append(" 	INSERT (X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTO_APPLY_YN,X.CREATE_DTTS,X.CREATE_BY)                      ");
+                    sqlBuilder.Append(" 	VALUES(SEQ_MODEL_AUTOCALC_RESULT_SPC.NEXTVAL,Y.RAWID,Y.AUTO_APPLY_YN,SYSTIMESTAMP,'").Append(userId).Append("') ");
+                    base.Query(sqlBuilder.ToString());
+                }
+                else
+                {
+                    LinkedList llst = (LinkedList)llstParam["AUTO_CAL_CONFIG"];
+                    LinkedList llstWhere = new LinkedList();
+                    llstWhere.Add("AUTOCALC_YN", llst["AUTOCALC_YN"]);
+                    //Update  MODEL_CONFIG_MST_SPC
+                    sqlBuilder.Clear();
+                    sqlBuilder.Append(" MERGE INTO MODEL_CONFIG_MST_SPC X                                                    ");
+                    sqlBuilder.Append(" USING (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP) Y                                ");
+                    sqlBuilder.Append(" ON (X.RAWID = Y.RAWID)                                                               ");
+                    sqlBuilder.Append(" WHEN MATCHED THEN                                                                    ");
+                    sqlBuilder.Append("   UPDATE SET                                                                         ");
+                    sqlBuilder.Append("   X.AUTOCALC_YN = :AUTOCALC_YN,X.CHANGED_ITEMS = '").Append(changeItems).Append("', ");
+                    sqlBuilder.Append("   X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP  ");
+                    base.Query(sqlBuilder.ToString(), llstWhere);
+
+                    //Update  MODEL_CONFIG_MST_SPC
+                    sqlBuilder.Clear();
+                    sqlBuilder.Append(" MERGE INTO MODEL_AUTOCALC_RESULT_SPC X                                               ");
+                    sqlBuilder.Append(" USING (SELECT RAWID,AUTO_APPLY_YN FROM MODEL_CONFIG_MST_SPC_TEMP) Y                  ");
+                    sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                               ");
+                    sqlBuilder.Append(" WHEN MATCHED THEN                                                                    ");
+                    sqlBuilder.Append("   UPDATE SET                                                                         ");
+                    sqlBuilder.Append("   X.AUTO_APPLY_YN = Y.AUTO_APPLY_YN, ");
+                    sqlBuilder.Append("   X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP  ");
+                    sqlBuilder.Append(" WHEN NOT MATCHED THEN                                                                                    ");
+                    sqlBuilder.Append(" 	INSERT (X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTO_APPLY_YN,X.CREATE_DTTS,X.CREATE_BY)                      ");
+                    sqlBuilder.Append(" 	VALUES(SEQ_MODEL_AUTOCALC_RESULT_SPC.NEXTVAL,Y.RAWID,Y.AUTO_APPLY_YN,SYSTIMESTAMP,'").Append(userId).Append("') ");
+                    base.Query(sqlBuilder.ToString());
+
+                    //Update  MODEL_AUTOCALC_MST_SPC
+                    sqlBuilder.Clear();
+                    sqlBuilder.Append(" MERGE INTO MODEL_AUTOCALC_MST_SPC X                                                                             ");
+                    sqlBuilder.Append(" USING (SELECT * FROM MODEL_CONFIG_MST_SPC_TEMP) Y                                                           ");
+                    sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                                             ");
+                    sqlBuilder.Append(" WHEN MATCHED THEN                                                                                               ");
+                    sqlBuilder.Append("   UPDATE SET                                                                                                    ");
+                    sqlBuilder.Append(" X.AUTOCALC_PERIOD=:AUTOCALC_PERIOD,X.MIN_SAMPLES=:MIN_SAMPLES,X.DEFAULT_PERIOD=:DEFAULT_PERIOD,                     ");
+                    sqlBuilder.Append(" X.MAX_PERIOD=:MAX_PERIOD,X.CONTROL_LIMIT=:CONTROL_LIMIT,X.CONTROL_THRESHOLD=:CONTROL_THRESHOLD,                     ");
+                    sqlBuilder.Append(" X.CALC_COUNT=:CALC_COUNT,X.STD_YN=:STD_YN,X.RAW_CL_YN=:RAW_CL_YN,X.MEAN_CL_YN=:MEAN_CL_YN,                          ");
+                    sqlBuilder.Append(" X.STD_CL_YN=:STD_CL_YN,X.RANGE_CL_YN=:RANGE_CL_YN,X.EWMA_M_CL_YN=:EWMA_M_CL_YN,                                     ");
+                    sqlBuilder.Append(" X.EWMA_R_CL_YN=:EWMA_R_CL_YN,X.EWMA_S_CL_YN=:EWMA_S_CL_YN,X.MA_CL_YN=:MA_CL_YN,                                     ");
+                    sqlBuilder.Append(" X.MR_CL_YN=:MR_CL_YN,X.MS_CL_YN=:MS_CL_YN,X.ZONE_YN=:ZONE_YN,X.SHIFT_CALC_YN=:SHIFT_CALC_YN,                        ");
+                    sqlBuilder.Append(" X.WITHOUT_IQR_YN=:WITHOUT_IQR_YN,X.VERSION=:VERSION,X.THRESHOLD_OFF_YN=:THRESHOLD_OFF_YN,                           ");
+                    sqlBuilder.Append(" X.INITIAL_CALC_COUNT=:INITIAL_CALC_COUNT,X.RAW_CALC_CNT=:RAW_CALC_CNT,X.MEAN_CALC_CNT=:MEAN_CALC_CNT,               ");
+                    sqlBuilder.Append(" X.STD_CALC_CNT=:STD_CALC_CNT,X.RANGE_CALC_CNT=:RANGE_CALC_CNT,X.EWMA_M_CALC_CNT=:EWMA_M_CALC_CNT,                   ");
+                    sqlBuilder.Append(" X.EWMA_R_CALC_CNT=:EWMA_R_CALC_CNT,X.EWMA_S_CALC_CNT=:EWMA_S_CALC_CNT,X.MA_CALC_CNT=:MA_CALC_CNT,                   ");
+                    sqlBuilder.Append(" X.MR_CALC_CNT=:MR_CALC_CNT,X.MS_CALC_CNT=:MS_CALC_CNT,X.USE_GLOBAL_YN=:USE_GLOBAL_YN,                               ");
+                    sqlBuilder.Append(" X.CONTROL_LIMIT_OPTION=:CONTROL_LIMIT_OPTION,X.RAW_CALC_VALUE=:RAW_CALC_VALUE,                                      ");
+                    sqlBuilder.Append(" X.MEAN_CALC_VALUE=:MEAN_CALC_VALUE,X.STD_CALC_VALUE=:STD_CALC_VALUE,X.RANGE_CALC_VALUE=:RANGE_CALC_VALUE,           ");
+                    sqlBuilder.Append(" X.EWMA_M_CALC_VALUE=:EWMA_M_CALC_VALUE,X.EWMA_R_CALC_VALUE=:EWMA_R_CALC_VALUE,                                      ");
+                    sqlBuilder.Append(" X.EWMA_S_CALC_VALUE=:EWMA_S_CALC_VALUE,X.MA_CALC_VALUE=:MA_CALC_VALUE,X.MR_CALC_VALUE=:MR_CALC_VALUE,               ");
+                    sqlBuilder.Append(" X.MS_CALC_VALUE=:MS_CALC_VALUE,X.RAW_CALC_OPTION=:RAW_CALC_OPTION,X.MEAN_CALC_OPTION=:MEAN_CALC_OPTION,             ");
+                    sqlBuilder.Append(" X.STD_CALC_OPTION=:STD_CALC_OPTION,X.RANGE_CALC_OPTION=:RANGE_CALC_OPTION,                                          ");
+                    sqlBuilder.Append(" X.EWMA_M_CALC_OPTION=:EWMA_M_CALC_OPTION,X.EWMA_R_CALC_OPTION=:EWMA_R_CALC_OPTION,                                  ");
+                    sqlBuilder.Append(" X.EWMA_S_CALC_OPTION=:EWMA_S_CALC_OPTION,X.MA_CALC_OPTION=:MA_CALC_OPTION,X.MR_CALC_OPTION=:MR_CALC_OPTION,         ");
+                    sqlBuilder.Append(" X.MS_CALC_OPTION=:MS_CALC_OPTION,X.RAW_CALC_SIDED=:RAW_CALC_SIDED,X.MEAN_CALC_SIDED=:MEAN_CALC_SIDED,               ");
+                    sqlBuilder.Append(" X.STD_CALC_SIDED=:STD_CALC_SIDED,X.RANGE_CALC_SIDED=:RANGE_CALC_SIDED,X.EWMA_M_CALC_SIDED=:EWMA_M_CALC_SIDED,       ");
+                    sqlBuilder.Append(" X.EWMA_R_CALC_SIDED=:EWMA_R_CALC_SIDED,X.EWMA_S_CALC_SIDED=:EWMA_S_CALC_SIDED,X.MA_CALC_SIDED=:MA_CALC_SIDED,       ");
+                    sqlBuilder.Append(" X.MR_CALC_SIDED=:MR_CALC_SIDED,X.MS_CALC_SIDED=:MS_CALC_SIDED,X.AUTO_CALC_TYPE=:AUTO_CALC_TYPE,                     ");
+                    sqlBuilder.Append(" X.SAMPLE_RAW_PERIOD=:SAMPLE_RAW_PERIOD,X.SAMPLE_RAW_CNT=:SAMPLE_RAW_CNT,X.SAMPLE_RAW_CALC_CNT=:SAMPLE_RAW_CALC_CNT, ");
+                    sqlBuilder.Append(" X.SAMPLE_RAW_INITIAL_CNT=:SAMPLE_RAW_INITIAL_CNT,X.SAMPLE_STATS_PERIOD=:SAMPLE_STATS_PERIOD,                        ");
+                    sqlBuilder.Append(" X.SAMPLE_STATS_CNT=:SAMPLE_STATS_CNT,X.SAMPLE_STATS_CALC_CNT=:SAMPLE_STATS_CALC_CNT,                                ");
+                    sqlBuilder.Append(" X.SAMPLE_STATS_INITIAL_CNT=:SAMPLE_STATS_INITIAL_CNT,X.SAMPLE_WITHOUT_OOS_YN=:SAMPLE_WITHOUT_OOS_YN,                ");
+                    sqlBuilder.Append(" X.PRE_CL_COMPARISON_SKIP_YN=:PRE_CL_COMPARISON_SKIP_YN,                                                             ");
+                    sqlBuilder.Append(" X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
+                    sqlBuilder.Append(" WHEN NOT MATCHED THEN                                                                                               ");
+                    sqlBuilder.Append(" 	INSERT ( ");
+                    sqlBuilder.Append(" X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTOCALC_PERIOD,X.MIN_SAMPLES,X.DEFAULT_PERIOD,X.MAX_PERIOD,X.CONTROL_LIMIT,         ");
+                    sqlBuilder.Append(" X.CONTROL_THRESHOLD,X.CREATE_DTTS,X.CREATE_BY,X.CALC_COUNT,X.STD_YN,X.RAW_CL_YN,X.MEAN_CL_YN,X.STD_CL_YN,           ");
+                    sqlBuilder.Append(" X.RANGE_CL_YN,X.EWMA_M_CL_YN,X.EWMA_R_CL_YN,X.EWMA_S_CL_YN,X.MA_CL_YN,X.MR_CL_YN,X.MS_CL_YN,X.ZONE_YN,              ");
+                    sqlBuilder.Append(" X.SHIFT_CALC_YN,X.WITHOUT_IQR_YN,X.VERSION,X.THRESHOLD_OFF_YN,X.INITIAL_CALC_COUNT,X.RAW_CALC_CNT,X.MEAN_CALC_CNT,  ");
+                    sqlBuilder.Append(" X.STD_CALC_CNT,X.RANGE_CALC_CNT,X.EWMA_M_CALC_CNT,X.EWMA_R_CALC_CNT,X.EWMA_S_CALC_CNT,X.MA_CALC_CNT,X.MR_CALC_CNT,  ");
+                    sqlBuilder.Append(" X.MS_CALC_CNT,X.USE_GLOBAL_YN,X.CONTROL_LIMIT_OPTION,X.RAW_CALC_VALUE,X.MEAN_CALC_VALUE,X.STD_CALC_VALUE,           ");
+                    sqlBuilder.Append(" X.RANGE_CALC_VALUE,X.EWMA_M_CALC_VALUE,X.EWMA_R_CALC_VALUE,X.EWMA_S_CALC_VALUE,X.MA_CALC_VALUE,X.MR_CALC_VALUE,     ");
+                    sqlBuilder.Append(" X.MS_CALC_VALUE,X.RAW_CALC_OPTION,X.MEAN_CALC_OPTION,X.STD_CALC_OPTION,X.RANGE_CALC_OPTION,X.EWMA_M_CALC_OPTION,    ");
+                    sqlBuilder.Append(" X.EWMA_R_CALC_OPTION,X.EWMA_S_CALC_OPTION,X.MA_CALC_OPTION,X.MR_CALC_OPTION,X.MS_CALC_OPTION,X.RAW_CALC_SIDED,      ");
+                    sqlBuilder.Append(" X.MEAN_CALC_SIDED,X.STD_CALC_SIDED,X.RANGE_CALC_SIDED,X.EWMA_M_CALC_SIDED,X.EWMA_R_CALC_SIDED,X.EWMA_S_CALC_SIDED,  ");
+                    sqlBuilder.Append(" X.MA_CALC_SIDED,X.MR_CALC_SIDED,X.MS_CALC_SIDED,X.AUTO_CALC_TYPE,X.SAMPLE_RAW_PERIOD,X.SAMPLE_RAW_CNT,              ");
+                    sqlBuilder.Append(" X.SAMPLE_RAW_CALC_CNT,X.SAMPLE_RAW_INITIAL_CNT,X.SAMPLE_STATS_PERIOD,X.SAMPLE_STATS_CNT,X.SAMPLE_STATS_CALC_CNT,    ");
+                    sqlBuilder.Append(" X.SAMPLE_STATS_INITIAL_CNT,X.SAMPLE_WITHOUT_OOS_YN,X.PRE_CL_COMPARISON_SKIP_YN                                      ");
+                    sqlBuilder.Append(" )   ");
+                    sqlBuilder.Append(" 	VALUES( ");
+                    sqlBuilder.Append(" SEQ_MODEL_AUTOCALC_MST_SPC.NEXTVAL,Y.RAWID,:AUTOCALC_PERIOD,:MIN_SAMPLES,:DEFAULT_PERIOD,:MAX_PERIOD,:CONTROL_LIMIT,         ");
+                    sqlBuilder.Append(" :CONTROL_THRESHOLD,SYSTIMESTAMP,'").Append(userId).Append("',:CALC_COUNT,:STD_YN,:RAW_CL_YN,:MEAN_CL_YN,:STD_CL_YN,            ");
+                    sqlBuilder.Append(" :RANGE_CL_YN,:EWMA_M_CL_YN,:EWMA_R_CL_YN,:EWMA_S_CL_YN,:MA_CL_YN,:MR_CL_YN,:MS_CL_YN,:ZONE_YN,               ");
+                    sqlBuilder.Append(" :SHIFT_CALC_YN,:WITHOUT_IQR_YN,:VERSION,:THRESHOLD_OFF_YN,:INITIAL_CALC_COUNT,:RAW_CALC_CNT,:MEAN_CALC_CNT,  ");
+                    sqlBuilder.Append(" :STD_CALC_CNT,:RANGE_CALC_CNT,:EWMA_M_CALC_CNT,:EWMA_R_CALC_CNT,:EWMA_S_CALC_CNT,:MA_CALC_CNT,:MR_CALC_CNT,  ");
+                    sqlBuilder.Append(" :MS_CALC_CNT,:USE_GLOBAL_YN,:CONTROL_LIMIT_OPTION,:RAW_CALC_VALUE,:MEAN_CALC_VALUE,:STD_CALC_VALUE,          ");
+                    sqlBuilder.Append(" :RANGE_CALC_VALUE,:EWMA_M_CALC_VALUE,:EWMA_R_CALC_VALUE,:EWMA_S_CALC_VALUE,:MA_CALC_VALUE,:MR_CALC_VALUE,    ");
+                    sqlBuilder.Append(" :MS_CALC_VALUE,:RAW_CALC_OPTION,:MEAN_CALC_OPTION,:STD_CALC_OPTION,:RANGE_CALC_OPTION,:EWMA_M_CALC_OPTION,   ");
+                    sqlBuilder.Append(" :EWMA_R_CALC_OPTION,:EWMA_S_CALC_OPTION,:MA_CALC_OPTION,:MR_CALC_OPTION,:MS_CALC_OPTION,:RAW_CALC_SIDED,     ");
+                    sqlBuilder.Append(" :MEAN_CALC_SIDED,:STD_CALC_SIDED,:RANGE_CALC_SIDED,:EWMA_M_CALC_SIDED,:EWMA_R_CALC_SIDED,:EWMA_S_CALC_SIDED, ");
+                    sqlBuilder.Append(" :MA_CALC_SIDED,:MR_CALC_SIDED,:MS_CALC_SIDED,:AUTO_CALC_TYPE,:SAMPLE_RAW_PERIOD,:SAMPLE_RAW_CNT,             ");
+                    sqlBuilder.Append(" :SAMPLE_RAW_CALC_CNT,:SAMPLE_RAW_INITIAL_CNT,:SAMPLE_STATS_PERIOD,:SAMPLE_STATS_CNT,:SAMPLE_STATS_CALC_CNT,  ");
+                    sqlBuilder.Append(" :SAMPLE_STATS_INITIAL_CNT,:SAMPLE_WITHOUT_OOS_YN,:PRE_CL_COMPARISON_SKIP_YN                                  ");
+                    sqlBuilder.Append(" ) ");
+                    base.Query(sqlBuilder.ToString(), llst);
+                }
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" UPDATE MODEL_CONFIG_MST_SPC SET VERSION = NVL(VERSION, '-1') + 1 WHERE RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP) ");
+
+                base.Query(sqlBuilder.ToString());
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" MERGE INTO {0} X                                                                             ");
+                sqlBuilder.Append(" USING (SELECT RAWID,VERSION FROM MODEL_CONFIG_MST_SPC WHERE RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP)) Y  ");
+                sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                                               ");
+                sqlBuilder.Append(" WHEN MATCHED THEN                                                                                                 ");
+                sqlBuilder.Append("   UPDATE SET X.Version = Y.Version                                                                                ");
+
+                string updateVersionSql = sqlBuilder.ToString();
+                base.Query(string.Format(updateVersionSql, "MODEL_CONFIG_OPT_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_CONTEXT_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_AUTOCALC_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_SUSPENSION_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_CHART_UDC_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                if (bool.Parse(_ComUtil.NVL(Configuration.getInstance().CustomConfig("spc_use_pm_recalculation"), "false", isEmptyCheck: true)))
+                {
+                    base.Query(string.Format(updateVersionSql, "MODEL_PMRECALC_MST_SPC"));
+                    if (base.ErrorMessage.Length > 0)
+                    {
+                        bReturn = false;
+                        return false;
+                    }
+                }
+
+                base.Query(string.Format(updateVersionSql, "MODEL_RULE_MST_SPC"));
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+
+                sqlBuilder.Clear();
+                sqlBuilder.Append(" MERGE INTO MODEL_RULE_OPT_MST_SPC X                                                                                           ");
+                sqlBuilder.Append(" USING (SELECT RAWID,VERSION FROM MODEL_RULE_MST_SPC WHERE MODEL_CONFIG_RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP)) Y   ");
+                sqlBuilder.Append(" ON (X.MODEL_RULE_RAWID = Y.RAWID)                                                                                             ");
+                sqlBuilder.Append(" WHEN MATCHED THEN                                                                                                             ");
+                sqlBuilder.Append("   UPDATE SET X.VERSION = Y.VERSION                                                                                            ");
+                base.Query(sqlBuilder.ToString());
+                if (base.ErrorMessage.Length > 0)
+                {
+                    bReturn = false;
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                base.RollBack();
+                bReturn = false;
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+            finally
+            {
+                if (!bReturn)
+                {
+                    base.RollBack();
+                    LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { base.ErrorMessage });
+                }
+            }
+
+            base.Commit();
+
+            return bReturn;
+        }
+        #endregion
     }
 }
