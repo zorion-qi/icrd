@@ -2271,7 +2271,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>6309</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/EES</IISUrl>
+          <IISUrl>http://localhost:8000/EES</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

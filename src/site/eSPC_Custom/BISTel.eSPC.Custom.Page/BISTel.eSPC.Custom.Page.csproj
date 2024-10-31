@@ -31,8 +31,24 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Arction.WinForms.Charting.LightningChartUltimate, Version=8.4.1.4001, Culture=neutral, PublicKeyToken=6484d7bb14b95dd3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\eescommon\2.x\Arction.WinForms.Charting.LightningChartUltimate.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.Common.Common">
       <HintPath>..\..\..\lib\eescommon\2.x\BISTel.Common.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eFDC.Common">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eFDC\BISTel.eFDC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eFDC.Condition">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eFDC\BISTel.eFDC.Condition.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eFDC.FacadeCallWS">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eMain\BISTel.eFDC.FacadeCallWS.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eFDC.Page">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eFDC\BISTel.eFDC.Page.dll</HintPath>
     </Reference>
     <Reference Include="BISTel.eSPC.Common">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Common.dll</HintPath>
@@ -136,6 +152,12 @@
     <Compile Include="Common\BSpreadCustom.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Common\BTChartUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Common\BTChartUC.designer.cs">
+      <DependentUpon>BTChartUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\CalBaseChart.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -173,6 +195,8 @@
     <Compile Include="Common\DefaultChart.designer.cs">
       <DependentUpon>DefaultChart.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\PageQueryWorker\BasePageQueryClass.cs" />
+    <Compile Include="Common\PageQueryWorker\CommonPageQueryWorker.cs" />
     <Compile Include="Common\Popup\CalculateChangeXAxisPopup.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -203,6 +227,36 @@
     <Compile Include="Common\Popup\CalculateZoomPopup.designer.cs">
       <DependentUpon>CalculateZoomPopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\Popup\LotChangeXAxisPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\LotChangeXAxisPopup.designer.cs">
+      <DependentUpon>LotChangeXAxisPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\LotSelectSeriesPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\LotSelectSeriesPopup.designer.cs">
+      <DependentUpon>LotSelectSeriesPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\LotSeriesDetailAnalysisPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\LotSeriesDetailAnalysisPopup.designer.cs">
+      <DependentUpon>LotSeriesDetailAnalysisPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\LotSeriesGroupingPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\LotSeriesGroupingPopup.designer.cs">
+      <DependentUpon>LotSeriesGroupingPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Popup\LotZoomPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Popup\LotZoomPopup.designer.cs">
+      <DependentUpon>LotZoomPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Common\Popup\MultiCalculationPopup.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -215,6 +269,7 @@
     <Compile Include="Common\Popup\ZoomPopup.designer.cs">
       <DependentUpon>ZoomPopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Common\TraceTrxDataParse.cs" />
     <Compile Include="Modeling\ModelingStatusUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -298,6 +353,24 @@
     <Compile Include="Report\CalSPCChartUC.designer.cs">
       <DependentUpon>CalSPCChartUC.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\LotHistoryViewPUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\LotHistoryViewPUC.designer.cs">
+      <DependentUpon>LotHistoryViewPUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\LotHistoryViewUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="View\LotHistoryViewUC.designer.cs">
+      <DependentUpon>LotHistoryViewUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\AlarmFaultWarningListPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\Popup\AlarmFaultWarningListPopup.designer.cs">
+      <DependentUpon>AlarmFaultWarningListPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Web References\eSPCCustomWebService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -312,6 +385,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Common\BaseChart.resx">
       <DependentUpon>BaseChart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\BTChartUC.resx">
+      <DependentUpon>BTChartUC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\CalBaseChart.resx">
       <DependentUpon>CalBaseChart.cs</DependentUpon>
@@ -339,6 +415,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Popup\CalculateZoomPopup.resx">
       <DependentUpon>CalculateZoomPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\LotChangeXAxisPopup.resx">
+      <DependentUpon>LotChangeXAxisPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\LotSelectSeriesPopup.resx">
+      <DependentUpon>LotSelectSeriesPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\LotSeriesDetailAnalysisPopup.resx">
+      <DependentUpon>LotSeriesDetailAnalysisPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\LotSeriesGroupingPopup.af-ZA.resx">
+      <DependentUpon>LotSeriesGroupingPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\LotSeriesGroupingPopup.resx">
+      <DependentUpon>LotSeriesGroupingPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Popup\LotZoomPopup.resx">
+      <DependentUpon>LotZoomPopup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Popup\MultiCalculationPopup.resx">
       <DependentUpon>MultiCalculationPopup.cs</DependentUpon>
@@ -385,6 +479,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Report\CalSPCChartUC.resx">
       <DependentUpon>CalSPCChartUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\LotHistoryViewPUC.resx">
+      <DependentUpon>LotHistoryViewPUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\LotHistoryViewUC.resx">
+      <DependentUpon>LotHistoryViewUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\Popup\AlarmFaultWarningListPopup.resx">
+      <DependentUpon>AlarmFaultWarningListPopup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
