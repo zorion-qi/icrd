@@ -1823,7 +1823,9 @@ namespace BISTel.eSPC.Custom.Page.View
                     sModuleAlias = sModuleID.Substring(startIndex, sModuleID.Length - startIndex);
                 }
 
-                string sParamKey = sEQPID + "^" + sModuleAlias + "^" + sLotID + "^" + sRecipeID + "^";
+                //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                //string sParamKey = sEQPID + "^" + sModuleAlias + "^" + sLotID + "^" + sRecipeID + "^";
+                string sParamKey = sLotID + "^" + sRecipeID + "^";
 
                 GetHeaderInfo(llst, sParamKey);
             }
@@ -1861,7 +1863,9 @@ namespace BISTel.eSPC.Custom.Page.View
                 string sModuleAlias = _dsSearchLot.Tables[0].Rows[0][Definition.CONDITION_KEY_MODULE_ALIAS].ToString();
                 string sLotID = _dsSearchLot.Tables[0].Rows[0][Definition.CONDITION_KEY_LOT_ID].ToString();
                 string sRecipeID = _dsSearchLot.Tables[0].Rows[0][Definition.CONDITION_KEY_RECIPE_ID].ToString();
-                string sParamKey = sEQPID + "^" + sModuleAlias + "^" + sLotID + "^" + sRecipeID + "^";
+                //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                //string sParamKey = sEQPID + "^" + sModuleAlias + "^" + sLotID + "^" + sRecipeID + "^";
+                string sParamKey = sRecipeID + "^";
 
                 LinkedList llstData = new LinkedList();
                 llstData.Add(Definition.CONDITION_KEY_DATASET, _dsSearchLot);
@@ -2214,7 +2218,9 @@ namespace BISTel.eSPC.Custom.Page.View
                         string sLotID = _dsTempFileData.Tables[0].Rows[0][Definition.CONDITION_KEY_LOT_ID].ToString();
                         string sRecipeID = _dsTempFileData.Tables[0].Rows[0][Definition.CONDITION_KEY_RECIPE_ID].ToString();
 
-                        string sParamKey = sEQPID + "^" + sModuleAlias + "^" + sLotID + "^" + sRecipeID + "^";
+                        //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                        //string sParamKey = sEQPID + "^" + sModuleAlias + "^" + sLotID + "^" + sRecipeID + "^";
+                        string sParamKey = sLotID + "^" + sRecipeID + "^";
 
                         this.GetHeaderInfoForTemp(_dsTempFileData, sParamKey);
 
@@ -2456,7 +2462,9 @@ namespace BISTel.eSPC.Custom.Page.View
             alstParam.Add(sParam1.Trim());
             alstParam.Add(sParam2.Trim());
 
-            _dsTwoParamData = GetParamHistoryData(alstParam);
+            //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+            //_dsTwoParamData = GetParamHistoryData(alstParam);
+            _dsTwoParamData = GetParamHistoryMergeDataSet(alstParam);
 
             if (!_dsTwoParamData.Tables.Contains(sParam1))
             {
@@ -2537,9 +2545,16 @@ namespace BISTel.eSPC.Custom.Page.View
 
         public DataSet GetSingleParamChartData(string sParamKey, string sParamAlias, string sSlotList, string sSubstrateList)
         {
-            DataTable dtParam = GetParamHistoryData(sParamKey);
+            if (null != _dsSingleParamData)
+            {
+                _dsSingleParamData.Dispose();
+            }
 
-            if (dtParam == null)
+            //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+            //DataTable dtParam = GetParamHistoryData(sParamKey);
+            _dsSingleParamData = GetParamHistoryDataSet(sParamKey);
+
+            if (_dsSingleParamData == null)
             {
                 // DataSet을 가져온다.
                 ArrayList alParamList = new ArrayList();
@@ -2548,33 +2563,14 @@ namespace BISTel.eSPC.Custom.Page.View
                 // Get History DataSet
                 GetHistoryData(alParamList);
 
-                dtParam = GetParamHistoryData(sParamKey);
-                if (dtParam == null)
+                _dsSingleParamData = GetParamHistoryDataSet(sParamKey);
+                if (_dsSingleParamData == null)
                 {
                     return null;
                 }
             }
 
             DataSet dsChart = new DataSet();
-
-            //if (_dsSingleParamData == null)
-            //{
-            //    _dsSingleParamData = new DataSet();
-            //}
-            //else
-            //{
-            //    MemoryTool.DataSetRelease(ref _dsSingleParamData);
-            //    _dsSingleParamData = new DataSet();
-            //}
-
-            if (null != _dsSingleParamData)
-            {
-                _dsSingleParamData.Dispose();
-            }
-
-            _dsSingleParamData = new DataSet();
-
-            _dsSingleParamData.Tables.Add(dtParam);
 
             if (sSlotList != string.Empty && sSubstrateList == string.Empty)
             {
@@ -2586,7 +2582,17 @@ namespace BISTel.eSPC.Custom.Page.View
                 {
                     ArrayList alList = CommonUtility.ConvertStringToArray(sSlotList);
                     sSlotList = CommonUtility.ConvertArrayIntoStringList(alList, "'", ",");
-                    dsChart.Merge(_dsSingleParamData.Tables[0].Select(String.Format("{0} in ({1})", Definition.BLOB_FIELD_NAME_SLOT, sSlotList)));
+
+                    foreach(DataTable dt in _dsSingleParamData.Tables)
+                    {
+                        DataSet dsTmp = new DataSet();
+                        dsTmp.Merge(dt.Select(String.Format("{0} in ({1})", Definition.BLOB_FIELD_NAME_SLOT, sSlotList)));
+                        if (dsTmp.Tables.Count > 0)
+                        {
+                            dsTmp.Tables[0].TableName = dt.TableName;
+                            dsChart.Tables.Add(dsTmp.Tables[0].Copy());
+                        }
+                    }
                 }
             }
             else if (sSlotList == string.Empty && sSubstrateList != string.Empty)
@@ -2599,7 +2605,17 @@ namespace BISTel.eSPC.Custom.Page.View
                 {
                     ArrayList alList = CommonUtility.ConvertStringToArray(sSubstrateList);
                     sSubstrateList = CommonUtility.ConvertArrayIntoStringList(alList, "'", ",");
-                    dsChart.Merge(_dsSingleParamData.Tables[0].Select(String.Format("{0} in ({1})", Definition.BLOB_FIELD_NAME_SUBSTRATEID, sSubstrateList)));
+
+                    foreach (DataTable dt in _dsSingleParamData.Tables)
+                    {
+                        DataSet dsTmp = new DataSet();
+                        dsTmp.Merge(dt.Select(String.Format("{0} in ({1})", Definition.BLOB_FIELD_NAME_SUBSTRATEID, sSubstrateList)));
+                        if (dsTmp.Tables.Count > 0)
+                        {
+                            dsTmp.Tables[0].TableName = dt.TableName;
+                            dsChart.Tables.Add(dsTmp.Tables[0].Copy());
+                        }
+                    }
                 }
             }
             else
@@ -2639,9 +2655,13 @@ namespace BISTel.eSPC.Custom.Page.View
                 //kv.Key : ParamAlias
                 //kv.Value : ParamKey
 
-                DataTable dtTemp = GetParamHistoryData(kv.Value);
-
-                if (dtTemp == null)
+                //DataTable dtTemp = GetParamHistoryData(kv.Value);
+                //if (dtTemp == null)
+                //{
+                //    alParamAlias.Add(kv.Key);
+                //}
+                DataSet dsTemp = GetParamHistoryDataSet(kv.Value);
+                if (dsTemp == null)
                 {
                     alParamAlias.Add(kv.Key);
                 }
@@ -2659,7 +2679,9 @@ namespace BISTel.eSPC.Custom.Page.View
             }
 
             //현재 선택된 Param의 DataSet을 만든다.
-            _dsMultiParamData = GetParamHistoryData(alstParam);
+            //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+            //_dsMultiParamData = GetParamHistoryData(alstParam);
+            _dsMultiParamData = GetParamHistoryDataSet(alstParam);
 
             DataSet dsSlotData = new DataSet();
 
@@ -3363,6 +3385,67 @@ namespace BISTel.eSPC.Custom.Page.View
             return dt;
         }
 
+        private DataSet GetParamHistoryDataSet(string key)
+        {
+            DataSet ds = null;
+            try
+            {
+                if (_dsAllHistory != null && _dsAllHistory.Tables.Count > 0)
+                {
+                    foreach(DataTable dt in _dsAllHistory.Tables)
+                    {
+                        if (dt.TableName.EndsWith(key)){
+                            if (ds == null) ds = new DataSet();
+                            ds.Tables.Add(dt.Copy());
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Console.WriteLine(ex.ToString());
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
+        private DataSet GetParamHistoryMergeDataSet(string key)
+        {
+            DataSet ds = null;
+            try
+            {
+                if (_dsAllHistory != null && _dsAllHistory.Tables.Count > 0)
+                {
+                    foreach (DataTable dt in _dsAllHistory.Tables)
+                    {
+                        if (dt.TableName.EndsWith(key))
+                        {
+                            if (ds == null)
+                            {
+                                ds = new DataSet();
+                                DataTable dtTemp = dt.Copy();
+                                dtTemp.TableName = key;
+                                ds.Tables.Add(dtTemp);
+                            }
+                            else
+                            {
+                                ds.Tables[key].Merge(dt);
+                            }
+                            //ds.Merge(dt.Select());
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Console.WriteLine(ex.ToString());
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
         private DataSet GetParamHistoryData(ArrayList key)
         {
             DataSet ds = new DataSet();
@@ -3378,6 +3461,62 @@ namespace BISTel.eSPC.Custom.Page.View
                         {
                             DataTable dt = _dsAllHistory.Tables[sKey].Copy();
                             ds.Tables.Add(dt);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Console.WriteLine(ex.ToString());
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
+        private DataSet GetParamHistoryDataSet(ArrayList key)
+        {
+            DataSet ds = new DataSet();
+
+            try
+            {
+                if (_dsAllHistory != null && _dsAllHistory.Tables.Count > 0)
+                {
+                    for (int i = 0; i < key.Count; i++)
+                    {
+                        string sKey = key[i].ToString();
+                        DataSet dsTemp = GetParamHistoryDataSet(sKey);
+                        if (dsTemp != null)
+                        {
+                            ds.Merge(dsTemp);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Console.WriteLine(ex.ToString());
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return ds;
+        }
+
+        private DataSet GetParamHistoryMergeDataSet(ArrayList key)
+        {
+            DataSet ds = new DataSet();
+
+            try
+            {
+                if (_dsAllHistory != null && _dsAllHistory.Tables.Count > 0)
+                {
+                    for (int i = 0; i < key.Count; i++)
+                    {
+                        string sKey = key[i].ToString();
+                        DataSet dsTemp = GetParamHistoryMergeDataSet(sKey);
+                        if (dsTemp != null)
+                        {
+                            ds.Merge(dsTemp);
                         }
                     }
                 }

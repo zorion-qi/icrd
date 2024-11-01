@@ -1804,9 +1804,13 @@ namespace BISTel.eSPC.Custom.Page.Common
                         }
                     }
 
-                    paramTable.TableName = string.Format("{0}^{1}^{2}^{3}^{4}", 
-                        eqp_id, module_alias, paramTable.Rows[0][Definition.BLOB_FIELD_NAME_LOTID].ToString(),
-                        recipe,_paramAlias[i]); //_paramNames[i]);
+                    //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                    //paramTable.TableName = string.Format("{0}^{1}^{2}^{3}^{4}", 
+                    //    eqp_id, module_alias, paramTable.Rows[0][Definition.BLOB_FIELD_NAME_LOTID].ToString(),
+                    //    recipe,_paramAlias[i]); //_paramNames[i]);
+                    paramTable.TableName = string.Format("{0}^{1}^{2}",
+                        paramTable.Rows[0][Definition.BLOB_FIELD_NAME_LOTID].ToString(),
+                        recipe, _paramAlias[i]); //_paramNames[i]);
 
                     bool isNumDataType = true;
 

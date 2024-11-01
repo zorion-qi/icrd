@@ -8776,15 +8776,23 @@ namespace BISTel.eSPC.Custom.Page.Common
 
                             if (Slot == "")
                             {
+                                //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                                //strTableName = Step == ""
+                                //    ? string.Format("{0}^{1}^{2}^{3}^{4}^NULL^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter)
+                                //    : string.Format("{0}^{1}^{2}^{3}^{4}^NULL^{5}", eqpID, moduleAlias, lotID, Recipe, Parameter, Step);
                                 strTableName = Step == ""
-                                    ? string.Format("{0}^{1}^{2}^{3}^{4}^NULL^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter)
-                                    : string.Format("{0}^{1}^{2}^{3}^{4}^NULL^{5}", eqpID, moduleAlias, lotID, Recipe, Parameter, Step);
+                                    ? string.Format("NULL^NULL^{0}^{1}^{2}^NULL^NULL", lotID, Recipe, Parameter)
+                                    : string.Format("NULL^NULL^{0}^{1}^{2}^NULL^{3}", lotID, Recipe, Parameter, Step);
                             }
                             else
                             {
+                                //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                                //strTableName = Step == ""
+                                //                   ? string.Format("{0}^{1}^{2}^{3}^{4}^{5}^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot)
+                                //                   : string.Format("{0}^{1}^{2}^{3}^{4}^{5}^{6}", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot, Step);
                                 strTableName = Step == ""
-                                                   ? string.Format("{0}^{1}^{2}^{3}^{4}^{5}^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot)
-                                                   : string.Format("{0}^{1}^{2}^{3}^{4}^{5}^{6}", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot, Step);
+                                                   ? string.Format("NULL^NULL^{0}^{1}^{2}^{3}^NULL", lotID, Recipe, Parameter, Slot)
+                                                   : string.Format("NULL^NULL^{0}^{1}^{2}^{3}^{4}", lotID, Recipe, Parameter, Slot, Step);
                             }
 
                             if (dsReconstruction.Tables.Contains(strTableName))
@@ -9059,15 +9067,23 @@ namespace BISTel.eSPC.Custom.Page.Common
 
                             if (Slot == "")
                             {
+                                //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                                //strTableName = Step == ""
+                                //    ? string.Format("{0}^{1}^{2}^{3}^{4}^NULL^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter)
+                                //    : string.Format("{0}^{1}^{2}^{3}^{4}^NULL^{5}", eqpID, moduleAlias, lotID, Recipe, Parameter, Step);
                                 strTableName = Step == ""
-                                    ? string.Format("{0}^{1}^{2}^{3}^{4}^NULL^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter)
-                                    : string.Format("{0}^{1}^{2}^{3}^{4}^NULL^{5}", eqpID, moduleAlias, lotID, Recipe, Parameter, Step);
+                                    ? string.Format("NULL^NULL^{0}^{1}^{2}^NULL^NULL", lotID, Recipe, Parameter)
+                                    : string.Format("NULL^NULL^{0}^{1}^{2}^NULL^{3}", lotID, Recipe, Parameter, Step);
                             }
                             else
                             {
+                                //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                                //strTableName = Step == ""
+                                //                   ? string.Format("{0}^{1}^{2}^{3}^{4}^{5}^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot)
+                                //                   : string.Format("{0}^{1}^{2}^{3}^{4}^{5}^{6}", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot, Step);
                                 strTableName = Step == ""
-                                                   ? string.Format("{0}^{1}^{2}^{3}^{4}^{5}^NULL", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot)
-                                                   : string.Format("{0}^{1}^{2}^{3}^{4}^{5}^{6}", eqpID, moduleAlias, lotID, Recipe, Parameter, Slot, Step);
+                                                   ? string.Format("NULL^NULL^{0}^{1}^{2}^{3}^NULL", lotID, Recipe, Parameter, Slot)
+                                                   : string.Format("NULL^NULL^{0}^{1}^{2}^{3}^{4}", lotID, Recipe, Parameter, Slot, Step);
                             }
 
                             if (dsReconstruction.Tables.Contains(strTableName))

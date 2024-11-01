@@ -1122,21 +1122,24 @@ namespace BISTel.eSPC.Custom.Page.View
         {
             try
             {
-                string sLotListID = string.Empty;
-                string sModuleID = string.Empty;
+                //string sLotListID = string.Empty;
+                //string sModuleID = string.Empty;
+                string sRecipeID = string.Empty;
+                ArrayList lotIdList = new ArrayList();
                 for (int i = 0; i < _dsSearchLot.Tables[0].Rows.Count; i++)
                 {
                     string lotid = _dsSearchLot.Tables[0].Rows[i][Definition.CONDITION_KEY_LOT_ID].ToString();
-                    string moduleid = _dsSearchLot.Tables[0].Rows[i][Definition.CONDITION_KEY_MODULE_ID].ToString();
+                    //edit by Adil 20241031 BT-3342 Lot History 跨Module多lot能同时画图 代码初始化
+                    //string moduleid = _dsSearchLot.Tables[0].Rows[i][Definition.CONDITION_KEY_MODULE_ID].ToString();
 
-                    if (sLotListID == string.Empty)
-                    {
-                        sLotListID = lotid;
-                    }
-                    if (sModuleID == string.Empty)
-                    {
-                        sModuleID = moduleid;
-                    }
+                    //if (sLotListID == string.Empty)
+                    //{
+                    //    sLotListID = lotid;
+                    //}
+                    //if (sModuleID == string.Empty)
+                    //{
+                    //    sModuleID = moduleid;
+                    //}
 
                     //if (lotid != sLotListID)
                     //{
@@ -1148,6 +1151,29 @@ namespace BISTel.eSPC.Custom.Page.View
                     //    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ERROR_SELECT_ONE_DATA), _mlthandler.GetVariable(Definition.LABEL_KEY_MODULE_ID)));
                     //    return false;
                     //}
+
+                    if (!lotIdList.Contains(lotid))
+                    {
+                        lotIdList.Add(lotid);
+                    }
+
+                    if (lotIdList.Count > 5)
+                    {
+                        MSGHandler.DisplayMessage(MSGType.Information, "The selected Lot exceeding the limit: 5");
+                        //MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ERROR_SELECT_ONE_DATA), _mlthandler.GetVariable(Definition.LABEL_KEY_RECIPE_ID)));
+                        return false;
+                    }
+
+                    string recipeid = _dsSearchLot.Tables[0].Rows[i][Definition.CONDITION_KEY_RECIPE_ID].ToString();
+                    if (sRecipeID == string.Empty)
+                    {
+                        sRecipeID = recipeid;
+                    }
+                    if (recipeid != sRecipeID)
+                    {
+                        MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ERROR_SELECT_ONE_DATA), _mlthandler.GetVariable(Definition.LABEL_KEY_RECIPE_ID)));
+                        return false;
+                    }
                 }
 
                 if (lotHistoryViewUC.GetDataFromLotData())
