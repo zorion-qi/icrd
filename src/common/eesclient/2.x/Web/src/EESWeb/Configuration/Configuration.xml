@@ -1500,6 +1500,7 @@
     <button name="SPC_CAL_TEMPLATE_SETTING"			        tooltip="Template Setting"        group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_SettingDefaultSPEC.gif" />
     <button name="SPC_CAL_TEMPLATE_APPLY"			        tooltip="Template Apply"        group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Apply.gif" />
     <button name="SPC_CAL_DRAW_CHART"		                  tooltip="Draw Chart"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
+    <button name="SPC_CAL_AUTO_CAL_SETTING"		                  tooltip="Auto Calu Setting"                       	group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Setting.gif" />
   </buttonlist>
 
   <styles>
