@@ -270,6 +270,12 @@
       <DependentUpon>ZoomPopup.cs</DependentUpon>
     </Compile>
     <Compile Include="Common\TraceTrxDataParse.cs" />
+    <Compile Include="Modeling\AutoCalcConfigurationPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modeling\AutoCalcConfigurationPopup.designer.cs">
+      <DependentUpon>AutoCalcConfigurationPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Modeling\ModelingStatusUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -439,6 +445,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Popup\ZoomPopup.resx">
       <DependentUpon>ZoomPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modeling\AutoCalcConfigurationPopup.resx">
+      <DependentUpon>AutoCalcConfigurationPopup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Modeling\ModelingStatusUC.resx">
       <DependentUpon>ModelingStatusUC.cs</DependentUpon>

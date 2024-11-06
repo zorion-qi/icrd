@@ -454,6 +454,57 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="GetGroupList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelOfLines">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lineRawid" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="areaRawid" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="eqpModelName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramTypeCD" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="filterValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetSPCModelOfLinesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCModelOfLinesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetOperationID">
         <s:complexType>
           <s:sequence>
@@ -1105,6 +1156,27 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="GetSpcAutoCalculateResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcAutoCalculateResultResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetSpcAutoCalculateConfig">
         <s:complexType>
           <s:sequence>
@@ -1137,6 +1209,48 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="CreateOrUpdateSpcAutoCalculateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateTemplateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateTemplateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcAutoCalculateTemplateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateOrUpdateSpcAutoCalculateTemplateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateOrUpdateSpcAutoCalculateTemplateConfigResult">
               <s:complexType>
                 <s:sequence>
                   <s:element ref="s:schema" />
@@ -1306,6 +1420,18 @@
   </wsdl:message>
   <wsdl:message name="GetSPCModelSoapOut">
     <wsdl:part name="parameters" element="tns:GetSPCModelResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupList" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelOfLinesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCModelOfLines" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelOfLinesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCModelOfLinesResponse" />
   </wsdl:message>
   <wsdl:message name="GetOperationIDSoapIn">
     <wsdl:part name="parameters" element="tns:GetOperationID" />
@@ -1499,6 +1625,12 @@
   <wsdl:message name="DeleteMainSubSPCModelInfoSoapOut">
     <wsdl:part name="parameters" element="tns:DeleteMainSubSPCModelInfoResponse" />
   </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateResultSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateResult" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateResultSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateResultResponse" />
+  </wsdl:message>
   <wsdl:message name="GetSpcAutoCalculateConfigSoapIn">
     <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateConfig" />
   </wsdl:message>
@@ -1510,6 +1642,18 @@
   </wsdl:message>
   <wsdl:message name="CreateOrUpdateSpcAutoCalculateConfigSoapOut">
     <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateTemplateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateTemplateConfig" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateTemplateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateTemplateConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateOrUpdateSpcAutoCalculateTemplateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateTemplateConfig" />
+  </wsdl:message>
+  <wsdl:message name="CreateOrUpdateSpcAutoCalculateTemplateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateTemplateConfigResponse" />
   </wsdl:message>
   <wsdl:message name="SaveSPCModelConfigDataSoapIn">
     <wsdl:part name="parameters" element="tns:SaveSPCModelConfigData" />
@@ -1613,6 +1757,14 @@
     <wsdl:operation name="GetSPCModel">
       <wsdl:input message="tns:GetSPCModelSoapIn" />
       <wsdl:output message="tns:GetSPCModelSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupList">
+      <wsdl:input message="tns:GetGroupListSoapIn" />
+      <wsdl:output message="tns:GetGroupListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelOfLines">
+      <wsdl:input message="tns:GetSPCModelOfLinesSoapIn" />
+      <wsdl:output message="tns:GetSPCModelOfLinesSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetOperationID">
       <wsdl:input message="tns:GetOperationIDSoapIn" />
@@ -1742,6 +1894,10 @@
       <wsdl:input message="tns:DeleteMainSubSPCModelInfoSoapIn" />
       <wsdl:output message="tns:DeleteMainSubSPCModelInfoSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateResult">
+      <wsdl:input message="tns:GetSpcAutoCalculateResultSoapIn" />
+      <wsdl:output message="tns:GetSpcAutoCalculateResultSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="GetSpcAutoCalculateConfig">
       <wsdl:input message="tns:GetSpcAutoCalculateConfigSoapIn" />
       <wsdl:output message="tns:GetSpcAutoCalculateConfigSoapOut" />
@@ -1749,6 +1905,14 @@
     <wsdl:operation name="CreateOrUpdateSpcAutoCalculateConfig">
       <wsdl:input message="tns:CreateOrUpdateSpcAutoCalculateConfigSoapIn" />
       <wsdl:output message="tns:CreateOrUpdateSpcAutoCalculateConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateTemplateConfig">
+      <wsdl:input message="tns:GetSpcAutoCalculateTemplateConfigSoapIn" />
+      <wsdl:output message="tns:GetSpcAutoCalculateTemplateConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+      <wsdl:input message="tns:CreateOrUpdateSpcAutoCalculateTemplateConfigSoapIn" />
+      <wsdl:output message="tns:CreateOrUpdateSpcAutoCalculateTemplateConfigSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="SaveSPCModelConfigData">
       <wsdl:input message="tns:SaveSPCModelConfigDataSoapIn" />
@@ -1966,6 +2130,24 @@
     </wsdl:operation>
     <wsdl:operation name="GetSPCModel">
       <soap:operation soapAction="http://tempuri.org/GetSPCModel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupList">
+      <soap:operation soapAction="http://tempuri.org/GetGroupList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelOfLines">
+      <soap:operation soapAction="http://tempuri.org/GetSPCModelOfLines" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -2261,6 +2443,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateResult">
+      <soap:operation soapAction="http://tempuri.org/GetSpcAutoCalculateResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetSpcAutoCalculateConfig">
       <soap:operation soapAction="http://tempuri.org/GetSpcAutoCalculateConfig" style="document" />
       <wsdl:input>
@@ -2272,6 +2463,24 @@
     </wsdl:operation>
     <wsdl:operation name="CreateOrUpdateSpcAutoCalculateConfig">
       <soap:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateTemplateConfig">
+      <soap:operation soapAction="http://tempuri.org/GetSpcAutoCalculateTemplateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+      <soap:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateTemplateConfig" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -2500,6 +2709,24 @@
     </wsdl:operation>
     <wsdl:operation name="GetSPCModel">
       <soap12:operation soapAction="http://tempuri.org/GetSPCModel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupList">
+      <soap12:operation soapAction="http://tempuri.org/GetGroupList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelOfLines">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCModelOfLines" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2795,6 +3022,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateResult">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcAutoCalculateResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetSpcAutoCalculateConfig">
       <soap12:operation soapAction="http://tempuri.org/GetSpcAutoCalculateConfig" style="document" />
       <wsdl:input>
@@ -2806,6 +3042,24 @@
     </wsdl:operation>
     <wsdl:operation name="CreateOrUpdateSpcAutoCalculateConfig">
       <soap12:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateTemplateConfig">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcAutoCalculateTemplateConfig" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+      <soap12:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateTemplateConfig" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

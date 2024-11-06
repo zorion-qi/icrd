@@ -78,6 +78,10 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback GetSPCModelOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetGroupListOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSPCModelOfLinesOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetOperationIDOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetTheNumberOfSubConfigOfModelOperationCompleted;
@@ -142,9 +146,15 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback DeleteMainSubSPCModelInfoOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetSpcAutoCalculateResultOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetSpcAutoCalculateConfigOperationCompleted;
         
         private System.Threading.SendOrPostCallback CreateOrUpdateSpcAutoCalculateConfigOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSpcAutoCalculateTemplateConfigOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback CreateOrUpdateSpcAutoCalculateTemplateConfigOperationCompleted;
         
         private System.Threading.SendOrPostCallback SaveSPCModelConfigDataOperationCompleted;
         
@@ -259,6 +269,12 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         public event GetSPCModelCompletedEventHandler GetSPCModelCompleted;
         
         /// <remarks/>
+        public event GetGroupListCompletedEventHandler GetGroupListCompleted;
+        
+        /// <remarks/>
+        public event GetSPCModelOfLinesCompletedEventHandler GetSPCModelOfLinesCompleted;
+        
+        /// <remarks/>
         public event GetOperationIDCompletedEventHandler GetOperationIDCompleted;
         
         /// <remarks/>
@@ -355,10 +371,19 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         public event DeleteMainSubSPCModelInfoCompletedEventHandler DeleteMainSubSPCModelInfoCompleted;
         
         /// <remarks/>
+        public event GetSpcAutoCalculateResultCompletedEventHandler GetSpcAutoCalculateResultCompleted;
+        
+        /// <remarks/>
         public event GetSpcAutoCalculateConfigCompletedEventHandler GetSpcAutoCalculateConfigCompleted;
         
         /// <remarks/>
         public event CreateOrUpdateSpcAutoCalculateConfigCompletedEventHandler CreateOrUpdateSpcAutoCalculateConfigCompleted;
+        
+        /// <remarks/>
+        public event GetSpcAutoCalculateTemplateConfigCompletedEventHandler GetSpcAutoCalculateTemplateConfigCompleted;
+        
+        /// <remarks/>
+        public event CreateOrUpdateSpcAutoCalculateTemplateConfigCompletedEventHandler CreateOrUpdateSpcAutoCalculateTemplateConfigCompleted;
         
         /// <remarks/>
         public event SaveSPCModelConfigDataCompletedEventHandler SaveSPCModelConfigDataCompleted;
@@ -1059,6 +1084,72 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
             if ((this.GetSPCModelCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.GetSPCModelCompleted(this, new GetSPCModelCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetGroupList", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetGroupList([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] param) {
+            object[] results = this.Invoke("GetGroupList", new object[] {
+                        param});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetGroupListAsync(byte[] param) {
+            this.GetGroupListAsync(param, null);
+        }
+        
+        /// <remarks/>
+        public void GetGroupListAsync(byte[] param, object userState) {
+            if ((this.GetGroupListOperationCompleted == null)) {
+                this.GetGroupListOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetGroupListOperationCompleted);
+            }
+            this.InvokeAsync("GetGroupList", new object[] {
+                        param}, this.GetGroupListOperationCompleted, userState);
+        }
+        
+        private void OnGetGroupListOperationCompleted(object arg) {
+            if ((this.GetGroupListCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetGroupListCompleted(this, new GetGroupListCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSPCModelOfLines", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSPCModelOfLines(string[] lineRawid, string[] areaRawid, string eqpModelName, string paramTypeCD, string filterValue) {
+            object[] results = this.Invoke("GetSPCModelOfLines", new object[] {
+                        lineRawid,
+                        areaRawid,
+                        eqpModelName,
+                        paramTypeCD,
+                        filterValue});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSPCModelOfLinesAsync(string[] lineRawid, string[] areaRawid, string eqpModelName, string paramTypeCD, string filterValue) {
+            this.GetSPCModelOfLinesAsync(lineRawid, areaRawid, eqpModelName, paramTypeCD, filterValue, null);
+        }
+        
+        /// <remarks/>
+        public void GetSPCModelOfLinesAsync(string[] lineRawid, string[] areaRawid, string eqpModelName, string paramTypeCD, string filterValue, object userState) {
+            if ((this.GetSPCModelOfLinesOperationCompleted == null)) {
+                this.GetSPCModelOfLinesOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSPCModelOfLinesOperationCompleted);
+            }
+            this.InvokeAsync("GetSPCModelOfLines", new object[] {
+                        lineRawid,
+                        areaRawid,
+                        eqpModelName,
+                        paramTypeCD,
+                        filterValue}, this.GetSPCModelOfLinesOperationCompleted, userState);
+        }
+        
+        private void OnGetSPCModelOfLinesOperationCompleted(object arg) {
+            if ((this.GetSPCModelOfLinesCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSPCModelOfLinesCompleted(this, new GetSPCModelOfLinesCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -1991,6 +2082,35 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcAutoCalculateResult", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSpcAutoCalculateResult([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSpcAutoCalculateResult", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSpcAutoCalculateResultAsync(byte[] baData) {
+            this.GetSpcAutoCalculateResultAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSpcAutoCalculateResultAsync(byte[] baData, object userState) {
+            if ((this.GetSpcAutoCalculateResultOperationCompleted == null)) {
+                this.GetSpcAutoCalculateResultOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSpcAutoCalculateResultOperationCompleted);
+            }
+            this.InvokeAsync("GetSpcAutoCalculateResult", new object[] {
+                        baData}, this.GetSpcAutoCalculateResultOperationCompleted, userState);
+        }
+        
+        private void OnGetSpcAutoCalculateResultOperationCompleted(object arg) {
+            if ((this.GetSpcAutoCalculateResultCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSpcAutoCalculateResultCompleted(this, new GetSpcAutoCalculateResultCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcAutoCalculateConfig", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public System.Data.DataSet GetSpcAutoCalculateConfig([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
             object[] results = this.Invoke("GetSpcAutoCalculateConfig", new object[] {
@@ -2045,6 +2165,64 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
             if ((this.CreateOrUpdateSpcAutoCalculateConfigCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.CreateOrUpdateSpcAutoCalculateConfigCompleted(this, new CreateOrUpdateSpcAutoCalculateConfigCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSpcAutoCalculateTemplateConfig", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GetSpcAutoCalculateTemplateConfig([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("GetSpcAutoCalculateTemplateConfig", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSpcAutoCalculateTemplateConfigAsync(byte[] baData) {
+            this.GetSpcAutoCalculateTemplateConfigAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void GetSpcAutoCalculateTemplateConfigAsync(byte[] baData, object userState) {
+            if ((this.GetSpcAutoCalculateTemplateConfigOperationCompleted == null)) {
+                this.GetSpcAutoCalculateTemplateConfigOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSpcAutoCalculateTemplateConfigOperationCompleted);
+            }
+            this.InvokeAsync("GetSpcAutoCalculateTemplateConfig", new object[] {
+                        baData}, this.GetSpcAutoCalculateTemplateConfigOperationCompleted, userState);
+        }
+        
+        private void OnGetSpcAutoCalculateTemplateConfigOperationCompleted(object arg) {
+            if ((this.GetSpcAutoCalculateTemplateConfigCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSpcAutoCalculateTemplateConfigCompleted(this, new GetSpcAutoCalculateTemplateConfigCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CreateOrUpdateSpcAutoCalculateTemplateConfig", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet CreateOrUpdateSpcAutoCalculateTemplateConfig([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("CreateOrUpdateSpcAutoCalculateTemplateConfig", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CreateOrUpdateSpcAutoCalculateTemplateConfigAsync(byte[] baData) {
+            this.CreateOrUpdateSpcAutoCalculateTemplateConfigAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void CreateOrUpdateSpcAutoCalculateTemplateConfigAsync(byte[] baData, object userState) {
+            if ((this.CreateOrUpdateSpcAutoCalculateTemplateConfigOperationCompleted == null)) {
+                this.CreateOrUpdateSpcAutoCalculateTemplateConfigOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCreateOrUpdateSpcAutoCalculateTemplateConfigOperationCompleted);
+            }
+            this.InvokeAsync("CreateOrUpdateSpcAutoCalculateTemplateConfig", new object[] {
+                        baData}, this.CreateOrUpdateSpcAutoCalculateTemplateConfigOperationCompleted, userState);
+        }
+        
+        private void OnCreateOrUpdateSpcAutoCalculateTemplateConfigOperationCompleted(object arg) {
+            if ((this.CreateOrUpdateSpcAutoCalculateTemplateConfigCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CreateOrUpdateSpcAutoCalculateTemplateConfigCompleted(this, new CreateOrUpdateSpcAutoCalculateTemplateConfigCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -2685,6 +2863,58 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         private object[] results;
         
         internal GetSPCModelCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetGroupListCompletedEventHandler(object sender, GetGroupListCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetGroupListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetGroupListCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSPCModelOfLinesCompletedEventHandler(object sender, GetSPCModelOfLinesCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSPCModelOfLinesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSPCModelOfLinesCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -3532,6 +3762,32 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSpcAutoCalculateResultCompletedEventHandler(object sender, GetSpcAutoCalculateResultCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSpcAutoCalculateResultCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSpcAutoCalculateResultCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     public delegate void GetSpcAutoCalculateConfigCompletedEventHandler(object sender, GetSpcAutoCalculateConfigCompletedEventArgs e);
     
     /// <remarks/>
@@ -3569,6 +3825,58 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         private object[] results;
         
         internal CreateOrUpdateSpcAutoCalculateConfigCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void GetSpcAutoCalculateTemplateConfigCompletedEventHandler(object sender, GetSpcAutoCalculateTemplateConfigCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSpcAutoCalculateTemplateConfigCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSpcAutoCalculateTemplateConfigCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void CreateOrUpdateSpcAutoCalculateTemplateConfigCompletedEventHandler(object sender, CreateOrUpdateSpcAutoCalculateTemplateConfigCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CreateOrUpdateSpcAutoCalculateTemplateConfigCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CreateOrUpdateSpcAutoCalculateTemplateConfigCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }

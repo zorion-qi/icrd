@@ -4388,7 +4388,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
 
         #region SPC Auto Calculate 
-        public DataSet GetSpcAutoCalculateConfig(byte[] param)
+        public DataSet GetSpcAutoCalculateResult(byte[] param)
         {
             DataSet dsReturn = new DataSet();
             LinkedList llstParam = new LinkedList();
@@ -4453,7 +4453,40 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
             return dsReturn;
         }
-        
+
+        public DataSet GetSpcAutoCalculateConfig(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                LinkedList queryParam = new LinkedList();
+                llstParam.SetSerialData(param);
+                sb.Append(" SELECT MCMS.MAIN_YN,AUTOCALC_YN AUTO_CAL_YN,MAMS.*,NVL(MARS.AUTO_APPLY_YN,'Y') AUTO_APPLY_YN,MARS.SPEC_LIMIT,         ");
+                sb.Append(" MARS.SPEC_LIMIT_OPTION,MARS.SPEC_THRESHOLD,MARS.SPEC_THRESHOLD_OFF_YN,             ");
+                sb.Append(" MARS.SPEC_SHIFT_CALC_YN,MARS.SPEC_PRE_CL_COMPARISON_SKIP_YN,MARS.SPEC_CALC_SIDED   ");
+                sb.Append(" FROM MODEL_CONFIG_MST_SPC MCMS                                                     ");
+                sb.Append(" LEFT JOIN MODEL_AUTOCALC_MST_SPC MAMS ON MCMS.RAWID = MAMS.MODEL_CONFIG_RAWID      ");
+                sb.Append(" LEFT JOIN MODEL_AUTOCALC_RESULT_SPC MARS ON MCMS.RAWID = MARS.MODEL_CONFIG_RAWID   ");
+                sb.Append(" WHERE MCMS.RAWID = :MODEL_CONFIG_RAWID   ");
+                queryParam.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]);
+
+                dsReturn = this.Query(sb.ToString(), queryParam);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
+
+            return dsReturn;
+        }
+
         public DataSet CreateOrUpdateSpcAutoCalculateConfig(byte[] param)
         {
             DataSet dsReturn = new DataSet();
@@ -4494,6 +4527,171 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             {
                 base.RollBack();
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+            }
+
+            base.Commit();
+
+            return dsReturn;
+        }
+
+        public DataSet GetSpcAutoCalculateTemplateConfig(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                string modelConfigRawid = string.Empty;
+                llstParam.SetSerialData(param);
+                LinkedList queryParam = new LinkedList();
+                sb.Append(" SELECT * FROM TEMPLATE_MODEL_AUTOCALC_MST_SPC WHERE ROWNUM =1                     ");
+                if (llstParam.Contains("TEMPLATE_NAME"))
+                {
+                    sb.Append(" AND TEMPLATE_NAME = :TEMPLATE_NAME  ");
+                    queryParam.Add("TEMPLATE_NAME", llstParam["TEMPLATE_NAME"]);
+                }
+                dsReturn = this.Query(sb.ToString(), queryParam);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+                DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+            }
+
+            return dsReturn;
+        }
+
+        public DataSet CreateOrUpdateSpcAutoCalculateTemplateConfig(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                base.BeginTrans();
+                string modelConfigRawid = string.Empty;
+                llstParam.SetSerialData(param);
+                DataTable dt = (DataTable)llstParam["DATA"];
+                sb.Append(" DELETE FROM TEMPLATE_MODEL_AUTOCALC_MST_SPC  ");
+                base.Query(sb.ToString());
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    base.RollBack();
+                }
+                decimal rawid = base.GetSequence("SEQ_TEMPLATE_MODEL_AUTOCALC_MST_SPC");
+
+                LinkedList queryParam = new LinkedList();
+                queryParam.Add("RAWID", rawid);
+                queryParam.Add("TEMPLATE_NAME", dt.Rows[0]["TEMPLATE_NAME"]);
+                queryParam.Add("AUTO_CAL_YN", dt.Rows[0]["AUTO_CAL_YN"]);
+                queryParam.Add("AUTO_APPLY_YN", dt.Rows[0]["AUTO_APPLY_YN"]);
+                queryParam.Add("AUTOCALC_PERIOD", dt.Rows[0]["AUTOCALC_PERIOD"]);
+                queryParam.Add("MIN_SAMPLES", dt.Rows[0]["MIN_SAMPLES"]);
+                queryParam.Add("DEFAULT_PERIOD", dt.Rows[0]["DEFAULT_PERIOD"]);
+                queryParam.Add("MAX_PERIOD", dt.Rows[0]["MAX_PERIOD"]);
+                queryParam.Add("CONTROL_LIMIT", dt.Rows[0]["CONTROL_LIMIT"]);
+                queryParam.Add("CONTROL_THRESHOLD", dt.Rows[0]["CONTROL_THRESHOLD"]);
+                queryParam.Add("CREATE_DTTS", dt.Rows[0]["CREATE_DTTS"]);
+                queryParam.Add("CREATE_BY", dt.Rows[0]["CREATE_BY"]);
+                queryParam.Add("LAST_UPDATE_DTTS+SYSTIMESTAMP","");
+                queryParam.Add("LAST_UPDATE_BY", dt.Rows[0]["LAST_UPDATE_BY"]);
+                queryParam.Add("CALC_COUNT", dt.Rows[0]["CALC_COUNT"]);
+                queryParam.Add("STD_YN", dt.Rows[0]["STD_YN"]);
+                queryParam.Add("RAW_CL_YN", dt.Rows[0]["RAW_CL_YN"]);
+                queryParam.Add("MEAN_CL_YN", dt.Rows[0]["MEAN_CL_YN"]);
+                queryParam.Add("STD_CL_YN", dt.Rows[0]["STD_CL_YN"]);
+                queryParam.Add("RANGE_CL_YN", dt.Rows[0]["RANGE_CL_YN"]);
+                queryParam.Add("EWMA_M_CL_YN", dt.Rows[0]["EWMA_M_CL_YN"]);
+                queryParam.Add("EWMA_R_CL_YN", dt.Rows[0]["EWMA_R_CL_YN"]);
+                queryParam.Add("EWMA_S_CL_YN", dt.Rows[0]["EWMA_S_CL_YN"]);
+                queryParam.Add("MA_CL_YN", dt.Rows[0]["MA_CL_YN"]);
+                queryParam.Add("MR_CL_YN", dt.Rows[0]["MR_CL_YN"]);
+                queryParam.Add("MS_CL_YN", dt.Rows[0]["MS_CL_YN"]);
+                queryParam.Add("ZONE_YN", dt.Rows[0]["ZONE_YN"]);
+                queryParam.Add("SHIFT_CALC_YN", dt.Rows[0]["SHIFT_CALC_YN"]);
+                queryParam.Add("WITHOUT_IQR_YN", dt.Rows[0]["WITHOUT_IQR_YN"]);
+                queryParam.Add("VERSION", dt.Rows[0]["VERSION"]);
+                queryParam.Add("THRESHOLD_OFF_YN", dt.Rows[0]["THRESHOLD_OFF_YN"]);
+                queryParam.Add("INITIAL_CALC_COUNT", dt.Rows[0]["INITIAL_CALC_COUNT"]);
+                queryParam.Add("RAW_CALC_CNT", dt.Rows[0]["RAW_CALC_CNT"]);
+                queryParam.Add("MEAN_CALC_CNT", dt.Rows[0]["MEAN_CALC_CNT"]);
+                queryParam.Add("STD_CALC_CNT", dt.Rows[0]["STD_CALC_CNT"]);
+                queryParam.Add("RANGE_CALC_CNT", dt.Rows[0]["RANGE_CALC_CNT"]);
+                queryParam.Add("EWMA_M_CALC_CNT", dt.Rows[0]["EWMA_M_CALC_CNT"]);
+                queryParam.Add("EWMA_R_CALC_CNT", dt.Rows[0]["EWMA_R_CALC_CNT"]);
+                queryParam.Add("EWMA_S_CALC_CNT", dt.Rows[0]["EWMA_S_CALC_CNT"]);
+                queryParam.Add("MA_CALC_CNT", dt.Rows[0]["MA_CALC_CNT"]);
+                queryParam.Add("MR_CALC_CNT", dt.Rows[0]["MR_CALC_CNT"]);
+                queryParam.Add("MS_CALC_CNT", dt.Rows[0]["MS_CALC_CNT"]);
+                queryParam.Add("USE_GLOBAL_YN", dt.Rows[0]["USE_GLOBAL_YN"]);
+                queryParam.Add("CONTROL_LIMIT_OPTION", dt.Rows[0]["CONTROL_LIMIT_OPTION"]);
+                queryParam.Add("RAW_CALC_VALUE", dt.Rows[0]["RAW_CALC_VALUE"]);
+                queryParam.Add("MEAN_CALC_VALUE", dt.Rows[0]["MEAN_CALC_VALUE"]);
+                queryParam.Add("STD_CALC_VALUE", dt.Rows[0]["STD_CALC_VALUE"]);
+                queryParam.Add("RANGE_CALC_VALUE", dt.Rows[0]["RANGE_CALC_VALUE"]);
+                queryParam.Add("EWMA_M_CALC_VALUE", dt.Rows[0]["EWMA_M_CALC_VALUE"]);
+                queryParam.Add("EWMA_R_CALC_VALUE", dt.Rows[0]["EWMA_R_CALC_VALUE"]);
+                queryParam.Add("EWMA_S_CALC_VALUE", dt.Rows[0]["EWMA_S_CALC_VALUE"]);
+                queryParam.Add("MA_CALC_VALUE", dt.Rows[0]["MA_CALC_VALUE"]);
+                queryParam.Add("MR_CALC_VALUE", dt.Rows[0]["MR_CALC_VALUE"]);
+                queryParam.Add("MS_CALC_VALUE", dt.Rows[0]["MS_CALC_VALUE"]);
+                queryParam.Add("RAW_CALC_OPTION", dt.Rows[0]["RAW_CALC_OPTION"]);
+                queryParam.Add("MEAN_CALC_OPTION", dt.Rows[0]["MEAN_CALC_OPTION"]);
+                queryParam.Add("STD_CALC_OPTION", dt.Rows[0]["STD_CALC_OPTION"]);
+                queryParam.Add("RANGE_CALC_OPTION", dt.Rows[0]["RANGE_CALC_OPTION"]);
+                queryParam.Add("EWMA_M_CALC_OPTION", dt.Rows[0]["EWMA_M_CALC_OPTION"]);
+                queryParam.Add("EWMA_R_CALC_OPTION", dt.Rows[0]["EWMA_R_CALC_OPTION"]);
+                queryParam.Add("EWMA_S_CALC_OPTION", dt.Rows[0]["EWMA_S_CALC_OPTION"]);
+                queryParam.Add("MA_CALC_OPTION", dt.Rows[0]["MA_CALC_OPTION"]);
+                queryParam.Add("MR_CALC_OPTION", dt.Rows[0]["MR_CALC_OPTION"]);
+                queryParam.Add("MS_CALC_OPTION", dt.Rows[0]["MS_CALC_OPTION"]);
+                queryParam.Add("RAW_CALC_SIDED", dt.Rows[0]["RAW_CALC_SIDED"]);
+                queryParam.Add("MEAN_CALC_SIDED", dt.Rows[0]["MEAN_CALC_SIDED"]);
+                queryParam.Add("STD_CALC_SIDED", dt.Rows[0]["STD_CALC_SIDED"]);
+                queryParam.Add("RANGE_CALC_SIDED", dt.Rows[0]["RANGE_CALC_SIDED"]);
+                queryParam.Add("EWMA_M_CALC_SIDED", dt.Rows[0]["EWMA_M_CALC_SIDED"]);
+                queryParam.Add("EWMA_R_CALC_SIDED", dt.Rows[0]["EWMA_R_CALC_SIDED"]);
+                queryParam.Add("EWMA_S_CALC_SIDED", dt.Rows[0]["EWMA_S_CALC_SIDED"]);
+                queryParam.Add("MA_CALC_SIDED", dt.Rows[0]["MA_CALC_SIDED"]);
+                queryParam.Add("MR_CALC_SIDED", dt.Rows[0]["MR_CALC_SIDED"]);
+                queryParam.Add("MS_CALC_SIDED", dt.Rows[0]["MS_CALC_SIDED"]);
+                queryParam.Add("AUTO_CALC_TYPE", dt.Rows[0]["AUTO_CALC_TYPE"]);
+                queryParam.Add("SAMPLE_RAW_PERIOD", dt.Rows[0]["SAMPLE_RAW_PERIOD"]);
+                queryParam.Add("SAMPLE_RAW_CNT", dt.Rows[0]["SAMPLE_RAW_CNT"]);
+                queryParam.Add("SAMPLE_RAW_CALC_CNT", dt.Rows[0]["SAMPLE_RAW_CALC_CNT"]);
+                queryParam.Add("SAMPLE_RAW_INITIAL_CNT", dt.Rows[0]["SAMPLE_RAW_INITIAL_CNT"]);
+                queryParam.Add("SAMPLE_STATS_PERIOD", dt.Rows[0]["SAMPLE_STATS_PERIOD"]);
+                queryParam.Add("SAMPLE_STATS_CNT", dt.Rows[0]["SAMPLE_STATS_CNT"]);
+                queryParam.Add("SAMPLE_STATS_CALC_CNT", dt.Rows[0]["SAMPLE_STATS_CALC_CNT"]);
+                queryParam.Add("SAMPLE_STATS_INITIAL_CNT", dt.Rows[0]["SAMPLE_STATS_INITIAL_CNT"]);
+                queryParam.Add("SAMPLE_WITHOUT_OOS_YN", dt.Rows[0]["SAMPLE_WITHOUT_OOS_YN"]);
+                queryParam.Add("PRE_CL_COMPARISON_SKIP_YN", dt.Rows[0]["PRE_CL_COMPARISON_SKIP_YN"]);
+                queryParam.Add("SPEC_LIMIT", dt.Rows[0]["SPEC_LIMIT"]);
+                queryParam.Add("SPEC_LIMIT_OPTION", dt.Rows[0]["SPEC_LIMIT_OPTION"]);
+                queryParam.Add("SPEC_THRESHOLD", dt.Rows[0]["SPEC_THRESHOLD"]);
+                queryParam.Add("SPEC_THRESHOLD_OFF_YN", dt.Rows[0]["SPEC_THRESHOLD_OFF_YN"]);
+                queryParam.Add("SPEC_SHIFT_CALC_YN", dt.Rows[0]["SPEC_SHIFT_CALC_YN"]);
+                queryParam.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN", dt.Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
+                queryParam.Add("SPEC_CALC_SIDED", dt.Rows[0]["SPEC_CALC_SIDED"]);
+                base.Insert("TEMPLATE_MODEL_AUTOCALC_MST_SPC", queryParam);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                    base.RollBack();
+                }
+            }
+            catch (Exception ex)
+            {
+                base.RollBack();
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, new string[] { ex.Message, ex.Source, ex.StackTrace });
+                DSUtil.SetResult(dsReturn, 0, "", ex.Message);
             }
 
             base.Commit();

@@ -21,7 +21,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
     {
 
         #region ::Field
-        private string _chartType = "FDC";
         private MultiLanguageHandler _mlthandler;
         private string _sConditionSite = string.Empty;
         private string _sConditionFab = string.Empty;
@@ -211,7 +210,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 bsprData.ClearData();
                 LinkedList llst = new LinkedList();
                 llst.Add(Definition.CONDITION_KEY_MODEL_RAWID, arrSPCModelRawId);
-                DataSet ds = _ws.GetSpcAutoCalculateConfig(llst.GetSerialData());
+                DataSet ds = _ws.GetSpcAutoCalculateResult(llst.GetSerialData());
                 if (!DSUtil.CheckRowCount(ds))
                 {
                     base.MsgClose();
@@ -288,6 +287,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         {
             SortedList slColumnIndex = this._Initialization.InitializeColumnHeader(ref bsprData, CustomDefine.PAGE_KEY_SPC_AUTO_CALCULATE_UC, false, CustomDefine.PAGE_KEY_AUTO_CALCULATE_KEY);
             this.bsprData.IsCellCopy = true;
+            //this.bsprData.columnInformation.KeyFields = new ArrayList(slColumnIndex.Values);
             _iSelectColIndex = (int)slColumnIndex[GetMultiLanguageValue(Definition.COL_HEADER_KEY_V_SELECT)];
             _iModifyColIndex = (int)slColumnIndex[GetMultiLanguageValue(Definition.COL_HEADER_KEY_V_MODIFY)];
             _iChartIdColIndex = (int)slColumnIndex[GetMultiLanguageValue("CHART ID")];
@@ -354,11 +354,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 if (name.Equals("SPC_CAL_TEMPLATE_SETTING"))
                 {
-                    //ClickTemplateSettingButton();
+                    ClickTemplateSettingButton();
                 }
                 else if (name.Equals("SPC_CAL_TEMPLATE_APPLY"))
                 {
-                    //ClickTemplateApplyButton();
+                    ClickTemplateApplyButton();
                 }
                 else if (name.Equals("SPC_CAL_DRAW_CHART"))
                 {
@@ -376,6 +376,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     this.bsprData.Export(false);
                 }
+                else if (name.Equals("SPC_CAL_AUTO_CAL_SETTING"))
+                {
+                    ClickAutoCalcuSettingButton();
+                }
             }
             catch (Exception ex)
             {
@@ -386,6 +390,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 base.MsgClose();
             }
+        }
+
+        private void bsprData_Change(object sender, FarPoint.Win.Spread.ChangeEventArgs e)
+        {
+            bsprData.ActiveSheet.Cells[e.Row, _iModifyColIndex].Value = true;
         }
 
         #endregion
@@ -401,6 +410,87 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 val = item;
             }
             return val;
+        }
+
+        private void ClickTemplateSettingButton()
+        {
+            try
+            {
+                DataTable dtAutoCalc = _ws.GetSpcAutoCalculateTemplateConfig((new LinkedList()).GetSerialData()).Tables[0].Copy();
+                if (dtAutoCalc.Rows.Count <= 0)
+                {
+                    DataRow row = dtAutoCalc.NewRow();
+                    row["CREATE_BY"] = this.sessionData.UserId;
+                    row["CREATE_DTTS"] = DateTime.Now;
+                    dtAutoCalc.Rows.Add(row);
+                }
+
+                AutoCalcConfigurationPopup autoCalcConfigurationPopup = new AutoCalcConfigurationPopup();
+                autoCalcConfigurationPopup.SessionData = this.sessionData;
+                autoCalcConfigurationPopup.InitializePopup();
+                autoCalcConfigurationPopup.AUTOCALC_DATASET = dtAutoCalc.Copy();
+                autoCalcConfigurationPopup.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                base.MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
+            }
+            finally
+            {
+                base.MsgClose();
+            }
+        }
+
+        private void ClickAutoCalcuSettingButton()
+        {
+            try
+            {
+                if (bsprData.ActiveSheet.RowCount <= 0) return;
+
+                int iRowIndex = -1;
+
+                ArrayList alCheckRowIndex = this.bsprData.GetCheckedList(0);
+
+                if (alCheckRowIndex.Count == 0)
+                {
+                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ROW", null, null);
+                    return;
+                }
+                else if (alCheckRowIndex.Count == 1)
+                {
+                    iRowIndex = (int)alCheckRowIndex[0];
+                    string sConfigRawID = CellValue(bsprData, iRowIndex, _iChartIdColIndex);
+                    string sParamAlias = CellValue(bsprData, iRowIndex, _iParamAliasColIndex);
+                    LinkedList llst = new LinkedList();
+                    llst.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, sConfigRawID);
+                    DataTable dtAutoCalc = _ws.GetSpcAutoCalculateConfig(llst.GetSerialData()).Tables[0].Copy();
+                    AutoCalcConfigurationPopup autoCalcConfigurationPopup = new AutoCalcConfigurationPopup();
+                    autoCalcConfigurationPopup.SessionData = this.sessionData;
+                    autoCalcConfigurationPopup.Title = "Auto Calculate Setting";
+                    autoCalcConfigurationPopup.InitializePopup();
+                    autoCalcConfigurationPopup.CONFIG_RAWID = sConfigRawID;
+                    autoCalcConfigurationPopup.AUTOCALC_DATASET = dtAutoCalc.Copy();
+                    autoCalcConfigurationPopup.ShowDialog();
+
+                    if (autoCalcConfigurationPopup.REFRESH_YN)
+                        this.PageSearch(this._llCondition);
+
+                }
+                else if (alCheckRowIndex.Count > 1)
+                {
+                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE), "SPC Chart"));
+                }
+            }
+            catch (Exception ex)
+            {
+                base.MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
+            }
+            finally
+            {
+                base.MsgClose();
+            }
         }
 
         private void ClickSaveButton()
@@ -518,7 +608,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 string modelConfigRawid = CellValue(bsprData, rowIndex, _iChartIdColIndex);
                 TabPage tabPage = new TabPage();
-                tabPage.Text = $"Chart:{modelConfigRawid}";
+                tabPage.Text = $"Chart:{modelConfigRawid}   ";
                 Common.Controls.CalculateChart calculateChart = new Common.Controls.CalculateChart();
                 calculateChart.BackColor = Color.White;
                 calculateChart.Dock = DockStyle.Fill;
@@ -554,51 +644,322 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private void ClickCalcButton()
         {
+            if (bsprData.ActiveSheet.RowCount <= 0) return;
+
+            int iRowIndex = -1;
+
+            ArrayList alCheckRowIndex = this.bsprData.GetCheckedList(0);
+
+            if (alCheckRowIndex.Count == 0)
             {
-                if (bsprData.ActiveSheet.RowCount <= 0) return;
+                MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ROW", null, null);
+                return;
+            }
+            else if (alCheckRowIndex.Count == 1)
+            {
+                iRowIndex = (int)alCheckRowIndex[0];
+                string sConfigRawID = CellValue(bsprData, iRowIndex, _iChartIdColIndex);
+                string sParamAlias = CellValue(bsprData, iRowIndex, _iParamAliasColIndex);
 
-                int iRowIndex = -1;
+                Common.ChartCalculationPopup chartCalcPopup = new BISTel.eSPC.Custom.Page.Common.ChartCalculationPopup();
+                chartCalcPopup.URL = this.URL;
+                chartCalcPopup.SessionData = this.sessionData;
+                chartCalcPopup.SModelConfigRawID = sConfigRawID;
+                chartCalcPopup.SParamAlias = sParamAlias;
+                chartCalcPopup.SSite = _sSite;
+                chartCalcPopup.SFab = _sFab;
+                chartCalcPopup.SLine = _sLine;
+                chartCalcPopup.SArea = _sArea;
+                chartCalcPopup.SLineRawId = _sLineRawid;
+                chartCalcPopup.SAreaRawId = _sAreaRawid;
+                chartCalcPopup.SEQPModel = _sEQPModel;
+                chartCalcPopup._sCalculation = false;
+                chartCalcPopup.SApplicatioinName = this.ApplicationName;
+                chartCalcPopup.IsMet = false;
 
-                ArrayList alCheckRowIndex = this.bsprData.GetCheckedList(0);
+                chartCalcPopup.InitializePopup();
+                chartCalcPopup.ShowDialog(this);
 
-                if (alCheckRowIndex.Count == 0)
+                this.PageSearch(this._llCondition);
+
+            }
+            else if (alCheckRowIndex.Count > 1)
+            {
+                MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE), "SPC Chart"));
+            }
+
+        }
+
+        private void ClickTemplateApplyButton()
+        {
+            try
+            {
+                if (this.bsprData.ActiveSheet.RowCount == 0)
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ROW", null, null);
+                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_NO_DATA)));
                     return;
                 }
-                else if (alCheckRowIndex.Count == 1)
+
+                ArrayList arrSaveData = new ArrayList();
+                ArrayList arrSpecMainYN = new ArrayList();
+                ArrayList arrSpecRawId = new ArrayList();
+
+                for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
                 {
-                    iRowIndex = (int)alCheckRowIndex[0];
-                    string sConfigRawID = CellValue(bsprData, iRowIndex, _iChartIdColIndex);
-                    string sParamAlias = CellValue(bsprData, iRowIndex, _iParamAliasColIndex);
 
-                    Common.ChartCalculationPopup chartCalcPopup = new BISTel.eSPC.Custom.Page.Common.ChartCalculationPopup();
-                    chartCalcPopup.URL = this.URL;
-                    chartCalcPopup.SessionData = this.sessionData;
-                    chartCalcPopup.SModelConfigRawID = sConfigRawID;
-                    chartCalcPopup.SParamAlias = sParamAlias;
-                    chartCalcPopup.SSite = _sSite;
-                    chartCalcPopup.SFab = _sFab;
-                    chartCalcPopup.SLine = _sLine;
-                    chartCalcPopup.SArea = _sArea;
-                    chartCalcPopup.SLineRawId = _sLineRawid;
-                    chartCalcPopup.SAreaRawId = _sAreaRawid;
-                    chartCalcPopup.SEQPModel = _sEQPModel;
-                    chartCalcPopup._sCalculation = false;
-                    chartCalcPopup.SApplicatioinName = this.ApplicationName;
-                    chartCalcPopup.IsMet = false;
+                    if (bsprData.ActiveSheet.Cells[i, _iSelectColIndex].Value == null)
+                    {
+                        continue;
+                    }
 
-                    chartCalcPopup.InitializePopup();
-                    chartCalcPopup.ShowDialog(this);
+                    string selectFlag = CellValue(bsprData, i, _iSelectColIndex);
 
-                    this.PageSearch(this._llCondition);
+                    if (!selectFlag.ToUpper().Equals("TRUE"))
+                    {
+                        continue;
+                    }
+                    string chartId = CellValue(bsprData, i, _iChartIdColIndex);
+                    arrSpecRawId.Add(chartId);
+                    arrSpecMainYN.Add(CellValue(bsprData, i, _iMainYnColIndex));
 
-                }
-                else if (alCheckRowIndex.Count > 1)
-                {
-                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_ALLOW_SINGLE_ONE), "SPC Chart"));
+                    LinkedList llstConfig = new LinkedList();
+                    llstConfig.Add(COLUMN.RAWID, chartId);
+                    arrSaveData.Add(llstConfig);
                 }
 
+                if (arrSaveData.Count <= 0)
+                {
+                    MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_NO_SELECTED_ROW)));
+                    return;
+                }
+
+                DataSet ds = _ws.GetSpcAutoCalculateTemplateConfig((new LinkedList()).GetSerialData());
+
+                if (!DSUtil.CheckRowCount(ds))
+                {
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, "No template information. Please Check!");
+                    return;
+                }
+
+                LinkedList calConfig = new LinkedList();
+                LinkedList resultConfig = new LinkedList();
+                resultConfig.Add("AUTO_APPLY_YN_1", ds.Tables[0].Rows[0]["AUTO_APPLY_YN"]);
+                resultConfig.Add("SPEC_LIMIT_1", ds.Tables[0].Rows[0]["SPEC_LIMIT"]);
+                resultConfig.Add("SPEC_LIMIT_OPTION_1", ds.Tables[0].Rows[0]["SPEC_LIMIT_OPTION"]);
+                resultConfig.Add("SPEC_THRESHOLD_1", ds.Tables[0].Rows[0]["SPEC_THRESHOLD"]);
+                resultConfig.Add("SPEC_THRESHOLD_OFF_YN_1", ds.Tables[0].Rows[0]["SPEC_THRESHOLD_OFF_YN"]);
+                resultConfig.Add("SPEC_SHIFT_CALC_YN_1", ds.Tables[0].Rows[0]["SPEC_SHIFT_CALC_YN"]);
+                resultConfig.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN_1", ds.Tables[0].Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
+                resultConfig.Add("SPEC_CALC_SIDED_1", ds.Tables[0].Rows[0]["SPEC_CALC_SIDED"]);
+                resultConfig.Add("AUTO_APPLY_YN_2", ds.Tables[0].Rows[0]["AUTO_APPLY_YN"]);
+                resultConfig.Add("SPEC_LIMIT_2", ds.Tables[0].Rows[0]["SPEC_LIMIT"]);
+                resultConfig.Add("SPEC_LIMIT_OPTION_2", ds.Tables[0].Rows[0]["SPEC_LIMIT_OPTION"]);
+                resultConfig.Add("SPEC_THRESHOLD_2", ds.Tables[0].Rows[0]["SPEC_THRESHOLD"]);
+                resultConfig.Add("SPEC_THRESHOLD_OFF_YN_2", ds.Tables[0].Rows[0]["SPEC_THRESHOLD_OFF_YN"]);
+                resultConfig.Add("SPEC_SHIFT_CALC_YN_2", ds.Tables[0].Rows[0]["SPEC_SHIFT_CALC_YN"]);
+                resultConfig.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN_2", ds.Tables[0].Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
+                resultConfig.Add("SPEC_CALC_SIDED_2", ds.Tables[0].Rows[0]["SPEC_CALC_SIDED"]);
+
+                calConfig.Add("AUTOCALC_PERIOD_1", ds.Tables[0].Rows[0]["AUTOCALC_PERIOD"]);
+                calConfig.Add("MIN_SAMPLES_1", ds.Tables[0].Rows[0]["MIN_SAMPLES"]);
+                calConfig.Add("DEFAULT_PERIOD_1", ds.Tables[0].Rows[0]["DEFAULT_PERIOD"]);
+                calConfig.Add("MAX_PERIOD_1", ds.Tables[0].Rows[0]["MAX_PERIOD"]);
+                calConfig.Add("CONTROL_LIMIT_1", ds.Tables[0].Rows[0]["CONTROL_LIMIT"]);
+                calConfig.Add("CONTROL_THRESHOLD_1", ds.Tables[0].Rows[0]["CONTROL_THRESHOLD"]);
+                calConfig.Add("CALC_COUNT_1", ds.Tables[0].Rows[0]["CALC_COUNT"]);
+                calConfig.Add("STD_YN_1", ds.Tables[0].Rows[0]["STD_YN"]);
+                calConfig.Add("RAW_CL_YN_1", ds.Tables[0].Rows[0]["RAW_CL_YN"]);
+                calConfig.Add("MEAN_CL_YN_1", ds.Tables[0].Rows[0]["MEAN_CL_YN"]);
+                calConfig.Add("STD_CL_YN_1", ds.Tables[0].Rows[0]["STD_CL_YN"]);
+                calConfig.Add("RANGE_CL_YN_1", ds.Tables[0].Rows[0]["RANGE_CL_YN"]);
+                calConfig.Add("EWMA_M_CL_YN_1", ds.Tables[0].Rows[0]["EWMA_M_CL_YN"]);
+                calConfig.Add("EWMA_R_CL_YN_1", ds.Tables[0].Rows[0]["EWMA_R_CL_YN"]);
+                calConfig.Add("EWMA_S_CL_YN_1", ds.Tables[0].Rows[0]["EWMA_S_CL_YN"]);
+                calConfig.Add("MA_CL_YN_1", ds.Tables[0].Rows[0]["MA_CL_YN"]);
+                calConfig.Add("MR_CL_YN_1", ds.Tables[0].Rows[0]["MR_CL_YN"]);
+                calConfig.Add("MS_CL_YN_1", ds.Tables[0].Rows[0]["MS_CL_YN"]);
+                calConfig.Add("ZONE_YN_1", ds.Tables[0].Rows[0]["ZONE_YN"]);
+                calConfig.Add("SHIFT_CALC_YN_1", ds.Tables[0].Rows[0]["SHIFT_CALC_YN"]);
+                calConfig.Add("WITHOUT_IQR_YN_1", ds.Tables[0].Rows[0]["WITHOUT_IQR_YN"]);
+                calConfig.Add("VERSION_1", ds.Tables[0].Rows[0]["VERSION"]);
+                calConfig.Add("THRESHOLD_OFF_YN_1", ds.Tables[0].Rows[0]["THRESHOLD_OFF_YN"]);
+                calConfig.Add("INITIAL_CALC_COUNT_1", ds.Tables[0].Rows[0]["INITIAL_CALC_COUNT"]);
+                calConfig.Add("RAW_CALC_CNT_1", ds.Tables[0].Rows[0]["RAW_CALC_CNT"]);
+                calConfig.Add("MEAN_CALC_CNT_1", ds.Tables[0].Rows[0]["MEAN_CALC_CNT"]);
+                calConfig.Add("STD_CALC_CNT_1", ds.Tables[0].Rows[0]["STD_CALC_CNT"]);
+                calConfig.Add("RANGE_CALC_CNT_1", ds.Tables[0].Rows[0]["RANGE_CALC_CNT"]);
+                calConfig.Add("EWMA_M_CALC_CNT_1", ds.Tables[0].Rows[0]["EWMA_M_CALC_CNT"]);
+                calConfig.Add("EWMA_R_CALC_CNT_1", ds.Tables[0].Rows[0]["EWMA_R_CALC_CNT"]);
+                calConfig.Add("EWMA_S_CALC_CNT_1", ds.Tables[0].Rows[0]["EWMA_S_CALC_CNT"]);
+                calConfig.Add("MA_CALC_CNT_1", ds.Tables[0].Rows[0]["MA_CALC_CNT"]);
+                calConfig.Add("MR_CALC_CNT_1", ds.Tables[0].Rows[0]["MR_CALC_CNT"]);
+                calConfig.Add("MS_CALC_CNT_1", ds.Tables[0].Rows[0]["MS_CALC_CNT"]);
+                calConfig.Add("USE_GLOBAL_YN_1", ds.Tables[0].Rows[0]["USE_GLOBAL_YN"]);
+                calConfig.Add("CONTROL_LIMIT_OPTION_1", ds.Tables[0].Rows[0]["CONTROL_LIMIT_OPTION"]);
+                calConfig.Add("RAW_CALC_VALUE_1", ds.Tables[0].Rows[0]["RAW_CALC_VALUE"]);
+                calConfig.Add("MEAN_CALC_VALUE_1", ds.Tables[0].Rows[0]["MEAN_CALC_VALUE"]);
+                calConfig.Add("STD_CALC_VALUE_1", ds.Tables[0].Rows[0]["STD_CALC_VALUE"]);
+                calConfig.Add("RANGE_CALC_VALUE_1", ds.Tables[0].Rows[0]["RANGE_CALC_VALUE"]);
+                calConfig.Add("EWMA_M_CALC_VALUE_1", ds.Tables[0].Rows[0]["EWMA_M_CALC_VALUE"]);
+                calConfig.Add("EWMA_R_CALC_VALUE_1", ds.Tables[0].Rows[0]["EWMA_R_CALC_VALUE"]);
+                calConfig.Add("EWMA_S_CALC_VALUE_1", ds.Tables[0].Rows[0]["EWMA_S_CALC_VALUE"]);
+                calConfig.Add("MA_CALC_VALUE_1", ds.Tables[0].Rows[0]["MA_CALC_VALUE"]);
+                calConfig.Add("MR_CALC_VALUE_1", ds.Tables[0].Rows[0]["MR_CALC_VALUE"]);
+                calConfig.Add("MS_CALC_VALUE_1", ds.Tables[0].Rows[0]["MS_CALC_VALUE"]);
+                calConfig.Add("RAW_CALC_OPTION_1", ds.Tables[0].Rows[0]["RAW_CALC_OPTION"]);
+                calConfig.Add("MEAN_CALC_OPTION_1", ds.Tables[0].Rows[0]["MEAN_CALC_OPTION"]);
+                calConfig.Add("STD_CALC_OPTION_1", ds.Tables[0].Rows[0]["STD_CALC_OPTION"]);
+                calConfig.Add("RANGE_CALC_OPTION_1", ds.Tables[0].Rows[0]["RANGE_CALC_OPTION"]);
+                calConfig.Add("EWMA_M_CALC_OPTION_1", ds.Tables[0].Rows[0]["EWMA_M_CALC_OPTION"]);
+                calConfig.Add("EWMA_R_CALC_OPTION_1", ds.Tables[0].Rows[0]["EWMA_R_CALC_OPTION"]);
+                calConfig.Add("EWMA_S_CALC_OPTION_1", ds.Tables[0].Rows[0]["EWMA_S_CALC_OPTION"]);
+                calConfig.Add("MA_CALC_OPTION_1", ds.Tables[0].Rows[0]["MA_CALC_OPTION"]);
+                calConfig.Add("MR_CALC_OPTION_1", ds.Tables[0].Rows[0]["MR_CALC_OPTION"]);
+                calConfig.Add("MS_CALC_OPTION_1", ds.Tables[0].Rows[0]["MS_CALC_OPTION"]);
+                calConfig.Add("RAW_CALC_SIDED_1", ds.Tables[0].Rows[0]["RAW_CALC_SIDED"]);
+                calConfig.Add("MEAN_CALC_SIDED_1", ds.Tables[0].Rows[0]["MEAN_CALC_SIDED"]);
+                calConfig.Add("STD_CALC_SIDED_1", ds.Tables[0].Rows[0]["STD_CALC_SIDED"]);
+                calConfig.Add("RANGE_CALC_SIDED_1", ds.Tables[0].Rows[0]["RANGE_CALC_SIDED"]);
+                calConfig.Add("EWMA_M_CALC_SIDED_1", ds.Tables[0].Rows[0]["EWMA_M_CALC_SIDED"]);
+                calConfig.Add("EWMA_R_CALC_SIDED_1", ds.Tables[0].Rows[0]["EWMA_R_CALC_SIDED"]);
+                calConfig.Add("EWMA_S_CALC_SIDED_1", ds.Tables[0].Rows[0]["EWMA_S_CALC_SIDED"]);
+                calConfig.Add("MA_CALC_SIDED_1", ds.Tables[0].Rows[0]["MA_CALC_SIDED"]);
+                calConfig.Add("MR_CALC_SIDED_1", ds.Tables[0].Rows[0]["MR_CALC_SIDED"]);
+                calConfig.Add("MS_CALC_SIDED_1", ds.Tables[0].Rows[0]["MS_CALC_SIDED"]);
+                calConfig.Add("AUTO_CALC_TYPE_1", ds.Tables[0].Rows[0]["AUTO_CALC_TYPE"]);
+                calConfig.Add("SAMPLE_RAW_PERIOD_1", ds.Tables[0].Rows[0]["SAMPLE_RAW_PERIOD"]);
+                calConfig.Add("SAMPLE_RAW_CNT_1", ds.Tables[0].Rows[0]["SAMPLE_RAW_CNT"]);
+                calConfig.Add("SAMPLE_RAW_CALC_CNT_1", ds.Tables[0].Rows[0]["SAMPLE_RAW_CALC_CNT"]);
+                calConfig.Add("SAMPLE_RAW_INITIAL_CNT_1", ds.Tables[0].Rows[0]["SAMPLE_RAW_INITIAL_CNT"]);
+                calConfig.Add("SAMPLE_STATS_PERIOD_1", ds.Tables[0].Rows[0]["SAMPLE_STATS_PERIOD"]);
+                calConfig.Add("SAMPLE_STATS_CNT_1", ds.Tables[0].Rows[0]["SAMPLE_STATS_CNT"]);
+                calConfig.Add("SAMPLE_STATS_CALC_CNT_1", ds.Tables[0].Rows[0]["SAMPLE_STATS_CALC_CNT"]);
+                calConfig.Add("SAMPLE_STATS_INITIAL_CNT_1", ds.Tables[0].Rows[0]["SAMPLE_STATS_INITIAL_CNT"]);
+                calConfig.Add("SAMPLE_WITHOUT_OOS_YN_1", ds.Tables[0].Rows[0]["SAMPLE_WITHOUT_OOS_YN"]);
+                calConfig.Add("PRE_CL_COMPARISON_SKIP_YN_1", ds.Tables[0].Rows[0]["PRE_CL_COMPARISON_SKIP_YN"]);
+
+                calConfig.Add("AUTOCALC_PERIOD_2", ds.Tables[0].Rows[0]["AUTOCALC_PERIOD"]);
+                calConfig.Add("MIN_SAMPLES_2", ds.Tables[0].Rows[0]["MIN_SAMPLES"]);
+                calConfig.Add("DEFAULT_PERIOD_2", ds.Tables[0].Rows[0]["DEFAULT_PERIOD"]);
+                calConfig.Add("MAX_PERIOD_2", ds.Tables[0].Rows[0]["MAX_PERIOD"]);
+                calConfig.Add("CONTROL_LIMIT_2", ds.Tables[0].Rows[0]["CONTROL_LIMIT"]);
+                calConfig.Add("CONTROL_THRESHOLD_2", ds.Tables[0].Rows[0]["CONTROL_THRESHOLD"]);
+                calConfig.Add("CALC_COUNT_2", ds.Tables[0].Rows[0]["CALC_COUNT"]);
+                calConfig.Add("STD_YN_2", ds.Tables[0].Rows[0]["STD_YN"]);
+                calConfig.Add("RAW_CL_YN_2", ds.Tables[0].Rows[0]["RAW_CL_YN"]);
+                calConfig.Add("MEAN_CL_YN_2", ds.Tables[0].Rows[0]["MEAN_CL_YN"]);
+                calConfig.Add("STD_CL_YN_2", ds.Tables[0].Rows[0]["STD_CL_YN"]);
+                calConfig.Add("RANGE_CL_YN_2", ds.Tables[0].Rows[0]["RANGE_CL_YN"]);
+                calConfig.Add("EWMA_M_CL_YN_2", ds.Tables[0].Rows[0]["EWMA_M_CL_YN"]);
+                calConfig.Add("EWMA_R_CL_YN_2", ds.Tables[0].Rows[0]["EWMA_R_CL_YN"]);
+                calConfig.Add("EWMA_S_CL_YN_2", ds.Tables[0].Rows[0]["EWMA_S_CL_YN"]);
+                calConfig.Add("MA_CL_YN_2", ds.Tables[0].Rows[0]["MA_CL_YN"]);
+                calConfig.Add("MR_CL_YN_2", ds.Tables[0].Rows[0]["MR_CL_YN"]);
+                calConfig.Add("MS_CL_YN_2", ds.Tables[0].Rows[0]["MS_CL_YN"]);
+                calConfig.Add("ZONE_YN_2", ds.Tables[0].Rows[0]["ZONE_YN"]);
+                calConfig.Add("SHIFT_CALC_YN_2", ds.Tables[0].Rows[0]["SHIFT_CALC_YN"]);
+                calConfig.Add("WITHOUT_IQR_YN_2", ds.Tables[0].Rows[0]["WITHOUT_IQR_YN"]);
+                calConfig.Add("VERSION_2", ds.Tables[0].Rows[0]["VERSION"]);
+                calConfig.Add("THRESHOLD_OFF_YN_2", ds.Tables[0].Rows[0]["THRESHOLD_OFF_YN"]);
+                calConfig.Add("INITIAL_CALC_COUNT_2", ds.Tables[0].Rows[0]["INITIAL_CALC_COUNT"]);
+                calConfig.Add("RAW_CALC_CNT_2", ds.Tables[0].Rows[0]["RAW_CALC_CNT"]);
+                calConfig.Add("MEAN_CALC_CNT_2", ds.Tables[0].Rows[0]["MEAN_CALC_CNT"]);
+                calConfig.Add("STD_CALC_CNT_2", ds.Tables[0].Rows[0]["STD_CALC_CNT"]);
+                calConfig.Add("RANGE_CALC_CNT_2", ds.Tables[0].Rows[0]["RANGE_CALC_CNT"]);
+                calConfig.Add("EWMA_M_CALC_CNT_2", ds.Tables[0].Rows[0]["EWMA_M_CALC_CNT"]);
+                calConfig.Add("EWMA_R_CALC_CNT_2", ds.Tables[0].Rows[0]["EWMA_R_CALC_CNT"]);
+                calConfig.Add("EWMA_S_CALC_CNT_2", ds.Tables[0].Rows[0]["EWMA_S_CALC_CNT"]);
+                calConfig.Add("MA_CALC_CNT_2", ds.Tables[0].Rows[0]["MA_CALC_CNT"]);
+                calConfig.Add("MR_CALC_CNT_2", ds.Tables[0].Rows[0]["MR_CALC_CNT"]);
+                calConfig.Add("MS_CALC_CNT_2", ds.Tables[0].Rows[0]["MS_CALC_CNT"]);
+                calConfig.Add("USE_GLOBAL_YN_2", ds.Tables[0].Rows[0]["USE_GLOBAL_YN"]);
+                calConfig.Add("CONTROL_LIMIT_OPTION_2", ds.Tables[0].Rows[0]["CONTROL_LIMIT_OPTION"]);
+                calConfig.Add("RAW_CALC_VALUE_2", ds.Tables[0].Rows[0]["RAW_CALC_VALUE"]);
+                calConfig.Add("MEAN_CALC_VALUE_2", ds.Tables[0].Rows[0]["MEAN_CALC_VALUE"]);
+                calConfig.Add("STD_CALC_VALUE_2", ds.Tables[0].Rows[0]["STD_CALC_VALUE"]);
+                calConfig.Add("RANGE_CALC_VALUE_2", ds.Tables[0].Rows[0]["RANGE_CALC_VALUE"]);
+                calConfig.Add("EWMA_M_CALC_VALUE_2", ds.Tables[0].Rows[0]["EWMA_M_CALC_VALUE"]);
+                calConfig.Add("EWMA_R_CALC_VALUE_2", ds.Tables[0].Rows[0]["EWMA_R_CALC_VALUE"]);
+                calConfig.Add("EWMA_S_CALC_VALUE_2", ds.Tables[0].Rows[0]["EWMA_S_CALC_VALUE"]);
+                calConfig.Add("MA_CALC_VALUE_2", ds.Tables[0].Rows[0]["MA_CALC_VALUE"]);
+                calConfig.Add("MR_CALC_VALUE_2", ds.Tables[0].Rows[0]["MR_CALC_VALUE"]);
+                calConfig.Add("MS_CALC_VALUE_2", ds.Tables[0].Rows[0]["MS_CALC_VALUE"]);
+                calConfig.Add("RAW_CALC_OPTION_2", ds.Tables[0].Rows[0]["RAW_CALC_OPTION"]);
+                calConfig.Add("MEAN_CALC_OPTION_2", ds.Tables[0].Rows[0]["MEAN_CALC_OPTION"]);
+                calConfig.Add("STD_CALC_OPTION_2", ds.Tables[0].Rows[0]["STD_CALC_OPTION"]);
+                calConfig.Add("RANGE_CALC_OPTION_2", ds.Tables[0].Rows[0]["RANGE_CALC_OPTION"]);
+                calConfig.Add("EWMA_M_CALC_OPTION_2", ds.Tables[0].Rows[0]["EWMA_M_CALC_OPTION"]);
+                calConfig.Add("EWMA_R_CALC_OPTION_2", ds.Tables[0].Rows[0]["EWMA_R_CALC_OPTION"]);
+                calConfig.Add("EWMA_S_CALC_OPTION_2", ds.Tables[0].Rows[0]["EWMA_S_CALC_OPTION"]);
+                calConfig.Add("MA_CALC_OPTION_2", ds.Tables[0].Rows[0]["MA_CALC_OPTION"]);
+                calConfig.Add("MR_CALC_OPTION_2", ds.Tables[0].Rows[0]["MR_CALC_OPTION"]);
+                calConfig.Add("MS_CALC_OPTION_2", ds.Tables[0].Rows[0]["MS_CALC_OPTION"]);
+                calConfig.Add("RAW_CALC_SIDED_2", ds.Tables[0].Rows[0]["RAW_CALC_SIDED"]);
+                calConfig.Add("MEAN_CALC_SIDED_2", ds.Tables[0].Rows[0]["MEAN_CALC_SIDED"]);
+                calConfig.Add("STD_CALC_SIDED_2", ds.Tables[0].Rows[0]["STD_CALC_SIDED"]);
+                calConfig.Add("RANGE_CALC_SIDED_2", ds.Tables[0].Rows[0]["RANGE_CALC_SIDED"]);
+                calConfig.Add("EWMA_M_CALC_SIDED_2", ds.Tables[0].Rows[0]["EWMA_M_CALC_SIDED"]);
+                calConfig.Add("EWMA_R_CALC_SIDED_2", ds.Tables[0].Rows[0]["EWMA_R_CALC_SIDED"]);
+                calConfig.Add("EWMA_S_CALC_SIDED_2", ds.Tables[0].Rows[0]["EWMA_S_CALC_SIDED"]);
+                calConfig.Add("MA_CALC_SIDED_2", ds.Tables[0].Rows[0]["MA_CALC_SIDED"]);
+                calConfig.Add("MR_CALC_SIDED_2", ds.Tables[0].Rows[0]["MR_CALC_SIDED"]);
+                calConfig.Add("MS_CALC_SIDED_2", ds.Tables[0].Rows[0]["MS_CALC_SIDED"]);
+                calConfig.Add("AUTO_CALC_TYPE_2", ds.Tables[0].Rows[0]["AUTO_CALC_TYPE"]);
+                calConfig.Add("SAMPLE_RAW_PERIOD_2", ds.Tables[0].Rows[0]["SAMPLE_RAW_PERIOD"]);
+                calConfig.Add("SAMPLE_RAW_CNT_2", ds.Tables[0].Rows[0]["SAMPLE_RAW_CNT"]);
+                calConfig.Add("SAMPLE_RAW_CALC_CNT_2", ds.Tables[0].Rows[0]["SAMPLE_RAW_CALC_CNT"]);
+                calConfig.Add("SAMPLE_RAW_INITIAL_CNT_2", ds.Tables[0].Rows[0]["SAMPLE_RAW_INITIAL_CNT"]);
+                calConfig.Add("SAMPLE_STATS_PERIOD_2", ds.Tables[0].Rows[0]["SAMPLE_STATS_PERIOD"]);
+                calConfig.Add("SAMPLE_STATS_CNT_2", ds.Tables[0].Rows[0]["SAMPLE_STATS_CNT"]);
+                calConfig.Add("SAMPLE_STATS_CALC_CNT_2", ds.Tables[0].Rows[0]["SAMPLE_STATS_CALC_CNT"]);
+                calConfig.Add("SAMPLE_STATS_INITIAL_CNT_2", ds.Tables[0].Rows[0]["SAMPLE_STATS_INITIAL_CNT"]);
+                calConfig.Add("SAMPLE_WITHOUT_OOS_YN_2", ds.Tables[0].Rows[0]["SAMPLE_WITHOUT_OOS_YN"]);
+                calConfig.Add("PRE_CL_COMPARISON_SKIP_YN_2", ds.Tables[0].Rows[0]["PRE_CL_COMPARISON_SKIP_YN"]);
+
+
+                LinkedList llstData = new LinkedList();
+                llstData.Add(TABLE.DATA_SAVE_UPDATE, arrSaveData);
+                llstData.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                llstData.Add("AUTOCALC_YN", ds.Tables[0].Rows[0]["AUTO_CAL_YN"]);
+                llstData.Add("IS_AUTO_CAL_CONFIG", Definition.VARIABLE_Y);
+                llstData.Add("AUTOCALC_RESULT_CONFIG", resultConfig);
+                llstData.Add("AUTO_CAL_CONFIG", calConfig);
+                llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                bool bResult = _ws.SaveSPCModelConfigData(llstData.GetSerialData());
+
+                if (bResult)
+                {
+                    LinkedList lnkLstRefresh = new LinkedList();
+                    lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                    lnkLstRefresh.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                    lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                    lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrSpecRawId);
+                    lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrSpecMainYN);
+                    bResult = this._ws.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                }
+
+                if (!bResult)
+                {
+                    base.MsgClose();
+                    MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                    return;
+                }
+
+                base.MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
+
+                this.PageSearch(this._llCondition);
+
+            }
+            catch (Exception ex)
+            {
+                base.MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Information, ex.Message);
+            }
+            finally
+            {
+                base.MsgClose();
             }
         }
 
@@ -634,9 +995,5 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         #endregion
 
 
-        private void bsprData_Change(object sender, FarPoint.Win.Spread.ChangeEventArgs e)
-        {
-            bsprData.ActiveSheet.Cells[e.Row, _iModifyColIndex].Value = true;
-        }
     }
 }

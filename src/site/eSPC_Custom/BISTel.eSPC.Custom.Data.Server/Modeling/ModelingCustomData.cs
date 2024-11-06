@@ -151,6 +151,11 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         }
 
         #region SPC Auto Calculate 
+        public virtual DataSet GetSpcAutoCalculateResult(byte[] param)
+        {
+            return _dataCall.GetSpcAutoCalculateResult(param);
+        }
+
         public virtual DataSet GetSpcAutoCalculateConfig(byte[] param)
         {
             return _dataCall.GetSpcAutoCalculateConfig(param);
@@ -159,6 +164,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         public virtual DataSet CreateOrUpdateSpcAutoCalculateConfig(byte[] param)
         {
             return _dataCall.CreateOrUpdateSpcAutoCalculateConfig(param);
+        }
+
+        public virtual DataSet GetSpcAutoCalculateTemplateConfig(byte[] param)
+        {
+            return _dataCall.GetSpcAutoCalculateTemplateConfig(param);
+        }
+
+        public virtual DataSet CreateOrUpdateSpcAutoCalculateTemplateConfig(byte[] param)
+        {
+            return _dataCall.CreateOrUpdateSpcAutoCalculateTemplateConfig(param);
         }
 
         #endregion
