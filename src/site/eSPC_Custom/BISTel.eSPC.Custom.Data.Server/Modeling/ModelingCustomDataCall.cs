@@ -1898,6 +1898,15 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     }
                 }
 
+                if (llstParam["MODEL_RAWID"] != null)
+                {
+                    string modelRawid = Common.CommonUtil.MakeVariablesNumberList((ArrayList)llstParam["MODEL_RAWID"]);
+                    if (!string.IsNullOrEmpty(modelRawid) && !modelRawid.Equals(Definition.VARIABLE_ALL))
+                    {
+                        sb.AppendFormat(" AND A.RAWID IN ({0}) ", modelRawid);
+                    }
+                }
+
                 if (llstParam["MODEL_CONFIG_RAWID"] != null)
                 {
                     string modelConfigRawid = Common.CommonUtil.MakeVariablesNumberList((ArrayList)llstParam["MODEL_CONFIG_RAWID"]);
@@ -4399,10 +4408,11 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 LinkedList queryParam = new LinkedList();
                 llstParam.SetSerialData(param);
                 sb.Append(" SELECT                                                                                            ");
-                sb.Append(" 	MCMS.RAWID , MCMS.MODEL_RAWID , MCMS.MAIN_YN ,                                                ");
+                sb.Append(" 	MCMS.RAWID , MCMS.MODEL_RAWID , MCMS.MAIN_YN , MCMS.PARAM_TYPE_CD,                            ");
                 sb.Append(" 	DECODE(MCMS.INTERLOCK_YN,'Y',TRUE,FALSE) INTERLOCK_YN , DECODE(MCMS.ACTIVATION_YN,'Y',TRUE,FALSE) ACTIVATION_YN, DECODE(MCMS.AUTOCALC_YN,'Y',TRUE,FALSE) AUTOCALC_YN,                                    ");
                 sb.Append(" 	DECODE(NVL(MARS.AUTO_APPLY_YN,'Y'),'Y',TRUE,FALSE) AUTO_APPLY_YN, MMS.SPC_MODEL_NAME, MCMS.PARAM_ALIAS , MCMS.CHART_DESCRIPTION ,           ");
                 sb.Append(" 	TRUNC(MCMS.UPPER_SPEC,16) AS UPPER_SPEC, TRUNC(MCMS.LOWER_SPEC,16) AS LOWER_SPEC,             ");
+                sb.Append(" 	TRUNC(MCMS.UPPER_CONTROL,16) AS UPPER_CONTROL, TRUNC(MCMS.LOWER_CONTROL,16) AS LOWER_CONTROL, ");
                 sb.Append(" 	TRUNC(MCMS.TARGET,16) AS TARGET, TRUNC(MCMS.RAW_UCL,16) AS RAW_UCL,                           ");
                 sb.Append(" 	TRUNC(MCMS.RAW_LCL,16) AS RAW_LCL, TRUNC(MCMS.RAW_CENTER_LINE,16) AS RAW_CENTER_LINE,         ");
                 sb.Append(" 	TRUNC(MARS.UPPER_SPEC,16) AS UPPER_SPEC_CAL, TRUNC(MARS.LOWER_SPEC,16) AS LOWER_SPEC_CAL,     ");

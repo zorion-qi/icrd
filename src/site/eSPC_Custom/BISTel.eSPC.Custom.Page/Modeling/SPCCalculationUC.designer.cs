@@ -30,15 +30,17 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SPCCalculationUC));
             FarPoint.Win.Spread.TipAppearance tipAppearance1 = new FarPoint.Win.Spread.TipAppearance();
+            FarPoint.Win.Spread.InputMap bsprChartData_InputMapWhenFocusedNormal;
+            FarPoint.Win.Spread.InputMap bsprChartData_InputMapWhenAncestorOfFocusedNormal;
             FarPoint.Win.Spread.TipAppearance tipAppearance2 = new FarPoint.Win.Spread.TipAppearance();
+            FarPoint.Win.Spread.InputMap bsprData_InputMapWhenFocusedNormal;
+            FarPoint.Win.Spread.InputMap bsprData_InputMapWhenAncestorOfFocusedNormal;
             this.pnlSPCBase = new System.Windows.Forms.Panel();
             this.btpnlSPCChart = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btpnlChartData = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
             this.bsprChartData = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
             this.bsprChartData_Sheet1 = new FarPoint.Win.Spread.SheetView();
-            this.bsprChartData_Sheet1.RowCount = 0;
-            this.bsprChartData_Sheet1.ColumnCount = 0;
             this.bArrangePanel1 = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.panel31 = new System.Windows.Forms.Panel();
             this.panel32 = new System.Windows.Forms.Panel();
@@ -89,6 +91,10 @@
             this.rbtnAverage = new System.Windows.Forms.RadioButton();
             this.panel24 = new System.Windows.Forms.Panel();
             this.btpSetSpec = new BISTel.PeakPerformance.Client.BISTelControl.BTitlePanel();
+            this.panel70 = new System.Windows.Forms.Panel();
+            this.blbNumOOS = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
+            this.bLabel39 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
+            this.bLabel40 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.panel54 = new System.Windows.Forms.Panel();
             this.blbNumOOC = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.bLabel2 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
@@ -166,14 +172,26 @@
             this.bLabel30 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.bapnlSigma = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.panel6 = new System.Windows.Forms.Panel();
-            this.btxtSigma = new BISTel.PeakPerformance.Client.BISTelControl.BTextBox();
+            this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel68 = new System.Windows.Forms.Panel();
+            this.btxtCSigma = new BISTel.PeakPerformance.Client.BISTelControl.BTextBox();
+            this.bLabel36 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
+            this.panel69 = new System.Windows.Forms.Panel();
+            this.btxtSSigma = new BISTel.PeakPerformance.Client.BISTelControl.BTextBox();
+            this.bLabel37 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel8 = new System.Windows.Forms.Panel();
             this.blblLabel = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.blblbullet01 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.bAPnlOption = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.panel56 = new System.Windows.Forms.Panel();
-            this.bcboOptionList = new BISTel.PeakPerformance.Client.BISTelControl.BComboBox();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel67 = new System.Windows.Forms.Panel();
+            this.bcboCOptionList = new BISTel.PeakPerformance.Client.BISTelControl.BComboBox();
+            this.bLabel35 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
+            this.panel66 = new System.Windows.Forms.Panel();
+            this.bcboSOptionList = new BISTel.PeakPerformance.Client.BISTelControl.BComboBox();
+            this.bLabel18 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.panel57 = new System.Windows.Forms.Panel();
             this.panel58 = new System.Windows.Forms.Panel();
             this.blblOption = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
@@ -183,8 +201,8 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.bsprData = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
             this.bsprData_Sheet1 = new FarPoint.Win.Spread.SheetView();
-            this.bsprData_Sheet1.RowCount = 0;
-            this.bsprData_Sheet1.ColumnCount = 0;
+            this.bArrangePanel9 = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
+            this.bbtnList = new BISTel.PeakPerformance.Client.BISTelControl.BButtonList();
             this.bapSearchMainOption = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.btxtCalculationSided = new BISTel.PeakPerformance.Client.BISTelControl.NumericTextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -214,6 +232,10 @@
             this.bchkSampling = new BISTel.PeakPerformance.Client.BISTelControl.BCheckBox();
             this.bLabel20 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.bLabel21 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
+            bsprChartData_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
+            bsprData_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
+            bsprData_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
             this.pnlSPCBase.SuspendLayout();
             this.btpnlSPCChart.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -244,6 +266,7 @@
             this.bArrangePanel3.SuspendLayout();
             this.panel5.SuspendLayout();
             this.btpSetSpec.SuspendLayout();
+            this.panel70.SuspendLayout();
             this.panel54.SuspendLayout();
             this.bArrangePanel2.SuspendLayout();
             this.panel35.SuspendLayout();
@@ -277,14 +300,21 @@
             this.panel65.SuspendLayout();
             this.bapnlSigma.SuspendLayout();
             this.panel6.SuspendLayout();
+            this.tableLayoutPanel2.SuspendLayout();
+            this.panel68.SuspendLayout();
+            this.panel69.SuspendLayout();
             this.panel8.SuspendLayout();
             this.bAPnlOption.SuspendLayout();
             this.panel56.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
+            this.panel67.SuspendLayout();
+            this.panel66.SuspendLayout();
             this.panel58.SuspendLayout();
             this.btpnlSPCConfig.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bsprData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsprData_Sheet1)).BeginInit();
+            this.bArrangePanel9.SuspendLayout();
             this.bapSearchMainOption.SuspendLayout();
             this.bapSearch.SuspendLayout();
             this.bapSearchOption.SuspendLayout();
@@ -298,7 +328,7 @@
             this.pnlSPCBase.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlSPCBase.Location = new System.Drawing.Point(0, 0);
             this.pnlSPCBase.Name = "pnlSPCBase";
-            this.pnlSPCBase.Size = new System.Drawing.Size(885, 766);
+            this.pnlSPCBase.Size = new System.Drawing.Size(759, 766);
             this.pnlSPCBase.TabIndex = 4;
             // 
             // btpnlSPCChart
@@ -326,7 +356,7 @@
             this.btpnlSPCChart.IsPopupMax = false;
             this.btpnlSPCChart.IsSelected = false;
             this.btpnlSPCChart.Key = "";
-            this.btpnlSPCChart.Location = new System.Drawing.Point(0, 209);
+            this.btpnlSPCChart.Location = new System.Drawing.Point(0, 239);
             this.btpnlSPCChart.MaxControlName = "pnlSPCBase";
             this.btpnlSPCChart.MaxResizable = true;
             this.btpnlSPCChart.MaxVisibleStateForMaxNormal = false;
@@ -340,7 +370,7 @@
             this.btpnlSPCChart.ShowCloseButton = false;
             this.btpnlSPCChart.ShowMaxNormalButton = false;
             this.btpnlSPCChart.ShowMinButton = false;
-            this.btpnlSPCChart.Size = new System.Drawing.Size(885, 557);
+            this.btpnlSPCChart.Size = new System.Drawing.Size(759, 527);
             this.btpnlSPCChart.TabIndex = 1;
             this.btpnlSPCChart.Title = "SPC Calculation";
             this.btpnlSPCChart.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
@@ -351,9 +381,9 @@
             // 
             this.panel2.Controls.Add(this.btpnlChartData);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 365);
+            this.panel2.Location = new System.Drawing.Point(0, 395);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(885, 192);
+            this.panel2.Size = new System.Drawing.Size(759, 132);
             this.panel2.TabIndex = 5;
             // 
             // btpnlChartData
@@ -393,7 +423,7 @@
             this.btpnlChartData.ShowCloseButton = false;
             this.btpnlChartData.ShowMaxNormalButton = false;
             this.btpnlChartData.ShowMinButton = false;
-            this.btpnlChartData.Size = new System.Drawing.Size(885, 192);
+            this.btpnlChartData.Size = new System.Drawing.Size(759, 132);
             this.btpnlChartData.TabIndex = 8;
             this.btpnlChartData.Title = "Chart Data";
             this.btpnlChartData.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
@@ -402,7 +432,6 @@
             // 
             // bsprChartData
             // 
-            this.bsprChartData.About = "3.0.2005.2005";
             this.bsprChartData.AccessibleDescription = "";
             this.bsprChartData.AddFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
             this.bsprChartData.AddFontColor = System.Drawing.Color.Blue;
@@ -441,11 +470,14 @@
             this.bsprChartData.RowFronzen = 0;
             this.bsprChartData.RowInsertType = BISTel.PeakPerformance.Client.BISTelControl.InsertType.Current;
             this.bsprChartData.ScrollBarTrackPolicy = FarPoint.Win.Spread.ScrollBarTrackPolicy.Both;
+            this.bsprChartData.SearchFilterKey = true;
             this.bsprChartData.Sheets.AddRange(new FarPoint.Win.Spread.SheetView[] {
             this.bsprChartData_Sheet1});
-            this.bsprChartData.Size = new System.Drawing.Size(885, 147);
+            this.bsprChartData.Size = new System.Drawing.Size(759, 87);
+            this.bsprChartData.Skin = FarPoint.Win.Spread.DefaultSpreadSkins.Default;
             this.bsprChartData.StyleID = null;
             this.bsprChartData.TabIndex = 4;
+            this.bsprChartData.TabStripPolicy = FarPoint.Win.Spread.TabStripPolicy.Never;
             tipAppearance1.BackColor = System.Drawing.SystemColors.Info;
             tipAppearance1.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             tipAppearance1.ForeColor = System.Drawing.SystemColors.InfoText;
@@ -463,36 +495,166 @@
             this.bsprChartData.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
             this.bsprChartData.WhenDeleteUseModify = false;
             this.bsprChartData.CellClick += new FarPoint.Win.Spread.CellClickEventHandler(this.bsprChartData_CellClick);
+            bsprChartData_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprChartData_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bsprChartData_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Back, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearCell);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke('='), FarPoint.Win.Spread.SpreadActions.StartEditingFormula);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.C, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.V, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.X, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectRow);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Z, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Undo);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Y, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Redo);
+            bsprChartData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearSelectedCellsData);
+            this.bsprChartData.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenFocused, FarPoint.Win.Spread.OperationMode.Normal, bsprChartData_InputMapWhenFocusedNormal);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfRows);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfRows);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfColumns);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfColumns);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfRows);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfRows);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfColumns);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfColumns);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToFirstColumn);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToLastColumn);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToFirstCell);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToLastCell);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstColumn);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastColumn);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstCell);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastCell);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectColumn);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectSheet);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Escape, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.CancelEditing);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StopEditing);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.CSEStopEditing);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnWrap);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnWrap);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Oemplus, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.AutoSum);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F3, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.DateTimeNow);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
+            bsprChartData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
+            this.bsprChartData.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenAncestorOfFocused, FarPoint.Win.Spread.OperationMode.Normal, bsprChartData_InputMapWhenAncestorOfFocusedNormal);
+            this.bsprChartData.SetActiveViewport(0, 1, 1);
             // 
             // bsprChartData_Sheet1
             // 
-            //this.bsprChartData_Sheet1.Reset();
+            this.bsprChartData_Sheet1.Reset();
             this.bsprChartData_Sheet1.SheetName = "Sheet1";
             // Formulas and custom names must be loaded with R1C1 reference style
             this.bsprChartData_Sheet1.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.R1C1;
-            this.bsprChartData_Sheet1.ActiveSkin = new FarPoint.Win.Spread.SheetSkin("CustomSkin1", System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))), FarPoint.Win.Spread.GridLines.Both, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30))))), System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.White, System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(241)))), ((int)(((byte)(245))))), false, false, false, true, true);
-            this.bsprChartData_Sheet1.ColumnHeader.DefaultStyle.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bsprChartData_Sheet1.ColumnCount = 0;
+            this.bsprChartData_Sheet1.RowCount = 0;
+            this.bsprChartData_Sheet1.ActiveColumnIndex = -1;
+            this.bsprChartData_Sheet1.ActiveRowIndex = -1;
+            this.bsprChartData_Sheet1.ActiveSkin = new FarPoint.Win.Spread.SheetSkin("CustomSkin1", System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))), FarPoint.Win.Spread.GridLines.Both, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30))))), System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.White, System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(241)))), ((int)(((byte)(245))))), false, false, false, false, false, true, false, true, "HeaderDefault", "HeaderDefault", "HeaderDefault", "DataAreaDefault", "HeaderDefault");
+            this.bsprChartData_Sheet1.AutoGenerateColumns = false;
+            this.bsprChartData_Sheet1.ColumnFooter.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.ColumnFooter.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.ColumnFooter.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.ColumnFooter.DefaultStyle.Locked = false;
+            this.bsprChartData_Sheet1.ColumnFooter.DefaultStyle.Parent = "HeaderDefault";
+            this.bsprChartData_Sheet1.ColumnFooter.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.ColumnFooter.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.ColumnFooter.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.ColumnFooter.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerStyle.Locked = false;
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerStyle.Parent = "HeaderDefault";
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.ColumnFooterSheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.ColumnHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.ColumnHeader.DefaultStyle.BackColor = System.Drawing.Color.Empty;
             this.bsprChartData_Sheet1.ColumnHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bsprChartData_Sheet1.ColumnHeader.DefaultStyle.Locked = false;
             this.bsprChartData_Sheet1.ColumnHeader.DefaultStyle.Parent = "HeaderDefault";
-            this.bsprChartData_Sheet1.ColumnHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
+            this.bsprChartData_Sheet1.ColumnHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.ColumnHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprChartData_Sheet1.ColumnHeader.Rows.Default.Height = 18F;
+            this.bsprChartData_Sheet1.ColumnHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
             this.bsprChartData_Sheet1.ColumnHeader.Rows.Get(0).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
             this.bsprChartData_Sheet1.ColumnHeader.Rows.Get(0).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(123)))), ((int)(((byte)(168)))));
             this.bsprChartData_Sheet1.ColumnHeader.Rows.Get(0).Height = 20F;
-            this.bsprChartData_Sheet1.ColumnHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
-            this.bsprChartData_Sheet1.DefaultStyle.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bsprChartData_Sheet1.ColumnHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.DataAutoHeadings = false;
+            this.bsprChartData_Sheet1.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.DefaultStyle.Locked = false;
             this.bsprChartData_Sheet1.DefaultStyle.Parent = "DataAreaDefault";
+            this.bsprChartData_Sheet1.DefaultStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
+            this.bsprChartData_Sheet1.FilterBar.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.FilterBar.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.FilterBar.DefaultStyle.Locked = false;
+            this.bsprChartData_Sheet1.FilterBar.DefaultStyle.Parent = "FilterBarDefaultEnhanced";
+            this.bsprChartData_Sheet1.FilterBar.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.FilterBar.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.FilterBar.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.FilterBarHeaderHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.FilterBarHeaderStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.FilterBarHeaderStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.FilterBarHeaderStyle.Locked = false;
+            this.bsprChartData_Sheet1.FilterBarHeaderStyle.Parent = "RowHeaderDefaultEnhanced";
+            this.bsprChartData_Sheet1.FilterBarHeaderStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.FilterBarHeaderVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.GrayAreaBackColor = System.Drawing.Color.White;
+            this.bsprChartData_Sheet1.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprChartData_Sheet1.RowHeader.Columns.Default.Resizable = false;
-            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
-            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
-            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(123)))), ((int)(((byte)(168)))));
+            this.bsprChartData_Sheet1.RowHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.Locked = false;
             this.bsprChartData_Sheet1.RowHeader.DefaultStyle.Parent = "HeaderDefault";
-            this.bsprChartData_Sheet1.RowHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
-            this.bsprChartData_Sheet1.RowHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
+            this.bsprChartData_Sheet1.RowHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.RowHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.RowHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.RowHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprChartData_Sheet1.Rows.Default.Height = 17F;
-            this.bsprChartData_Sheet1.SheetCornerStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
+            this.bsprChartData_Sheet1.SelectionPolicy = FarPoint.Win.Spread.Model.SelectionPolicy.MultiRange;
+            this.bsprChartData_Sheet1.SheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.SheetCornerStyle.BackColor = System.Drawing.Color.Empty;
             this.bsprChartData_Sheet1.SheetCornerStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bsprChartData_Sheet1.SheetCornerStyle.Locked = false;
             this.bsprChartData_Sheet1.SheetCornerStyle.Parent = "HeaderDefault";
+            this.bsprChartData_Sheet1.SheetCornerStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
+            this.bsprChartData_Sheet1.SheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprChartData_Sheet1.SheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprChartData_Sheet1.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprChartData_Sheet1.VisualStyles = FarPoint.Win.VisualStyles.Off;
             this.bsprChartData_Sheet1.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.A1;
             // 
@@ -510,7 +672,7 @@
             this.bArrangePanel1.Padding_Left = 5;
             this.bArrangePanel1.Padding_Right = 5;
             this.bArrangePanel1.Padding_Top = 5;
-            this.bArrangePanel1.Size = new System.Drawing.Size(885, 18);
+            this.bArrangePanel1.Size = new System.Drawing.Size(759, 18);
             this.bArrangePanel1.Space = 5;
             this.bArrangePanel1.TabIndex = 7;
             this.bArrangePanel1.Title = "";
@@ -519,9 +681,9 @@
             // 
             this.panel31.Controls.Add(this.panel32);
             this.panel31.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel31.Location = new System.Drawing.Point(742, 0);
+            this.panel31.Location = new System.Drawing.Point(636, 0);
             this.panel31.Name = "panel31";
-            this.panel31.Size = new System.Drawing.Size(143, 18);
+            this.panel31.Size = new System.Drawing.Size(123, 18);
             this.panel31.TabIndex = 52;
             // 
             // panel32
@@ -531,7 +693,7 @@
             this.panel32.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel32.Location = new System.Drawing.Point(0, 0);
             this.panel32.Name = "panel32";
-            this.panel32.Size = new System.Drawing.Size(143, 18);
+            this.panel32.Size = new System.Drawing.Size(123, 18);
             this.panel32.TabIndex = 0;
             // 
             // bLabel16
@@ -542,9 +704,9 @@
             this.bLabel16.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.bLabel16.IsMultiLanguage = false;
             this.bLabel16.Key = "";
-            this.bLabel16.Location = new System.Drawing.Point(29, 0);
+            this.bLabel16.Location = new System.Drawing.Point(25, 0);
             this.bLabel16.Name = "bLabel16";
-            this.bLabel16.Size = new System.Drawing.Size(114, 18);
+            this.bLabel16.Size = new System.Drawing.Size(98, 18);
             this.bLabel16.TabIndex = 3;
             this.bLabel16.Text = "Outlier Item";
             this.bLabel16.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -556,7 +718,7 @@
             this.panel33.Location = new System.Drawing.Point(0, 0);
             this.panel33.Name = "panel33";
             this.panel33.Padding = new System.Windows.Forms.Padding(3);
-            this.panel33.Size = new System.Drawing.Size(29, 18);
+            this.panel33.Size = new System.Drawing.Size(25, 18);
             this.panel33.TabIndex = 2;
             // 
             // panel34
@@ -564,16 +726,16 @@
             this.panel34.BackColor = System.Drawing.Color.LightGreen;
             this.panel34.Location = new System.Drawing.Point(3, 6);
             this.panel34.Name = "panel34";
-            this.panel34.Size = new System.Drawing.Size(22, 11);
+            this.panel34.Size = new System.Drawing.Size(19, 11);
             this.panel34.TabIndex = 0;
             // 
             // splitter1
             // 
             this.splitter1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.splitter1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.splitter1.Location = new System.Drawing.Point(0, 362);
+            this.splitter1.Location = new System.Drawing.Point(0, 392);
             this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(885, 3);
+            this.splitter1.Size = new System.Drawing.Size(759, 3);
             this.splitter1.TabIndex = 5;
             this.splitter1.TabStop = false;
             // 
@@ -585,7 +747,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(0, 27);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(885, 335);
+            this.panel3.Size = new System.Drawing.Size(759, 365);
             this.panel3.TabIndex = 6;
             // 
             // pnlRuleChart
@@ -595,7 +757,7 @@
             this.pnlRuleChart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlRuleChart.Location = new System.Drawing.Point(0, 0);
             this.pnlRuleChart.Name = "pnlRuleChart";
-            this.pnlRuleChart.Size = new System.Drawing.Size(525, 335);
+            this.pnlRuleChart.Size = new System.Drawing.Size(451, 365);
             this.pnlRuleChart.TabIndex = 0;
             // 
             // pnlChart
@@ -604,7 +766,7 @@
             this.pnlChart.Location = new System.Drawing.Point(0, 28);
             this.pnlChart.Name = "pnlChart";
             this.pnlChart.Padding = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.pnlChart.Size = new System.Drawing.Size(525, 307);
+            this.pnlChart.Size = new System.Drawing.Size(451, 337);
             this.pnlChart.TabIndex = 7;
             // 
             // pnlSetRule
@@ -616,7 +778,7 @@
             this.pnlSetRule.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlSetRule.Location = new System.Drawing.Point(0, 0);
             this.pnlSetRule.Name = "pnlSetRule";
-            this.pnlSetRule.Size = new System.Drawing.Size(525, 28);
+            this.pnlSetRule.Size = new System.Drawing.Size(451, 28);
             this.pnlSetRule.TabIndex = 0;
             // 
             // bcboRule
@@ -628,9 +790,9 @@
             this.bcboRule.FormattingEnabled = true;
             this.bcboRule.IsMultiLanguage = true;
             this.bcboRule.Key = "";
-            this.bcboRule.Location = new System.Drawing.Point(54, 5);
+            this.bcboRule.Location = new System.Drawing.Point(46, 5);
             this.bcboRule.Name = "bcboRule";
-            this.bcboRule.Size = new System.Drawing.Size(235, 20);
+            this.bcboRule.Size = new System.Drawing.Size(203, 20);
             this.bcboRule.TabIndex = 28;
             this.bcboRule.SelectedIndexChanged += new System.EventHandler(this.bcboRule_SelectedIndexChanged);
             // 
@@ -640,7 +802,7 @@
             this.panel62.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel62.Location = new System.Drawing.Point(0, 5);
             this.panel62.Name = "panel62";
-            this.panel62.Size = new System.Drawing.Size(54, 23);
+            this.panel62.Size = new System.Drawing.Size(46, 23);
             this.panel62.TabIndex = 128;
             // 
             // bLabel17
@@ -655,10 +817,10 @@
             this.bLabel17.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel17.IsMultiLanguage = false;
             this.bLabel17.Key = "";
-            this.bLabel17.Location = new System.Drawing.Point(16, 0);
+            this.bLabel17.Location = new System.Drawing.Point(10, 0);
             this.bLabel17.Name = "bLabel17";
-            this.bLabel17.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel17.Size = new System.Drawing.Size(38, 21);
+            this.bLabel17.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel17.Size = new System.Drawing.Size(36, 21);
             this.bLabel17.TabIndex = 1;
             this.bLabel17.Text = "Rule";
             this.bLabel17.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -670,10 +832,10 @@
             this.pnlRuleResult.Controls.Add(this.bLabel31);
             this.pnlRuleResult.Controls.Add(this.bLabel32);
             this.pnlRuleResult.Dock = System.Windows.Forms.DockStyle.Right;
-            this.pnlRuleResult.Location = new System.Drawing.Point(289, 5);
+            this.pnlRuleResult.Location = new System.Drawing.Point(249, 5);
             this.pnlRuleResult.Name = "pnlRuleResult";
             this.pnlRuleResult.Padding = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            this.pnlRuleResult.Size = new System.Drawing.Size(236, 23);
+            this.pnlRuleResult.Size = new System.Drawing.Size(202, 23);
             this.pnlRuleResult.TabIndex = 127;
             // 
             // blbRuleResult
@@ -688,10 +850,10 @@
             this.blbRuleResult.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.blbRuleResult.IsMultiLanguage = false;
             this.blbRuleResult.Key = "";
-            this.blbRuleResult.Location = new System.Drawing.Point(226, 0);
+            this.blbRuleResult.Location = new System.Drawing.Point(194, 0);
             this.blbRuleResult.Name = "blbRuleResult";
-            this.blbRuleResult.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.blbRuleResult.Size = new System.Drawing.Size(10, 21);
+            this.blbRuleResult.Padding = new System.Windows.Forms.Padding(4);
+            this.blbRuleResult.Size = new System.Drawing.Size(8, 21);
             this.blbRuleResult.TabIndex = 9;
             this.blbRuleResult.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -707,10 +869,10 @@
             this.bLabel31.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel31.IsMultiLanguage = false;
             this.bLabel31.Key = "";
-            this.bLabel31.Location = new System.Drawing.Point(15, 0);
+            this.bLabel31.Location = new System.Drawing.Point(13, 0);
             this.bLabel31.Name = "bLabel31";
-            this.bLabel31.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel31.Size = new System.Drawing.Size(50, 21);
+            this.bLabel31.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel31.Size = new System.Drawing.Size(48, 21);
             this.bLabel31.TabIndex = 0;
             this.bLabel31.Text = "Result ";
             this.bLabel31.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -728,7 +890,7 @@
             this.bLabel32.Key = "";
             this.bLabel32.Location = new System.Drawing.Point(3, 0);
             this.bLabel32.Name = "bLabel32";
-            this.bLabel32.Size = new System.Drawing.Size(12, 23);
+            this.bLabel32.Size = new System.Drawing.Size(10, 23);
             this.bLabel32.TabIndex = 8;
             // 
             // panel61
@@ -736,7 +898,7 @@
             this.panel61.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel61.Location = new System.Drawing.Point(0, 0);
             this.panel61.Name = "panel61";
-            this.panel61.Size = new System.Drawing.Size(525, 5);
+            this.panel61.Size = new System.Drawing.Size(451, 5);
             this.panel61.TabIndex = 29;
             // 
             // bTitlePanel1
@@ -766,7 +928,7 @@
             this.bTitlePanel1.IsPopupMax = false;
             this.bTitlePanel1.IsSelected = false;
             this.bTitlePanel1.Key = "";
-            this.bTitlePanel1.Location = new System.Drawing.Point(525, 0);
+            this.bTitlePanel1.Location = new System.Drawing.Point(451, 0);
             this.bTitlePanel1.MaxControlName = "";
             this.bTitlePanel1.MaxResizable = false;
             this.bTitlePanel1.MaxVisibleStateForMaxNormal = false;
@@ -780,7 +942,7 @@
             this.bTitlePanel1.ShowCloseButton = false;
             this.bTitlePanel1.ShowMaxNormalButton = false;
             this.bTitlePanel1.ShowMinButton = false;
-            this.bTitlePanel1.Size = new System.Drawing.Size(138, 335);
+            this.bTitlePanel1.Size = new System.Drawing.Size(118, 365);
             this.bTitlePanel1.TabIndex = 0;
             this.bTitlePanel1.Title = "Set Outlier";
             this.bTitlePanel1.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
@@ -801,7 +963,7 @@
             this.bArrangePanel8.Padding_Left = 5;
             this.bArrangePanel8.Padding_Right = 5;
             this.bArrangePanel8.Padding_Top = 5;
-            this.bArrangePanel8.Size = new System.Drawing.Size(138, 24);
+            this.bArrangePanel8.Size = new System.Drawing.Size(118, 24);
             this.bArrangePanel8.Space = 5;
             this.bArrangePanel8.TabIndex = 118;
             this.bArrangePanel8.Title = "";
@@ -815,7 +977,7 @@
             this.panel49.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel49.Location = new System.Drawing.Point(0, 0);
             this.panel49.Name = "panel49";
-            this.panel49.Size = new System.Drawing.Size(138, 24);
+            this.panel49.Size = new System.Drawing.Size(118, 24);
             this.panel49.TabIndex = 4;
             // 
             // bbtnApplyOutlier
@@ -828,9 +990,9 @@
             this.bbtnApplyOutlier.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnApplyOutlier.IsMultiLanguage = true;
             this.bbtnApplyOutlier.Key = "";
-            this.bbtnApplyOutlier.Location = new System.Drawing.Point(12, 0);
+            this.bbtnApplyOutlier.Location = new System.Drawing.Point(10, 0);
             this.bbtnApplyOutlier.Name = "bbtnApplyOutlier";
-            this.bbtnApplyOutlier.Size = new System.Drawing.Size(114, 24);
+            this.bbtnApplyOutlier.Size = new System.Drawing.Size(98, 24);
             this.bbtnApplyOutlier.TabIndex = 28;
             this.bbtnApplyOutlier.Text = "Apply";
             this.bbtnApplyOutlier.ToolTipText = "";
@@ -843,16 +1005,16 @@
             this.panel50.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel50.Location = new System.Drawing.Point(0, 0);
             this.panel50.Name = "panel50";
-            this.panel50.Size = new System.Drawing.Size(12, 24);
+            this.panel50.Size = new System.Drawing.Size(10, 24);
             this.panel50.TabIndex = 27;
             // 
             // panel51
             // 
             this.panel51.BackColor = System.Drawing.Color.Transparent;
             this.panel51.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel51.Location = new System.Drawing.Point(126, 0);
+            this.panel51.Location = new System.Drawing.Point(108, 0);
             this.panel51.Name = "panel51";
-            this.panel51.Size = new System.Drawing.Size(12, 24);
+            this.panel51.Size = new System.Drawing.Size(10, 24);
             this.panel51.TabIndex = 25;
             // 
             // bArrangePanel7
@@ -869,7 +1031,7 @@
             this.bArrangePanel7.Padding_Left = 5;
             this.bArrangePanel7.Padding_Right = 5;
             this.bArrangePanel7.Padding_Top = 5;
-            this.bArrangePanel7.Size = new System.Drawing.Size(138, 24);
+            this.bArrangePanel7.Size = new System.Drawing.Size(118, 24);
             this.bArrangePanel7.Space = 5;
             this.bArrangePanel7.TabIndex = 117;
             this.bArrangePanel7.Title = "";
@@ -883,7 +1045,7 @@
             this.panel44.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel44.Location = new System.Drawing.Point(0, 0);
             this.panel44.Name = "panel44";
-            this.panel44.Size = new System.Drawing.Size(138, 24);
+            this.panel44.Size = new System.Drawing.Size(118, 24);
             this.panel44.TabIndex = 4;
             // 
             // bbtnPreview
@@ -896,9 +1058,9 @@
             this.bbtnPreview.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnPreview.IsMultiLanguage = true;
             this.bbtnPreview.Key = "";
-            this.bbtnPreview.Location = new System.Drawing.Point(12, 0);
+            this.bbtnPreview.Location = new System.Drawing.Point(10, 0);
             this.bbtnPreview.Name = "bbtnPreview";
-            this.bbtnPreview.Size = new System.Drawing.Size(114, 24);
+            this.bbtnPreview.Size = new System.Drawing.Size(98, 24);
             this.bbtnPreview.TabIndex = 26;
             this.bbtnPreview.Text = "Preview";
             this.bbtnPreview.ToolTipText = "";
@@ -912,16 +1074,16 @@
             this.panel46.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel46.Location = new System.Drawing.Point(0, 0);
             this.panel46.Name = "panel46";
-            this.panel46.Size = new System.Drawing.Size(12, 24);
+            this.panel46.Size = new System.Drawing.Size(10, 24);
             this.panel46.TabIndex = 27;
             // 
             // panel45
             // 
             this.panel45.BackColor = System.Drawing.Color.Transparent;
             this.panel45.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel45.Location = new System.Drawing.Point(126, 0);
+            this.panel45.Location = new System.Drawing.Point(108, 0);
             this.panel45.Name = "panel45";
-            this.panel45.Size = new System.Drawing.Size(12, 24);
+            this.panel45.Size = new System.Drawing.Size(10, 24);
             this.panel45.TabIndex = 25;
             // 
             // bArrangePanel6
@@ -938,7 +1100,7 @@
             this.bArrangePanel6.Padding_Left = 5;
             this.bArrangePanel6.Padding_Right = 5;
             this.bArrangePanel6.Padding_Top = 5;
-            this.bArrangePanel6.Size = new System.Drawing.Size(138, 24);
+            this.bArrangePanel6.Size = new System.Drawing.Size(118, 24);
             this.bArrangePanel6.Space = 5;
             this.bArrangePanel6.TabIndex = 116;
             this.bArrangePanel6.Title = "";
@@ -951,7 +1113,7 @@
             this.panel42.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel42.Location = new System.Drawing.Point(0, 0);
             this.panel42.Name = "panel42";
-            this.panel42.Size = new System.Drawing.Size(138, 24);
+            this.panel42.Size = new System.Drawing.Size(118, 24);
             this.panel42.TabIndex = 4;
             // 
             // rbtnControlLimit
@@ -960,7 +1122,7 @@
             this.rbtnControlLimit.Dock = System.Windows.Forms.DockStyle.Left;
             this.rbtnControlLimit.Location = new System.Drawing.Point(0, 0);
             this.rbtnControlLimit.Name = "rbtnControlLimit";
-            this.rbtnControlLimit.Size = new System.Drawing.Size(120, 24);
+            this.rbtnControlLimit.Size = new System.Drawing.Size(125, 24);
             this.rbtnControlLimit.TabIndex = 26;
             this.rbtnControlLimit.Text = "Use Control Limit";
             this.rbtnControlLimit.UseVisualStyleBackColor = true;
@@ -970,9 +1132,9 @@
             // 
             this.panel43.BackColor = System.Drawing.Color.Transparent;
             this.panel43.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel43.Location = new System.Drawing.Point(126, 0);
+            this.panel43.Location = new System.Drawing.Point(108, 0);
             this.panel43.Name = "panel43";
-            this.panel43.Size = new System.Drawing.Size(12, 24);
+            this.panel43.Size = new System.Drawing.Size(10, 24);
             this.panel43.TabIndex = 25;
             // 
             // bArrangePanel5
@@ -989,7 +1151,7 @@
             this.bArrangePanel5.Padding_Left = 5;
             this.bArrangePanel5.Padding_Right = 5;
             this.bArrangePanel5.Padding_Top = 5;
-            this.bArrangePanel5.Size = new System.Drawing.Size(138, 24);
+            this.bArrangePanel5.Size = new System.Drawing.Size(118, 24);
             this.bArrangePanel5.Space = 5;
             this.bArrangePanel5.TabIndex = 115;
             this.bArrangePanel5.Title = "";
@@ -1003,7 +1165,7 @@
             this.panel40.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel40.Location = new System.Drawing.Point(0, 0);
             this.panel40.Name = "panel40";
-            this.panel40.Size = new System.Drawing.Size(138, 24);
+            this.panel40.Size = new System.Drawing.Size(118, 24);
             this.panel40.TabIndex = 4;
             // 
             // ntxtOutlierAverage
@@ -1011,9 +1173,9 @@
             this.ntxtOutlierAverage.AllowDecimalSeperator = false;
             this.ntxtOutlierAverage.AllowNegativeSign = false;
             this.ntxtOutlierAverage.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ntxtOutlierAverage.Location = new System.Drawing.Point(12, 0);
+            this.ntxtOutlierAverage.Location = new System.Drawing.Point(10, 0);
             this.ntxtOutlierAverage.Name = "ntxtOutlierAverage";
-            this.ntxtOutlierAverage.Size = new System.Drawing.Size(86, 21);
+            this.ntxtOutlierAverage.Size = new System.Drawing.Size(74, 21);
             this.ntxtOutlierAverage.TabIndex = 26;
             // 
             // panel47
@@ -1022,7 +1184,7 @@
             this.panel47.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel47.Location = new System.Drawing.Point(0, 0);
             this.panel47.Name = "panel47";
-            this.panel47.Size = new System.Drawing.Size(12, 24);
+            this.panel47.Size = new System.Drawing.Size(10, 24);
             this.panel47.TabIndex = 28;
             // 
             // panel41
@@ -1030,9 +1192,9 @@
             this.panel41.BackColor = System.Drawing.Color.Transparent;
             this.panel41.Controls.Add(this.blblOutlierSymbol);
             this.panel41.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel41.Location = new System.Drawing.Point(98, 0);
+            this.panel41.Location = new System.Drawing.Point(84, 0);
             this.panel41.Name = "panel41";
-            this.panel41.Size = new System.Drawing.Size(40, 24);
+            this.panel41.Size = new System.Drawing.Size(34, 24);
             this.panel41.TabIndex = 25;
             // 
             // blblOutlierSymbol
@@ -1044,7 +1206,7 @@
             this.blblOutlierSymbol.Key = "";
             this.blblOutlierSymbol.Location = new System.Drawing.Point(0, 0);
             this.blblOutlierSymbol.Name = "blblOutlierSymbol";
-            this.blblOutlierSymbol.Size = new System.Drawing.Size(40, 24);
+            this.blblOutlierSymbol.Size = new System.Drawing.Size(34, 24);
             this.blblOutlierSymbol.TabIndex = 12;
             this.blblOutlierSymbol.Text = "sigma";
             this.blblOutlierSymbol.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1063,7 +1225,7 @@
             this.bArrangePanel4.Padding_Left = 5;
             this.bArrangePanel4.Padding_Right = 5;
             this.bArrangePanel4.Padding_Top = 5;
-            this.bArrangePanel4.Size = new System.Drawing.Size(138, 24);
+            this.bArrangePanel4.Size = new System.Drawing.Size(118, 24);
             this.bArrangePanel4.Space = 5;
             this.bArrangePanel4.TabIndex = 114;
             this.bArrangePanel4.Title = "";
@@ -1077,7 +1239,7 @@
             this.panel38.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel38.Location = new System.Drawing.Point(0, 0);
             this.panel38.Name = "panel38";
-            this.panel38.Size = new System.Drawing.Size(138, 24);
+            this.panel38.Size = new System.Drawing.Size(118, 24);
             this.panel38.TabIndex = 4;
             // 
             // bcboOutlierType
@@ -1093,9 +1255,9 @@
             "SIGMA",
             "CONSTANT"});
             this.bcboOutlierType.Key = "";
-            this.bcboOutlierType.Location = new System.Drawing.Point(12, 0);
+            this.bcboOutlierType.Location = new System.Drawing.Point(10, 0);
             this.bcboOutlierType.Name = "bcboOutlierType";
-            this.bcboOutlierType.Size = new System.Drawing.Size(114, 20);
+            this.bcboOutlierType.Size = new System.Drawing.Size(98, 20);
             this.bcboOutlierType.TabIndex = 8;
             this.bcboOutlierType.SelectedIndexChanged += new System.EventHandler(this.bcboOutlierType_SelectedIndexChanged);
             // 
@@ -1105,16 +1267,16 @@
             this.panel48.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel48.Location = new System.Drawing.Point(0, 0);
             this.panel48.Name = "panel48";
-            this.panel48.Size = new System.Drawing.Size(12, 24);
+            this.panel48.Size = new System.Drawing.Size(10, 24);
             this.panel48.TabIndex = 28;
             // 
             // panel39
             // 
             this.panel39.BackColor = System.Drawing.Color.Transparent;
             this.panel39.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel39.Location = new System.Drawing.Point(126, 0);
+            this.panel39.Location = new System.Drawing.Point(108, 0);
             this.panel39.Name = "panel39";
-            this.panel39.Size = new System.Drawing.Size(12, 24);
+            this.panel39.Size = new System.Drawing.Size(10, 24);
             this.panel39.TabIndex = 25;
             // 
             // bArrangePanel3
@@ -1131,7 +1293,7 @@
             this.bArrangePanel3.Padding_Left = 5;
             this.bArrangePanel3.Padding_Right = 5;
             this.bArrangePanel3.Padding_Top = 5;
-            this.bArrangePanel3.Size = new System.Drawing.Size(138, 24);
+            this.bArrangePanel3.Size = new System.Drawing.Size(118, 24);
             this.bArrangePanel3.Space = 5;
             this.bArrangePanel3.TabIndex = 113;
             this.bArrangePanel3.Title = "";
@@ -1144,7 +1306,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(138, 24);
+            this.panel5.Size = new System.Drawing.Size(118, 24);
             this.panel5.TabIndex = 4;
             // 
             // rbtnAverage
@@ -1154,7 +1316,7 @@
             this.rbtnAverage.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rbtnAverage.Location = new System.Drawing.Point(0, 0);
             this.rbtnAverage.Name = "rbtnAverage";
-            this.rbtnAverage.Size = new System.Drawing.Size(126, 24);
+            this.rbtnAverage.Size = new System.Drawing.Size(108, 24);
             this.rbtnAverage.TabIndex = 6;
             this.rbtnAverage.TabStop = true;
             this.rbtnAverage.Text = "Use Average";
@@ -1165,14 +1327,15 @@
             // 
             this.panel24.BackColor = System.Drawing.Color.Transparent;
             this.panel24.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel24.Location = new System.Drawing.Point(126, 0);
+            this.panel24.Location = new System.Drawing.Point(108, 0);
             this.panel24.Name = "panel24";
-            this.panel24.Size = new System.Drawing.Size(12, 24);
+            this.panel24.Size = new System.Drawing.Size(10, 24);
             this.panel24.TabIndex = 25;
             // 
             // btpSetSpec
             // 
             this.btpSetSpec.BssClass = "TitlePanel";
+            this.btpSetSpec.Controls.Add(this.panel70);
             this.btpSetSpec.Controls.Add(this.panel54);
             this.btpSetSpec.Controls.Add(this.bArrangePanel2);
             this.btpSetSpec.Controls.Add(this.bapnlSave);
@@ -1205,7 +1368,7 @@
             this.btpSetSpec.IsPopupMax = false;
             this.btpSetSpec.IsSelected = false;
             this.btpSetSpec.Key = "";
-            this.btpSetSpec.Location = new System.Drawing.Point(663, 0);
+            this.btpSetSpec.Location = new System.Drawing.Point(569, 0);
             this.btpSetSpec.MaxControlName = "";
             this.btpSetSpec.MaxResizable = false;
             this.btpSetSpec.MaxVisibleStateForMaxNormal = false;
@@ -1219,12 +1382,81 @@
             this.btpSetSpec.ShowCloseButton = false;
             this.btpSetSpec.ShowMaxNormalButton = false;
             this.btpSetSpec.ShowMinButton = false;
-            this.btpSetSpec.Size = new System.Drawing.Size(222, 335);
+            this.btpSetSpec.Size = new System.Drawing.Size(190, 365);
             this.btpSetSpec.TabIndex = 8;
             this.btpSetSpec.Title = "Set Spec/Control Limit";
             this.btpSetSpec.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
             this.btpSetSpec.TitleFont = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
             this.btpSetSpec.TopPadding = 5;
+            // 
+            // panel70
+            // 
+            this.panel70.BackColor = System.Drawing.Color.Transparent;
+            this.panel70.Controls.Add(this.blbNumOOS);
+            this.panel70.Controls.Add(this.bLabel39);
+            this.panel70.Controls.Add(this.bLabel40);
+            this.panel70.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel70.Location = new System.Drawing.Point(0, 328);
+            this.panel70.Name = "panel70";
+            this.panel70.Padding = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.panel70.Size = new System.Drawing.Size(190, 26);
+            this.panel70.TabIndex = 128;
+            // 
+            // blbNumOOS
+            // 
+            this.blbNumOOS.AutoSize = true;
+            this.blbNumOOS.BackColor = System.Drawing.Color.Transparent;
+            this.blbNumOOS.BssClass = "";
+            this.blbNumOOS.CustomTextAlign = "";
+            this.blbNumOOS.Dock = System.Windows.Forms.DockStyle.Right;
+            this.blbNumOOS.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.blbNumOOS.ForeColor = System.Drawing.Color.Black;
+            this.blbNumOOS.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.blbNumOOS.IsMultiLanguage = false;
+            this.blbNumOOS.Key = "";
+            this.blbNumOOS.Location = new System.Drawing.Point(182, 0);
+            this.blbNumOOS.Name = "blbNumOOS";
+            this.blbNumOOS.Padding = new System.Windows.Forms.Padding(4);
+            this.blbNumOOS.Size = new System.Drawing.Size(8, 21);
+            this.blbNumOOS.TabIndex = 9;
+            this.blbNumOOS.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // bLabel39
+            // 
+            this.bLabel39.AutoSize = true;
+            this.bLabel39.BackColor = System.Drawing.Color.Transparent;
+            this.bLabel39.BssClass = "";
+            this.bLabel39.CustomTextAlign = "";
+            this.bLabel39.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bLabel39.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel39.ForeColor = System.Drawing.Color.Black;
+            this.bLabel39.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bLabel39.IsMultiLanguage = false;
+            this.bLabel39.Key = "";
+            this.bLabel39.Location = new System.Drawing.Point(13, 0);
+            this.bLabel39.Name = "bLabel39";
+            this.bLabel39.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel39.Size = new System.Drawing.Size(40, 21);
+            this.bLabel39.TabIndex = 0;
+            this.bLabel39.Text = "OOS ";
+            this.bLabel39.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // bLabel40
+            // 
+            this.bLabel40.BackColor = System.Drawing.Color.Transparent;
+            this.bLabel40.BssClass = "";
+            this.bLabel40.CustomTextAlign = "";
+            this.bLabel40.Dock = System.Windows.Forms.DockStyle.Left;
+            this.bLabel40.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel40.ForeColor = System.Drawing.Color.Black;
+            this.bLabel40.Image = global::BISTel.eSPC.Custom.Page.Properties.Resources.bullet_01;
+            this.bLabel40.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.bLabel40.IsMultiLanguage = true;
+            this.bLabel40.Key = "";
+            this.bLabel40.Location = new System.Drawing.Point(3, 0);
+            this.bLabel40.Name = "bLabel40";
+            this.bLabel40.Size = new System.Drawing.Size(10, 26);
+            this.bLabel40.TabIndex = 8;
             // 
             // panel54
             // 
@@ -1236,7 +1468,7 @@
             this.panel54.Location = new System.Drawing.Point(0, 302);
             this.panel54.Name = "panel54";
             this.panel54.Padding = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            this.panel54.Size = new System.Drawing.Size(222, 26);
+            this.panel54.Size = new System.Drawing.Size(190, 26);
             this.panel54.TabIndex = 126;
             // 
             // blbNumOOC
@@ -1251,10 +1483,10 @@
             this.blbNumOOC.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.blbNumOOC.IsMultiLanguage = false;
             this.blbNumOOC.Key = "";
-            this.blbNumOOC.Location = new System.Drawing.Point(212, 0);
+            this.blbNumOOC.Location = new System.Drawing.Point(182, 0);
             this.blbNumOOC.Name = "blbNumOOC";
-            this.blbNumOOC.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.blbNumOOC.Size = new System.Drawing.Size(10, 21);
+            this.blbNumOOC.Padding = new System.Windows.Forms.Padding(4);
+            this.blbNumOOC.Size = new System.Drawing.Size(8, 21);
             this.blbNumOOC.TabIndex = 9;
             this.blbNumOOC.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1270,10 +1502,10 @@
             this.bLabel2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel2.IsMultiLanguage = false;
             this.bLabel2.Key = "";
-            this.bLabel2.Location = new System.Drawing.Point(15, 0);
+            this.bLabel2.Location = new System.Drawing.Point(13, 0);
             this.bLabel2.Name = "bLabel2";
-            this.bLabel2.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel2.Size = new System.Drawing.Size(43, 21);
+            this.bLabel2.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel2.Size = new System.Drawing.Size(41, 21);
             this.bLabel2.TabIndex = 0;
             this.bLabel2.Text = "OOC ";
             this.bLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1292,7 +1524,7 @@
             this.bLabel19.Key = "";
             this.bLabel19.Location = new System.Drawing.Point(3, 0);
             this.bLabel19.Name = "bLabel19";
-            this.bLabel19.Size = new System.Drawing.Size(12, 26);
+            this.bLabel19.Size = new System.Drawing.Size(10, 26);
             this.bLabel19.TabIndex = 8;
             // 
             // bArrangePanel2
@@ -1310,7 +1542,7 @@
             this.bArrangePanel2.Padding_Left = 5;
             this.bArrangePanel2.Padding_Right = 5;
             this.bArrangePanel2.Padding_Top = 5;
-            this.bArrangePanel2.Size = new System.Drawing.Size(222, 24);
+            this.bArrangePanel2.Size = new System.Drawing.Size(190, 24);
             this.bArrangePanel2.Space = 5;
             this.bArrangePanel2.TabIndex = 124;
             this.bArrangePanel2.Title = "";
@@ -1324,7 +1556,7 @@
             this.panel35.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel35.Location = new System.Drawing.Point(3, 0);
             this.panel35.Name = "panel35";
-            this.panel35.Size = new System.Drawing.Size(219, 24);
+            this.panel35.Size = new System.Drawing.Size(187, 24);
             this.panel35.TabIndex = 4;
             // 
             // bbtnDisplayResult
@@ -1338,9 +1570,9 @@
             this.bbtnDisplayResult.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnDisplayResult.IsMultiLanguage = false;
             this.bbtnDisplayResult.Key = "";
-            this.bbtnDisplayResult.Location = new System.Drawing.Point(47, 0);
+            this.bbtnDisplayResult.Location = new System.Drawing.Point(40, 0);
             this.bbtnDisplayResult.Name = "bbtnDisplayResult";
-            this.bbtnDisplayResult.Size = new System.Drawing.Size(160, 24);
+            this.bbtnDisplayResult.Size = new System.Drawing.Size(137, 24);
             this.bbtnDisplayResult.TabIndex = 24;
             this.bbtnDisplayResult.Text = "Display result";
             this.bbtnDisplayResult.ToolTipText = "";
@@ -1354,16 +1586,16 @@
             this.panel53.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel53.Location = new System.Drawing.Point(0, 0);
             this.panel53.Name = "panel53";
-            this.panel53.Size = new System.Drawing.Size(47, 24);
+            this.panel53.Size = new System.Drawing.Size(40, 24);
             this.panel53.TabIndex = 30;
             // 
             // panel36
             // 
             this.panel36.BackColor = System.Drawing.Color.Transparent;
             this.panel36.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel36.Location = new System.Drawing.Point(207, 0);
+            this.panel36.Location = new System.Drawing.Point(177, 0);
             this.panel36.Name = "panel36";
-            this.panel36.Size = new System.Drawing.Size(12, 24);
+            this.panel36.Size = new System.Drawing.Size(10, 24);
             this.panel36.TabIndex = 25;
             // 
             // bapnlSave
@@ -1381,7 +1613,7 @@
             this.bapnlSave.Padding_Left = 5;
             this.bapnlSave.Padding_Right = 5;
             this.bapnlSave.Padding_Top = 5;
-            this.bapnlSave.Size = new System.Drawing.Size(222, 24);
+            this.bapnlSave.Size = new System.Drawing.Size(190, 24);
             this.bapnlSave.Space = 5;
             this.bapnlSave.TabIndex = 123;
             this.bapnlSave.Title = "";
@@ -1395,7 +1627,7 @@
             this.panel22.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel22.Location = new System.Drawing.Point(3, 0);
             this.panel22.Name = "panel22";
-            this.panel22.Size = new System.Drawing.Size(219, 24);
+            this.panel22.Size = new System.Drawing.Size(187, 24);
             this.panel22.TabIndex = 4;
             // 
             // bbtnSave
@@ -1409,9 +1641,9 @@
             this.bbtnSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnSave.IsMultiLanguage = false;
             this.bbtnSave.Key = "";
-            this.bbtnSave.Location = new System.Drawing.Point(47, 0);
+            this.bbtnSave.Location = new System.Drawing.Point(40, 0);
             this.bbtnSave.Name = "bbtnSave";
-            this.bbtnSave.Size = new System.Drawing.Size(160, 24);
+            this.bbtnSave.Size = new System.Drawing.Size(137, 24);
             this.bbtnSave.TabIndex = 24;
             this.bbtnSave.Text = "Save Spec/Control Limit";
             this.bbtnSave.ToolTipText = "";
@@ -1424,16 +1656,16 @@
             this.panel52.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel52.Location = new System.Drawing.Point(0, 0);
             this.panel52.Name = "panel52";
-            this.panel52.Size = new System.Drawing.Size(47, 24);
+            this.panel52.Size = new System.Drawing.Size(40, 24);
             this.panel52.TabIndex = 30;
             // 
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.Color.Transparent;
             this.panel4.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel4.Location = new System.Drawing.Point(207, 0);
+            this.panel4.Location = new System.Drawing.Point(177, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(12, 24);
+            this.panel4.Size = new System.Drawing.Size(10, 24);
             this.panel4.TabIndex = 25;
             // 
             // bapnlLCL
@@ -1453,7 +1685,7 @@
             this.bapnlLCL.Padding_Left = 5;
             this.bapnlLCL.Padding_Right = 5;
             this.bapnlLCL.Padding_Top = 5;
-            this.bapnlLCL.Size = new System.Drawing.Size(222, 20);
+            this.bapnlLCL.Size = new System.Drawing.Size(190, 20);
             this.bapnlLCL.Space = 5;
             this.bapnlLCL.TabIndex = 120;
             this.bapnlLCL.Title = "";
@@ -1463,9 +1695,9 @@
             this.panel20.BackColor = System.Drawing.Color.Transparent;
             this.panel20.Controls.Add(this.btxtLCL);
             this.panel20.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel20.Location = new System.Drawing.Point(67, 0);
+            this.panel20.Location = new System.Drawing.Point(58, 0);
             this.panel20.Name = "panel20";
-            this.panel20.Size = new System.Drawing.Size(143, 20);
+            this.panel20.Size = new System.Drawing.Size(122, 20);
             this.panel20.TabIndex = 4;
             // 
             // btxtLCL
@@ -1480,16 +1712,16 @@
             this.btxtLCL.Key = "";
             this.btxtLCL.Location = new System.Drawing.Point(0, 0);
             this.btxtLCL.Name = "btxtLCL";
-            this.btxtLCL.Size = new System.Drawing.Size(143, 21);
+            this.btxtLCL.Size = new System.Drawing.Size(122, 21);
             this.btxtLCL.TabIndex = 2;
             // 
             // panel19
             // 
             this.panel19.BackColor = System.Drawing.Color.Transparent;
             this.panel19.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel19.Location = new System.Drawing.Point(210, 0);
+            this.panel19.Location = new System.Drawing.Point(180, 0);
             this.panel19.Name = "panel19";
-            this.panel19.Size = new System.Drawing.Size(12, 20);
+            this.panel19.Size = new System.Drawing.Size(10, 20);
             this.panel19.TabIndex = 5;
             // 
             // panel21
@@ -1500,7 +1732,7 @@
             this.panel21.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel21.Location = new System.Drawing.Point(3, 0);
             this.panel21.Name = "panel21";
-            this.panel21.Size = new System.Drawing.Size(64, 20);
+            this.panel21.Size = new System.Drawing.Size(55, 20);
             this.panel21.TabIndex = 3;
             // 
             // bLabel10
@@ -1514,10 +1746,10 @@
             this.bLabel10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel10.IsMultiLanguage = false;
             this.bLabel10.Key = "";
-            this.bLabel10.Location = new System.Drawing.Point(12, 0);
+            this.bLabel10.Location = new System.Drawing.Point(10, 0);
             this.bLabel10.Name = "bLabel10";
-            this.bLabel10.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel10.Size = new System.Drawing.Size(52, 20);
+            this.bLabel10.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel10.Size = new System.Drawing.Size(45, 20);
             this.bLabel10.TabIndex = 0;
             this.bLabel10.Text = "LCL";
             this.bLabel10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1536,7 +1768,7 @@
             this.bLabel11.Key = "";
             this.bLabel11.Location = new System.Drawing.Point(0, 0);
             this.bLabel11.Name = "bLabel11";
-            this.bLabel11.Size = new System.Drawing.Size(12, 20);
+            this.bLabel11.Size = new System.Drawing.Size(10, 20);
             this.bLabel11.TabIndex = 8;
             // 
             // bapnlUCL
@@ -1556,7 +1788,7 @@
             this.bapnlUCL.Padding_Left = 5;
             this.bapnlUCL.Padding_Right = 5;
             this.bapnlUCL.Padding_Top = 5;
-            this.bapnlUCL.Size = new System.Drawing.Size(222, 20);
+            this.bapnlUCL.Size = new System.Drawing.Size(190, 20);
             this.bapnlUCL.Space = 5;
             this.bapnlUCL.TabIndex = 119;
             this.bapnlUCL.Title = "";
@@ -1566,9 +1798,9 @@
             this.panel17.BackColor = System.Drawing.Color.Transparent;
             this.panel17.Controls.Add(this.btxtUCL);
             this.panel17.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel17.Location = new System.Drawing.Point(67, 0);
+            this.panel17.Location = new System.Drawing.Point(58, 0);
             this.panel17.Name = "panel17";
-            this.panel17.Size = new System.Drawing.Size(143, 20);
+            this.panel17.Size = new System.Drawing.Size(122, 20);
             this.panel17.TabIndex = 4;
             // 
             // btxtUCL
@@ -1583,16 +1815,16 @@
             this.btxtUCL.Key = "";
             this.btxtUCL.Location = new System.Drawing.Point(0, 0);
             this.btxtUCL.Name = "btxtUCL";
-            this.btxtUCL.Size = new System.Drawing.Size(143, 21);
+            this.btxtUCL.Size = new System.Drawing.Size(122, 21);
             this.btxtUCL.TabIndex = 2;
             // 
             // panel16
             // 
             this.panel16.BackColor = System.Drawing.Color.Transparent;
             this.panel16.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel16.Location = new System.Drawing.Point(210, 0);
+            this.panel16.Location = new System.Drawing.Point(180, 0);
             this.panel16.Name = "panel16";
-            this.panel16.Size = new System.Drawing.Size(12, 20);
+            this.panel16.Size = new System.Drawing.Size(10, 20);
             this.panel16.TabIndex = 5;
             // 
             // panel18
@@ -1603,7 +1835,7 @@
             this.panel18.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel18.Location = new System.Drawing.Point(3, 0);
             this.panel18.Name = "panel18";
-            this.panel18.Size = new System.Drawing.Size(64, 20);
+            this.panel18.Size = new System.Drawing.Size(55, 20);
             this.panel18.TabIndex = 3;
             // 
             // bLabel7
@@ -1617,10 +1849,10 @@
             this.bLabel7.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel7.IsMultiLanguage = false;
             this.bLabel7.Key = "";
-            this.bLabel7.Location = new System.Drawing.Point(12, 0);
+            this.bLabel7.Location = new System.Drawing.Point(10, 0);
             this.bLabel7.Name = "bLabel7";
-            this.bLabel7.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel7.Size = new System.Drawing.Size(52, 20);
+            this.bLabel7.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel7.Size = new System.Drawing.Size(45, 20);
             this.bLabel7.TabIndex = 0;
             this.bLabel7.Text = "UCL";
             this.bLabel7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1639,7 +1871,7 @@
             this.bLabel8.Key = "";
             this.bLabel8.Location = new System.Drawing.Point(0, 0);
             this.bLabel8.Name = "bLabel8";
-            this.bLabel8.Size = new System.Drawing.Size(12, 20);
+            this.bLabel8.Size = new System.Drawing.Size(10, 20);
             this.bLabel8.TabIndex = 8;
             // 
             // bapnlLSL
@@ -1659,7 +1891,7 @@
             this.bapnlLSL.Padding_Left = 5;
             this.bapnlLSL.Padding_Right = 5;
             this.bapnlLSL.Padding_Top = 5;
-            this.bapnlLSL.Size = new System.Drawing.Size(222, 20);
+            this.bapnlLSL.Size = new System.Drawing.Size(190, 20);
             this.bapnlLSL.Space = 5;
             this.bapnlLSL.TabIndex = 118;
             this.bapnlLSL.Title = "";
@@ -1669,9 +1901,9 @@
             this.panel14.BackColor = System.Drawing.Color.Transparent;
             this.panel14.Controls.Add(this.btxtLSL);
             this.panel14.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel14.Location = new System.Drawing.Point(67, 0);
+            this.panel14.Location = new System.Drawing.Point(58, 0);
             this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(143, 20);
+            this.panel14.Size = new System.Drawing.Size(122, 20);
             this.panel14.TabIndex = 4;
             // 
             // btxtLSL
@@ -1686,7 +1918,7 @@
             this.btxtLSL.Key = "";
             this.btxtLSL.Location = new System.Drawing.Point(0, 0);
             this.btxtLSL.Name = "btxtLSL";
-            this.btxtLSL.Size = new System.Drawing.Size(143, 21);
+            this.btxtLSL.Size = new System.Drawing.Size(122, 21);
             this.btxtLSL.TabIndex = 2;
             this.btxtLSL.Validated += new System.EventHandler(this.btxt_Validated);
             // 
@@ -1694,9 +1926,9 @@
             // 
             this.panel13.BackColor = System.Drawing.Color.Transparent;
             this.panel13.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel13.Location = new System.Drawing.Point(210, 0);
+            this.panel13.Location = new System.Drawing.Point(180, 0);
             this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(12, 20);
+            this.panel13.Size = new System.Drawing.Size(10, 20);
             this.panel13.TabIndex = 5;
             // 
             // panel15
@@ -1707,7 +1939,7 @@
             this.panel15.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel15.Location = new System.Drawing.Point(3, 0);
             this.panel15.Name = "panel15";
-            this.panel15.Size = new System.Drawing.Size(64, 20);
+            this.panel15.Size = new System.Drawing.Size(55, 20);
             this.panel15.TabIndex = 3;
             // 
             // bLabel5
@@ -1721,10 +1953,10 @@
             this.bLabel5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel5.IsMultiLanguage = false;
             this.bLabel5.Key = "";
-            this.bLabel5.Location = new System.Drawing.Point(12, 0);
+            this.bLabel5.Location = new System.Drawing.Point(10, 0);
             this.bLabel5.Name = "bLabel5";
-            this.bLabel5.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel5.Size = new System.Drawing.Size(52, 20);
+            this.bLabel5.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel5.Size = new System.Drawing.Size(45, 20);
             this.bLabel5.TabIndex = 0;
             this.bLabel5.Text = "LSL";
             this.bLabel5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1743,7 +1975,7 @@
             this.bLabel6.Key = "";
             this.bLabel6.Location = new System.Drawing.Point(0, 0);
             this.bLabel6.Name = "bLabel6";
-            this.bLabel6.Size = new System.Drawing.Size(12, 20);
+            this.bLabel6.Size = new System.Drawing.Size(10, 20);
             this.bLabel6.TabIndex = 8;
             // 
             // bapnlTarget
@@ -1763,7 +1995,7 @@
             this.bapnlTarget.Padding_Left = 5;
             this.bapnlTarget.Padding_Right = 5;
             this.bapnlTarget.Padding_Top = 5;
-            this.bapnlTarget.Size = new System.Drawing.Size(222, 20);
+            this.bapnlTarget.Size = new System.Drawing.Size(190, 20);
             this.bapnlTarget.Space = 5;
             this.bapnlTarget.TabIndex = 117;
             this.bapnlTarget.Title = "";
@@ -1773,9 +2005,9 @@
             this.panel55.BackColor = System.Drawing.Color.Transparent;
             this.panel55.Controls.Add(this.btxtTarget);
             this.panel55.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel55.Location = new System.Drawing.Point(67, 0);
+            this.panel55.Location = new System.Drawing.Point(58, 0);
             this.panel55.Name = "panel55";
-            this.panel55.Size = new System.Drawing.Size(143, 20);
+            this.panel55.Size = new System.Drawing.Size(122, 20);
             this.panel55.TabIndex = 4;
             // 
             // btxtTarget
@@ -1790,7 +2022,7 @@
             this.btxtTarget.Key = "";
             this.btxtTarget.Location = new System.Drawing.Point(0, 0);
             this.btxtTarget.Name = "btxtTarget";
-            this.btxtTarget.Size = new System.Drawing.Size(143, 21);
+            this.btxtTarget.Size = new System.Drawing.Size(122, 21);
             this.btxtTarget.TabIndex = 2;
             this.btxtTarget.Validated += new System.EventHandler(this.btxt_Validated);
             // 
@@ -1798,9 +2030,9 @@
             // 
             this.panel59.BackColor = System.Drawing.Color.Transparent;
             this.panel59.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel59.Location = new System.Drawing.Point(210, 0);
+            this.panel59.Location = new System.Drawing.Point(180, 0);
             this.panel59.Name = "panel59";
-            this.panel59.Size = new System.Drawing.Size(12, 20);
+            this.panel59.Size = new System.Drawing.Size(10, 20);
             this.panel59.TabIndex = 5;
             // 
             // panel60
@@ -1811,7 +2043,7 @@
             this.panel60.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel60.Location = new System.Drawing.Point(3, 0);
             this.panel60.Name = "panel60";
-            this.panel60.Size = new System.Drawing.Size(64, 20);
+            this.panel60.Size = new System.Drawing.Size(55, 20);
             this.panel60.TabIndex = 3;
             // 
             // bLabel25
@@ -1825,10 +2057,10 @@
             this.bLabel25.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel25.IsMultiLanguage = false;
             this.bLabel25.Key = "";
-            this.bLabel25.Location = new System.Drawing.Point(12, 0);
+            this.bLabel25.Location = new System.Drawing.Point(10, 0);
             this.bLabel25.Name = "bLabel25";
-            this.bLabel25.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel25.Size = new System.Drawing.Size(52, 20);
+            this.bLabel25.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel25.Size = new System.Drawing.Size(45, 20);
             this.bLabel25.TabIndex = 0;
             this.bLabel25.Text = "Target";
             this.bLabel25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1847,7 +2079,7 @@
             this.bLabel26.Key = "";
             this.bLabel26.Location = new System.Drawing.Point(0, 0);
             this.bLabel26.Name = "bLabel26";
-            this.bLabel26.Size = new System.Drawing.Size(12, 20);
+            this.bLabel26.Size = new System.Drawing.Size(10, 20);
             this.bLabel26.TabIndex = 8;
             // 
             // bapnlUSL
@@ -1867,7 +2099,7 @@
             this.bapnlUSL.Padding_Left = 5;
             this.bapnlUSL.Padding_Right = 5;
             this.bapnlUSL.Padding_Top = 5;
-            this.bapnlUSL.Size = new System.Drawing.Size(222, 20);
+            this.bapnlUSL.Size = new System.Drawing.Size(190, 20);
             this.bapnlUSL.Space = 5;
             this.bapnlUSL.TabIndex = 116;
             this.bapnlUSL.Title = "";
@@ -1877,9 +2109,9 @@
             this.panel11.BackColor = System.Drawing.Color.Transparent;
             this.panel11.Controls.Add(this.btxtUSL);
             this.panel11.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel11.Location = new System.Drawing.Point(67, 0);
+            this.panel11.Location = new System.Drawing.Point(58, 0);
             this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(143, 20);
+            this.panel11.Size = new System.Drawing.Size(122, 20);
             this.panel11.TabIndex = 4;
             // 
             // btxtUSL
@@ -1894,7 +2126,7 @@
             this.btxtUSL.Key = "";
             this.btxtUSL.Location = new System.Drawing.Point(0, 0);
             this.btxtUSL.Name = "btxtUSL";
-            this.btxtUSL.Size = new System.Drawing.Size(143, 21);
+            this.btxtUSL.Size = new System.Drawing.Size(122, 21);
             this.btxtUSL.TabIndex = 2;
             this.btxtUSL.Validated += new System.EventHandler(this.btxt_Validated);
             // 
@@ -1902,9 +2134,9 @@
             // 
             this.panel10.BackColor = System.Drawing.Color.Transparent;
             this.panel10.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel10.Location = new System.Drawing.Point(210, 0);
+            this.panel10.Location = new System.Drawing.Point(180, 0);
             this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(12, 20);
+            this.panel10.Size = new System.Drawing.Size(10, 20);
             this.panel10.TabIndex = 5;
             // 
             // panel12
@@ -1915,7 +2147,7 @@
             this.panel12.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel12.Location = new System.Drawing.Point(3, 0);
             this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(64, 20);
+            this.panel12.Size = new System.Drawing.Size(55, 20);
             this.panel12.TabIndex = 3;
             // 
             // bLabel3
@@ -1929,10 +2161,10 @@
             this.bLabel3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel3.IsMultiLanguage = false;
             this.bLabel3.Key = "";
-            this.bLabel3.Location = new System.Drawing.Point(12, 0);
+            this.bLabel3.Location = new System.Drawing.Point(10, 0);
             this.bLabel3.Name = "bLabel3";
-            this.bLabel3.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel3.Size = new System.Drawing.Size(52, 20);
+            this.bLabel3.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel3.Size = new System.Drawing.Size(45, 20);
             this.bLabel3.TabIndex = 0;
             this.bLabel3.Text = "USL";
             this.bLabel3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1951,7 +2183,7 @@
             this.bLabel4.Key = "";
             this.bLabel4.Location = new System.Drawing.Point(0, 0);
             this.bLabel4.Name = "bLabel4";
-            this.bLabel4.Size = new System.Drawing.Size(12, 20);
+            this.bLabel4.Size = new System.Drawing.Size(10, 20);
             this.bLabel4.TabIndex = 8;
             // 
             // bapnlSTD
@@ -1971,7 +2203,7 @@
             this.bapnlSTD.Padding_Left = 5;
             this.bapnlSTD.Padding_Right = 5;
             this.bapnlSTD.Padding_Top = 5;
-            this.bapnlSTD.Size = new System.Drawing.Size(222, 20);
+            this.bapnlSTD.Size = new System.Drawing.Size(190, 20);
             this.bapnlSTD.Space = 5;
             this.bapnlSTD.TabIndex = 122;
             this.bapnlSTD.Title = "";
@@ -1981,9 +2213,9 @@
             this.panel28.BackColor = System.Drawing.Color.Transparent;
             this.panel28.Controls.Add(this.btxtSTD);
             this.panel28.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel28.Location = new System.Drawing.Point(67, 0);
+            this.panel28.Location = new System.Drawing.Point(58, 0);
             this.panel28.Name = "panel28";
-            this.panel28.Size = new System.Drawing.Size(143, 20);
+            this.panel28.Size = new System.Drawing.Size(122, 20);
             this.panel28.TabIndex = 4;
             // 
             // btxtSTD
@@ -1999,16 +2231,16 @@
             this.btxtSTD.Location = new System.Drawing.Point(0, 0);
             this.btxtSTD.Name = "btxtSTD";
             this.btxtSTD.ReadOnly = true;
-            this.btxtSTD.Size = new System.Drawing.Size(143, 21);
+            this.btxtSTD.Size = new System.Drawing.Size(122, 21);
             this.btxtSTD.TabIndex = 2;
             // 
             // panel29
             // 
             this.panel29.BackColor = System.Drawing.Color.Transparent;
             this.panel29.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel29.Location = new System.Drawing.Point(210, 0);
+            this.panel29.Location = new System.Drawing.Point(180, 0);
             this.panel29.Name = "panel29";
-            this.panel29.Size = new System.Drawing.Size(12, 20);
+            this.panel29.Size = new System.Drawing.Size(10, 20);
             this.panel29.TabIndex = 5;
             // 
             // panel30
@@ -2019,7 +2251,7 @@
             this.panel30.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel30.Location = new System.Drawing.Point(3, 0);
             this.panel30.Name = "panel30";
-            this.panel30.Size = new System.Drawing.Size(64, 20);
+            this.panel30.Size = new System.Drawing.Size(55, 20);
             this.panel30.TabIndex = 3;
             // 
             // bLabel14
@@ -2033,10 +2265,10 @@
             this.bLabel14.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel14.IsMultiLanguage = false;
             this.bLabel14.Key = "";
-            this.bLabel14.Location = new System.Drawing.Point(12, 0);
+            this.bLabel14.Location = new System.Drawing.Point(10, 0);
             this.bLabel14.Name = "bLabel14";
-            this.bLabel14.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel14.Size = new System.Drawing.Size(52, 20);
+            this.bLabel14.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel14.Size = new System.Drawing.Size(45, 20);
             this.bLabel14.TabIndex = 0;
             this.bLabel14.Text = "STD";
             this.bLabel14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2055,7 +2287,7 @@
             this.bLabel15.Key = "";
             this.bLabel15.Location = new System.Drawing.Point(0, 0);
             this.bLabel15.Name = "bLabel15";
-            this.bLabel15.Size = new System.Drawing.Size(12, 20);
+            this.bLabel15.Size = new System.Drawing.Size(10, 20);
             this.bLabel15.TabIndex = 8;
             // 
             // bapnlAvg
@@ -2075,7 +2307,7 @@
             this.bapnlAvg.Padding_Left = 5;
             this.bapnlAvg.Padding_Right = 5;
             this.bapnlAvg.Padding_Top = 5;
-            this.bapnlAvg.Size = new System.Drawing.Size(222, 20);
+            this.bapnlAvg.Size = new System.Drawing.Size(190, 20);
             this.bapnlAvg.Space = 5;
             this.bapnlAvg.TabIndex = 121;
             this.bapnlAvg.Title = "";
@@ -2085,9 +2317,9 @@
             this.panel25.BackColor = System.Drawing.Color.Transparent;
             this.panel25.Controls.Add(this.btxtAvg);
             this.panel25.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel25.Location = new System.Drawing.Point(67, 0);
+            this.panel25.Location = new System.Drawing.Point(58, 0);
             this.panel25.Name = "panel25";
-            this.panel25.Size = new System.Drawing.Size(143, 20);
+            this.panel25.Size = new System.Drawing.Size(122, 20);
             this.panel25.TabIndex = 4;
             // 
             // btxtAvg
@@ -2103,16 +2335,16 @@
             this.btxtAvg.Location = new System.Drawing.Point(0, 0);
             this.btxtAvg.Name = "btxtAvg";
             this.btxtAvg.ReadOnly = true;
-            this.btxtAvg.Size = new System.Drawing.Size(143, 21);
+            this.btxtAvg.Size = new System.Drawing.Size(122, 21);
             this.btxtAvg.TabIndex = 2;
             // 
             // panel26
             // 
             this.panel26.BackColor = System.Drawing.Color.Transparent;
             this.panel26.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel26.Location = new System.Drawing.Point(210, 0);
+            this.panel26.Location = new System.Drawing.Point(180, 0);
             this.panel26.Name = "panel26";
-            this.panel26.Size = new System.Drawing.Size(12, 20);
+            this.panel26.Size = new System.Drawing.Size(10, 20);
             this.panel26.TabIndex = 5;
             // 
             // panel27
@@ -2123,7 +2355,7 @@
             this.panel27.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel27.Location = new System.Drawing.Point(3, 0);
             this.panel27.Name = "panel27";
-            this.panel27.Size = new System.Drawing.Size(64, 20);
+            this.panel27.Size = new System.Drawing.Size(55, 20);
             this.panel27.TabIndex = 3;
             // 
             // bLabel12
@@ -2137,10 +2369,10 @@
             this.bLabel12.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel12.IsMultiLanguage = false;
             this.bLabel12.Key = "";
-            this.bLabel12.Location = new System.Drawing.Point(12, 0);
+            this.bLabel12.Location = new System.Drawing.Point(10, 0);
             this.bLabel12.Name = "bLabel12";
-            this.bLabel12.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.bLabel12.Size = new System.Drawing.Size(52, 20);
+            this.bLabel12.Padding = new System.Windows.Forms.Padding(4);
+            this.bLabel12.Size = new System.Drawing.Size(45, 20);
             this.bLabel12.TabIndex = 0;
             this.bLabel12.Text = "AVG";
             this.bLabel12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2159,7 +2391,7 @@
             this.bLabel13.Key = "";
             this.bLabel13.Location = new System.Drawing.Point(0, 0);
             this.bLabel13.Name = "bLabel13";
-            this.bLabel13.Size = new System.Drawing.Size(12, 20);
+            this.bLabel13.Size = new System.Drawing.Size(10, 20);
             this.bLabel13.TabIndex = 8;
             // 
             // bapnlButton
@@ -2177,7 +2409,7 @@
             this.bapnlButton.Padding_Left = 5;
             this.bapnlButton.Padding_Right = 5;
             this.bapnlButton.Padding_Top = 5;
-            this.bapnlButton.Size = new System.Drawing.Size(222, 24);
+            this.bapnlButton.Size = new System.Drawing.Size(190, 24);
             this.bapnlButton.Space = 5;
             this.bapnlButton.TabIndex = 115;
             this.bapnlButton.Title = "";
@@ -2191,7 +2423,7 @@
             this.panel7.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel7.Location = new System.Drawing.Point(3, 0);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(219, 24);
+            this.panel7.Size = new System.Drawing.Size(187, 24);
             this.panel7.TabIndex = 4;
             // 
             // bbtnCalculation
@@ -2205,11 +2437,11 @@
             this.bbtnCalculation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnCalculation.IsMultiLanguage = false;
             this.bbtnCalculation.Key = "";
-            this.bbtnCalculation.Location = new System.Drawing.Point(47, 0);
+            this.bbtnCalculation.Location = new System.Drawing.Point(10, 0);
             this.bbtnCalculation.Name = "bbtnCalculation";
-            this.bbtnCalculation.Size = new System.Drawing.Size(160, 24);
+            this.bbtnCalculation.Size = new System.Drawing.Size(167, 24);
             this.bbtnCalculation.TabIndex = 24;
-            this.bbtnCalculation.Text = "Calculate Control Limit";
+            this.bbtnCalculation.Text = "Calculate Spec/Control Limit";
             this.bbtnCalculation.ToolTipText = "";
             this.bbtnCalculation.UseVisualStyleBackColor = true;
             this.bbtnCalculation.Click += new System.EventHandler(this.bbtnCalculation_Click);
@@ -2220,16 +2452,16 @@
             this.panel37.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel37.Location = new System.Drawing.Point(0, 0);
             this.panel37.Name = "panel37";
-            this.panel37.Size = new System.Drawing.Size(47, 24);
+            this.panel37.Size = new System.Drawing.Size(10, 24);
             this.panel37.TabIndex = 29;
             // 
             // panel23
             // 
             this.panel23.BackColor = System.Drawing.Color.Transparent;
             this.panel23.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel23.Location = new System.Drawing.Point(207, 0);
+            this.panel23.Location = new System.Drawing.Point(177, 0);
             this.panel23.Name = "panel23";
-            this.panel23.Size = new System.Drawing.Size(12, 24);
+            this.panel23.Size = new System.Drawing.Size(10, 24);
             this.panel23.TabIndex = 26;
             // 
             // bapnlSidedOption
@@ -2249,7 +2481,7 @@
             this.bapnlSidedOption.Padding_Left = 5;
             this.bapnlSidedOption.Padding_Right = 5;
             this.bapnlSidedOption.Padding_Top = 5;
-            this.bapnlSidedOption.Size = new System.Drawing.Size(222, 20);
+            this.bapnlSidedOption.Size = new System.Drawing.Size(190, 20);
             this.bapnlSidedOption.Space = 5;
             this.bapnlSidedOption.TabIndex = 127;
             this.bapnlSidedOption.Title = "";
@@ -2259,9 +2491,9 @@
             this.panel63.BackColor = System.Drawing.Color.Transparent;
             this.panel63.Controls.Add(this.bcboSidedOption);
             this.panel63.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel63.Location = new System.Drawing.Point(123, 0);
+            this.panel63.Location = new System.Drawing.Point(106, 0);
             this.panel63.Name = "panel63";
-            this.panel63.Size = new System.Drawing.Size(87, 20);
+            this.panel63.Size = new System.Drawing.Size(74, 20);
             this.panel63.TabIndex = 4;
             // 
             // bcboSidedOption
@@ -2280,16 +2512,16 @@
             this.bcboSidedOption.Location = new System.Drawing.Point(0, 0);
             this.bcboSidedOption.Margin = new System.Windows.Forms.Padding(0);
             this.bcboSidedOption.Name = "bcboSidedOption";
-            this.bcboSidedOption.Size = new System.Drawing.Size(87, 20);
+            this.bcboSidedOption.Size = new System.Drawing.Size(74, 20);
             this.bcboSidedOption.TabIndex = 9;
             // 
             // panel64
             // 
             this.panel64.BackColor = System.Drawing.Color.Transparent;
             this.panel64.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel64.Location = new System.Drawing.Point(210, 0);
+            this.panel64.Location = new System.Drawing.Point(180, 0);
             this.panel64.Name = "panel64";
-            this.panel64.Size = new System.Drawing.Size(12, 20);
+            this.panel64.Size = new System.Drawing.Size(10, 20);
             this.panel64.TabIndex = 5;
             // 
             // panel65
@@ -2301,7 +2533,7 @@
             this.panel65.Location = new System.Drawing.Point(3, 0);
             this.panel65.Margin = new System.Windows.Forms.Padding(0);
             this.panel65.Name = "panel65";
-            this.panel65.Size = new System.Drawing.Size(120, 20);
+            this.panel65.Size = new System.Drawing.Size(103, 20);
             this.panel65.TabIndex = 3;
             // 
             // blblSidedOption
@@ -2315,10 +2547,10 @@
             this.blblSidedOption.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.blblSidedOption.IsMultiLanguage = false;
             this.blblSidedOption.Key = "";
-            this.blblSidedOption.Location = new System.Drawing.Point(12, 0);
+            this.blblSidedOption.Location = new System.Drawing.Point(10, 0);
             this.blblSidedOption.Name = "blblSidedOption";
-            this.blblSidedOption.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.blblSidedOption.Size = new System.Drawing.Size(108, 20);
+            this.blblSidedOption.Padding = new System.Windows.Forms.Padding(4);
+            this.blblSidedOption.Size = new System.Drawing.Size(93, 20);
             this.blblSidedOption.TabIndex = 0;
             this.blblSidedOption.Text = "Calculation Sided";
             this.blblSidedOption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2337,7 +2569,7 @@
             this.bLabel30.Key = "";
             this.bLabel30.Location = new System.Drawing.Point(0, 0);
             this.bLabel30.Name = "bLabel30";
-            this.bLabel30.Size = new System.Drawing.Size(12, 20);
+            this.bLabel30.Size = new System.Drawing.Size(10, 20);
             this.bLabel30.TabIndex = 8;
             // 
             // bapnlSigma
@@ -2357,7 +2589,7 @@
             this.bapnlSigma.Padding_Left = 5;
             this.bapnlSigma.Padding_Right = 5;
             this.bapnlSigma.Padding_Top = 5;
-            this.bapnlSigma.Size = new System.Drawing.Size(222, 20);
+            this.bapnlSigma.Size = new System.Drawing.Size(190, 20);
             this.bapnlSigma.Space = 5;
             this.bapnlSigma.TabIndex = 114;
             this.bapnlSigma.Title = "";
@@ -2365,35 +2597,124 @@
             // panel6
             // 
             this.panel6.BackColor = System.Drawing.Color.Transparent;
-            this.panel6.Controls.Add(this.btxtSigma);
+            this.panel6.Controls.Add(this.tableLayoutPanel2);
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel6.Location = new System.Drawing.Point(67, 0);
+            this.panel6.Location = new System.Drawing.Point(58, 0);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(143, 20);
+            this.panel6.Size = new System.Drawing.Size(122, 20);
             this.panel6.TabIndex = 4;
             // 
-            // btxtSigma
+            // tableLayoutPanel2
             // 
-            this.btxtSigma.BackColor = System.Drawing.SystemColors.Window;
-            this.btxtSigma.BssClass = "";
-            this.btxtSigma.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btxtSigma.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.btxtSigma.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btxtSigma.InputDataType = BISTel.PeakPerformance.Client.BISTelControl.BTextBox.InputType.String;
-            this.btxtSigma.IsMultiLanguage = true;
-            this.btxtSigma.Key = "";
-            this.btxtSigma.Location = new System.Drawing.Point(0, 0);
-            this.btxtSigma.Name = "btxtSigma";
-            this.btxtSigma.Size = new System.Drawing.Size(143, 21);
-            this.btxtSigma.TabIndex = 2;
+            this.tableLayoutPanel2.ColumnCount = 2;
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.Controls.Add(this.panel68, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.panel69, 1, 0);
+            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
+            this.tableLayoutPanel2.RowCount = 1;
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(122, 20);
+            this.tableLayoutPanel2.TabIndex = 12;
+            // 
+            // panel68
+            // 
+            this.panel68.Controls.Add(this.btxtCSigma);
+            this.panel68.Controls.Add(this.bLabel36);
+            this.panel68.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel68.Location = new System.Drawing.Point(0, 0);
+            this.panel68.Margin = new System.Windows.Forms.Padding(0);
+            this.panel68.Name = "panel68";
+            this.panel68.Size = new System.Drawing.Size(61, 20);
+            this.panel68.TabIndex = 1;
+            // 
+            // btxtCSigma
+            // 
+            this.btxtCSigma.BackColor = System.Drawing.SystemColors.Window;
+            this.btxtCSigma.BssClass = "";
+            this.btxtCSigma.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btxtCSigma.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.btxtCSigma.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btxtCSigma.InputDataType = BISTel.PeakPerformance.Client.BISTelControl.BTextBox.InputType.String;
+            this.btxtCSigma.IsMultiLanguage = true;
+            this.btxtCSigma.Key = "";
+            this.btxtCSigma.Location = new System.Drawing.Point(12, 0);
+            this.btxtCSigma.Name = "btxtCSigma";
+            this.btxtCSigma.Size = new System.Drawing.Size(49, 21);
+            this.btxtCSigma.TabIndex = 13;
+            // 
+            // bLabel36
+            // 
+            this.bLabel36.BackColor = System.Drawing.Color.Transparent;
+            this.bLabel36.BssClass = "";
+            this.bLabel36.CustomTextAlign = "";
+            this.bLabel36.Dock = System.Windows.Forms.DockStyle.Left;
+            this.bLabel36.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel36.ForeColor = System.Drawing.Color.Black;
+            this.bLabel36.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bLabel36.IsMultiLanguage = false;
+            this.bLabel36.Key = "";
+            this.bLabel36.Location = new System.Drawing.Point(0, 0);
+            this.bLabel36.Name = "bLabel36";
+            this.bLabel36.Size = new System.Drawing.Size(12, 20);
+            this.bLabel36.TabIndex = 12;
+            this.bLabel36.Text = "C";
+            this.bLabel36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel69
+            // 
+            this.panel69.Controls.Add(this.btxtSSigma);
+            this.panel69.Controls.Add(this.bLabel37);
+            this.panel69.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel69.Location = new System.Drawing.Point(61, 0);
+            this.panel69.Margin = new System.Windows.Forms.Padding(0);
+            this.panel69.Name = "panel69";
+            this.panel69.Size = new System.Drawing.Size(61, 20);
+            this.panel69.TabIndex = 0;
+            // 
+            // btxtSSigma
+            // 
+            this.btxtSSigma.BackColor = System.Drawing.SystemColors.Window;
+            this.btxtSSigma.BssClass = "";
+            this.btxtSSigma.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btxtSSigma.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.btxtSSigma.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btxtSSigma.InputDataType = BISTel.PeakPerformance.Client.BISTelControl.BTextBox.InputType.String;
+            this.btxtSSigma.IsMultiLanguage = true;
+            this.btxtSSigma.Key = "";
+            this.btxtSSigma.Location = new System.Drawing.Point(12, 0);
+            this.btxtSSigma.Name = "btxtSSigma";
+            this.btxtSSigma.Size = new System.Drawing.Size(49, 21);
+            this.btxtSSigma.TabIndex = 14;
+            // 
+            // bLabel37
+            // 
+            this.bLabel37.BackColor = System.Drawing.Color.Transparent;
+            this.bLabel37.BssClass = "";
+            this.bLabel37.CustomTextAlign = "";
+            this.bLabel37.Dock = System.Windows.Forms.DockStyle.Left;
+            this.bLabel37.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel37.ForeColor = System.Drawing.Color.Black;
+            this.bLabel37.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bLabel37.IsMultiLanguage = false;
+            this.bLabel37.Key = "";
+            this.bLabel37.Location = new System.Drawing.Point(0, 0);
+            this.bLabel37.Name = "bLabel37";
+            this.bLabel37.Size = new System.Drawing.Size(12, 20);
+            this.bLabel37.TabIndex = 12;
+            this.bLabel37.Text = "S";
+            this.bLabel37.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panel9
             // 
             this.panel9.BackColor = System.Drawing.Color.Transparent;
             this.panel9.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel9.Location = new System.Drawing.Point(210, 0);
+            this.panel9.Location = new System.Drawing.Point(180, 0);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(12, 20);
+            this.panel9.Size = new System.Drawing.Size(10, 20);
             this.panel9.TabIndex = 5;
             // 
             // panel8
@@ -2404,7 +2725,7 @@
             this.panel8.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel8.Location = new System.Drawing.Point(3, 0);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(64, 20);
+            this.panel8.Size = new System.Drawing.Size(55, 20);
             this.panel8.TabIndex = 3;
             // 
             // blblLabel
@@ -2418,10 +2739,10 @@
             this.blblLabel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.blblLabel.IsMultiLanguage = false;
             this.blblLabel.Key = "";
-            this.blblLabel.Location = new System.Drawing.Point(12, 0);
+            this.blblLabel.Location = new System.Drawing.Point(10, 0);
             this.blblLabel.Name = "blblLabel";
-            this.blblLabel.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.blblLabel.Size = new System.Drawing.Size(52, 20);
+            this.blblLabel.Padding = new System.Windows.Forms.Padding(4);
+            this.blblLabel.Size = new System.Drawing.Size(45, 20);
             this.blblLabel.TabIndex = 0;
             this.blblLabel.Text = "Value";
             this.blblLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2440,7 +2761,7 @@
             this.blblbullet01.Key = "";
             this.blblbullet01.Location = new System.Drawing.Point(0, 0);
             this.blblbullet01.Name = "blblbullet01";
-            this.blblbullet01.Size = new System.Drawing.Size(12, 20);
+            this.blblbullet01.Size = new System.Drawing.Size(10, 20);
             this.blblbullet01.TabIndex = 8;
             // 
             // bAPnlOption
@@ -2460,7 +2781,7 @@
             this.bAPnlOption.Padding_Left = 5;
             this.bAPnlOption.Padding_Right = 5;
             this.bAPnlOption.Padding_Top = 5;
-            this.bAPnlOption.Size = new System.Drawing.Size(222, 20);
+            this.bAPnlOption.Size = new System.Drawing.Size(190, 20);
             this.bAPnlOption.Space = 5;
             this.bAPnlOption.TabIndex = 125;
             this.bAPnlOption.Title = "";
@@ -2468,39 +2789,132 @@
             // panel56
             // 
             this.panel56.BackColor = System.Drawing.Color.Transparent;
-            this.panel56.Controls.Add(this.bcboOptionList);
+            this.panel56.Controls.Add(this.tableLayoutPanel1);
             this.panel56.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel56.Location = new System.Drawing.Point(67, 0);
+            this.panel56.Location = new System.Drawing.Point(58, 0);
             this.panel56.Name = "panel56";
-            this.panel56.Size = new System.Drawing.Size(143, 20);
+            this.panel56.Size = new System.Drawing.Size(122, 20);
             this.panel56.TabIndex = 4;
             // 
-            // bcboOptionList
+            // tableLayoutPanel1
             // 
-            this.bcboOptionList.AutoDropDownWidth = true;
-            this.bcboOptionList.BssClass = "";
-            this.bcboOptionList.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.bcboOptionList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.bcboOptionList.FormattingEnabled = true;
-            this.bcboOptionList.IsMultiLanguage = true;
-            this.bcboOptionList.Items.AddRange(new object[] {
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Controls.Add(this.panel67, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.panel66, 1, 0);
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 1;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(122, 20);
+            this.tableLayoutPanel1.TabIndex = 11;
+            // 
+            // panel67
+            // 
+            this.panel67.Controls.Add(this.bcboCOptionList);
+            this.panel67.Controls.Add(this.bLabel35);
+            this.panel67.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel67.Location = new System.Drawing.Point(0, 0);
+            this.panel67.Margin = new System.Windows.Forms.Padding(0);
+            this.panel67.Name = "panel67";
+            this.panel67.Size = new System.Drawing.Size(61, 20);
+            this.panel67.TabIndex = 1;
+            // 
+            // bcboCOptionList
+            // 
+            this.bcboCOptionList.AutoDropDownWidth = true;
+            this.bcboCOptionList.BssClass = "";
+            this.bcboCOptionList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bcboCOptionList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.bcboCOptionList.FormattingEnabled = true;
+            this.bcboCOptionList.IsMultiLanguage = true;
+            this.bcboCOptionList.Items.AddRange(new object[] {
             "SIGMA",
             "%",
             "CONSTANT"});
-            this.bcboOptionList.Key = "";
-            this.bcboOptionList.Location = new System.Drawing.Point(0, 0);
-            this.bcboOptionList.Margin = new System.Windows.Forms.Padding(0);
-            this.bcboOptionList.Name = "bcboOptionList";
-            this.bcboOptionList.Size = new System.Drawing.Size(143, 20);
-            this.bcboOptionList.TabIndex = 9;
+            this.bcboCOptionList.Key = "";
+            this.bcboCOptionList.Location = new System.Drawing.Point(12, 0);
+            this.bcboCOptionList.Margin = new System.Windows.Forms.Padding(0);
+            this.bcboCOptionList.Name = "bcboCOptionList";
+            this.bcboCOptionList.Size = new System.Drawing.Size(49, 20);
+            this.bcboCOptionList.TabIndex = 13;
+            // 
+            // bLabel35
+            // 
+            this.bLabel35.BackColor = System.Drawing.Color.Transparent;
+            this.bLabel35.BssClass = "";
+            this.bLabel35.CustomTextAlign = "";
+            this.bLabel35.Dock = System.Windows.Forms.DockStyle.Left;
+            this.bLabel35.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel35.ForeColor = System.Drawing.Color.Black;
+            this.bLabel35.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bLabel35.IsMultiLanguage = false;
+            this.bLabel35.Key = "";
+            this.bLabel35.Location = new System.Drawing.Point(0, 0);
+            this.bLabel35.Name = "bLabel35";
+            this.bLabel35.Size = new System.Drawing.Size(12, 20);
+            this.bLabel35.TabIndex = 12;
+            this.bLabel35.Text = "C";
+            this.bLabel35.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel66
+            // 
+            this.panel66.Controls.Add(this.bcboSOptionList);
+            this.panel66.Controls.Add(this.bLabel18);
+            this.panel66.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel66.Location = new System.Drawing.Point(61, 0);
+            this.panel66.Margin = new System.Windows.Forms.Padding(0);
+            this.panel66.Name = "panel66";
+            this.panel66.Size = new System.Drawing.Size(61, 20);
+            this.panel66.TabIndex = 0;
+            // 
+            // bcboSOptionList
+            // 
+            this.bcboSOptionList.AutoDropDownWidth = true;
+            this.bcboSOptionList.BssClass = "";
+            this.bcboSOptionList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bcboSOptionList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.bcboSOptionList.FormattingEnabled = true;
+            this.bcboSOptionList.IsMultiLanguage = true;
+            this.bcboSOptionList.Items.AddRange(new object[] {
+            "SIGMA",
+            "%",
+            "CONSTANT"});
+            this.bcboSOptionList.Key = "";
+            this.bcboSOptionList.Location = new System.Drawing.Point(12, 0);
+            this.bcboSOptionList.Margin = new System.Windows.Forms.Padding(0);
+            this.bcboSOptionList.Name = "bcboSOptionList";
+            this.bcboSOptionList.Size = new System.Drawing.Size(49, 20);
+            this.bcboSOptionList.TabIndex = 14;
+            // 
+            // bLabel18
+            // 
+            this.bLabel18.BackColor = System.Drawing.Color.Transparent;
+            this.bLabel18.BssClass = "";
+            this.bLabel18.CustomTextAlign = "";
+            this.bLabel18.Dock = System.Windows.Forms.DockStyle.Left;
+            this.bLabel18.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel18.ForeColor = System.Drawing.Color.Black;
+            this.bLabel18.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bLabel18.IsMultiLanguage = false;
+            this.bLabel18.Key = "";
+            this.bLabel18.Location = new System.Drawing.Point(0, 0);
+            this.bLabel18.Name = "bLabel18";
+            this.bLabel18.Size = new System.Drawing.Size(12, 20);
+            this.bLabel18.TabIndex = 12;
+            this.bLabel18.Text = "S";
+            this.bLabel18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panel57
             // 
             this.panel57.BackColor = System.Drawing.Color.Transparent;
             this.panel57.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel57.Location = new System.Drawing.Point(210, 0);
+            this.panel57.Location = new System.Drawing.Point(180, 0);
             this.panel57.Name = "panel57";
-            this.panel57.Size = new System.Drawing.Size(12, 20);
+            this.panel57.Size = new System.Drawing.Size(10, 20);
             this.panel57.TabIndex = 5;
             // 
             // panel58
@@ -2512,7 +2926,7 @@
             this.panel58.Location = new System.Drawing.Point(3, 0);
             this.panel58.Margin = new System.Windows.Forms.Padding(0);
             this.panel58.Name = "panel58";
-            this.panel58.Size = new System.Drawing.Size(64, 20);
+            this.panel58.Size = new System.Drawing.Size(55, 20);
             this.panel58.TabIndex = 3;
             // 
             // blblOption
@@ -2526,10 +2940,10 @@
             this.blblOption.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.blblOption.IsMultiLanguage = false;
             this.blblOption.Key = "";
-            this.blblOption.Location = new System.Drawing.Point(12, 0);
+            this.blblOption.Location = new System.Drawing.Point(10, 0);
             this.blblOption.Name = "blblOption";
-            this.blblOption.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
-            this.blblOption.Size = new System.Drawing.Size(52, 20);
+            this.blblOption.Padding = new System.Windows.Forms.Padding(4);
+            this.blblOption.Size = new System.Drawing.Size(45, 20);
             this.blblOption.TabIndex = 0;
             this.blblOption.Text = "Option";
             this.blblOption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2548,16 +2962,16 @@
             this.bLabel29.Key = "";
             this.bLabel29.Location = new System.Drawing.Point(0, 0);
             this.bLabel29.Name = "bLabel29";
-            this.bLabel29.Size = new System.Drawing.Size(12, 20);
+            this.bLabel29.Size = new System.Drawing.Size(10, 20);
             this.bLabel29.TabIndex = 8;
             // 
             // splitter2
             // 
             this.splitter2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.splitter2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.splitter2.Location = new System.Drawing.Point(0, 206);
+            this.splitter2.Location = new System.Drawing.Point(0, 236);
             this.splitter2.Name = "splitter2";
-            this.splitter2.Size = new System.Drawing.Size(885, 3);
+            this.splitter2.Size = new System.Drawing.Size(759, 3);
             this.splitter2.TabIndex = 6;
             this.splitter2.TabStop = false;
             // 
@@ -2600,7 +3014,7 @@
             this.btpnlSPCConfig.ShowCloseButton = false;
             this.btpnlSPCConfig.ShowMaxNormalButton = false;
             this.btpnlSPCConfig.ShowMinButton = false;
-            this.btpnlSPCConfig.Size = new System.Drawing.Size(885, 206);
+            this.btpnlSPCConfig.Size = new System.Drawing.Size(759, 236);
             this.btpnlSPCConfig.TabIndex = 0;
             this.btpnlSPCConfig.Title = "SPC Model";
             this.btpnlSPCConfig.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(151)))), ((int)(((byte)(212)))));
@@ -2610,15 +3024,15 @@
             // panel1
             // 
             this.panel1.Controls.Add(this.bsprData);
+            this.panel1.Controls.Add(this.bArrangePanel9);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 27);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(885, 95);
+            this.panel1.Size = new System.Drawing.Size(759, 125);
             this.panel1.TabIndex = 5;
             // 
             // bsprData
             // 
-            this.bsprData.About = "3.0.2005.2005";
             this.bsprData.AccessibleDescription = "";
             this.bsprData.AddFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
             this.bsprData.AddFontColor = System.Drawing.Color.Blue;
@@ -2644,23 +3058,27 @@
             this.bsprData.EditModeReplace = true;
             this.bsprData.FilterVisible = false;
             this.bsprData.HeadHeight = 20F;
+            this.bsprData.HorizontalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
             this.bsprData.IsCellCopy = false;
             this.bsprData.IsEditComboListItem = false;
             this.bsprData.IsMultiLanguage = true;
             this.bsprData.IsReport = false;
             this.bsprData.Key = "";
-            this.bsprData.Location = new System.Drawing.Point(0, 0);
+            this.bsprData.Location = new System.Drawing.Point(0, 25);
             this.bsprData.ModifyFont = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
             this.bsprData.ModifyFontColor = System.Drawing.Color.Red;
             this.bsprData.Name = "bsprData";
             this.bsprData.RowFronzen = 0;
             this.bsprData.RowInsertType = BISTel.PeakPerformance.Client.BISTelControl.InsertType.Current;
             this.bsprData.ScrollBarTrackPolicy = FarPoint.Win.Spread.ScrollBarTrackPolicy.Both;
+            this.bsprData.SearchFilterKey = true;
             this.bsprData.Sheets.AddRange(new FarPoint.Win.Spread.SheetView[] {
             this.bsprData_Sheet1});
-            this.bsprData.Size = new System.Drawing.Size(885, 95);
+            this.bsprData.Size = new System.Drawing.Size(759, 100);
+            this.bsprData.Skin = FarPoint.Win.Spread.DefaultSpreadSkins.Default;
             this.bsprData.StyleID = null;
             this.bsprData.TabIndex = 4;
+            this.bsprData.TabStripPolicy = FarPoint.Win.Spread.TabStripPolicy.Never;
             tipAppearance2.BackColor = System.Drawing.SystemColors.Info;
             tipAppearance2.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             tipAppearance2.ForeColor = System.Drawing.SystemColors.InfoText;
@@ -2676,40 +3094,206 @@
             this.bsprData.UseStatusColor = false;
             this.bsprData.UseWidthMemory = true;
             this.bsprData.VerticalScrollBarPolicy = FarPoint.Win.Spread.ScrollBarPolicy.AsNeeded;
-            this.bsprData.WhenDeleteUseModify = false;
+            this.bsprData.WhenDeleteUseModify = false; 
+            this.bsprData.Change += new FarPoint.Win.Spread.ChangeEventHandler(this.bsprData_Change);
+            this.bsprData.LeaveCell += new FarPoint.Win.Spread.LeaveCellEventHandler(this.bsprData_LeaveCell);
             this.bsprData.ButtonClicked += new FarPoint.Win.Spread.EditorNotifyEventHandler(this.bsprData_ButtonClicked);
+            bsprData_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprData_InputMapWhenFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bsprData_InputMapWhenFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Back, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearCell);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke('='), FarPoint.Win.Spread.SpreadActions.StartEditingFormula);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.C, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.V, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.X, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCopy);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardCut);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Insert, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ClipboardPasteAll);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectRow);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Z, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Undo);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Y, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.Redo);
+            bsprData_InputMapWhenFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Delete, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.ClearSelectedCellsData);
+            this.bsprData.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenFocused, FarPoint.Win.Spread.OperationMode.Normal, bsprData_InputMapWhenFocusedNormal);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent = new FarPoint.Win.Spread.InputMap();
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextRow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Left, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Right, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextColumnVisual);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfRows);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfRows);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousPageOfColumns);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToNextPageOfColumns);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfRows);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfRows);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.PageUp, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToPreviousPageOfColumns);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Next, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToNextPageOfColumns);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToFirstColumn);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToLastColumn);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToFirstCell);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToLastCell);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstColumn);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastColumn);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Home, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToFirstCell);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.End, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ExtendToLastCell);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectColumn);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Space, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.SelectSheet);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Escape, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.CancelEditing);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StopEditing);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Return, ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
+                    | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.CSEStopEditing);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.MoveToNextColumnWrap);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Tab, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.MoveToPreviousColumnWrap);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F2, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.StartEditing);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Oemplus, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.AutoSum);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.F3, System.Windows.Forms.Keys.None), FarPoint.Win.Spread.SpreadActions.DateTimeNow);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Down, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
+            bsprData_InputMapWhenAncestorOfFocusedNormal.Parent.Put(new FarPoint.Win.Spread.Keystroke(System.Windows.Forms.Keys.Up, ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.None)))), FarPoint.Win.Spread.SpreadActions.ComboShowList);
+            this.bsprData.SetInputMap(FarPoint.Win.Spread.InputMapMode.WhenAncestorOfFocused, FarPoint.Win.Spread.OperationMode.Normal, bsprData_InputMapWhenAncestorOfFocusedNormal);
+            this.bsprData.SetActiveViewport(0, 1, 1);
             // 
             // bsprData_Sheet1
             // 
-            //this.bsprData_Sheet1.Reset();
+            this.bsprData_Sheet1.Reset();
             this.bsprData_Sheet1.SheetName = "Sheet1";
             // Formulas and custom names must be loaded with R1C1 reference style
             this.bsprData_Sheet1.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.R1C1;
-            this.bsprData_Sheet1.ActiveSkin = new FarPoint.Win.Spread.SheetSkin("CustomSkin1", System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))), FarPoint.Win.Spread.GridLines.Both, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30))))), System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.White, System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(241)))), ((int)(((byte)(245))))), false, false, false, true, true);
-            this.bsprData_Sheet1.ColumnHeader.DefaultStyle.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bsprData_Sheet1.ColumnCount = 0;
+            this.bsprData_Sheet1.RowCount = 0;
+            this.bsprData_Sheet1.ActiveColumnIndex = -1;
+            this.bsprData_Sheet1.ActiveRowIndex = -1;
+            this.bsprData_Sheet1.ActiveSkin = new FarPoint.Win.Spread.SheetSkin("CustomSkin1", System.Drawing.Color.White, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))), FarPoint.Win.Spread.GridLines.Both, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30))))), System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.Empty, System.Drawing.Color.White, System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(241)))), ((int)(((byte)(245))))), false, false, false, false, false, true, false, true, "HeaderDefault", "HeaderDefault", "HeaderDefault", "DataAreaDefault", "HeaderDefault");
+            this.bsprData_Sheet1.AutoGenerateColumns = false;
+            this.bsprData_Sheet1.ColumnFooter.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.ColumnFooter.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.ColumnFooter.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.ColumnFooter.DefaultStyle.Locked = false;
+            this.bsprData_Sheet1.ColumnFooter.DefaultStyle.Parent = "HeaderDefault";
+            this.bsprData_Sheet1.ColumnFooter.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.ColumnFooter.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.ColumnFooter.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.ColumnFooter.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.ColumnFooterSheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.ColumnFooterSheetCornerStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.ColumnFooterSheetCornerStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.ColumnFooterSheetCornerStyle.Locked = false;
+            this.bsprData_Sheet1.ColumnFooterSheetCornerStyle.Parent = "HeaderDefault";
+            this.bsprData_Sheet1.ColumnFooterSheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.ColumnFooterSheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.ColumnHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.ColumnHeader.DefaultStyle.BackColor = System.Drawing.Color.Empty;
             this.bsprData_Sheet1.ColumnHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bsprData_Sheet1.ColumnHeader.DefaultStyle.Locked = false;
             this.bsprData_Sheet1.ColumnHeader.DefaultStyle.Parent = "HeaderDefault";
-            this.bsprData_Sheet1.ColumnHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
+            this.bsprData_Sheet1.ColumnHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.ColumnHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprData_Sheet1.ColumnHeader.Rows.Default.Height = 18F;
+            this.bsprData_Sheet1.ColumnHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
             this.bsprData_Sheet1.ColumnHeader.Rows.Get(0).BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
             this.bsprData_Sheet1.ColumnHeader.Rows.Get(0).ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(123)))), ((int)(((byte)(168)))));
             this.bsprData_Sheet1.ColumnHeader.Rows.Get(0).Height = 20F;
-            this.bsprData_Sheet1.ColumnHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
-            this.bsprData_Sheet1.DefaultStyle.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.bsprData_Sheet1.ColumnHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.DataAutoHeadings = false;
+            this.bsprData_Sheet1.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.DefaultStyle.Locked = false;
             this.bsprData_Sheet1.DefaultStyle.Parent = "DataAreaDefault";
+            this.bsprData_Sheet1.DefaultStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
+            this.bsprData_Sheet1.FilterBar.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.FilterBar.DefaultStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.FilterBar.DefaultStyle.Locked = false;
+            this.bsprData_Sheet1.FilterBar.DefaultStyle.Parent = "FilterBarDefaultEnhanced";
+            this.bsprData_Sheet1.FilterBar.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.FilterBar.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.FilterBar.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.FilterBarHeaderHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.FilterBarHeaderStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.FilterBarHeaderStyle.ForeColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.FilterBarHeaderStyle.Locked = false;
+            this.bsprData_Sheet1.FilterBarHeaderStyle.Parent = "RowHeaderDefaultEnhanced";
+            this.bsprData_Sheet1.FilterBarHeaderStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.FilterBarHeaderVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.GrayAreaBackColor = System.Drawing.Color.White;
+            this.bsprData_Sheet1.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprData_Sheet1.RowHeader.Columns.Default.Resizable = false;
-            this.bsprData_Sheet1.RowHeader.DefaultStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
-            this.bsprData_Sheet1.RowHeader.DefaultStyle.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
-            this.bsprData_Sheet1.RowHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(123)))), ((int)(((byte)(168)))));
+            this.bsprData_Sheet1.RowHeader.Columns.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.RowHeader.DefaultStyle.BackColor = System.Drawing.Color.Empty;
+            this.bsprData_Sheet1.RowHeader.DefaultStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bsprData_Sheet1.RowHeader.DefaultStyle.Locked = false;
             this.bsprData_Sheet1.RowHeader.DefaultStyle.Parent = "HeaderDefault";
-            this.bsprData_Sheet1.RowHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
-            this.bsprData_Sheet1.RowHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))), System.Drawing.SystemColors.ControlLightLight, System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(151)))), ((int)(((byte)(193))))));
+            this.bsprData_Sheet1.RowHeader.DefaultStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.RowHeader.HorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.RowHeader.Rows.Default.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.RowHeader.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprData_Sheet1.Rows.Default.Height = 17F;
-            this.bsprData_Sheet1.SheetCornerStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(216)))), ((int)(((byte)(237)))));
+            this.bsprData_Sheet1.SelectionPolicy = FarPoint.Win.Spread.Model.SelectionPolicy.MultiRange;
+            this.bsprData_Sheet1.SheetCornerHorizontalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.SheetCornerStyle.BackColor = System.Drawing.Color.Empty;
             this.bsprData_Sheet1.SheetCornerStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(145)))), ((int)(((byte)(30)))));
+            this.bsprData_Sheet1.SheetCornerStyle.Locked = false;
             this.bsprData_Sheet1.SheetCornerStyle.Parent = "HeaderDefault";
+            this.bsprData_Sheet1.SheetCornerStyle.VerticalAlignment = FarPoint.Win.Spread.CellVerticalAlignment.Center;
+            this.bsprData_Sheet1.SheetCornerStyle.VisualStyles = FarPoint.Win.VisualStyles.Auto;
+            this.bsprData_Sheet1.SheetCornerVerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Raised, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
+            this.bsprData_Sheet1.VerticalGridLine = new FarPoint.Win.Spread.GridLine(FarPoint.Win.Spread.GridLineType.Flat, System.Drawing.Color.FromArgb(((int)(((byte)(205)))), ((int)(((byte)(211)))), ((int)(((byte)(225))))));
             this.bsprData_Sheet1.VisualStyles = FarPoint.Win.VisualStyles.Off;
             this.bsprData_Sheet1.ReferenceStyle = FarPoint.Win.Spread.Model.ReferenceStyle.A1;
+            // 
+            // bArrangePanel9
+            // 
+            this.bArrangePanel9.BLabelAutoPadding = true;
+            this.bArrangePanel9.BssClass = "";
+            this.bArrangePanel9.Controls.Add(this.bbtnList);
+            this.bArrangePanel9.Dock = System.Windows.Forms.DockStyle.Top;
+            this.bArrangePanel9.IsCondition = true;
+            this.bArrangePanel9.Key = "";
+            this.bArrangePanel9.Location = new System.Drawing.Point(0, 0);
+            this.bArrangePanel9.Name = "bArrangePanel9";
+            this.bArrangePanel9.Padding_Bottom = 5;
+            this.bArrangePanel9.Padding_Left = 5;
+            this.bArrangePanel9.Padding_Right = 5;
+            this.bArrangePanel9.Padding_Top = 5;
+            this.bArrangePanel9.Size = new System.Drawing.Size(759, 25);
+            this.bArrangePanel9.Space = 5;
+            this.bArrangePanel9.TabIndex = 7;
+            this.bArrangePanel9.Title = "";
+            // 
+            // bbtnList
+            // 
+            this.bbtnList.BssClass = "";
+            this.bbtnList.ButtonHorizontalSpacing = 1;
+            this.bbtnList.ButtonMouseOverStyle = System.Windows.Forms.ButtonState.Normal;
+            this.bbtnList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bbtnList.HorizontalMarginSpacing = 5;
+            this.bbtnList.IsCondition = false;
+            this.bbtnList.Location = new System.Drawing.Point(0, 0);
+            this.bbtnList.MarginSpace = 5;
+            this.bbtnList.Name = "bbtnList";
+            this.bbtnList.Size = new System.Drawing.Size(759, 25);
+            this.bbtnList.TabIndex = 0;
+            this.bbtnList.ButtonClick += new BISTel.PeakPerformance.Client.BISTelControl.ButtonList.ImageDelegate(this.bbtnList_ButtonClick);
             // 
             // bapSearchMainOption
             // 
@@ -2727,13 +3311,13 @@
             this.bapSearchMainOption.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.bapSearchMainOption.IsCondition = true;
             this.bapSearchMainOption.Key = "";
-            this.bapSearchMainOption.Location = new System.Drawing.Point(0, 122);
+            this.bapSearchMainOption.Location = new System.Drawing.Point(0, 152);
             this.bapSearchMainOption.Name = "bapSearchMainOption";
             this.bapSearchMainOption.Padding_Bottom = 5;
             this.bapSearchMainOption.Padding_Left = 5;
             this.bapSearchMainOption.Padding_Right = 5;
             this.bapSearchMainOption.Padding_Top = 5;
-            this.bapSearchMainOption.Size = new System.Drawing.Size(885, 28);
+            this.bapSearchMainOption.Size = new System.Drawing.Size(759, 28);
             this.bapSearchMainOption.Space = 5;
             this.bapSearchMainOption.TabIndex = 28;
             this.bapSearchMainOption.Title = "";
@@ -2745,17 +3329,17 @@
             this.btxtCalculationSided.Enabled = false;
             this.btxtCalculationSided.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btxtCalculationSided.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btxtCalculationSided.Location = new System.Drawing.Point(359, 4);
+            this.btxtCalculationSided.Location = new System.Drawing.Point(312, 4);
             this.btxtCalculationSided.MaxLength = 5;
             this.btxtCalculationSided.Name = "btxtCalculationSided";
-            this.btxtCalculationSided.Size = new System.Drawing.Size(73, 21);
+            this.btxtCalculationSided.Size = new System.Drawing.Size(63, 21);
             this.btxtCalculationSided.TabIndex = 48;
             // 
             // label1
             // 
-            this.label1.Location = new System.Drawing.Point(437, 8);
+            this.label1.Location = new System.Drawing.Point(380, 8);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(15, 12);
+            this.label1.Size = new System.Drawing.Size(13, 12);
             this.label1.TabIndex = 47;
             // 
             // bLabel34
@@ -2769,9 +3353,9 @@
             this.bLabel34.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bLabel34.IsMultiLanguage = true;
             this.bLabel34.Key = "";
-            this.bLabel34.Location = new System.Drawing.Point(223, 5);
+            this.bLabel34.Location = new System.Drawing.Point(194, -29);
             this.bLabel34.Name = "bLabel34";
-            this.bLabel34.Size = new System.Drawing.Size(20, 18);
+            this.bLabel34.Size = new System.Drawing.Size(17, 86);
             this.bLabel34.TabIndex = 45;
             // 
             // bLabel33
@@ -2784,9 +3368,9 @@
             this.bLabel33.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel33.IsMultiLanguage = true;
             this.bLabel33.Key = "";
-            this.bLabel33.Location = new System.Drawing.Point(248, 5);
+            this.bLabel33.Location = new System.Drawing.Point(216, -29);
             this.bLabel33.Name = "bLabel33";
-            this.bLabel33.Size = new System.Drawing.Size(106, 18);
+            this.bLabel33.Size = new System.Drawing.Size(91, 86);
             this.bLabel33.TabIndex = 43;
             this.bLabel33.Text = "Calculation Sided";
             this.bLabel33.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2801,9 +3385,9 @@
             this.bbtnSummaryOption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnSummaryOption.IsMultiLanguage = false;
             this.bbtnSummaryOption.Key = "";
-            this.bbtnSummaryOption.Location = new System.Drawing.Point(602, 2);
+            this.bbtnSummaryOption.Location = new System.Drawing.Point(523, 2);
             this.bbtnSummaryOption.Name = "bbtnSummaryOption";
-            this.bbtnSummaryOption.Size = new System.Drawing.Size(68, 24);
+            this.bbtnSummaryOption.Size = new System.Drawing.Size(58, 24);
             this.bbtnSummaryOption.TabIndex = 37;
             this.bbtnSummaryOption.Text = "Option";
             this.bbtnSummaryOption.ToolTipText = "";
@@ -2816,9 +3400,9 @@
             this.bchkSummaryData.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.bchkSummaryData.IsMultiLanguage = false;
             this.bchkSummaryData.Key = "";
-            this.bchkSummaryData.Location = new System.Drawing.Point(457, 5);
+            this.bchkSummaryData.Location = new System.Drawing.Point(398, 5);
             this.bchkSummaryData.Name = "bchkSummaryData";
-            this.bchkSummaryData.Size = new System.Drawing.Size(140, 19);
+            this.bchkSummaryData.Size = new System.Drawing.Size(120, 19);
             this.bchkSummaryData.TabIndex = 36;
             this.bchkSummaryData.Text = "Use Summary Data";
             this.bchkSummaryData.UseVisualStyleBackColor = true;
@@ -2834,9 +3418,9 @@
             this.bLabel27.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel27.IsMultiLanguage = true;
             this.bLabel27.Key = "";
-            this.bLabel27.Location = new System.Drawing.Point(22, 5);
+            this.bLabel27.Location = new System.Drawing.Point(20, -29);
             this.bLabel27.Name = "bLabel27";
-            this.bLabel27.Size = new System.Drawing.Size(75, 18);
+            this.bLabel27.Size = new System.Drawing.Size(64, 86);
             this.bLabel27.TabIndex = 26;
             this.bLabel27.Text = "Chart Type";
             this.bLabel27.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -2852,9 +3436,9 @@
             this.bLabel28.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bLabel28.IsMultiLanguage = true;
             this.bLabel28.Key = "";
-            this.bLabel28.Location = new System.Drawing.Point(5, 5);
+            this.bLabel28.Location = new System.Drawing.Point(5, -29);
             this.bLabel28.Name = "bLabel28";
-            this.bLabel28.Size = new System.Drawing.Size(12, 18);
+            this.bLabel28.Size = new System.Drawing.Size(10, 86);
             this.bLabel28.TabIndex = 25;
             // 
             // bcboChartType
@@ -2866,9 +3450,9 @@
             this.bcboChartType.FormattingEnabled = true;
             this.bcboChartType.IsMultiLanguage = true;
             this.bcboChartType.Key = "";
-            this.bcboChartType.Location = new System.Drawing.Point(102, 4);
+            this.bcboChartType.Location = new System.Drawing.Point(89, 4);
             this.bcboChartType.Name = "bcboChartType";
-            this.bcboChartType.Size = new System.Drawing.Size(116, 21);
+            this.bcboChartType.Size = new System.Drawing.Size(100, 21);
             this.bcboChartType.TabIndex = 24;
             this.bcboChartType.SelectedIndexChanged += new System.EventHandler(this.bcboChartType_SelectedIndexChanged);
             // 
@@ -2885,13 +3469,13 @@
             this.bapSearch.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.bapSearch.IsCondition = true;
             this.bapSearch.Key = "";
-            this.bapSearch.Location = new System.Drawing.Point(0, 150);
+            this.bapSearch.Location = new System.Drawing.Point(0, 180);
             this.bapSearch.Name = "bapSearch";
             this.bapSearch.Padding_Bottom = 5;
             this.bapSearch.Padding_Left = 5;
             this.bapSearch.Padding_Right = 5;
             this.bapSearch.Padding_Top = 5;
-            this.bapSearch.Size = new System.Drawing.Size(885, 28);
+            this.bapSearch.Size = new System.Drawing.Size(759, 28);
             this.bapSearch.Space = 5;
             this.bapSearch.TabIndex = 8;
             this.bapSearch.Title = "";
@@ -2906,9 +3490,9 @@
             this.bbtnSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(77)))), ((int)(((byte)(97)))), ((int)(((byte)(133)))));
             this.bbtnSearch.IsMultiLanguage = false;
             this.bbtnSearch.Key = "";
-            this.bbtnSearch.Location = new System.Drawing.Point(370, 2);
+            this.bbtnSearch.Location = new System.Drawing.Point(321, 2);
             this.bbtnSearch.Name = "bbtnSearch";
-            this.bbtnSearch.Size = new System.Drawing.Size(93, 24);
+            this.bbtnSearch.Size = new System.Drawing.Size(80, 24);
             this.bbtnSearch.TabIndex = 23;
             this.bbtnSearch.Text = "Draw Chart";
             this.bbtnSearch.ToolTipText = "";
@@ -2930,14 +3514,14 @@
             this.bDtEnd.IsForcedResizeOfParent = false;
             this.bDtEnd.IsVisibleDateControl = true;
             this.bDtEnd.IsVisibleperiodControl = false;
-            this.bDtEnd.Location = new System.Drawing.Point(260, 2);
+            this.bDtEnd.Location = new System.Drawing.Point(226, 2);
             this.bDtEnd.MaxDate = new System.DateTime(2109, 12, 31, 0, 0, 0, 0);
             this.bDtEnd.MinDate = new System.DateTime(1909, 1, 1, 0, 0, 0, 0);
             this.bDtEnd.Monthly = null;
             this.bDtEnd.Name = "bDtEnd";
             this.bDtEnd.Order = BISTel.PeakPerformance.Client.BISTelControl.BDateTime.OrderOfControl.Period_Date;
             this.bDtEnd.Shiftly = null;
-            this.bDtEnd.Size = new System.Drawing.Size(105, 24);
+            this.bDtEnd.Size = new System.Drawing.Size(90, 24);
             this.bDtEnd.StartDateTime = new System.DateTime(2009, 8, 26, 0, 0, 0, 0);
             this.bDtEnd.TabIndex = 22;
             this.bDtEnd.Text = "bDateTime1";
@@ -2968,14 +3552,14 @@
             this.bDtStart.IsForcedResizeOfParent = false;
             this.bDtStart.IsVisibleDateControl = true;
             this.bDtStart.IsVisibleperiodControl = false;
-            this.bDtStart.Location = new System.Drawing.Point(123, 2);
+            this.bDtStart.Location = new System.Drawing.Point(107, 2);
             this.bDtStart.MaxDate = new System.DateTime(2109, 12, 31, 0, 0, 0, 0);
             this.bDtStart.MinDate = new System.DateTime(1909, 1, 1, 0, 0, 0, 0);
             this.bDtStart.Monthly = null;
             this.bDtStart.Name = "bDtStart";
             this.bDtStart.Order = BISTel.PeakPerformance.Client.BISTelControl.BDateTime.OrderOfControl.Period_Date;
             this.bDtStart.Shiftly = null;
-            this.bDtStart.Size = new System.Drawing.Size(105, 24);
+            this.bDtStart.Size = new System.Drawing.Size(90, 24);
             this.bDtStart.StartDateTime = new System.DateTime(2009, 8, 26, 0, 0, 0, 0);
             this.bDtStart.TabIndex = 22;
             this.bDtStart.Text = "bDateTime1";
@@ -3002,9 +3586,9 @@
             this.bLabel9.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bLabel9.IsMultiLanguage = true;
             this.bLabel9.Key = "";
-            this.bLabel9.Location = new System.Drawing.Point(5, 5);
+            this.bLabel9.Location = new System.Drawing.Point(5, -29);
             this.bLabel9.Name = "bLabel9";
-            this.bLabel9.Size = new System.Drawing.Size(12, 18);
+            this.bLabel9.Size = new System.Drawing.Size(10, 86);
             this.bLabel9.TabIndex = 21;
             // 
             // bLabel1
@@ -3017,9 +3601,9 @@
             this.bLabel1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel1.IsMultiLanguage = true;
             this.bLabel1.Key = "";
-            this.bLabel1.Location = new System.Drawing.Point(233, 5);
+            this.bLabel1.Location = new System.Drawing.Point(202, -29);
             this.bLabel1.Name = "bLabel1";
-            this.bLabel1.Size = new System.Drawing.Size(22, 18);
+            this.bLabel1.Size = new System.Drawing.Size(19, 86);
             this.bLabel1.TabIndex = 20;
             this.bLabel1.Text = "~";
             this.bLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3034,9 +3618,9 @@
             this.blblTitSearch.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.blblTitSearch.IsMultiLanguage = true;
             this.blblTitSearch.Key = "";
-            this.blblTitSearch.Location = new System.Drawing.Point(22, 5);
+            this.blblTitSearch.Location = new System.Drawing.Point(20, -29);
             this.blblTitSearch.Name = "blblTitSearch";
-            this.blblTitSearch.Size = new System.Drawing.Size(96, 18);
+            this.blblTitSearch.Size = new System.Drawing.Size(82, 86);
             this.blblTitSearch.TabIndex = 20;
             this.blblTitSearch.Text = "Search Period";
             this.blblTitSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3059,13 +3643,13 @@
             this.bapSearchOption.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.bapSearchOption.IsCondition = true;
             this.bapSearchOption.Key = "";
-            this.bapSearchOption.Location = new System.Drawing.Point(0, 178);
+            this.bapSearchOption.Location = new System.Drawing.Point(0, 208);
             this.bapSearchOption.Name = "bapSearchOption";
             this.bapSearchOption.Padding_Bottom = 5;
             this.bapSearchOption.Padding_Left = 5;
             this.bapSearchOption.Padding_Right = 5;
             this.bapSearchOption.Padding_Top = 5;
-            this.bapSearchOption.Size = new System.Drawing.Size(885, 28);
+            this.bapSearchOption.Size = new System.Drawing.Size(759, 28);
             this.bapSearchOption.Space = 5;
             this.bapSearchOption.TabIndex = 27;
             this.bapSearchOption.Title = "";
@@ -3079,9 +3663,9 @@
             this.blblSampleCnt.ForeColor = System.Drawing.Color.Black;
             this.blblSampleCnt.IsMultiLanguage = true;
             this.blblSampleCnt.Key = "";
-            this.blblSampleCnt.Location = new System.Drawing.Point(544, 5);
+            this.blblSampleCnt.Location = new System.Drawing.Point(473, -29);
             this.blblSampleCnt.Name = "blblSampleCnt";
-            this.blblSampleCnt.Size = new System.Drawing.Size(93, 18);
+            this.blblSampleCnt.Size = new System.Drawing.Size(80, 86);
             this.blblSampleCnt.TabIndex = 35;
             this.blblSampleCnt.Text = "count(Lot)";
             this.blblSampleCnt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3093,10 +3677,10 @@
             this.btxtWSampleCnt.Enabled = false;
             this.btxtWSampleCnt.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btxtWSampleCnt.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btxtWSampleCnt.Location = new System.Drawing.Point(642, 4);
+            this.btxtWSampleCnt.Location = new System.Drawing.Point(558, 4);
             this.btxtWSampleCnt.MaxLength = 5;
             this.btxtWSampleCnt.Name = "btxtWSampleCnt";
-            this.btxtWSampleCnt.Size = new System.Drawing.Size(73, 21);
+            this.btxtWSampleCnt.Size = new System.Drawing.Size(63, 21);
             this.btxtWSampleCnt.TabIndex = 34;
             // 
             // blblWSampleCnt
@@ -3108,9 +3692,9 @@
             this.blblWSampleCnt.ForeColor = System.Drawing.Color.Black;
             this.blblWSampleCnt.IsMultiLanguage = true;
             this.blblWSampleCnt.Key = "";
-            this.blblWSampleCnt.Location = new System.Drawing.Point(720, 5);
+            this.blblWSampleCnt.Location = new System.Drawing.Point(626, -29);
             this.blblWSampleCnt.Name = "blblWSampleCnt";
-            this.blblWSampleCnt.Size = new System.Drawing.Size(93, 18);
+            this.blblWSampleCnt.Size = new System.Drawing.Size(80, 86);
             this.blblWSampleCnt.TabIndex = 33;
             this.blblWSampleCnt.Text = "count(Wafer)";
             this.blblWSampleCnt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3122,10 +3706,10 @@
             this.btxtSampleCnt.Enabled = false;
             this.btxtSampleCnt.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btxtSampleCnt.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btxtSampleCnt.Location = new System.Drawing.Point(466, 4);
+            this.btxtSampleCnt.Location = new System.Drawing.Point(405, 4);
             this.btxtSampleCnt.MaxLength = 5;
             this.btxtSampleCnt.Name = "btxtSampleCnt";
-            this.btxtSampleCnt.Size = new System.Drawing.Size(73, 21);
+            this.btxtSampleCnt.Size = new System.Drawing.Size(63, 21);
             this.btxtSampleCnt.TabIndex = 32;
             // 
             // bLabel23
@@ -3138,9 +3722,9 @@
             this.bLabel23.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel23.IsMultiLanguage = true;
             this.bLabel23.Key = "";
-            this.bLabel23.Location = new System.Drawing.Point(368, 5);
+            this.bLabel23.Location = new System.Drawing.Point(320, -29);
             this.bLabel23.Name = "bLabel23";
-            this.bLabel23.Size = new System.Drawing.Size(93, 18);
+            this.bLabel23.Size = new System.Drawing.Size(80, 86);
             this.bLabel23.TabIndex = 31;
             this.bLabel23.Text = "Sample Count";
             this.bLabel23.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3156,9 +3740,9 @@
             this.bLabel24.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bLabel24.IsMultiLanguage = true;
             this.bLabel24.Key = "";
-            this.bLabel24.Location = new System.Drawing.Point(351, 5);
+            this.bLabel24.Location = new System.Drawing.Point(305, -29);
             this.bLabel24.Name = "bLabel24";
-            this.bLabel24.Size = new System.Drawing.Size(12, 18);
+            this.bLabel24.Size = new System.Drawing.Size(10, 86);
             this.bLabel24.TabIndex = 30;
             // 
             // bLabel22
@@ -3170,9 +3754,9 @@
             this.bLabel22.ForeColor = System.Drawing.Color.Black;
             this.bLabel22.IsMultiLanguage = true;
             this.bLabel22.Key = "";
-            this.bLabel22.Location = new System.Drawing.Point(299, 5);
+            this.bLabel22.Location = new System.Drawing.Point(260, -29);
             this.bLabel22.Name = "bLabel22";
-            this.bLabel22.Size = new System.Drawing.Size(47, 18);
+            this.bLabel22.Size = new System.Drawing.Size(40, 86);
             this.bLabel22.TabIndex = 29;
             this.bLabel22.Text = "days";
             this.bLabel22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3184,10 +3768,10 @@
             this.btxtSamplePeriod.Enabled = false;
             this.btxtSamplePeriod.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btxtSamplePeriod.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btxtSamplePeriod.Location = new System.Drawing.Point(221, 4);
+            this.btxtSamplePeriod.Location = new System.Drawing.Point(192, 4);
             this.btxtSamplePeriod.MaxLength = 3;
             this.btxtSamplePeriod.Name = "btxtSamplePeriod";
-            this.btxtSamplePeriod.Size = new System.Drawing.Size(73, 21);
+            this.btxtSamplePeriod.Size = new System.Drawing.Size(63, 21);
             this.btxtSamplePeriod.TabIndex = 28;
             // 
             // bchkSampling
@@ -3198,7 +3782,7 @@
             this.bchkSampling.Key = "";
             this.bchkSampling.Location = new System.Drawing.Point(5, 0);
             this.bchkSampling.Name = "bchkSampling";
-            this.bchkSampling.Size = new System.Drawing.Size(96, 28);
+            this.bchkSampling.Size = new System.Drawing.Size(82, 28);
             this.bchkSampling.TabIndex = 27;
             this.bchkSampling.Text = "Sampling";
             this.bchkSampling.UseVisualStyleBackColor = true;
@@ -3214,9 +3798,9 @@
             this.bLabel20.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.bLabel20.IsMultiLanguage = true;
             this.bLabel20.Key = "";
-            this.bLabel20.Location = new System.Drawing.Point(123, 5);
+            this.bLabel20.Location = new System.Drawing.Point(107, -29);
             this.bLabel20.Name = "bLabel20";
-            this.bLabel20.Size = new System.Drawing.Size(93, 18);
+            this.bLabel20.Size = new System.Drawing.Size(80, 86);
             this.bLabel20.TabIndex = 26;
             this.bLabel20.Text = "Sample Period";
             this.bLabel20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -3232,18 +3816,18 @@
             this.bLabel21.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bLabel21.IsMultiLanguage = true;
             this.bLabel21.Key = "";
-            this.bLabel21.Location = new System.Drawing.Point(106, 5);
+            this.bLabel21.Location = new System.Drawing.Point(92, -29);
             this.bLabel21.Name = "bLabel21";
-            this.bLabel21.Size = new System.Drawing.Size(12, 18);
+            this.bLabel21.Size = new System.Drawing.Size(10, 86);
             this.bLabel21.TabIndex = 25;
             // 
             // SPCCalculationUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.pnlSPCBase);
             this.Name = "SPCCalculationUC";
-            this.Size = new System.Drawing.Size(885, 766);
+            this.Size = new System.Drawing.Size(759, 766);
             this.pnlSPCBase.ResumeLayout(false);
             this.btpnlSPCChart.ResumeLayout(false);
             this.btpnlSPCChart.PerformLayout();
@@ -3283,6 +3867,8 @@
             this.panel5.PerformLayout();
             this.btpSetSpec.ResumeLayout(false);
             this.btpSetSpec.PerformLayout();
+            this.panel70.ResumeLayout(false);
+            this.panel70.PerformLayout();
             this.panel54.ResumeLayout(false);
             this.panel54.PerformLayout();
             this.bArrangePanel2.ResumeLayout(false);
@@ -3324,16 +3910,24 @@
             this.panel65.ResumeLayout(false);
             this.bapnlSigma.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
-            this.panel6.PerformLayout();
+            this.tableLayoutPanel2.ResumeLayout(false);
+            this.panel68.ResumeLayout(false);
+            this.panel68.PerformLayout();
+            this.panel69.ResumeLayout(false);
+            this.panel69.PerformLayout();
             this.panel8.ResumeLayout(false);
             this.bAPnlOption.ResumeLayout(false);
             this.panel56.ResumeLayout(false);
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.panel67.ResumeLayout(false);
+            this.panel66.ResumeLayout(false);
             this.panel58.ResumeLayout(false);
             this.btpnlSPCConfig.ResumeLayout(false);
             this.btpnlSPCConfig.PerformLayout();
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.bsprData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsprData_Sheet1)).EndInit();
+            this.bArrangePanel9.ResumeLayout(false);
             this.bapSearchMainOption.ResumeLayout(false);
             this.bapSearchMainOption.PerformLayout();
             this.bapSearch.ResumeLayout(false);
@@ -3420,7 +4014,6 @@
         private PeakPerformance.Client.BISTelControl.NumericTextBox btxtWSampleCnt;
         private PeakPerformance.Client.BISTelControl.BArrangePanel bAPnlOption;
         private System.Windows.Forms.Panel panel56;
-        private PeakPerformance.Client.BISTelControl.BComboBox bcboOptionList;
         private System.Windows.Forms.Panel panel57;
         private System.Windows.Forms.Panel panel58;
         private PeakPerformance.Client.BISTelControl.BLabel blblOption;
@@ -3488,7 +4081,6 @@
         private System.Windows.Forms.Panel panel23;
         private PeakPerformance.Client.BISTelControl.BArrangePanel bapnlSigma;
         private System.Windows.Forms.Panel panel6;
-        private PeakPerformance.Client.BISTelControl.BTextBox btxtSigma;
         private System.Windows.Forms.Panel panel9;
         private System.Windows.Forms.Panel panel8;
         private PeakPerformance.Client.BISTelControl.BLabel blblLabel;
@@ -3527,5 +4119,25 @@
         private PeakPerformance.Client.BISTelControl.BLabel bLabel34;
         private PeakPerformance.Client.BISTelControl.BLabel bLabel33;
         private PeakPerformance.Client.BISTelControl.NumericTextBox btxtCalculationSided;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Panel panel66;
+        private PeakPerformance.Client.BISTelControl.BLabel bLabel18;
+        private System.Windows.Forms.Panel panel67;
+        private PeakPerformance.Client.BISTelControl.BLabel bLabel35;
+        private PeakPerformance.Client.BISTelControl.BComboBox bcboCOptionList;
+        private PeakPerformance.Client.BISTelControl.BComboBox bcboSOptionList;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
+        private System.Windows.Forms.Panel panel68;
+        private PeakPerformance.Client.BISTelControl.BTextBox btxtCSigma;
+        private PeakPerformance.Client.BISTelControl.BLabel bLabel36;
+        private System.Windows.Forms.Panel panel69;
+        private PeakPerformance.Client.BISTelControl.BTextBox btxtSSigma;
+        private PeakPerformance.Client.BISTelControl.BLabel bLabel37;
+        private System.Windows.Forms.Panel panel70;
+        private PeakPerformance.Client.BISTelControl.BLabel blbNumOOS;
+        private PeakPerformance.Client.BISTelControl.BLabel bLabel39;
+        private PeakPerformance.Client.BISTelControl.BLabel bLabel40;
+        private PeakPerformance.Client.BISTelControl.BArrangePanel bArrangePanel9;
+        private PeakPerformance.Client.BISTelControl.BButtonList bbtnList;
     }
 }

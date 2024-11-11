@@ -14,6 +14,7 @@ using BISTel.PeakPerformance.Client.CommonLibrary;
 
 using BISTel.eSPC.Common;
 using BISTel.eSPC.Page.Common;
+using static BISTel.eSPC.Custom.Page.Common.Controls.CalculateChart;
 
 namespace BISTel.eSPC.Custom.Page.Common
 {
@@ -38,7 +39,7 @@ namespace BISTel.eSPC.Custom.Page.Common
         private string _sEQPModel;
         private string _sApplicatioinName;        
         private bool _isMet;
-
+        public event LinkTraceDataViewEventHandlerPopup linkTraceDataViewEventPopup;
         #endregion
 
         #region : Constructor
@@ -90,6 +91,12 @@ namespace BISTel.eSPC.Custom.Page.Common
             //SPC-812
             this.spcCalcUC._sCalculation = false;
             this.spcCalcUC.InitializePopup();
+
+            if (linkTraceDataViewEventPopup != null)
+            {
+                spcCalcUC.linkTraceDataViewEventPopup -= new Common.Controls.CalculateChart.LinkTraceDataViewEventHandlerPopup(linkTraceDataViewEventPopup);
+                spcCalcUC.linkTraceDataViewEventPopup += new Common.Controls.CalculateChart.LinkTraceDataViewEventHandlerPopup(linkTraceDataViewEventPopup);
+            }
         }
 
         #endregion

@@ -128,6 +128,14 @@ namespace BISTel.eSPC.Custom.Page.Report
         Dictionary<string, object> _dicCopiedVariables; //SPC-1605, data limit 적용 시 기존 변수값들 저장소.
         bool _usePmRecalculation = false;
         CommonSPCStat comSPCStat;
+        double _uclCal = 0.0d;
+        double _lclCal = 0.0d;
+        double _uslCal = 0.0d;
+        double _lslCal = 0.0d;
+        bool _uclVisible = false;
+        bool _lclVisible = false;
+        bool _uslVisible = false;
+        bool _lslVisible = false;
         #endregion
 
 
@@ -209,6 +217,54 @@ namespace BISTel.eSPC.Custom.Page.Report
         {
             get { return this.isPopup; }
             set { this.isPopup = value; }
+        }
+
+        public double UCL_CAL
+        {
+            get { return _uclCal; }
+            set { _uclCal = value; }
+        }
+
+        public double LCL_CAL
+        {
+            get { return _lclCal; }
+            set { _lclCal = value; }
+        }
+
+        public double USL_CAL
+        {
+            get { return _uslCal; }
+            set { _uslCal = value; }
+        }
+
+        public double LSL_CAL
+        {
+            get { return _lslCal; }
+            set { _lslCal = value; }
+        }
+
+        public bool UCL_VISIBLE
+        {
+            get { return _uclVisible; }
+            set { _uclVisible = value; }
+        }
+
+        public bool LCL_VISIBLE
+        {
+            get { return _lclVisible; }
+            set { _lclVisible = value; }
+        }
+
+        public bool USL_VISIBLE
+        {
+            get { return _uslVisible; }
+            set { _uslVisible = value; }
+        }
+
+        public bool LSL_VISIBLE
+        {
+            get { return _lslVisible; }
+            set { _lslVisible = value; }
         }
 
         #endregion
@@ -610,6 +666,22 @@ namespace BISTel.eSPC.Custom.Page.Report
             if (htButtonList != null)
             {
                 BCheckBox bchk = null;
+
+                if (_uslVisible || _lslVisible)
+                {
+                    bchk = initBCheck("SPC_SERIES_SPEC_CAL", "Spec( Cal )", Definition.VARIABLE_FALSE, htButtonList.Count);
+                    this.mllstChartSeriesVisibleType.Add(bchk.Text, bchk.Checked);
+                    this.panel1.Controls.Add(bchk);
+                }
+
+                if (_uclVisible || _lclVisible)
+                {
+                    bchk = initBCheck("SPC_SERIES_CONTROL_LIMIT_CAL", "Control Limit( Cal )", Definition.VARIABLE_FALSE, htButtonList.Count);
+                    bchk.Width = 150;
+                    this.mllstChartSeriesVisibleType.Add(bchk.Text, bchk.Checked);
+                    this.panel1.Controls.Add(bchk);
+                }
+
                 for (int i = htButtonList.Count - 1; i >= 0; i--)
                 {
                     Hashtable htButtonAttributes = (Hashtable)htButtonList[i.ToString()];
@@ -619,38 +691,73 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                     if (Visible == Definition.VARIABLE_TRUE.ToUpper())
                     {
-                        bchk = new BCheckBox();
-                        bchk.Text = this.mMHandler.GetVariable(sButtonName);
-                        bchk.Name = sButtonName;
-                        bchk.Click += new EventHandler(bchk_Click);
-                        bchk.Dock = DockStyle.Left;
-                        bchk.TabIndex = i;
+                        //bchk = new BCheckBox();
+                        //bchk.Text = this.mMHandler.GetVariable(sButtonName);
+                        //bchk.Name = sButtonName;
+                        //bchk.Click += new EventHandler(bchk_Click);
+                        //bchk.Dock = DockStyle.Left;
+                        //bchk.TabIndex = i;
 
-                        if (DefaultVisible == Definition.VARIABLE_TRUE.ToUpper())
-                        {
-                            bchk.Checked = true;
-                        }
-                        else
-                        {
-                            bchk.Checked = false;
-                        }
+                        //if (DefaultVisible == Definition.VARIABLE_TRUE.ToUpper())
+                        //{
+                        //    bchk.Checked = true;
+                        //}
+                        //else
+                        //{
+                        //    bchk.Checked = false;
+                        //}
 
-                        if (sButtonName == Definition.CHART_SERIES.POINT)
-                        {
-                            if (ChartVariable.complex_yn != "Y")
-                            {
-                                bchk.Visible = false;
-                            }
-                            else
-                            {
-                                bchk.Visible = true;
-                            }
-                        }
+                        //if (sButtonName == Definition.CHART_SERIES.POINT)
+                        //{
+                        //    if (ChartVariable.complex_yn != "Y")
+                        //    {
+                        //        bchk.Visible = false;
+                        //    }
+                        //    else
+                        //    {
+                        //        bchk.Visible = true;
+                        //    }
+                        //}
+                        string sButtonText = this.mMHandler.GetVariable(sButtonName);
+                        bchk = initBCheck(sButtonName, sButtonText, DefaultVisible, i);
+
                         this.mllstChartSeriesVisibleType.Add(bchk.Text, bchk.Checked);
                         this.panel1.Controls.Add(bchk);
                     }
                 }
             }
+        }
+
+        private BCheckBox initBCheck(string sButtonName, string sButtonText, string sDefaultVisible, int tabIndex)
+        {
+            BCheckBox bchk = new BCheckBox();
+            bchk.Text = sButtonText;
+            bchk.Name = sButtonName;
+            bchk.Click += new EventHandler(bchk_Click);
+            bchk.Dock = DockStyle.Left;
+            bchk.TabIndex = tabIndex;
+
+            if (sDefaultVisible == Definition.VARIABLE_TRUE.ToUpper())
+            {
+                bchk.Checked = true;
+            }
+            else
+            {
+                bchk.Checked = false;
+            }
+
+            if (sButtonName == Definition.CHART_SERIES.POINT)
+            {
+                if (ChartVariable.complex_yn != "Y")
+                {
+                    bchk.Visible = false;
+                }
+                else
+                {
+                    bchk.Visible = true;
+                }
+            }
+            return bchk;
         }
 
         private void InitializeCode()
@@ -760,7 +867,15 @@ namespace BISTel.eSPC.Custom.Page.Report
                         string strValue = mllstChart.GetValue(i).ToString();
 
                         CalDefaultChart newChart = CreateChart(strKey, strValue, arrEQPID, arrModuleID, llstEQPModule, iChart, iHeight);
-                                                
+                        newChart.USL_CAL = this.USL_CAL;
+                        newChart.LSL_CAL = this.LSL_CAL;
+                        newChart.UCL_CAL = this.UCL_CAL;
+                        newChart.LCL_CAL = this.LCL_CAL;
+                        newChart.USL_VISIBLE = this.USL_VISIBLE;
+                        newChart.LSL_VISIBLE = this.LSL_VISIBLE;
+                        newChart.UCL_VISIBLE = this.UCL_VISIBLE;
+                        newChart.LCL_VISIBLE = this.LCL_VISIBLE;
+
                         Task drawTask = Task.Run(() => { newChart.DrawSPCChart(); });
 
                         tasks.Add(drawTask);
@@ -3444,6 +3559,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             _stt.Clear();
 
             string _sEQPID = "-";
+            string _sModuleAlias = "-";
             string _sLOTID = "-";
             string _sOperationID = "-";
             string _sSubstrateID = "-";
@@ -3460,6 +3576,16 @@ namespace BISTel.eSPC.Custom.Page.Report
                         _sEQPID = _sEQPID.Split(';')[0];
                     }
                     _stt.Add(new SeriesToolTipOneRowInfo(Definition.CHART_COLUMN.EQP_ID, _sEQPID, new string[] { Definition.CHART_COLUMN.EQP_ID }));
+                }
+
+                if (dtData.Columns.Contains(Definition.CHART_COLUMN.MODULE_ALIAS))
+                {
+                    _sModuleAlias = dtData.Rows[0][Definition.CHART_COLUMN.MODULE_ALIAS].ToString();
+                    if (_sModuleAlias.Length > 0 && _sModuleAlias.Split(';').Length > 1)
+                    {
+                        _sModuleAlias = _sModuleAlias.Split(';')[0];
+                    }
+                    _stt.Add(new SeriesToolTipOneRowInfo(Definition.CHART_COLUMN.MODULE_ALIAS, _sModuleAlias, new string[] { Definition.CHART_COLUMN.MODULE_ALIAS }));
                 }
 
                 if (dtData.Columns.Contains(Definition.CHART_COLUMN.LOT_ID))

@@ -1705,25 +1705,35 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sqlBuilder.Append(" WHEN MATCHED THEN                                                                                               ");
                     sqlBuilder.Append("   UPDATE SET                                                                                                    ");
                     sqlBuilder.Append("   X.UPPER_SPEC = Y.UPPER_SPEC,X.LOWER_SPEC = Y.LOWER_SPEC, X.RAW_UCL = Y.RAW_UCL,X.RAW_LCL = Y.RAW_LCL,         ");
-                    sqlBuilder.Append("   X.TARGET = Y.TARGET,X.RAW_CENTER_LINE = Y.RAW_CENTER_LINE,X.AUTOCALC_YN = Y.AUTOCALC_YN,          ");
+                    sqlBuilder.Append("   X.TARGET = Y.TARGET,X.RAW_CENTER_LINE = Y.RAW_CENTER_LINE,          ");
+                    if (Definition.VARIABLE_Y.Equals(llstParam["IS_CAL_MODIFY"]))
+                    {
+                        sqlBuilder.Append("   X.INTERLOCK_YN = Y.INTERLOCK_YN,X.ACTIVATION_YN = Y.ACTIVATION_YN,          ");
+                    }
+                    else
+                    {
+                        sqlBuilder.Append("   X.AUTOCALC_YN = Y.AUTOCALC_YN,          ");
+                    }
                     sqlBuilder.Append("   X.CHANGED_ITEMS = '").Append(changeItems).Append("',X.LAST_UPDATE_BY = '").Append(userId).Append("',");
                     sqlBuilder.Append("   X.LAST_UPDATE_DTTS = SYSTIMESTAMP                    ");
 
                     base.Query(sqlBuilder.ToString());
-
-                    //Update  MODEL_CONFIG_MST_SPC
-                    sqlBuilder.Clear();
-                    sqlBuilder.Append(" MERGE INTO MODEL_AUTOCALC_RESULT_SPC X                                               ");
-                    sqlBuilder.Append(" USING (SELECT RAWID,AUTO_APPLY_YN FROM MODEL_CONFIG_MST_SPC_TEMP) Y                  ");
-                    sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                  ");
-                    sqlBuilder.Append(" WHEN MATCHED THEN                                                                    ");
-                    sqlBuilder.Append("   UPDATE SET                                                                         ");
-                    sqlBuilder.Append("   X.AUTO_APPLY_YN = Y.AUTO_APPLY_YN, ");
-                    sqlBuilder.Append("   X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP  ");
-                    sqlBuilder.Append(" WHEN NOT MATCHED THEN                                                                                    ");
-                    sqlBuilder.Append(" 	INSERT (X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTO_APPLY_YN,X.CREATE_DTTS,X.CREATE_BY)                      ");
-                    sqlBuilder.Append(" 	VALUES(SEQ_MODEL_AUTOCALC_RESULT_SPC.NEXTVAL,Y.RAWID,Y.AUTO_APPLY_YN,SYSTIMESTAMP,'").Append(userId).Append("') ");
-                    base.Query(sqlBuilder.ToString());
+                    if (!Definition.VARIABLE_Y.Equals(llstParam["IS_CAL_MODIFY"]))
+                    {
+                        //Update  MODEL_CONFIG_MST_SPC
+                        sqlBuilder.Clear();
+                        sqlBuilder.Append(" MERGE INTO MODEL_AUTOCALC_RESULT_SPC X                                               ");
+                        sqlBuilder.Append(" USING (SELECT RAWID,AUTO_APPLY_YN FROM MODEL_CONFIG_MST_SPC_TEMP) Y                  ");
+                        sqlBuilder.Append(" ON (X.MODEL_CONFIG_RAWID = Y.RAWID)                                                  ");
+                        sqlBuilder.Append(" WHEN MATCHED THEN                                                                    ");
+                        sqlBuilder.Append("   UPDATE SET                                                                         ");
+                        sqlBuilder.Append("   X.AUTO_APPLY_YN = Y.AUTO_APPLY_YN, ");
+                        sqlBuilder.Append("   X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP  ");
+                        sqlBuilder.Append(" WHEN NOT MATCHED THEN                                                                                    ");
+                        sqlBuilder.Append(" 	INSERT (X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTO_APPLY_YN,X.CREATE_DTTS,X.CREATE_BY)                      ");
+                        sqlBuilder.Append(" 	VALUES(SEQ_MODEL_AUTOCALC_RESULT_SPC.NEXTVAL,Y.RAWID,Y.AUTO_APPLY_YN,SYSTIMESTAMP,'").Append(userId).Append("') ");
+                        base.Query(sqlBuilder.ToString());
+                    }
                 }
                 else
                 {

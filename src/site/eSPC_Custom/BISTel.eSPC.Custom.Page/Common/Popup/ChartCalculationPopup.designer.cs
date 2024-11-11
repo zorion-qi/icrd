@@ -33,7 +33,7 @@
             this.pnlChart = new System.Windows.Forms.Panel();
             this.bapnlButton = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.bbtnCancel = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
-            this.spcCalcUC = new BISTel.eSPC.Page.Modeling.SPCCalculationUC();
+            this.spcCalcUC = new BISTel.eSPC.Custom.Page.Modeling.SPCCalculationUC();
             this.pnlContentsArea.SuspendLayout();
             this.pnlDefaultSettingPopup.SuspendLayout();
             this.pnlChart.SuspendLayout();
@@ -153,7 +153,7 @@
         private System.Windows.Forms.Panel pnlChart;
         private BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel bapnlButton;
         private BISTel.PeakPerformance.Client.BISTelControl.BButton bbtnCancel;
-        private BISTel.eSPC.Page.Modeling.SPCCalculationUC spcCalcUC;
+        private BISTel.eSPC.Custom.Page.Modeling.SPCCalculationUC spcCalcUC;
 
     }
 }

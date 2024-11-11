@@ -54,6 +54,15 @@ namespace BISTel.eSPC.Custom.Page.Common
         bool _IsVisibleShadow = false;
         bool _IsVisibleZone = false;
         bool _usePmRecalculation = false;
+        double _uclCal = 0.0d;
+        double _lclCal = 0.0d;
+        double _uslCal = 0.0d;
+        double _lslCal = 0.0d;
+        bool _uclVisible = false;
+        bool _lclVisible = false;
+        bool _uslVisible = false;
+        bool _lslVisible = false;
+
 
         private DateTime _StartDateTime = DateTime.Now;
         private DateTime _EndDateTime = DateTime.Now;
@@ -83,6 +92,54 @@ namespace BISTel.eSPC.Custom.Page.Common
         public SeriesToolTip seriesToolTip
         {
             get { return _stt; }
+        }
+
+        public double UCL_CAL
+        {
+            get { return _uclCal; }
+            set { _uclCal = value; }
+        }
+
+        public double LCL_CAL
+        {
+            get { return _lclCal; }
+            set { _lclCal = value; }
+        }
+
+        public double USL_CAL
+        {
+            get { return _uslCal; }
+            set { _uslCal = value; }
+        }
+
+        public double LSL_CAL
+        {
+            get { return _lslCal; }
+            set { _lslCal = value; }
+        }
+
+        public bool UCL_VISIBLE
+        {
+            get { return _uclVisible; }
+            set { _uclVisible = value; }
+        }
+
+        public bool LCL_VISIBLE
+        {
+            get { return _lclVisible; }
+            set { _lclVisible = value; }
+        }
+
+        public bool USL_VISIBLE
+        {
+            get { return _uslVisible; }
+            set { _uslVisible = value; }
+        }
+
+        public bool LSL_VISIBLE
+        {
+            get { return _lslVisible; }
+            set { _lslVisible = value; }
         }
 
         public CalBaseChart()
@@ -662,6 +719,34 @@ namespace BISTel.eSPC.Custom.Page.Common
                             }
                         }
 
+                        if (_uclVisible)
+                        {
+                            si = new SeriesInfo(typeof(ExtremeBFastLine), "UCL_CAL", this.dtDataSource, CommonChart.COLUMN_NAME_SEQ_INDEX, "raw");
+                            si.SeriesColor = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.SPECPREVIEW);
+                            this.SPCChart.AddSeries(si);
+                        }
+
+                        if (_lclVisible)
+                        {
+                            si = new SeriesInfo(typeof(ExtremeBFastLine), "LCL_CAL", this.dtDataSource, CommonChart.COLUMN_NAME_SEQ_INDEX, "raw");
+                            si.SeriesColor = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.SPECPREVIEW);
+                            this.SPCChart.AddSeries(si);
+                        }
+
+                        if (_uslVisible)
+                        {
+                            si = new SeriesInfo(typeof(ExtremeBFastLine), "USL_CAL", this.dtDataSource, CommonChart.COLUMN_NAME_SEQ_INDEX, "raw");
+                            si.SeriesColor = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.COUNT);
+                            this.SPCChart.AddSeries(si);
+                        }
+
+                        if (_lslVisible)
+                        {
+                            si = new SeriesInfo(typeof(ExtremeBFastLine), "LSL_CAL", this.dtDataSource, CommonChart.COLUMN_NAME_SEQ_INDEX, "raw");
+                            si.SeriesColor = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.COUNT);
+                            this.SPCChart.AddSeries(si);
+                        }
+
                         Series s = null;
                         for (int i = 0; i < this.SPCChart.Chart.Series.Count; i++)
                         {
@@ -700,6 +785,32 @@ namespace BISTel.eSPC.Custom.Page.Common
                                         string sOcapRawID = this.dtDataSource.Rows[j][iRawOCAPIdx].ToString().Replace(";", "").Replace("^", "").TrimEnd();
                                         if (!string.IsNullOrEmpty(sOcapRawID))
                                             s[j].Color = Color.Red;
+                                    }
+                                }
+                            }
+                            else if(s.Title.EndsWith("_CAL"))
+                            {
+                                for (int j = 0; j < s.Labels.Count; j++)
+                                {
+                                    if (s.Title == "UCL_CAL")
+                                    {
+                                        s[j].Color = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.SPECPREVIEW);
+                                        s[j].Y = _uclCal;
+                                    }
+                                    else if (s.Title == "LCL_CAL")
+                                    {
+                                        s[j].Color = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.SPECPREVIEW);
+                                        s[j].Y = _lclCal;
+                                    }
+                                    if (s.Title == "USL_CAL")
+                                    {
+                                        s[j].Color = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.COUNT);
+                                        s[j].Y = _uslCal;
+                                    }
+                                    else if (s.Title == "LSL_CAL")
+                                    {
+                                        s[j].Color = _chartUtil.GetSeriesColor((int)ChartUtility.CHAERT_SERIES_COLOR.COUNT);
+                                        s[j].Y = _lslCal;
                                     }
                                 }
                             }
@@ -1316,6 +1427,22 @@ namespace BISTel.eSPC.Custom.Page.Common
                 if (s != null) s.Active = bActive;
 
                 s = this.SPCChart.Chart.Series.WithTitle(Definition.CHART_COLUMN.LSL);
+                if (s != null) s.Active = bActive;
+            }
+            else if (pTitle == "Spec( Cal )")
+            {
+                s = this.SPCChart.Chart.Series.WithTitle(Definition.CHART_COLUMN.USL + "_CAL");
+                if (s != null) s.Active = bActive;
+
+                s = this.SPCChart.Chart.Series.WithTitle(Definition.CHART_COLUMN.LSL + "_CAL");
+                if (s != null) s.Active = bActive;
+            }
+            else if (pTitle == "Control Limit( Cal )")
+            {
+                s = this.SPCChart.Chart.Series.WithTitle(Definition.CHART_COLUMN.UCL + "_CAL");
+                if (s != null) s.Active = bActive;
+
+                s = this.SPCChart.Chart.Series.WithTitle(Definition.CHART_COLUMN.LCL + "_CAL");
                 if (s != null) s.Active = bActive;
             }
         }

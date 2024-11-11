@@ -47,6 +47,14 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
         DockForm chartForm = new DockForm();
         DockForm infoForm = new DockForm();
         Panel pnlProperty = new Panel();
+        double _uclCal = 0.0d;
+        double _lclCal = 0.0d;
+        double _uslCal = 0.0d;
+        double _lslCal = 0.0d;
+        bool _uclVisible = false;
+        bool _lclVisible = false;
+        bool _uslVisible = false;
+        bool _lslVisible = false;
 
         public LinkedList LlstTmpOcapComment_Popup
         {
@@ -70,6 +78,53 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
         {
             get { return _sLineRawID; }
             set { _sLineRawID = value; }
+        }
+        public double UCL_CAL
+        {
+            get { return _uclCal; }
+            set { _uclCal = value; }
+        }
+
+        public double LCL_CAL
+        {
+            get { return _lclCal; }
+            set { _lclCal = value; }
+        }
+
+        public double USL_CAL
+        {
+            get { return _uslCal; }
+            set { _uslCal = value; }
+        }
+
+        public double LSL_CAL
+        {
+            get { return _lslCal; }
+            set { _lslCal = value; }
+        }
+
+        public bool UCL_VISIBLE
+        {
+            get { return _uclVisible; }
+            set { _uclVisible = value; }
+        }
+
+        public bool LCL_VISIBLE
+        {
+            get { return _lclVisible; }
+            set { _lclVisible = value; }
+        }
+
+        public bool USL_VISIBLE
+        {
+            get { return _uslVisible; }
+            set { _uslVisible = value; }
+        }
+
+        public bool LSL_VISIBLE
+        {
+            get { return _lslVisible; }
+            set { _lslVisible = value; }
         }
 
         MultiLanguageHandler _lang;
@@ -310,6 +365,16 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
             {
                 spcControlChart.LlstTmpOcapComment = this.llstTmpOcapComment_Popup;
             }
+
+            spcControlChart.USL_CAL = this.USL_CAL;
+            spcControlChart.LSL_CAL = this.LSL_CAL;
+            spcControlChart.UCL_CAL = this.UCL_CAL;
+            spcControlChart.LCL_CAL = this.LCL_CAL;
+            spcControlChart.USL_VISIBLE = this.USL_VISIBLE;
+            spcControlChart.LSL_VISIBLE = this.LSL_VISIBLE;
+            spcControlChart.UCL_VISIBLE = this.UCL_VISIBLE;
+            spcControlChart.LCL_VISIBLE = this.LCL_VISIBLE;
+
             spcControlChart.InitializeCommon();
             spcControlChart.SearchDataCall(_llstSearchCondition);
 

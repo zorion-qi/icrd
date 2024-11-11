@@ -1027,6 +1027,21 @@ namespace eSPCCustomWebService
 
         #region SPC Auto Calculate 
         [WebMethod]
+        public DataSet GetSpcAutoCalculateResult(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetSpcAutoCalculateResult(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
         public DataSet GetSpcAutoCalculateConfig(byte[] baData)
         {
             try
@@ -1048,6 +1063,36 @@ namespace eSPCCustomWebService
             {
                 ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
                 this._ds = server.CreateOrUpdateSpcAutoCalculateConfig(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet GetSpcAutoCalculateTemplateConfig(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.GetSpcAutoCalculateTemplateConfig(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
+
+        [WebMethod]
+        public DataSet CreateOrUpdateSpcAutoCalculateTemplateConfig(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.CreateOrUpdateSpcAutoCalculateTemplateConfig(baData);
             }
             catch (Exception ex)
             {

@@ -32,6 +32,11 @@
         <ButtonVisible>true</ButtonVisible>
         <UserContextMenu>true</UserContextMenu>
       </button>
+      <button index="6">
+        <ButtonKey>SPC_CAL_AUTO_CAL_SETTING</ButtonKey>
+        <ButtonVisible>true</ButtonVisible>
+        <UserContextMenu>true</UserContextMenu>
+      </button>
     </Buttons>
 	<Header key="HEADER_AUTO_CALCULATE">
       <Column index = "0">
@@ -83,7 +88,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>KEY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -101,7 +106,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -119,7 +124,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -137,7 +142,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -155,7 +160,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -256,6 +261,42 @@
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
 	  <Column index = "12">
+		<HeaderKey>MEAN UCL EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>UPPER_CONTROL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>29</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>false</ColumnVisible>
+	  </Column>
+	  <Column index = "13">
+		<HeaderKey>MEAN LCL EXIST</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>LOWER_CONTROL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>30</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>false</ColumnVisible>
+	  </Column>
+	  <Column index = "14">
 		<HeaderKey>UCL EXIST</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -273,7 +314,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "13">
+	  <Column index = "15">
 		<HeaderKey>LCL EXIST</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -291,7 +332,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "14">
+	  <Column index = "16">
 		<HeaderKey>CENTER</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -309,7 +350,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "15">
+	  <Column index = "17">
 		<HeaderKey>APPLY USL</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -328,7 +369,7 @@
         <ComboVisible></ComboVisible>
         <ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "16">
+	  <Column index = "18">
 		<HeaderKey>USL Calc</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -338,7 +379,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -346,7 +387,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "17">
+	  <Column index = "19">
 		<HeaderKey>APPLY LSL</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -365,7 +406,7 @@
         <ComboVisible></ComboVisible>
         <ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "18">
+	  <Column index = "20">
 		<HeaderKey>LSL Calc</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -375,7 +416,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -383,7 +424,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "19">
+	  <Column index = "21">
 		<HeaderKey>APPLY TARGET</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -402,7 +443,7 @@
         <ComboVisible></ComboVisible>
         <ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "20">
+	  <Column index = "22">
 		<HeaderKey>TARGET Calc</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -412,7 +453,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -420,7 +461,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "21">
+	  <Column index = "23">
 		<HeaderKey>APPLY UCL</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -439,7 +480,7 @@
         <ComboVisible></ComboVisible>
         <ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "22">
+	  <Column index = "24">
 		<HeaderKey>UCL Calc</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -449,7 +490,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -457,7 +498,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "23">
+	  <Column index = "25">
 		<HeaderKey>APPLY LCL</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -476,7 +517,7 @@
         <ComboVisible></ComboVisible>
         <ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "24">
+	  <Column index = "26">
 		<HeaderKey>LCL Calc</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -486,7 +527,7 @@
 		<SaveTable></SaveTable>
 		<SaveField></SaveField>
 		<SequenceTable></SequenceTable>
-		<ColumnAttribute>NULL</ColumnAttribute>
+		<ColumnAttribute>READONLY</ColumnAttribute>
 		<ColumnType>NULL</ColumnType>
 		<ColumnData></ColumnData>
 		<CodeGroupText></CodeGroupText>
@@ -494,7 +535,7 @@
 		<ComboVisible></ComboVisible>
 		<ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "25">
+	  <Column index = "27">
 		<HeaderKey>APPLY CENTER</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
@@ -513,11 +554,29 @@
         <ComboVisible></ComboVisible>
         <ColumnVisible>true</ColumnVisible>
 	  </Column>
-	  <Column index = "26">
+	  <Column index = "28">
 		<HeaderKey>LCL Center</HeaderKey>
 		<HeadName></HeadName>
 		<DefaultVisible>true</DefaultVisible><!--defined on RMSColumnDefinition -->
 		<Field>RAW_CENTER_LINE_CAL</Field><!--defined on RMSColumnDefinition -->
+		<Width>100</Width>
+		<MaxLength>38</MaxLength><!--defined on RMSColumnDefinition -->
+		<SaveTable></SaveTable>
+		<SaveField></SaveField>
+		<SequenceTable></SequenceTable>
+		<ColumnAttribute>READONLY</ColumnAttribute>
+		<ColumnType>NULL</ColumnType>
+		<ColumnData></ColumnData>
+		<CodeGroupText></CodeGroupText>
+		<DefaultValue></DefaultValue>
+		<ComboVisible></ComboVisible>
+		<ColumnVisible>true</ColumnVisible>
+	  </Column>
+	  <Column index = "29">
+		<HeaderKey>PARAM TYPE CD</HeaderKey>
+		<HeadName></HeadName>
+		<DefaultVisible>false</DefaultVisible><!--defined on RMSColumnDefinition -->
+		<Field>PARAM_TYPE_CD</Field><!--defined on RMSColumnDefinition -->
 		<Width>100</Width>
 		<MaxLength>38</MaxLength><!--defined on RMSColumnDefinition -->
 		<SaveTable></SaveTable>
@@ -529,7 +588,7 @@
 		<CodeGroupText></CodeGroupText>
 		<DefaultValue></DefaultValue>
 		<ComboVisible></ComboVisible>
-		<ColumnVisible>true</ColumnVisible>
+		<ColumnVisible>false</ColumnVisible>
 	  </Column>
 	</Header>
   </page>
