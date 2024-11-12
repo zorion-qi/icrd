@@ -430,7 +430,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             // 
             this.Chart1.Controls.Add(this.calculateChart1);
             this.Chart1.Location = new System.Drawing.Point(4, 26);
-            this.Chart1.Name = "Chart1";
+            this.Chart1.Name = "Chart Id";
             this.Chart1.Padding = new System.Windows.Forms.Padding(3);
             this.Chart1.Size = new System.Drawing.Size(792, 240);
             this.Chart1.TabIndex = 0;

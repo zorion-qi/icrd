@@ -211,7 +211,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
 
                 base.MsgShow(MSGHandler.GetMessage(Definition.MSG_KEY_INFO_SEARCHING_DATA));
-                bsprData.ClearData();
+                this.bsprData.ClearData();
+                InitTabControl();
                 DataSet dsReturn_tmp = new DataSet();
                 List<Task<DataTable>> lstTaskTmp = new List<Task<DataTable>>();
                 try
@@ -368,6 +369,20 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this._ws = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
             }
             _ws.Timeout = CustomDefine.WEBSERVICE_TIMEOUT;
+        }
+
+        private void InitTabControl()
+        {
+            this.bTabControl.TabPages.Clear();
+            TabPage tabPage = new TabPage();
+            tabPage.Text = "Chart Id      ";
+            Common.Controls.CalculateChart calculateChart = new Common.Controls.CalculateChart();
+            calculateChart.BackColor = Color.White;
+            calculateChart.Dock = DockStyle.Fill;
+            calculateChart.URL = this.URL;
+            calculateChart.SessionData = this.sessionData;
+            tabPage.Controls.Add(calculateChart);
+            this.bTabControl.TabPages.Add(tabPage);
         }
 
         private void InitializeVariable()
@@ -989,7 +1004,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 string modelConfigRawid = CellValue(bsprData, rowIndex, _iChartIdColIndex);
                 TabPage tabPage = new TabPage();
-                tabPage.Text = $"Chart:{modelConfigRawid}   ";
+                tabPage.Text = $"Chart Id:{modelConfigRawid}      ";
                 Common.Controls.CalculateChart calculateChart = new Common.Controls.CalculateChart();
                 calculateChart.BackColor = Color.White;
                 calculateChart.Dock = DockStyle.Fill;
