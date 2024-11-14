@@ -5,6 +5,7 @@ using BISTel.PeakPerformance.Client.BaseUserCtrl;
 using BISTel.PeakPerformance.Client.BaseUserCtrl.DynamicCondition;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using BISTel.PeakPerformance.Client.DataHandler;
+using FarPoint.Win.Spread;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -301,8 +302,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                                        PARAM_ALIAS = a["PARAM_ALIAS"],
                                        MAIN_YN = a["MAIN_YN"],
                                        CONTEXT = c["CONTEXT_INFO"],
-                                       AUTOCALC_YN = a["AUTOCALC_YN"],
-                                       AUTO_APPLY_YN = a["AUTO_APPLY_YN"],
+                                       AUTOCALC_YN = string.Equals(a["AUTOCALC_YN"], "Y") ? true : false,
+                                       AUTO_APPLY_YN = string.Equals(a["AUTO_APPLY_YN"], "Y") ? true : false,
                                        UPPER_SPEC = a["UPPER_SPEC"],
                                        LOWER_SPEC = a["LOWER_SPEC"],
                                        TARGET = a["TARGET"],
@@ -334,6 +335,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
                 else
                 {
+                    for (int i = 0; i < dsReturn_tmp.Tables[0].Rows.Count; i++)
+                    {
+                        string val = dsReturn_tmp.Tables[0].Rows[i]["AUTOCALC_YN"].ToString();
+                        dsReturn_tmp.Tables[0].Rows[i]["AUTOCALC_YN"] = string.Equals(val, "Y") ? true : false;
+                        val = dsReturn_tmp.Tables[0].Rows[i]["AUTO_APPLY_YN"].ToString();
+                        dsReturn_tmp.Tables[0].Rows[i]["AUTO_APPLY_YN"] = string.Equals(val, "Y") ? true : false;
+                    }
                     bsprData.DataSet = dsReturn_tmp;
                 }
 
@@ -451,6 +459,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             _iCenterCalColIndex = (int)slColumnIndex[GetMultiLanguageValue("LCL Center")];
             _iParamTypeColIndex = (int)slColumnIndex[GetMultiLanguageValue("PARAM TYPE CD")];
             this._Initialization.SetCheckColumnHeader(this.bsprData, _iSelectColIndex);
+            this._Initialization.SetCheckColumnHeader(this.bsprData, _iAutoCalYnColIndex);
+            this._Initialization.SetCheckColumnHeader(this.bsprData, _iAutoApplyColIndex);
             this._Initialization.SetCheckColumnHeader(this.bsprData, _iApplyUslColIndex);
             this._Initialization.SetCheckColumnHeader(this.bsprData, _iApplyLslColIndex);
             this._Initialization.SetCheckColumnHeader(this.bsprData, _iApplyTargetColIndex);
@@ -470,8 +480,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             {
                 if (e.ColumnHeader)
                 {
-                    if (e.Column == _iSelectColIndex || e.Column == _iApplyUslColIndex
-                        || e.Column == _iApplyLslColIndex || e.Column == _iApplyTargetColIndex
+                    if (e.Column == _iSelectColIndex || e.Column == _iAutoCalYnColIndex || e.Column == _iAutoApplyColIndex
+                        || e.Column == _iApplyUslColIndex || e.Column == _iApplyLslColIndex || e.Column == _iApplyTargetColIndex
                         || e.Column == _iApplyUclColIndex || e.Column == _iApplyLclColIndex || e.Column == _iApplyCenterColIndex)
                     {
                         FarPoint.Win.Spread.CellType.ICellType ct = this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
@@ -482,6 +492,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                 }
             }
+        }
+
+        private void bsprData_ButtonClick(object sender, EditorNotifyEventArgs e)
+        {
+            this.bsprData.LeaveCellAction();
         }
 
         private void bbtnList_ButtonClick(string name)
@@ -930,7 +945,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         llstConfig.Add(COLUMN.UPPER_CONTROL, sUCL);
                     if (visibleMeanLcl)
                         llstConfig.Add(COLUMN.LOWER_CONTROL, sLCL);
-                    llstConfig.Add(COLUMN.RAW_UCL, ("TRUE".Equals(applyUsl.ToUpper()) || "1".Equals(applyUsl.ToUpper())) ? sRawUCLCal : sRawUCL);
+                    llstConfig.Add(COLUMN.RAW_UCL, ("TRUE".Equals(applyUcl.ToUpper()) || "1".Equals(applyUcl.ToUpper())) ? sRawUCLCal : sRawUCL);
                     llstConfig.Add(COLUMN.RAW_LCL, ("TRUE".Equals(applyLcl.ToUpper()) || "1".Equals(applyLcl.ToUpper())) ? sRawLCLCal : sRawLCL);
                     llstConfig.Add(COLUMN.TARGET, ("TRUE".Equals(applyTarget.ToUpper()) || "1".Equals(applyTarget.ToUpper())) ? sTargetCal : sTarget);
                     llstConfig.Add(COLUMN.RAW_CENTER_LINE, ("TRUE".Equals(applyCenter.ToUpper()) || "1".Equals(applyCenter.ToUpper())) ? sCenterCal : sCenter);

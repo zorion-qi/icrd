@@ -4409,8 +4409,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 llstParam.SetSerialData(param);
                 sb.Append(" SELECT                                                                                            ");
                 sb.Append(" 	MCMS.RAWID , MCMS.MODEL_RAWID , MCMS.MAIN_YN , MCMS.PARAM_TYPE_CD,                            ");
-                sb.Append(" 	DECODE(MCMS.INTERLOCK_YN,'Y',TRUE,FALSE) INTERLOCK_YN , DECODE(MCMS.ACTIVATION_YN,'Y',TRUE,FALSE) ACTIVATION_YN, DECODE(MCMS.AUTOCALC_YN,'Y',TRUE,FALSE) AUTOCALC_YN,                                    ");
-                sb.Append(" 	DECODE(NVL(MARS.AUTO_APPLY_YN,'Y'),'Y',TRUE,FALSE) AUTO_APPLY_YN, MMS.SPC_MODEL_NAME, MCMS.PARAM_ALIAS , MCMS.CHART_DESCRIPTION ,           ");
+                sb.Append(" 	MCMS.INTERLOCK_YN , MCMS.ACTIVATION_YN ACTIVATION_YN, MCMS.AUTOCALC_YN AUTOCALC_YN,           ");
+                sb.Append(" 	NVL(MARS.AUTO_APPLY_YN,'Y') AUTO_APPLY_YN, MMS.SPC_MODEL_NAME, MCMS.PARAM_ALIAS , MCMS.CHART_DESCRIPTION ,           ");
                 sb.Append(" 	TRUNC(MCMS.UPPER_SPEC,16) AS UPPER_SPEC, TRUNC(MCMS.LOWER_SPEC,16) AS LOWER_SPEC,             ");
                 sb.Append(" 	TRUNC(MCMS.UPPER_CONTROL,16) AS UPPER_CONTROL, TRUNC(MCMS.LOWER_CONTROL,16) AS LOWER_CONTROL, ");
                 sb.Append(" 	TRUNC(MCMS.TARGET,16) AS TARGET, TRUNC(MCMS.RAW_UCL,16) AS RAW_UCL,                           ");
