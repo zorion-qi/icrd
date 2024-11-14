@@ -1762,14 +1762,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sqlBuilder.Append("   X.SPEC_LIMIT_OPTION = :SPEC_LIMIT_OPTION_1,X.SPEC_THRESHOLD = :SPEC_THRESHOLD_1,   ");
                     sqlBuilder.Append("   X.SPEC_THRESHOLD_OFF_YN = :SPEC_THRESHOLD_OFF_YN_1,X.SPEC_SHIFT_CALC_YN = :SPEC_SHIFT_CALC_YN_1, ");
                     sqlBuilder.Append("   X.SPEC_PRE_CL_COMPARISON_SKIP_YN = :SPEC_PRE_CL_COMPARISON_SKIP_YN_1,X.SPEC_CALC_SIDED = :SPEC_CALC_SIDED_1, ");
+                    sqlBuilder.Append("   X.SPEC_CALC_CNT = :SPEC_CALC_CNT_1,X.SPEC_CL_YN = :SPEC_CL_YN_1, ");
                     sqlBuilder.Append("   X.LAST_UPDATE_BY = '").Append(userId).Append("',X.LAST_UPDATE_DTTS = SYSTIMESTAMP  ");
                     sqlBuilder.Append(" WHEN NOT MATCHED THEN                                                                ");
                     sqlBuilder.Append(" 	INSERT (X.RAWID,X.MODEL_CONFIG_RAWID,X.AUTO_APPLY_YN,X.CREATE_DTTS,X.CREATE_BY,  ");
                     sqlBuilder.Append(" 	X.SPEC_LIMIT,X.SPEC_LIMIT_OPTION,X.SPEC_THRESHOLD,X.SPEC_THRESHOLD_OFF_YN,       ");
-                    sqlBuilder.Append(" 	X.SPEC_SHIFT_CALC_YN,X.SPEC_PRE_CL_COMPARISON_SKIP_YN,X.SPEC_CALC_SIDED)         ");
+                    sqlBuilder.Append(" 	X.SPEC_SHIFT_CALC_YN,X.SPEC_PRE_CL_COMPARISON_SKIP_YN,X.SPEC_CALC_SIDED,X.SPEC_CALC_CNT,X.SPEC_CL_YN)         ");
                     sqlBuilder.Append(" 	VALUES(SEQ_MODEL_AUTOCALC_RESULT_SPC.NEXTVAL,Y.RAWID,:AUTO_APPLY_YN_2,SYSTIMESTAMP,'").Append(userId).Append("',");
                     sqlBuilder.Append(" 	:SPEC_LIMIT_2,:SPEC_LIMIT_OPTION_2,:SPEC_THRESHOLD_2,:SPEC_THRESHOLD_OFF_YN_2,   ");
-                    sqlBuilder.Append(" 	:SPEC_SHIFT_CALC_YN_2,:SPEC_PRE_CL_COMPARISON_SKIP_YN_2,:SPEC_CALC_SIDED_2)      ");
+                    sqlBuilder.Append(" 	:SPEC_SHIFT_CALC_YN_2,:SPEC_PRE_CL_COMPARISON_SKIP_YN_2,:SPEC_CALC_SIDED_2,      ");
+                    sqlBuilder.Append(" 	:SPEC_CALC_CNT_2,:SPEC_CL_YN_2)      ");
                     base.Query(sqlBuilder.ToString(), llst);
 
                     //Update  MODEL_AUTOCALC_MST_SPC

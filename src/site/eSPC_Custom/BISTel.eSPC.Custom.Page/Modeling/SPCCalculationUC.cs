@@ -1360,12 +1360,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         ((ExtremeBFastLine)sl).LinePen.Width = 2;
                         ((ExtremeBFastLine)sl).Pointer.Visible = false;
 
-                        Series ssu = chartBase.SPCChart.AddSeries(siSpecUpperLimit);
+                        Series ssu = chartCalcBase.SPCChart.AddSeries(siSpecUpperLimit);
                         ssu.Visible = false;
                         ((ExtremeBFastLine)ssu).LinePen.Width = 2;
                         ((ExtremeBFastLine)ssu).Pointer.Visible = false;
 
-                        Series ssl = chartBase.SPCChart.AddSeries(siSpecLowerLimit);
+                        Series ssl = chartCalcBase.SPCChart.AddSeries(siSpecLowerLimit);
                         ssl.Visible = false;
                         ((ExtremeBFastLine)ssl).LinePen.Width = 2;
                         ((ExtremeBFastLine)ssl).Pointer.Visible = false;
@@ -4285,12 +4285,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
                 if (_dataManager.RawDataTable.Columns.Contains("TIME"))
                 {
-                    _sTime = _dataManager.RawDataTable.Rows[rowIndex]["TIME"].ToString();
-                    if (_sTime.Length > 0 && _sTime.Split(';').Length > 1)
-                    {
-                        _sTime = _sTime.Split(';')[0];
-                    }
-                    llstTraceCondition.Add("EVENT_DTTS", _sTime);
+                    llstTraceCondition.Add("EVENT_DTTS", _dataManager.RawDataTable.Rows[rowIndex]["TIME"]);
                 }
 
                 sb.AppendFormat("{0} : {1}\r\n", MSGHandler.GetVariable(Definition.SPC_LABEL_ + Definition.CHART_COLUMN.PRODUCT_ID), _sProductID);

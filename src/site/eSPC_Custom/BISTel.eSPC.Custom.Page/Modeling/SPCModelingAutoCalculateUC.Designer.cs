@@ -434,7 +434,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.Chart1.Padding = new System.Windows.Forms.Padding(3);
             this.Chart1.Size = new System.Drawing.Size(792, 240);
             this.Chart1.TabIndex = 0;
-            this.Chart1.Text = "Chart 1      ";
+            this.Chart1.Text = "Chart Id      ";
             this.Chart1.UseVisualStyleBackColor = true;
             // 
             // calculateChart1

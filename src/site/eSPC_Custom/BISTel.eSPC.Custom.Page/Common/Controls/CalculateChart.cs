@@ -431,7 +431,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
                 else
                 {
 
-                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{ChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                     return;
                 }
 
@@ -446,7 +446,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
                 {
                     //this.MsgClose();
 
-                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{ChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                     //this.pnlChart.Controls.Clear();
                     ClearControls(this.pnlChart);
                 }
@@ -852,7 +852,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
                 }
                 else
                 {
-                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{ChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                     return;
                 }
 
@@ -895,7 +895,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
                     }
                     else
                     {
-                        MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                        MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{ChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                         return;
                     }
 

@@ -1142,6 +1142,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     return;
                 }
 
+                bool applyFlag = MessageBox.Show("Whether to apply template configuration to the selected item?", "Apply template configuration", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
+
+                if (!applyFlag)
+                {
+                    return;
+                }
+
                 DataSet ds = _ws.GetSpcAutoCalculateTemplateConfig((new LinkedList()).GetSerialData());
 
                 if (!DSUtil.CheckRowCount(ds))
@@ -1161,6 +1168,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 resultConfig.Add("SPEC_SHIFT_CALC_YN_1", ds.Tables[0].Rows[0]["SPEC_SHIFT_CALC_YN"]);
                 resultConfig.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN_1", ds.Tables[0].Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
                 resultConfig.Add("SPEC_CALC_SIDED_1", ds.Tables[0].Rows[0]["SPEC_CALC_SIDED"]);
+                resultConfig.Add("SPEC_CALC_CNT_1", ds.Tables[0].Rows[0]["SPEC_CALC_CNT"]);
+                resultConfig.Add("SPEC_CL_YN_1", ds.Tables[0].Rows[0]["SPEC_CL_YN"]);
                 resultConfig.Add("AUTO_APPLY_YN_2", ds.Tables[0].Rows[0]["AUTO_APPLY_YN"]);
                 resultConfig.Add("SPEC_LIMIT_2", ds.Tables[0].Rows[0]["SPEC_LIMIT"]);
                 resultConfig.Add("SPEC_LIMIT_OPTION_2", ds.Tables[0].Rows[0]["SPEC_LIMIT_OPTION"]);
@@ -1169,6 +1178,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 resultConfig.Add("SPEC_SHIFT_CALC_YN_2", ds.Tables[0].Rows[0]["SPEC_SHIFT_CALC_YN"]);
                 resultConfig.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN_2", ds.Tables[0].Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
                 resultConfig.Add("SPEC_CALC_SIDED_2", ds.Tables[0].Rows[0]["SPEC_CALC_SIDED"]);
+                resultConfig.Add("SPEC_CALC_CNT_2", ds.Tables[0].Rows[0]["SPEC_CALC_CNT"]);
+                resultConfig.Add("SPEC_CL_YN_2", ds.Tables[0].Rows[0]["SPEC_CL_YN"]);
 
                 calConfig.Add("AUTOCALC_PERIOD_1", ds.Tables[0].Rows[0]["AUTOCALC_PERIOD"]);
                 calConfig.Add("MIN_SAMPLES_1", ds.Tables[0].Rows[0]["MIN_SAMPLES"]);

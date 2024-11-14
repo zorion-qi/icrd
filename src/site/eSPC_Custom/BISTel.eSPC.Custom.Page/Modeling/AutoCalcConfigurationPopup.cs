@@ -172,8 +172,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             string[] option = (string[])this._LimitOptionList.GetValueList().ToArray(typeof(string));
             this._bspreadutility.SetComboBoxCellTypeForColumn(this.bsprAutoCalc.ActiveSheet.Columns[(int)this._slColumnIndex[_mlthandler.GetVariable(Definition.COL_HEADER_KEY_SPC_CALCULATION_OPTION)]], option);
             this._bspreadutility.SetComboBoxCellTypeForColumn(this.bsprAutoCalc.ActiveSheet.Columns[(int)this._slColumnIndex[_mlthandler.GetVariable(Definition.COL_HEADER_KEY_SPC_CALCULATION_SIDED)]], Definition.CALCULATION_SIDED);
-
-            this.bsprAutoCalc.ActiveSheet.Columns[(int)this._slColumnIndex[_mlthandler.GetVariable(Definition.COL_HEADER_KEY_SPC_CALCULATE_COUNT)]].Visible = false;
+            
+            if (!"-1".Equals(_ComUtil.NVL(_sConfigRawID, "-1", true)))
+                this.bsprAutoCalc.ActiveSheet.Columns[(int)this._slColumnIndex[_mlthandler.GetVariable(Definition.COL_HEADER_KEY_SPC_CALCULATE_COUNT)]].Visible = false;
 
             this._llColumnMapping = new LinkedList();
             this.SetColumnMappingInfo(dsControlChart);
@@ -1055,10 +1056,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 this.btxtSpecLimit.Text = _dtAutoCalc.Rows[0]["SPEC_LIMIT"].Equals(DBNull.Value) ? "3" : _dtAutoCalc.Rows[0]["SPEC_LIMIT"].ToString();
                 this.btxtSpecThreshold.Text = _dtAutoCalc.Rows[0]["SPEC_THRESHOLD"].Equals(DBNull.Value) ? "50" : _dtAutoCalc.Rows[0]["SPEC_THRESHOLD"].ToString();
                 this.bchkSpecThresholdOffYN.Checked = _dtAutoCalc.Rows[0]["SPEC_THRESHOLD_OFF_YN"].Equals("Y");
+                this.bCheckSpecCalYn.Checked = _dtAutoCalc.Rows[0]["SPEC_CL_YN"].Equals("Y");
                 this.bchkSpecAutoCalcShift.Checked = _dtAutoCalc.Rows[0]["SPEC_SHIFT_CALC_YN"].Equals("Y");
                 this.bCheckSpecSkipComp.Checked = _dtAutoCalc.Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"].Equals("Y");
+                this.btxtCalcCount.Text = _dtAutoCalc.Rows[0]["SPEC_CALC_CNT"].Equals(DBNull.Value) ? "0" : _dtAutoCalc.Rows[0]["SPEC_CALC_CNT"].ToString();
 
-                
+
 
             }
         }
@@ -1119,6 +1122,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //SPEC_THRESHOLD
             this.btxtSpecThreshold.DataBindings.Add("Text", _dtAutoCalc, "SPEC_THRESHOLD");
 
+            //SPEC_CALC_CNT
+            this.btxtCalcCount.DataBindings.Add("Text", _dtAutoCalc, "SPEC_CALC_CNT");
+
 
             //WITHOUT_IQR_YN
             Binding bdIQRFilterYN = new Binding("Checked", _dtAutoCalc, COLUMN.WITHOUT_IQR_YN);
@@ -1163,6 +1169,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             bdAutoApplyYN.Parse += new ConvertEventHandler(BooleanToStringYN);
             this.bCheckAutoApply.DataBindings.Add(bdAutoApplyYN);
 
+            //SPEC_CL_YN
+            Binding bdSpecSpecCalYn = new Binding("Checked", _dtAutoCalc, "SPEC_CL_YN");
+            bdSpecSpecCalYn.Format += new ConvertEventHandler(StringYNToBoolean);
+            bdSpecSpecCalYn.Parse += new ConvertEventHandler(BooleanToStringYN);
+            this.bCheckSpecCalYn.DataBindings.Add(bdSpecSpecCalYn);
 
             //SPEC_SHIFT_CALC_YN
             Binding bdSpecShiftCalcYN = new Binding("Checked", _dtAutoCalc, "SPEC_SHIFT_CALC_YN");
@@ -1353,6 +1364,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             resultConfig.Add("SPEC_SHIFT_CALC_YN_1", _dtAutoCalc.Rows[0]["SPEC_SHIFT_CALC_YN"]);
             resultConfig.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN_1", _dtAutoCalc.Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
             resultConfig.Add("SPEC_CALC_SIDED_1", _dtAutoCalc.Rows[0]["SPEC_CALC_SIDED"]);
+            resultConfig.Add("SPEC_CALC_CNT_1", _dtAutoCalc.Rows[0]["SPEC_CALC_CNT"]);
+            resultConfig.Add("SPEC_CL_YN_1", _dtAutoCalc.Rows[0]["SPEC_CL_YN"]);
             resultConfig.Add("AUTO_APPLY_YN_2", _dtAutoCalc.Rows[0]["AUTO_APPLY_YN"]);
             resultConfig.Add("SPEC_LIMIT_2", _dtAutoCalc.Rows[0]["SPEC_LIMIT"]);
             resultConfig.Add("SPEC_LIMIT_OPTION_2", _dtAutoCalc.Rows[0]["SPEC_LIMIT_OPTION"]);
@@ -1361,6 +1374,8 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             resultConfig.Add("SPEC_SHIFT_CALC_YN_2", _dtAutoCalc.Rows[0]["SPEC_SHIFT_CALC_YN"]);
             resultConfig.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN_2", _dtAutoCalc.Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
             resultConfig.Add("SPEC_CALC_SIDED_2", _dtAutoCalc.Rows[0]["SPEC_CALC_SIDED"]);
+            resultConfig.Add("SPEC_CALC_CNT_2", _dtAutoCalc.Rows[0]["SPEC_CALC_CNT"]);
+            resultConfig.Add("SPEC_CL_YN_2", _dtAutoCalc.Rows[0]["SPEC_CL_YN"]);
 
             calConfig.Add("AUTOCALC_PERIOD_1", _dtAutoCalc.Rows[0]["AUTOCALC_PERIOD"]);
             calConfig.Add("MIN_SAMPLES_1", _dtAutoCalc.Rows[0]["MIN_SAMPLES"]);
@@ -1517,7 +1532,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             calConfig.Add("SAMPLE_STATS_INITIAL_CNT_2", _dtAutoCalc.Rows[0]["SAMPLE_STATS_INITIAL_CNT"]);
             calConfig.Add("SAMPLE_WITHOUT_OOS_YN_2", _dtAutoCalc.Rows[0]["SAMPLE_WITHOUT_OOS_YN"]);
             calConfig.Add("PRE_CL_COMPARISON_SKIP_YN_2", _dtAutoCalc.Rows[0]["PRE_CL_COMPARISON_SKIP_YN"]);
-
 
             LinkedList llstData = new LinkedList();
             llstData.Add(TABLE.DATA_SAVE_UPDATE, arrSaveData);

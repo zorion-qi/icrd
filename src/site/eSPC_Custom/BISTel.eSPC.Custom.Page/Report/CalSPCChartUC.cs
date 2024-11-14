@@ -790,7 +790,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     int iHeight = 300;
                     if (iChart > 1)
                     {
-                        iHeight = this.pnlChart.Height / 2;
+                        //iHeight = this.pnlChart.Height / 2;
                         this.pnlChart.Height = iChart * iHeight;
                     }
 
@@ -2019,7 +2019,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     }
                     else
                     {
-                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                        MSGHandler.DisplayMessage(MSGType.Information, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
 
                         if (_isDataLimitApplied)
                         {
@@ -2072,7 +2072,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     if (DataUtil.IsNullOrEmptyDataSet(_ds))
                     {
                         EESProgressBar.CloseProgress(this);
-                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                        MSGHandler.DisplayMessage(MSGType.Information, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
 
                         if (_isDataLimitApplied)
                         {
@@ -2095,7 +2095,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                         if (DataUtil.IsNullOrEmptyDataTable(mDTParsingData))
                         {
                             EESProgressBar.CloseProgress(this);
-                            MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                            MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
 
                             if (_isDataLimitApplied)
                             {
@@ -2139,7 +2139,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                             if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal))
                             {
                                 EESProgressBar.CloseProgress(this);
-                                MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                                MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
 
                                 if (_isDataLimitApplied)
                                 {
@@ -2201,7 +2201,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                             else
                             {
                                 EESProgressBar.CloseProgress(this);
-                                MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                                MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                                 return;
                             }
                         }
@@ -2209,7 +2209,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                         if (DataUtil.IsNullOrEmptyDataSet(dsParsingDataOriginal))
                         {
                             EESProgressBar.CloseProgress(this);
-                            MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                            MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
 
                             if (_isDataLimitApplied)
                             {
@@ -2230,13 +2230,22 @@ namespace BISTel.eSPC.Custom.Page.Report
                     
                 }
 
+                if (mChartVariable.DEFAULT_CHART.Contains("RAW"))
+                {
+                    mChartVariable.DEFAULT_CHART = "RAW";
+                }
+                else
+                {
+                    mChartVariable.DEFAULT_CHART = string.Empty;
+                }
+
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
 
-                if (DataUtil.IsNullOrEmptyDataTable(mDTChartData))
+                if (DataUtil.IsNullOrEmptyDataTable(mDTChartData) || string.IsNullOrEmpty(mChartVariable.DEFAULT_CHART))
                 {
                     this.MsgClose();
-                    MSGHandler.DisplayMessage(MSGType.Warning, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    MSGHandler.DisplayMessage(MSGType.Warning, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
 
                     if (_isDataLimitApplied)
                     {
@@ -3973,7 +3982,7 @@ namespace BISTel.eSPC.Custom.Page.Report
             {
                 if (ChartVariable == null || ChartVariable.dtParamData == null || ChartVariable.dtParamData.Rows.Count == 0)
                 {
-                    MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                    MSGHandler.DisplayMessage(MSGType.Information, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                     return;
                 }
 
@@ -4021,7 +4030,7 @@ namespace BISTel.eSPC.Custom.Page.Report
 
                     if (string.IsNullOrEmpty(sRawid))
                     {
-                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage("INFORMATION_NODATA"));
+                        MSGHandler.DisplayMessage(MSGType.Information, $"Chart:{mChartVariable.MODEL_CONFIG_RAWID} {MSGHandler.GetMessage("INFORMATION_NODATA")}");
                         return;
                     }
 

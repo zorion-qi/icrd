@@ -4475,7 +4475,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 llstParam.SetSerialData(param);
                 sb.Append(" SELECT MCMS.MAIN_YN,AUTOCALC_YN AUTO_CAL_YN,MAMS.*,NVL(MARS.AUTO_APPLY_YN,'Y') AUTO_APPLY_YN,MARS.SPEC_LIMIT,         ");
                 sb.Append(" MARS.SPEC_LIMIT_OPTION,MARS.SPEC_THRESHOLD,MARS.SPEC_THRESHOLD_OFF_YN,             ");
-                sb.Append(" MARS.SPEC_SHIFT_CALC_YN,MARS.SPEC_PRE_CL_COMPARISON_SKIP_YN,MARS.SPEC_CALC_SIDED   ");
+                sb.Append(" MARS.SPEC_SHIFT_CALC_YN,MARS.SPEC_PRE_CL_COMPARISON_SKIP_YN,MARS.SPEC_CALC_SIDED,MARS.SPEC_CALC_CNT,MARS.SPEC_CL_YN   ");
                 sb.Append(" FROM MODEL_CONFIG_MST_SPC MCMS                                                     ");
                 sb.Append(" LEFT JOIN MODEL_AUTOCALC_MST_SPC MAMS ON MCMS.RAWID = MAMS.MODEL_CONFIG_RAWID      ");
                 sb.Append(" LEFT JOIN MODEL_AUTOCALC_RESULT_SPC MARS ON MCMS.RAWID = MARS.MODEL_CONFIG_RAWID   ");
@@ -4689,6 +4689,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 queryParam.Add("SPEC_SHIFT_CALC_YN", dt.Rows[0]["SPEC_SHIFT_CALC_YN"]);
                 queryParam.Add("SPEC_PRE_CL_COMPARISON_SKIP_YN", dt.Rows[0]["SPEC_PRE_CL_COMPARISON_SKIP_YN"]);
                 queryParam.Add("SPEC_CALC_SIDED", dt.Rows[0]["SPEC_CALC_SIDED"]);
+                queryParam.Add("SPEC_CALC_CNT", dt.Rows[0]["SPEC_CALC_CNT"]);
+                queryParam.Add("SPEC_CL_YN", dt.Rows[0]["SPEC_CL_YN"]);
                 base.Insert("TEMPLATE_MODEL_AUTOCALC_MST_SPC", queryParam);
 
                 if (base.ErrorMessage.Length > 0)
