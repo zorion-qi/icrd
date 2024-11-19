@@ -780,10 +780,10 @@ namespace BISTel.eSPC.Custom.Page.View
 
                     //Spec 삭제
                     string[] allSeriesName = GetAllSeriesName(uchartSingle, bcboParam.SelectedValue.ToString());
-                    
+
                     uchartSingle.ClearSeriesSpec();
 
-                    if (_dsSingleParamData != null && _dsSingleParamData.Tables.Contains(bcboParam.SelectedValue.ToString()))
+                    if (_dsSingleParamData != null && allSeriesName != null && allSeriesName.Length > 0)
                     {
                         uchartSingle.DrawSeriesSpec(allSeriesName, false);
                     }
@@ -4491,7 +4491,16 @@ namespace BISTel.eSPC.Custom.Page.View
             {
                 if (!_isSeriesChanged)
                 {
-                    return new string[] { seriesName };
+                    ArrayList arr = new ArrayList();
+                    for (int i = 0; i < _dsSingleParamData.Tables.Count; i++)
+                    {
+                        if (_dsSingleParamData.Tables[i].TableName.Contains(seriesName))
+                            arr.Add(_dsSingleParamData.Tables[i].TableName);
+                    }
+                    if (arr.Count > 0)
+                        return (string[])arr.ToArray(typeof(string));
+                    else
+                        return new string[] { seriesName };
                 }
                 else
                 {
