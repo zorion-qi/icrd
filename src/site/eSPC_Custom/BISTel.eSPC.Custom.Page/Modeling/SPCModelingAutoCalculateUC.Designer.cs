@@ -451,6 +451,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             this.calculateChart1.FunctionName = "";
             this.calculateChart1.Location = new System.Drawing.Point(3, 3);
             this.calculateChart1.Name = "calculateChart1";
+            this.calculateChart1.Enabled = false;
             this.calculateChart1.sessionData = null;
             this.calculateChart1.Size = new System.Drawing.Size(786, 234);
             this.calculateChart1.TabIndex = 0;

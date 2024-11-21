@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CalculateChart));
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.bapSearch = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.bbtnSearch = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
             this.bDtEnd = new BISTel.PeakPerformance.Client.BISTelControl.BDateTime();
@@ -38,24 +37,10 @@
             this.bLabel1 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.blblTitSearch = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.pnlChart = new System.Windows.Forms.Panel();
-            this.tableLayoutPanel1.SuspendLayout();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.bapSearch.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // tableLayoutPanel1
-            // 
-            this.tableLayoutPanel1.ColumnCount = 1;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Controls.Add(this.bapSearch, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.pnlChart, 0, 1);
-            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 2;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(871, 503);
-            this.tableLayoutPanel1.TabIndex = 0;
             // 
             // bapSearch
             // 
@@ -70,13 +55,13 @@
             this.bapSearch.Dock = System.Windows.Forms.DockStyle.Top;
             this.bapSearch.IsCondition = true;
             this.bapSearch.Key = "";
-            this.bapSearch.Location = new System.Drawing.Point(3, 3);
+            this.bapSearch.Location = new System.Drawing.Point(0, 0);
             this.bapSearch.Name = "bapSearch";
             this.bapSearch.Padding_Bottom = 5;
             this.bapSearch.Padding_Left = 5;
             this.bapSearch.Padding_Right = 5;
             this.bapSearch.Padding_Top = 5;
-            this.bapSearch.Size = new System.Drawing.Size(865, 32);
+            this.bapSearch.Size = new System.Drawing.Size(871, 32);
             this.bapSearch.Space = 5;
             this.bapSearch.TabIndex = 8;
             this.bapSearch.Title = "";
@@ -231,28 +216,36 @@
             // pnlChart
             // 
             this.pnlChart.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlChart.Location = new System.Drawing.Point(3, 41);
+            this.pnlChart.Location = new System.Drawing.Point(0, 35);
             this.pnlChart.Name = "pnlChart";
-            this.pnlChart.Size = new System.Drawing.Size(865, 459);
+            this.pnlChart.Size = new System.Drawing.Size(871, 468);
             this.pnlChart.TabIndex = 9;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.bapSearch);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(871, 35);
+            this.panel1.TabIndex = 1;
             // 
             // CalculateChart
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.tableLayoutPanel1);
+            this.Controls.Add(this.pnlChart);
+            this.Controls.Add(this.panel1);
             this.Name = "CalculateChart";
             this.Size = new System.Drawing.Size(871, 503);
-            this.tableLayoutPanel1.ResumeLayout(false);
             this.bapSearch.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private PeakPerformance.Client.BISTelControl.BArrangePanel bapSearch;
         private PeakPerformance.Client.BISTelControl.BButton bbtnSearch;
         private PeakPerformance.Client.BISTelControl.BDateTime bDtEnd;
@@ -261,5 +254,6 @@
         private PeakPerformance.Client.BISTelControl.BLabel bLabel1;
         private PeakPerformance.Client.BISTelControl.BLabel blblTitSearch;
         private System.Windows.Forms.Panel pnlChart;
+        private System.Windows.Forms.Panel panel1;
     }
 }

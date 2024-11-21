@@ -334,6 +334,7 @@ namespace BISTel.eSPC.Custom.Page.Common.Controls
             spcControlChart.isNormalChart = _wsSPC.GetUseNormalValuebyChartID(lnkTemp.GetSerialData());
             //added end SPC-910
             spcControlChart.Dock = System.Windows.Forms.DockStyle.Fill;
+            //spcControlChart.BorderStyle = BorderStyle.FixedSingle;
             spcControlChart.ChartVariable = ChartVariable;
             spcControlChart.Height = this.pnlChart.Height;
             spcControlChart.CHART_MODE = ChartVariable.CHART_PARENT_MODE;

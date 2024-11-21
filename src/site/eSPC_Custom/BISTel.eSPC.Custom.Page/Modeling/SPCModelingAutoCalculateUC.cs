@@ -389,6 +389,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             calculateChart.Dock = DockStyle.Fill;
             calculateChart.URL = this.URL;
             calculateChart.SessionData = this.sessionData;
+            calculateChart.Enabled = false;
             tabPage.Controls.Add(calculateChart);
             this.bTabControl.TabPages.Add(tabPage);
         }

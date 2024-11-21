@@ -284,7 +284,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             if (this.GetType().FullName == "BISTel.eSPC.Custom.Page.Modeling.SPCCalculationUC")
             {
-                this.KeyOfPage = "BISTel.eSPC.Custom.Page.Modeling.SPCModelingAutoCalculateUC";
+                this.KeyOfPage = "BISTel.eSPC.Custom.Page.Modeling.SPCCalculationUC";
             }
             else if (this.GetType().FullName == "BISTel.eSPC.Page.Modeling.SPCDataRestrictionUC")
             {
@@ -3959,7 +3959,6 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             LinkedList llstChartSeries = new LinkedList();
             llstTraceCondition = new LinkedList();
             llstTraceCondition.Add("MESSAGE_TYPE", "SHOW_CHART_FORM_CONTEXT");
-            llstTraceCondition.Add("PARAM_ALIAS", ChartVariable.PARAM_ALIAS);
 
             if (chartBase != null)
             {
@@ -4326,6 +4325,21 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
             }
             llstChartSeries = null;
+
+            if (string.IsNullOrEmpty(ChartVariable.PARAM_ALIAS))
+            {
+                LinkedList llstGetParamAlias = new LinkedList();
+                llstGetParamAlias.Add(Definition.CONDITION_KEY_EQP_MODULE_ID, llstTraceCondition["MODULE_ID"]);
+                llstGetParamAlias.Add(Definition.CONDITION_KEY_EQP_DCP_ID, llstTraceCondition["DCP_ID"]);
+                llstGetParamAlias.Add(Definition.CONDITION_KEY_SUM_PARAM_ALIAS, _sParamAlias);
+                string strParamAlias = this._wsSPC.GetParamAlias(llstGetParamAlias.GetSerialData());
+                ChartVariable.PARAM_ALIAS = strParamAlias;
+                llstTraceCondition.Add("PARAM_ALIAS", ChartVariable.PARAM_ALIAS);
+            }
+            else
+            {
+                llstTraceCondition.Add("PARAM_ALIAS", ChartVariable.PARAM_ALIAS);
+            }
 
             return sb.ToString();
         }
