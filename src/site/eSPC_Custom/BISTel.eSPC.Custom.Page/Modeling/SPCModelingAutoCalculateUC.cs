@@ -335,12 +335,24 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
                 else
                 {
+                    dsReturn_tmp.Tables[0].Columns.Add("APPLY_USL");
+                    dsReturn_tmp.Tables[0].Columns.Add("APPLY_LSL");
+                    dsReturn_tmp.Tables[0].Columns.Add("APPLY_TARGET");
+                    dsReturn_tmp.Tables[0].Columns.Add("APPLY_UCL");
+                    dsReturn_tmp.Tables[0].Columns.Add("APPLY_LCL");
+                    dsReturn_tmp.Tables[0].Columns.Add("APPLY_CENTER");
                     for (int i = 0; i < dsReturn_tmp.Tables[0].Rows.Count; i++)
                     {
                         string val = dsReturn_tmp.Tables[0].Rows[i]["AUTOCALC_YN"].ToString();
                         dsReturn_tmp.Tables[0].Rows[i]["AUTOCALC_YN"] = string.Equals(val, "Y") ? true : false;
                         val = dsReturn_tmp.Tables[0].Rows[i]["AUTO_APPLY_YN"].ToString();
                         dsReturn_tmp.Tables[0].Rows[i]["AUTO_APPLY_YN"] = string.Equals(val, "Y") ? true : false;
+                        dsReturn_tmp.Tables[0].Rows[i]["APPLY_USL"] =  false;
+                        dsReturn_tmp.Tables[0].Rows[i]["APPLY_LSL"] = false;
+                        dsReturn_tmp.Tables[0].Rows[i]["APPLY_TARGET"] = false;
+                        dsReturn_tmp.Tables[0].Rows[i]["APPLY_UCL"] = false;
+                        dsReturn_tmp.Tables[0].Rows[i]["APPLY_LCL"] = false;
+                        dsReturn_tmp.Tables[0].Rows[i]["APPLY_CENTER"] = false;
                     }
                     bsprData.DataSet = dsReturn_tmp;
                 }
@@ -488,7 +500,28 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         FarPoint.Win.Spread.CellType.ICellType ct = this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
                         if (ct is FarPoint.Win.Spread.CellType.CheckBoxCellType)
                         {
-                            this._Initialization.SetCheckColumnHeaderStatus(this.bsprData, e.Column);
+                            //this._Initialization.SetCheckColumnHeaderStatus(this.bsprData, e.Column);
+                            string colVal = bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Value.ToString();
+                            bool checkVal = true;
+                            if (!colVal.ToUpper().Equals("TRUE"))
+                            {
+                                if (!bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Locked)
+                                {
+                                    checkVal = true;
+                                }
+                            }
+                            else
+                            {
+                                if (!bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Locked)
+                                {
+                                    checkVal = false;
+                                }
+                            }
+                            bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Value = checkVal;
+                            for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
+                            {
+                                bsprData.SetCellValue(i, e.Column, checkVal);
+                            }
                         }
                     }
                 }
@@ -575,19 +608,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             string sRawLCL = CellValue(this.bsprData, e.Row, _iRawLclExistColIndex);
 
             #region usl & ucl(raw,mean)
-            if (string.IsNullOrEmpty(sErrMsg))
-            {
-                if (sUSL.Length > 0 && sUCL.Length > 0)
-                {
-                    dUpper = double.Parse(sUSL);
-                    dLower = double.Parse(sUCL);
+            //if (string.IsNullOrEmpty(sErrMsg))
+            //{
+            //    if (sUSL.Length > 0 && sUCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUSL);
+            //        dLower = double.Parse(sUCL);
 
-                    if (dUpper < dLower)
-                    {
-                        sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN UCL" });
-                    }
-                }
-            }
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN UCL" });
+            //        }
+            //    }
+            //}
 
             if (string.IsNullOrEmpty(sErrMsg))
             {
@@ -605,19 +638,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             #endregion
 
             #region lsl & lcl(raw,mean)
-            if (string.IsNullOrEmpty(sErrMsg))
-            {
-                if (sLSL.Length > 0 && sLCL.Length > 0)
-                {
-                    dUpper = double.Parse(sLCL);
-                    dLower = double.Parse(sLSL);
+            //if (string.IsNullOrEmpty(sErrMsg))
+            //{
+            //    if (sLSL.Length > 0 && sLCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sLCL);
+            //        dLower = double.Parse(sLSL);
 
-                    if (dUpper < dLower)
-                    {
-                        sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN LCL", "LSL" });
-                    }
-                }
-            }
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN LCL", "LSL" });
+            //        }
+            //    }
+            //}
             if (string.IsNullOrEmpty(sErrMsg))
             {
                 if (sLSL.Length > 0 && sRawLCL.Length > 0)
@@ -634,19 +667,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             #endregion
 
             #region lsl & ucl(raw,mean)
-            if (string.IsNullOrEmpty(sErrMsg))
-            {
-                if (sLSL.Length > 0 && sUCL.Length > 0)
-                {
-                    dUpper = double.Parse(sUCL);
-                    dLower = double.Parse(sLSL);
+            //if (string.IsNullOrEmpty(sErrMsg))
+            //{
+            //    if (sLSL.Length > 0 && sUCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUCL);
+            //        dLower = double.Parse(sLSL);
 
-                    if (dUpper < dLower)
-                    {
-                        sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN UCL", "LSL" });
-                    }
-                }
-            }
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "MEAN UCL", "LSL" });
+            //        }
+            //    }
+            //}
             if (string.IsNullOrEmpty(sErrMsg))
             {
                 if (sLSL.Length > 0 && sRawUCL.Length > 0)
@@ -664,19 +697,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             #endregion
 
             #region usl & lcl(raw,mean)
-            if (string.IsNullOrEmpty(sErrMsg))
-            {
-                if (sUSL.Length > 0 && sLCL.Length > 0)
-                {
-                    dUpper = double.Parse(sUSL);
-                    dLower = double.Parse(sLCL);
+            //if (string.IsNullOrEmpty(sErrMsg))
+            //{
+            //    if (sUSL.Length > 0 && sLCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUSL);
+            //        dLower = double.Parse(sLCL);
 
-                    if (dUpper < dLower)
-                    {
-                        sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN LCL" });
-                    }
-                }
-            }
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "USL", "MEAN LCL" });
+            //        }
+            //    }
+            //}
 
             if (string.IsNullOrEmpty(sErrMsg))
             {
@@ -749,19 +782,19 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 }
             }
 
-            if (string.IsNullOrEmpty(sErrMsg))
-            {
-                if (sUCL.Length > 0 && sLCL.Length > 0)
-                {
-                    dUpper = double.Parse(sUCL);
-                    dLower = double.Parse(sLCL);
+            //if (string.IsNullOrEmpty(sErrMsg))
+            //{
+            //    if (sUCL.Length > 0 && sLCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUCL);
+            //        dLower = double.Parse(sLCL);
 
-                    if (dUpper < dLower)
-                    {
-                        sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Mean UCL", "Mean LCL" });
-                    }
-                }
-            }
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg = MSGHandler.GetTransMessage("SPC_INFO_VALID_VALUE_SMALLER", new string[] { "Mean UCL", "Mean LCL" });
+            //        }
+            //    }
+            //}
 
             if (sErrMsg.Length > 0)
             {
@@ -780,6 +813,173 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
 
         #region ::Functions
+
+        private void Validation(int row, 
+            string sLSL, string sUSL, string sTarget, string sRawLCL, string sRawUCL,
+            string sLslColName, string sUslColName, string sTargetColName, string sLclColName, string sUclColName,
+            ref StringBuilder sReturnErrMsg)
+        {
+            double dUpper = 0;
+            double dLower = 0;
+            //string sUCL = CellValue(this.bsprData, row, _iUclExistColIndex);
+            //string sLCL = CellValue(this.bsprData, row, _iLclExistColIndex);
+
+            StringBuilder sErrMsg = new StringBuilder();
+
+            #region usl & ucl(raw,mean)
+            //    if (sUSL.Length > 0 && sUCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUSL);
+            //        dLower = double.Parse(sUCL);
+
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUslColName, "MEAN UCL" });
+            //        }
+            //    }
+
+            if (sUSL.Length > 0 && sRawUCL.Length > 0)
+            {
+                dUpper = double.Parse(sUSL);
+                dLower = double.Parse(sRawUCL);
+
+                if (dUpper < dLower)
+                {
+                    sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUslColName, sUclColName });
+                }
+            }
+
+            #endregion
+
+            #region lsl & lcl(raw,mean)
+            //    if (sLSL.Length > 0 && sLCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sLCL);
+            //        dLower = double.Parse(sLSL);
+
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { "MEAN LCL", sLslColName });
+            //        }
+            //    }
+
+            if (sLSL.Length > 0 && sRawLCL.Length > 0)
+            {
+                dUpper = double.Parse(sRawLCL);
+                dLower = double.Parse(sLSL);
+
+                if (dUpper < dLower)
+                {
+                    sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sLclColName, sLslColName });
+                }
+            }
+            #endregion
+
+            #region lsl & ucl(raw,mean)
+            //    if (sLSL.Length > 0 && sUCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUCL);
+            //        dLower = double.Parse(sLSL);
+
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { "MEAN UCL", sLslColName });
+            //        }
+            //    }
+
+            if (sLSL.Length > 0 && sRawUCL.Length > 0)
+            {
+                dUpper = double.Parse(sRawUCL);
+                dLower = double.Parse(sLSL);
+
+                if (dUpper < dLower)
+                {
+                    sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUclColName, sLslColName });
+                }
+            }
+
+            #endregion
+
+            #region usl & lcl(raw,mean)
+            //    if (sUSL.Length > 0 && sLCL.Length > 0)
+            //    {
+            //        dUpper = double.Parse(sUSL);
+            //        dLower = double.Parse(sLCL);
+
+            //        if (dUpper < dLower)
+            //        {
+            //            sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUslColName, "MEAN LCL" });
+            //        }
+            //    }
+
+
+            if (sUSL.Length > 0 && sRawLCL.Length > 0)
+            {
+                dUpper = double.Parse(sUSL);
+                dLower = double.Parse(sRawLCL);
+
+                if (dUpper < dLower)
+                {
+                    sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUslColName, sLclColName });
+                }
+            }
+            #endregion
+
+            if (sUSL.Length > 0 && sLSL.Length > 0)
+            {
+                dUpper = double.Parse(sUSL);
+                dLower = double.Parse(sLSL);
+
+                if (dUpper < dLower)
+                {
+                    sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUslColName, sLslColName });
+                }
+                else if (sTarget.Length == 0)
+                {
+                    double dCenter = (dUpper + dLower) / 2;
+                    this.bsprData.ActiveSheet.Cells[row, _iTargetExistColIndex].Text = dCenter.ToString();
+                }
+
+            }
+
+            if (sTarget.Length > 0)
+            {
+                double dCenter = double.Parse(sTarget);
+                if (sLSL.Length > 0)
+                {
+                    dLower = double.Parse(sLSL);
+                    if (dCenter < dLower)
+                    {
+                        sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sTargetColName, sLslColName });
+                    }
+                }
+                if (sUSL.Length > 0)
+                {
+                    dUpper = double.Parse(sUSL);
+                    if (dCenter > dUpper)
+                    {
+                        sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sTargetColName, sUslColName });
+                    }
+                }
+            }
+            if (sRawUCL.Length > 0 && sRawLCL.Length > 0)
+            {
+                dUpper = double.Parse(sRawUCL);
+                dLower = double.Parse(sRawLCL);
+
+                if (dUpper < dLower)
+                {
+                    sErrMsg.AppendFormat("{0} value is small than {1} value;", new string[] { sUclColName, sLclColName });
+                }
+            }
+
+            //sReturnErrMsg.Append(sErrMsg);
+            if (sErrMsg.Length > 0)
+            {
+                sReturnErrMsg.Append(sErrMsg).Append(" Please check it!");
+            }
+
+        }
 
         private string GetMultiLanguageValue(string item)
         {
@@ -892,17 +1092,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 ArrayList arrSpecMainYN = new ArrayList();
                 ArrayList arrSpecRawId = new ArrayList();
 
+                bool validateFlag = true;
                 bool visibleMeanUcl = bsprData.ActiveSheet.ColumnHeader.Columns[_iUclExistColIndex].Visible;
                 bool visibleMeanLcl = bsprData.ActiveSheet.ColumnHeader.Columns[_iLclExistColIndex].Visible;
-
                 for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
                 {
-
-                    if (bsprData.ActiveSheet.Cells[i, _iModifyColIndex].Value == null)
-                    {
-                        continue;
-                    }
-
                     string modifyFlag = CellValue(bsprData, i, _iModifyColIndex);
 
                     if (!modifyFlag.ToUpper().Equals("TRUE"))
@@ -937,22 +1131,95 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     string sRawUCLCal = CellValue(this.bsprData, i, _iRawUclCalColIndex);
                     string sRawLCLCal = CellValue(this.bsprData, i, _iRawLclCalColIndex);
                     string sCenterCal = CellValue(bsprData, i, _iCenterCalColIndex);
+                    bool applyCal = false;
+                    string sLSLFinal = sLSL;
+                    string sUSLFinal = sUSL;
+                    string sTargetFinal = sTarget;
+                    string sRawLCLFinal = sRawLCL;
+                    string sRawUCLFinal = sRawUCL;
+                    string sRawCenterFinal = sCenter;
+
+                    string sLSLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iLslExistColIndex].Label;
+                    string sUSLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iUslExistColIndex].Label;
+                    string sTargetName = bsprData.ActiveSheet.ColumnHeader.Columns[_iTargetExistColIndex].Label;
+                    string sRawLCLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iRawUclExistColIndex].Label;
+                    string sRawUCLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iRawLclExistColIndex].Label;
+                    if ("TRUE".Equals(applyLsl.ToUpper()) || "1".Equals(applyLsl.ToUpper()))
+                    {
+                        sLSLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iLslCalColIndex].Label;
+                        applyCal = true;
+                        sLSLFinal = sLSLCal;
+                    }
+
+                    if ("TRUE".Equals(applyUsl.ToUpper()) || "1".Equals(applyUsl.ToUpper()))
+                    {
+                        sUSLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iUslCalColIndex].Label;
+                        applyCal = true;
+                        sUSLFinal = sUSLCal;
+                    }
+
+                    if ("TRUE".Equals(applyTarget.ToUpper()) || "1".Equals(applyTarget.ToUpper()))
+                    {
+                        sTargetName = bsprData.ActiveSheet.ColumnHeader.Columns[_iTargetCalColIndex].Label;
+                        applyCal = true;
+                        sTargetFinal = sTargetCal;
+                    }
+
+                    if ("TRUE".Equals(applyLcl.ToUpper()) || "1".Equals(applyLcl.ToUpper()))
+                    {
+                        sRawLCLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iRawLclCalColIndex].Label;
+                        applyCal = true;
+                        sRawLCLFinal = sRawLCLCal;
+                    }
+
+                    if ("TRUE".Equals(applyUcl.ToUpper()) || "1".Equals(applyUcl.ToUpper()))
+                    {
+                        sRawUCLName = bsprData.ActiveSheet.ColumnHeader.Columns[_iRawUclCalColIndex].Label;
+                        applyCal = true;
+                        sRawUCLFinal = sRawUCLCal;
+                    }
+
+                    if ("TRUE".Equals(applyCenter.ToUpper()) || "1".Equals(applyCenter.ToUpper()))
+                    {
+                        applyCal = true;
+                        sRawCenterFinal = sCenterCal;
+                    }
+
 
                     LinkedList llstConfig = new LinkedList();
                     llstConfig.Add(COLUMN.RAWID, chartId);
-                    llstConfig.Add(COLUMN.UPPER_SPEC, ("TRUE".Equals(applyUsl.ToUpper()) || "1".Equals(applyUsl.ToUpper())) ? sUSLCal : sUSL);
-                    llstConfig.Add(COLUMN.LOWER_SPEC, ("TRUE".Equals(applyLsl.ToUpper()) || "1".Equals(applyLsl.ToUpper())) ? sLSLCal : sLSL);
+                    llstConfig.Add(COLUMN.UPPER_SPEC, sUSLFinal);
+                    llstConfig.Add(COLUMN.LOWER_SPEC, sLSLFinal);
                     if (visibleMeanUcl)
                         llstConfig.Add(COLUMN.UPPER_CONTROL, sUCL);
                     if (visibleMeanLcl)
                         llstConfig.Add(COLUMN.LOWER_CONTROL, sLCL);
-                    llstConfig.Add(COLUMN.RAW_UCL, ("TRUE".Equals(applyUcl.ToUpper()) || "1".Equals(applyUcl.ToUpper())) ? sRawUCLCal : sRawUCL);
-                    llstConfig.Add(COLUMN.RAW_LCL, ("TRUE".Equals(applyLcl.ToUpper()) || "1".Equals(applyLcl.ToUpper())) ? sRawLCLCal : sRawLCL);
-                    llstConfig.Add(COLUMN.TARGET, ("TRUE".Equals(applyTarget.ToUpper()) || "1".Equals(applyTarget.ToUpper())) ? sTargetCal : sTarget);
-                    llstConfig.Add(COLUMN.RAW_CENTER_LINE, ("TRUE".Equals(applyCenter.ToUpper()) || "1".Equals(applyCenter.ToUpper())) ? sCenterCal : sCenter);
+                    llstConfig.Add(COLUMN.RAW_UCL, sRawUCLFinal);
+                    llstConfig.Add(COLUMN.RAW_LCL, sRawLCLFinal);
+                    llstConfig.Add(COLUMN.TARGET, sTargetFinal);
+                    llstConfig.Add(COLUMN.RAW_CENTER_LINE, sRawCenterFinal);
                     llstConfig.Add(COLUMN.AUTOCALC_YN, ("TRUE".Equals(autoCalcYn.ToUpper()) || "1".Equals(autoCalcYn.ToUpper())) ? "Y" : "N");
                     llstConfig.Add("AUTO_APPLY_YN", ("TRUE".Equals(autoApplyYn.ToUpper()) || "1".Equals(autoApplyYn.ToUpper())) ? "Y" : "N");
                     arrSaveData.Add(llstConfig);
+                    if (applyCal)
+                    {
+                        StringBuilder sErrMsg = new StringBuilder();
+                        Validation(i, sLSLFinal, sUSLFinal, sTargetFinal, sRawLCLFinal, sRawUCLFinal,
+                            sLSLName, sUSLName, sTargetName, sRawLCLName, sRawUCLName, ref sErrMsg);
+                        this.bsprData.ActiveSheet.Cells[i, _iChartIdColIndex].Note = sErrMsg.ToString();
+
+                        if (sErrMsg.Length > 0)
+                        {
+                            validateFlag = false;
+                        }
+                    }
+
+                }
+
+                if (!validateFlag)
+                {
+                    MSGHandler.DisplayMessage(MSGType.Information, "Data verification failed, please refer to the detailed information！！");
+                    return;
                 }
 
                 if (arrSaveData.Count<=0)
@@ -1420,6 +1687,32 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 string sUSLCal = CellValue(this.bsprData, startRow, _iUslCalColIndex);
                 string sRawUCLCal = CellValue(this.bsprData, startRow, _iRawUclCalColIndex);
                 string sRawLCLCal = CellValue(this.bsprData, startRow, _iRawLclCalColIndex);
+                string sCenterCal = CellValue(this.bsprData, startRow, _iCenterCalColIndex);
+
+                if (string.IsNullOrEmpty(sLSLCal))
+                {
+                    this.bsprData.ActiveSheet.Cells[startRow, _iApplyLslColIndex].Locked = true;
+                }
+
+                if (string.IsNullOrEmpty(sUSLCal))
+                {
+                    this.bsprData.ActiveSheet.Cells[startRow, _iApplyUslColIndex].Locked = true;
+                }
+
+                if (string.IsNullOrEmpty(sRawUCLCal))
+                {
+                    this.bsprData.ActiveSheet.Cells[startRow, _iApplyUclColIndex].Locked = true;
+                }
+
+                if (string.IsNullOrEmpty(sRawLCLCal))
+                {
+                    this.bsprData.ActiveSheet.Cells[startRow, _iApplyLclColIndex].Locked = true;
+                }
+
+                if (string.IsNullOrEmpty(sCenterCal))
+                {
+                    this.bsprData.ActiveSheet.Cells[startRow, _iApplyCenterColIndex].Locked = true;
+                }
 
                 //usl
                 if (LimitCompare(sUSL, sUSLCal, true))

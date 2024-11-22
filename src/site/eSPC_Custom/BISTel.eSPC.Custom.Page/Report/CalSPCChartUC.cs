@@ -790,7 +790,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     int iHeight = 300;
                     if (iChart > 1)
                     {
-                        //iHeight = this.pnlChart.Height / 2;
+                        iHeight = this.pnlChart.Height / 2;
                         this.pnlChart.Height = iChart * iHeight;
                     }
 

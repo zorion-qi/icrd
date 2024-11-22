@@ -105,6 +105,7 @@
       <DependentUpon>BSpreadUtil.cs</DependentUpon>
     </Compile>
     <Compile Include="Controls\ComboTree\XSPCModelTreeControl.cs" />
+    <Compile Include="Controls\ComboTree\XSPCModelSingleTreeCustomControl.cs" />
     <Compile Include="Controls\ComboTree\XSPCModelTreeCustomControl.cs" />
     <Compile Include="Controls\Tree\XSPCModelTree.cs" />
     <Compile Include="Controls\Tree\XSPCModelTreeCustom.cs" />
