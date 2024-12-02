@@ -138,7 +138,7 @@
       <application name="PROJECT MANAGER" menufile="MENUITEM.XML"   dbname="DEFAULT" hostname="localhost" webservicepath="projectmanagerwebservice" use="true" dll="" classname=""/>
       <application name="Custom" menufile="MENUITEM.XML"   dbname="ERMS" hostname="localhost" webservicepath="CustomWebService" use="true" dll="" classname=""/>
       <application name="eSPC"      menufile="MENUITEM.XML"   dbname="ESPC"    hostname="localhost" webservicepath="eSPCWebService" use="true" dll="DLLS/eSPC/BISTel.eSPC.Page.dll" classname="BISTel.eSPC.Page.AppInitialize"/>
-	  <application name="eSPC_Custom"      menufile="MENUITEM.XML"   dbname="ESPC"    hostname="localhost:8000" webservicepath="eSPCCustomWebService" use="true" dll="DLLS/eSPC_Custom/BISTel.eSPC.Custom.Page.dll" classname="BISTel.eSPC.Custom.Page.AppInitialize"/>
+	  <application name="eSPC_Custom"      menufile="MENUITEM.XML"   dbname="ESPC_CUSTOM"    hostname="localhost:8000" webservicepath="eSPCCustomWebService" use="true" dll="DLLS/eSPC_Custom/BISTel.eSPC.Custom.Page.dll" classname="BISTel.eSPC.Custom.Page.AppInitialize"/>
       <application name="SiteLogIn" menufile="MENUITEM.XML"   dbname="DEFAULT"    hostname="localhost" webservicepath="SiteLogInWebService" use="true" dll="" classname=""/>
     </application_info>    
 
@@ -180,23 +180,23 @@
       <!-- Path of Client Framework logs -->
       <peakperformance_clientframework_log enabled="true" mode="trace"  filesize="2" path="c:\log\PPClientFramework\"/>
       <!-- Path of exception logs -->
-      <exception_log enabled="true" mode="debug" filesize="2"  path="c:\log\Exception\"/>
+      <exception_log enabled="true" mode="trace" filesize="2"  path="c:\log\Exception\"/>
       <!-- Path of client computer logs -->
-      <client_log enabled="true" mode="debug" filesize="2"  path="c:\log\Client\"/>
+      <client_log enabled="true" mode="trace" filesize="2"  path="c:\log\Client\"/>
       <!-- Path of client computer database logs -->
-      <client_db_log enabled="true" mode="debug" encryption="false"  filesize="2" path="c:\log\DB\"/>
+      <client_db_log enabled="true" mode="trace" encryption="false"  filesize="2" path="c:\log\DB\"/>
 
       <!--When you use 2 Tier and 3 Tier, Log is need in Server and Local so the Setting Default Enable is false for Local Log Setting -->
       <!-- Path of Common WebService logs -->
-      <local_common_webservice_log enabled="false" mode="trace"  filesize="2" path="c:\log\CommonWebService\"/>
+      <local_common_webservice_log enabled="true" mode="trace"  filesize="2" path="c:\log\CommonWebService\"/>
       <!-- Path of Client Framework logs -->
-      <local_peakperformance_clientframework_log enabled="false" mode="trace" filesize="2"  path="c:\log\PPClientFramework\"/>
+      <local_peakperformance_clientframework_log enabled="true" mode="trace" filesize="2"  path="c:\log\PPClientFramework\"/>
       <!-- Path of exception logs -->
-      <local_exception_log enabled="false" mode="debug"  filesize="2" path="c:\log\Exception\"/>
+      <local_exception_log enabled="true" mode="trace"  filesize="2" path="c:\log\Exception\"/>
       <!-- Path of client computer logs -->
       <local_client_log enabled="true" mode="trace"   filesize="2" path="c:\log\local_client\"/>
       <!-- Path of client computer database logs -->
-      <local_client_db_log enabled="false" mode="debug" encryption="false" filesize="2"  path="c:\log\DB\"/>
+      <local_client_db_log enabled="true" mode="trace" encryption="false" filesize="2"  path="c:\log\DB\"/>
 
       <rocket_mq_log enabled="true" mode="trace" filesize="2" path="c:\log\RocketMQ\"/>
     </log>
@@ -1489,6 +1489,18 @@
 	<button name="BTN_ADD_NEW"                       tooltip="Add"                                 group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_AddPop.gif" />
 	<button name="BTN_REMOVE"		                 tooltip="Remove"                              group="Edit"		      path="/images/Skin2/6_1 Element_Function Button/images/FNC_DeleteRow.gif" />
 	<button name="BTN_APPLY"                         tooltip="Apply"                               group="Edit"          path="/images/Skin2/6_1 Element_Function Button/images/FNC_Release.gif"/>
+    
+    <!--Custom-->
+
+    <button name="SHOW_CHART_DETAIL"		                  tooltip="Show Chart Detail"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Preview.gif" />
+    <button name="SEARCH_PERIOD"		                  tooltip="Search Period"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Search.gif" />
+    <button name="LINK_TRACE_DATA"		                  tooltip="link Trace Data"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
+    <button name="LINK_SPC_CONTROL_CHART"		                  tooltip="link Spc Control Chart"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
+
+    <button name="SPC_CAL_TEMPLATE_SETTING"			        tooltip="Template Setting"        group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_SettingDefaultSPEC.gif" />
+    <button name="SPC_CAL_TEMPLATE_APPLY"			        tooltip="Template Apply"        group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Apply.gif" />
+    <button name="SPC_CAL_DRAW_CHART"		                  tooltip="Draw Chart"                       	group="View"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Chart.gif" />
+    <button name="SPC_CAL_AUTO_CAL_SETTING"		                  tooltip="Auto Calu Setting"                       	group="Edit"	        path="/images/Skin2/6_1 Element_Function Button/images/FNC_Setting.gif" />
   </buttonlist>
 
   <styles>

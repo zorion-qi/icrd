@@ -26,6 +26,15 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
 
         object lockobj = new object();
 
+        private string _resultMessage = "";
+        public string ResultMessage
+        {
+            get
+            {
+                return _resultMessage;
+            }
+        }
+
         public RocketMQInterface()
         {
             this.SetTragetConfig();
@@ -79,8 +88,9 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
         }
 
-        public void Send(string sMessage)
+        public bool Send(string sMessage)
         {
+            bool isSuccess = false;
             try
             {
                 lock (lockobj)
@@ -89,11 +99,14 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
                     l_rocketmqSend.Send(_sNameServer, _sGroupName, _sTopic, sMessage);
                 }
                 System.Diagnostics.Debug.WriteLine("Sent : Topic = " + _sTopic + ", msg = " + sMessage);
+                isSuccess = true;
             }
             catch (Exception ex)
             {
+                _resultMessage = ex.Message;
                 LogHandler.ExceptionLogWrite("RocketMQInterface Send", ex);
             }
+            return isSuccess;
         }
     }
 }

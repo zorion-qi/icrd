@@ -66,6 +66,8 @@ bld/
 # Visual Studio 2015/2017 cache/options directory
 .vs/
 
+src/WebService/
+
 # User-specific files
 *.rsuser
 *.suo

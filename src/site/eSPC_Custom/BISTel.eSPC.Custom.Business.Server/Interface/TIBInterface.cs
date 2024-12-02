@@ -47,6 +47,15 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
 
         public static string _sDataTypeCD = "";
 
+        private string _resultMessage = "";
+        public string ResultMessage
+        {
+            get
+            {
+                return _resultMessage;
+            }
+        }
+
         public TIBInterface()
         {
             this.SetTragetConfig();
@@ -215,8 +224,9 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
         #region TIB SEND
 
 
-        public void Send(string data, EESMessage msgbuilder)
+        public bool Send(string data, EESMessage msgbuilder)
         {
+            bool isSuccess = false;
             Transport transport = null;
 
             try
@@ -225,6 +235,7 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
             catch (RendezvousException exception)
             {
+                _resultMessage = exception.Message;
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME+":TIBCO Initialize", exception);
             }
 
@@ -239,6 +250,7 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
             catch (RendezvousException exception)
             {
+                _resultMessage = exception.Message;
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME+":NetTransport Initialize", exception);
             }
 
@@ -262,6 +274,7 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
             catch (RendezvousException exception)
             {
+                _resultMessage = exception.Message;
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME+":message Initialize", exception);
             }
 
@@ -288,10 +301,12 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
             catch (RendezvousException exception)
             {
+                _resultMessage = exception.Message;
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME+":Send ", exception);
             }
             catch (Exception err)
             {
+                _resultMessage = err.Message;
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, err);
             }
 
@@ -309,8 +324,11 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
             catch (RendezvousException exception)
             {
+                _resultMessage = exception.Message;
                 LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, exception);
             }
+            isSuccess = true;
+            return isSuccess;
         }
 
         #endregion

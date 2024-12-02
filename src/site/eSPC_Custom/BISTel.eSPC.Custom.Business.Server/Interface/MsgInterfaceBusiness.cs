@@ -1,8 +1,10 @@
-﻿using BISTel.eSPC.Business.Server.Interface;
+﻿using BISTel.eFDC.Data.Server.Modeling;
+using BISTel.eSPC.Business.Server.Interface;
 using BISTel.eSPC.Common;
 using BISTel.eSPC.Custom.Business.Server.Common;
 using BISTel.PeakPerformance.Client.CommonLibrary;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -94,8 +96,6 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
                 eesmessage.AddValue("function", sFunction);
                 eesmessage.AddValue("changed_items", sChangedItems);
 
-                int iTimeOut = MESSAGE._TIME_OUT;
-
                 string sSendMessage = eesmessage.ToString();
 
                 if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_TIB))
@@ -127,6 +127,174 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
 
             return sResult;
+        }
+
+
+        public string SetTraceModel(byte[] baData)
+        {
+            string result = string.Empty;
+            string histroyRawID = string.Empty;
+            TraceModelData traceModelData = new TraceModelData();
+
+            try
+            {
+                LinkedList llstData = new LinkedList();
+                llstData.SetSerialData(baData);
+
+                ArrayList alModuleIdList = (ArrayList)llstData[Definition.CONDITION_KEY_MODULE_ID_LIST];
+
+                string eqpId = string.Empty;
+                string moduleId = string.Empty;
+                string forceRefresh = Definition.VARIABLE_N;
+                string userId = string.Empty;
+                string status = string.Empty;
+
+                bool useModuleIdList = false;
+
+                if (llstData[Definition.CONDITION_KEY_EQP_ID] != null)
+                {
+                    eqpId = llstData[Definition.CONDITION_KEY_EQP_ID].ToString();
+                }
+                if (llstData[Definition.CONDITION_KEY_MODULE_RAWID] != null)
+                {
+                    moduleId = llstData[Definition.CONDITION_KEY_MODULE_RAWID].ToString();
+                }
+                if (llstData[Definition.CONDITION_KEY_MODULE_ID] != null)
+                {
+                    moduleId = llstData[Definition.CONDITION_KEY_MODULE_ID].ToString();
+                }
+                if (llstData[Definition.CONDITION_KEY_MODULE_ID_LIST] != null)
+                {
+                    useModuleIdList = true;
+                }
+                if (llstData["FORCE_REFRESH_YN"] != null)
+                {
+                    forceRefresh = llstData["FORCE_REFRESH_YN"].ToString();
+                }
+                if (llstData[Definition.CONDITION_KEY_USER_ID] != null)
+                {
+                    userId = llstData[Definition.CONDITION_KEY_USER_ID].ToString();
+                }
+
+                if (useModuleIdList)
+                {
+                    for (int i = 0; i < alModuleIdList.Count; i++)
+                    {
+                        histroyRawID = Convert.ToString(traceModelData.InsertRefreshHistory(eqpId, alModuleIdList[i].ToString(), forceRefresh, userId));
+
+                        EESMessage eesmessage = new EESMessage();
+
+                        eesmessage.ServiceID = "FDC";
+                        eesmessage.Target = eqpId;
+                        eesmessage.ReplySubject = string.Empty;
+                        eesmessage.Tid = "0";
+                        eesmessage.Source = "CLIENT.FDC";
+                        eesmessage.User = userId;
+                        eesmessage.EESTid = string.Empty;
+                        eesmessage.Pid = string.Empty;
+                        eesmessage.Type = "T";
+                        eesmessage.MethodID = "SET_TRACE_MODEL";
+                        //eesmessage.RefreshHistoryRawID = histroyRawID;
+
+                        eesmessage.AddValue("eqp_id", eqpId);
+                        eesmessage.AddValue("module_id", alModuleIdList[i].ToString());
+                        eesmessage.AddValue("force_refresh", forceRefresh);
+                        eesmessage.AddValue("refresh_hst_rawid", histroyRawID);
+
+                        string sendMessage = eesmessage.ToString();
+
+                        if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_TIB))
+                        {
+                            TIBInterface tibinterface = new TIBInterface();
+                            tibinterface.ParentSQLHandler = this;
+
+                            if (!tibinterface.Send(sendMessage, eesmessage))
+                            {
+                                traceModelData.UpdateRefreshHistory(histroyRawID, tibinterface.ResultMessage);
+                            }
+                        }
+                        else if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_AMQ))
+                        {
+                            ActiveMQInterface amqinterface = new ActiveMQInterface();
+                            if (!amqinterface.Send(sendMessage))
+                            {
+                                traceModelData.UpdateRefreshHistory(histroyRawID, amqinterface.ResultMessage);
+                            }
+                        }
+                        else if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_RMQ))
+                        {
+                            RocketMQInterface rmqinterface = new RocketMQInterface();
+                            if (!rmqinterface.Send(sendMessage))
+                            {
+                                traceModelData.UpdateRefreshHistory(histroyRawID, rmqinterface.ResultMessage);
+                            }
+                        }
+
+                        LogHandler.LogWriteClient(LogHandler.LogType.Information, Definition.APPLICATION_NAME, sendMessage);
+                    }
+                }
+                else
+                {
+                    histroyRawID = Convert.ToString(traceModelData.InsertRefreshHistory(eqpId, moduleId, forceRefresh, userId));
+
+                    EESMessage eesmessage = new EESMessage();
+
+                    eesmessage.ServiceID = "FDC";
+                    eesmessage.Target = eqpId;
+                    eesmessage.ReplySubject = string.Empty;
+                    eesmessage.Tid = "0";
+                    eesmessage.Source = "CLIENT.FDC";
+                    eesmessage.User = userId;
+                    eesmessage.EESTid = string.Empty;
+                    eesmessage.Pid = string.Empty;
+                    eesmessage.Type = "T";
+                    eesmessage.MethodID = "SET_TRACE_MODEL";
+                    //eesmessage.RefreshHistoryRawID = histroyRawID;
+
+                    eesmessage.AddValue("eqp_id", eqpId);
+                    eesmessage.AddValue("module_id", moduleId);
+                    eesmessage.AddValue("force_refresh", forceRefresh);
+                    eesmessage.AddValue("refresh_hst_rawid", histroyRawID);
+
+                    string sendMessage = eesmessage.ToString();
+
+                    if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_TIB))
+                    {
+                        TIBInterface tibinterface = new TIBInterface();
+                        tibinterface.ParentSQLHandler = this;
+                        if (!tibinterface.Send(sendMessage, eesmessage))
+                        {
+                            traceModelData.UpdateRefreshHistory(histroyRawID, tibinterface.ResultMessage);
+                        }
+                    }
+                    else if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_AMQ))
+                    {
+                        ActiveMQInterface amqinterface = new ActiveMQInterface();
+                        if (!amqinterface.Send(sendMessage))
+                        {
+                            traceModelData.UpdateRefreshHistory(histroyRawID, amqinterface.ResultMessage);
+                        }
+                    }
+                    else if (_MsgBusType.Equals(Definition.TARGET_MSG_BUS_INFO_RMQ))
+                    {
+                        RocketMQInterface rmqinterface = new RocketMQInterface();
+                        if (!rmqinterface.Send(sendMessage))
+                        {
+                            traceModelData.UpdateRefreshHistory(histroyRawID, rmqinterface.ResultMessage);
+                        }
+                    }
+
+                    LogHandler.LogWriteClient(LogHandler.LogType.Information, Definition.APPLICATION_NAME, sendMessage);
+
+                }
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+                LogHandler.LogWriteException(Definition.APPLICATION_NAME, ex.Message, ex);
+            }
+
+            return result;
         }
     }
 }

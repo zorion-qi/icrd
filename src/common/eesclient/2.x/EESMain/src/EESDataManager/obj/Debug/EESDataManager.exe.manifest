@@ -42,14 +42,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EESDataManager.exe" size="93440">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EESDataManager.exe" size="94744">
       <assemblyIdentity name="EESDataManager" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>4ReVCJ8Pwdp9iLdib+jGh+yYK6QZRZT0d8pSGE6efyA=</dsig:DigestValue>
+        <dsig:DigestValue>9wP4n6e3nztNLO3hS9cLs1KlQVYyzhnojrL4j9SfOO4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

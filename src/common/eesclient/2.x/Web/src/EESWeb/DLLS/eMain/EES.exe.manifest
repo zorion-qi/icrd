@@ -931,14 +931,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EES.exe" size="1162800">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EES.exe" size="1158168">
       <assemblyIdentity name="EES" version="1.30.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>kmLJXU9v0Elskr2vGhz3Q46dq2+wDcS4XGmnSKJaOYc=</dsig:DigestValue>
+        <dsig:DigestValue>2g4uQkuiw6+dbGLwz5dADCmB4VKF/iPq4D7MviodcwM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -950,7 +950,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>G4PSh2vwPQmp6oV0bp9vovq6vxGbYR6m+w3MI3L2ey4=</dsig:DigestValue>
+        <dsig:DigestValue>J6wT8iLZ13cxe4bK5Sv7DKHZ722nrAHX4z5/HsINQdo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

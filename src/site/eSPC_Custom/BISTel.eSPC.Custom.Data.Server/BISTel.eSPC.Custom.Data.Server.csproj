@@ -83,16 +83,20 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\CommonData.cs" />
+    <Compile Include="Common\CommonUtil.cs" />
     <Compile Include="Common\MultiConditionData.cs" />
     <Compile Include="DataServerFactory.cs" />
     <Compile Include="Gauss\Common\CommonData.cs" />
     <Compile Include="Gauss\Common\MultiConditionData.cs" />
+    <Compile Include="Gauss\Modeling\ModelingCustomData.cs" />
     <Compile Include="Gauss\Modeling\MultiSPCModelData.cs" />
     <Compile Include="Gauss\Modeling\MultiSPCModelDataCall.cs" />
     <Compile Include="Gauss\Report\MultiSPCControlChartData.cs" />
     <Compile Include="Gauss\Report\MultiSPCControlChartDataCall.cs" />
     <Compile Include="Gauss\Report\ProcessCapabilityData.cs" />
     <Compile Include="Gauss\Report\ProcessCapabilityDataCall.cs" />
+    <Compile Include="Modeling\ModelingCustomData.cs" />
+    <Compile Include="Modeling\ModelingCustomDataCall.cs" />
     <Compile Include="Modeling\MultiSPCModelData.cs" />
     <Compile Include="Modeling\MultiSPCModelDataCall.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

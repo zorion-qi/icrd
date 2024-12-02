@@ -34,6 +34,12 @@
     <Reference Include="Apache.NMS.ActiveMQ">
       <HintPath>..\..\..\lib\eescommon\2.x\Apache.NMS.ActiveMQ.dll</HintPath>
     </Reference>
+    <Reference Include="BISTel.eFDC.Common">
+      <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eFDC\BISTel.eFDC.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="BISTel.eFDC.Data.Server">
+      <HintPath>..\..\..\lib\eescommon\2.x\BISTel.eFDC.Data.Server.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.eSPC.Business.Server">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Business.Server.dll</HintPath>
     </Reference>
@@ -93,6 +99,7 @@
     <Compile Include="Interface\MsgInterfaceBusiness.cs" />
     <Compile Include="Interface\RocketMQInterface.cs" />
     <Compile Include="Interface\TIBInterface.cs" />
+    <Compile Include="Modeling\TraceModelBiz.cs" />
     <Compile Include="Modeling\MultiSPCModelBiz.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Report\MultiSPCControlChartBiz.cs" />

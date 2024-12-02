@@ -190,5 +190,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
         {
             return _dataCall.GetSPCModelDatabyChartIDs(param);
         }
+
+        public bool SaveSPCModelConfigData(byte[] param)
+        {
+            return _dataCall.SaveSPCModelConfigData(param);
+        }
     }
 }
