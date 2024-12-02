@@ -554,6 +554,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         if (DSUtil.CheckRowCount(ds_temp))
                         {
                             dt = ds_temp.Tables[0].Copy();
+                            var groups = (from row in dt.AsEnumerable()
+                                         group row by row.Field<Decimal>("RAWID").ToString() into g
+                                         select new
+                                         {
+                                             RAWID = g.Key,
+                                             CONTEXT_INFO = string.Join(",", g.Select(r => $"{r.Field<string>("CONTEXT_KEY")}:{r.Field<string>("CONTEXT_VALUE")}").ToList())
+                                         }).ToList();
+                            dt = DataTableExtend.ToDataTable(groups);
                             dt.TableName = "DT_CONTEXT";
                         }
                         return dt;
@@ -567,7 +575,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         if (DSUtil.CheckRowCount(ds_temp))
                         {
                             dt = ds_temp.Tables[0].Copy();
+                            var groups = (from row in dt.AsEnumerable()
+                                          group row by row.Field<Decimal>("RAWID").ToString() into g
+                                          select new
+                                          {
+                                              RAWID = g.Key,
+                                              RULE_INFO = string.Join(",", g.Select(r => $"{r.Field<Decimal>("SPC_RULE_NO")}:{r.Field<string>("OCAP_LIST")}").ToList())
+                                          }).ToList();
+                            dt = DataTableExtend.ToDataTable(groups);
                             dt.TableName = "DT_RULE";
+
                         }
                         return dt;
                     });
@@ -758,9 +775,9 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         var finalDt = (from a in ds.Tables[0].AsEnumerable()
                                        join b in this._ds_ContextRule.Tables["DT_RULE"].AsEnumerable()
-                                       on a.Field<Decimal>("RAWID").ToString() equals b.Field<Decimal>("RAWID").ToString()
+                                       on a.Field<Decimal>("RAWID").ToString() equals b.Field<String>("RAWID")
                                        join c in this._ds_ContextRule.Tables["DT_CONTEXT"].AsEnumerable()
-                                       on a.Field<Decimal>("RAWID").ToString() equals c.Field<Decimal>("RAWID").ToString()
+                                       on a.Field<Decimal>("RAWID").ToString() equals c.Field<String>("RAWID")
                                        select new
                                        {
                                            RAWID = a["RAWID"],

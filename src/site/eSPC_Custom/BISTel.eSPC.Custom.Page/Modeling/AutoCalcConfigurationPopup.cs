@@ -142,7 +142,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             //this.InitializeDataButton();
             this.InitializeBSpread();
 
-            this.blblMinSampleCnt.Text = this._mlthandler.GetVariable(Definition.LABEL.MINSAMPLECNT);
+            this.blblMinSampleCnt.Text = "Substrates";
 
             //AUTOCALC_DATASET = _wsCustom.GetSpcAutoCalculateTemplateConfig((new LinkedList()).GetSerialData()).Tables[0].Copy();
             //if (_dtAutoCalc.Rows.Count <= 0)

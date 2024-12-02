@@ -1864,9 +1864,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             {
                 LinkedList queryParam = new LinkedList();
                 llstParam.SetSerialData(param);
-                sb.Append(" SELECT B.RAWID ,                                                  ");
-                sb.Append("  LISTAGG(DISTINCT C.CONTEXT_KEY || ':' || C.CONTEXT_VALUE,        ");
-                sb.Append("  ',') WITHIN GROUP ( ORDER BY C.CONTEXT_KEY) CONTEXT_INFO         ");
+                sb.Append(" SELECT B.RAWID ,C.CONTEXT_KEY, C.CONTEXT_VALUE                    ");
+                //sb.Append("  LISTAGG(DISTINCT C.CONTEXT_KEY || ':' || C.CONTEXT_VALUE,        ");
+                //sb.Append("  ',') WITHIN GROUP ( ORDER BY C.CONTEXT_KEY) CONTEXT_INFO         ");
                 sb.Append(" FROM MODEL_MST_SPC A                                              ");
                 sb.Append(" JOIN MODEL_CONFIG_MST_SPC B ON A.RAWID = B.MODEL_RAWID            ");
                 sb.Append(" JOIN MODEL_CONTEXT_MST_SPC C ON B.RAWID = C.MODEL_CONFIG_RAWID    ");
@@ -1915,7 +1915,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         sb.AppendFormat(" AND B.RAWID IN ({0}) ", modelConfigRawid);
                     }
                 }
-                sb.Append(" GROUP BY b.RAWID                                                  ");
+                //sb.Append(" GROUP BY b.RAWID                                                  ");
+                sb.Append(" ORDER BY C.CONTEXT_KEY                                                  ");
+
                 dsReturn = this.Query(sb.ToString(), queryParam);
 
                 if (base.ErrorMessage.Length > 0)
@@ -1954,9 +1956,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     dtEndTime = (DateTime)llstParam[Definition.CONDITION_KEY_END_DTTS];
                 }
 
-                sb.Append(" SELECT B.RAWID ,                                                   ");
-                sb.Append("  LISTAGG(DISTINCT C.CONTEXT_KEY || ':' || C.CONTEXT_VALUE,         ");
-                sb.Append("  ',') WITHIN GROUP ( ORDER BY C.CONTEXT_KEY) CONTEXT_INFO          ");
+                sb.Append(" SELECT DISTINCT B.RAWID ,C.CONTEXT_KEY ,C.CONTEXT_VALUE                                                   ");
+                //sb.Append("  LISTAGG(DISTINCT C.CONTEXT_KEY || ':' || C.CONTEXT_VALUE,         ");
+                //sb.Append("  ',') WITHIN GROUP ( ORDER BY C.CONTEXT_KEY) CONTEXT_INFO          ");
                 sb.Append(" FROM OOC_TRX_SPC A                                                 ");
                 sb.Append(" JOIN EQP_MST_PP E ON A.MODULE_ID =E.MODULE_ID                      ");
                 sb.Append(" JOIN MODEL_CONFIG_MST_SPC B ON A.MODEL_CONFIG_RAWID = B.RAWID      ");
@@ -2009,8 +2011,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         sb.AppendFormat(" AND E.MODULE_ID IN ({0}) ", moduleId);
                     }
                 }
-
-                sb.Append(" GROUP BY B.RAWID                                                   ");
+                
+                //sb.Append(" GROUP BY B.RAWID                                                   ");
+                sb.Append(" ORDER BY C.CONTEXT_KEY                                                   ");
                 dsReturn = this.Query(sb.ToString(), queryParam);
 
                 if (base.ErrorMessage.Length > 0)
@@ -2128,9 +2131,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 string modelConfigRawid = string.Empty;
                 LinkedList queryParam = new LinkedList();
                 llstParam.SetSerialData(param);
-                sb.Append(" SELECT B.RAWID ,                                                         ");
-                sb.Append("  LISTAGG(DISTINCT C.SPC_RULE_NO || ':' || C.OCAP_LIST,                   ");
-                sb.Append("  ',') WITHIN GROUP ( ORDER BY C.SPC_RULE_NO, C.OCAP_LIST) AS RULE_INFO   ");
+                sb.Append(" SELECT B.RAWID ,C.SPC_RULE_NO ,C.OCAP_LIST                               ");
+                //sb.Append("  LISTAGG(DISTINCT C.SPC_RULE_NO || ':' || C.OCAP_LIST,                   ");
+                //sb.Append("  ',') WITHIN GROUP ( ORDER BY C.SPC_RULE_NO, C.OCAP_LIST) AS RULE_INFO   ");
                 sb.Append(" FROM MODEL_MST_SPC A                                                     ");
                 sb.Append(" JOIN MODEL_CONFIG_MST_SPC B ON A.RAWID = B.MODEL_RAWID                   ");
                 sb.Append(" JOIN MODEL_RULE_MST_SPC  C ON B.RAWID = C.MODEL_CONFIG_RAWID             ");
@@ -2161,7 +2164,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         sb.AppendFormat(" AND A.EQP_MODEL IN ({0}) ", eqpModel);
                     }
                 }
-                sb.Append(" GROUP BY b.RAWID                                                  ");
+                
+                //sb.Append(" GROUP BY b.RAWID                                                  ");
+                sb.Append(" ORDER BY C.SPC_RULE_NO, C.OCAP_LIST                               ");
                 dsReturn = this.Query(sb.ToString(), queryParam);
 
                 if (base.ErrorMessage.Length > 0)

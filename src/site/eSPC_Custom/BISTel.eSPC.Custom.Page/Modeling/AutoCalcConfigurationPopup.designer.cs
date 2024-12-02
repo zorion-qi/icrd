@@ -34,6 +34,8 @@
             this.pnlSPCBase = new System.Windows.Forms.Panel();
             this.gbSpecLimitAutoCalcSetting = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel10 = new System.Windows.Forms.Panel();
+            this.btxtCalcCount = new BISTel.PeakPerformance.Client.BISTelControl.BTextBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.bchkSpecAutoCalcShift = new BISTel.PeakPerformance.Client.BISTelControl.BCheckBox();
             this.bchkSpecThresholdOffYN = new BISTel.PeakPerformance.Client.BISTelControl.BCheckBox();
@@ -48,8 +50,12 @@
             this.bLabel11 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.panel6 = new System.Windows.Forms.Panel();
             this.bCheckSpecCalYn = new BISTel.PeakPerformance.Client.BISTelControl.BCheckBox();
+            this.panel7 = new System.Windows.Forms.Panel();
             this.bComboSpecOption = new BISTel.PeakPerformance.Client.BISTelControl.BComboBox();
+            this.panel8 = new System.Windows.Forms.Panel();
             this.bLabel5 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.bLabel15 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
             this.gbAutoCalcSetting = new System.Windows.Forms.GroupBox();
             this.bsprAutoCalc = new BISTel.PeakPerformance.Client.BISTelControl.BSpread();
             this.bsprAutoCalc_Sheet1 = new FarPoint.Win.Spread.SheetView();
@@ -123,21 +129,19 @@
             this.bapnlBottom = new BISTel.PeakPerformance.Client.BISTelControl.BArrangePanel();
             this.bbtnOK = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
             this.bbtnCancel = new BISTel.PeakPerformance.Client.BISTelControl.BButton();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.bLabel15 = new BISTel.PeakPerformance.Client.BISTelControl.BLabel();
-            this.btxtCalcCount = new BISTel.PeakPerformance.Client.BISTelControl.BTextBox();
             bsprAutoCalc_InputMapWhenFocusedNormal = new FarPoint.Win.Spread.InputMap();
             bsprAutoCalc_InputMapWhenAncestorOfFocusedNormal = new FarPoint.Win.Spread.InputMap();
             this.pnlContentsArea.SuspendLayout();
             this.pnlSPCBase.SuspendLayout();
             this.gbSpecLimitAutoCalcSetting.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
+            this.panel10.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
             this.panel6.SuspendLayout();
+            this.panel7.SuspendLayout();
+            this.panel8.SuspendLayout();
+            this.panel9.SuspendLayout();
             this.gbAutoCalcSetting.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bsprAutoCalc)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsprAutoCalc_Sheet1)).BeginInit();
@@ -152,10 +156,6 @@
             this.panel2.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.bapnlBottom.SuspendLayout();
-            this.panel7.SuspendLayout();
-            this.panel8.SuspendLayout();
-            this.panel9.SuspendLayout();
-            this.panel10.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlContentsArea
@@ -214,6 +214,33 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 27F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(790, 75);
             this.tableLayoutPanel2.TabIndex = 4;
+            // 
+            // panel10
+            // 
+            this.panel10.Controls.Add(this.btxtCalcCount);
+            this.panel10.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel10.Location = new System.Drawing.Point(259, 0);
+            this.panel10.Margin = new System.Windows.Forms.Padding(0);
+            this.panel10.Name = "panel10";
+            this.panel10.Padding = new System.Windows.Forms.Padding(0, 3, 0, 0);
+            this.panel10.Size = new System.Drawing.Size(131, 24);
+            this.panel10.TabIndex = 34;
+            // 
+            // btxtCalcCount
+            // 
+            this.btxtCalcCount.BssClass = "";
+            this.btxtCalcCount.Dock = System.Windows.Forms.DockStyle.Left;
+            this.btxtCalcCount.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.btxtCalcCount.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btxtCalcCount.InputDataType = BISTel.PeakPerformance.Client.BISTelControl.BTextBox.InputType.String;
+            this.btxtCalcCount.IsMultiLanguage = true;
+            this.btxtCalcCount.Key = "";
+            this.btxtCalcCount.Location = new System.Drawing.Point(0, 3);
+            this.btxtCalcCount.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.btxtCalcCount.Name = "btxtCalcCount";
+            this.btxtCalcCount.ReadOnly = true;
+            this.btxtCalcCount.Size = new System.Drawing.Size(77, 21);
+            this.btxtCalcCount.TabIndex = 18;
             // 
             // panel4
             // 
@@ -342,10 +369,10 @@
             this.bCheckSpecSkipComp.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.bCheckSpecSkipComp.IsMultiLanguage = true;
             this.bCheckSpecSkipComp.Key = "";
-            this.bCheckSpecSkipComp.Location = new System.Drawing.Point(166, 2);
+            this.bCheckSpecSkipComp.Location = new System.Drawing.Point(166, 3);
             this.bCheckSpecSkipComp.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.bCheckSpecSkipComp.Name = "bCheckSpecSkipComp";
-            this.bCheckSpecSkipComp.Size = new System.Drawing.Size(230, 22);
+            this.bCheckSpecSkipComp.Size = new System.Drawing.Size(230, 21);
             this.bCheckSpecSkipComp.TabIndex = 29;
             this.bCheckSpecSkipComp.Text = "Skip comparison with previous Spec limit";
             this.bCheckSpecSkipComp.UseVisualStyleBackColor = true;
@@ -358,10 +385,10 @@
             this.bLabel13.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.bLabel13.IsMultiLanguage = true;
             this.bLabel13.Key = "";
-            this.bLabel13.Location = new System.Drawing.Point(116, 2);
+            this.bLabel13.Location = new System.Drawing.Point(116, 3);
             this.bLabel13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.bLabel13.Name = "bLabel13";
-            this.bLabel13.Size = new System.Drawing.Size(50, 22);
+            this.bLabel13.Size = new System.Drawing.Size(50, 21);
             this.bLabel13.TabIndex = 32;
             this.bLabel13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
@@ -373,7 +400,7 @@
             this.bComboSpecSided.FormattingEnabled = true;
             this.bComboSpecSided.IsMultiLanguage = true;
             this.bComboSpecSided.Key = "";
-            this.bComboSpecSided.Location = new System.Drawing.Point(40, 2);
+            this.bComboSpecSided.Location = new System.Drawing.Point(40, 3);
             this.bComboSpecSided.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.bComboSpecSided.Name = "bComboSpecSided";
             this.bComboSpecSided.Size = new System.Drawing.Size(76, 21);
@@ -387,10 +414,10 @@
             this.bLabel11.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.bLabel11.IsMultiLanguage = true;
             this.bLabel11.Key = "";
-            this.bLabel11.Location = new System.Drawing.Point(0, 2);
+            this.bLabel11.Location = new System.Drawing.Point(0, 3);
             this.bLabel11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.bLabel11.Name = "bLabel11";
-            this.bLabel11.Size = new System.Drawing.Size(40, 22);
+            this.bLabel11.Size = new System.Drawing.Size(40, 21);
             this.bLabel11.TabIndex = 31;
             this.bLabel11.Text = "SIDED";
             this.bLabel11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -420,6 +447,17 @@
             this.bCheckSpecCalYn.Text = "Spec Calculation YN";
             this.bCheckSpecCalYn.UseVisualStyleBackColor = true;
             // 
+            // panel7
+            // 
+            this.panel7.Controls.Add(this.bComboSpecOption);
+            this.panel7.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel7.Location = new System.Drawing.Point(259, 24);
+            this.panel7.Margin = new System.Windows.Forms.Padding(0);
+            this.panel7.Name = "panel7";
+            this.panel7.Padding = new System.Windows.Forms.Padding(0, 3, 0, 0);
+            this.panel7.Size = new System.Drawing.Size(131, 24);
+            this.panel7.TabIndex = 31;
+            // 
             // bComboSpecOption
             // 
             this.bComboSpecOption.AutoDropDownWidth = true;
@@ -428,11 +466,21 @@
             this.bComboSpecOption.FormattingEnabled = true;
             this.bComboSpecOption.IsMultiLanguage = true;
             this.bComboSpecOption.Key = "";
-            this.bComboSpecOption.Location = new System.Drawing.Point(0, 2);
+            this.bComboSpecOption.Location = new System.Drawing.Point(0, 3);
             this.bComboSpecOption.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.bComboSpecOption.Name = "bComboSpecOption";
             this.bComboSpecOption.Size = new System.Drawing.Size(76, 21);
             this.bComboSpecOption.TabIndex = 25;
+            // 
+            // panel8
+            // 
+            this.panel8.Controls.Add(this.bLabel5);
+            this.panel8.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel8.Location = new System.Drawing.Point(259, 48);
+            this.panel8.Margin = new System.Windows.Forms.Padding(0);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(131, 27);
+            this.panel8.TabIndex = 32;
             // 
             // bLabel5
             // 
@@ -449,6 +497,31 @@
             this.bLabel5.TabIndex = 26;
             this.bLabel5.Text = "% of spec limit";
             this.bLabel5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel9
+            // 
+            this.panel9.Controls.Add(this.bLabel15);
+            this.panel9.Location = new System.Drawing.Point(188, 0);
+            this.panel9.Margin = new System.Windows.Forms.Padding(0);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(71, 24);
+            this.panel9.TabIndex = 33;
+            // 
+            // bLabel15
+            // 
+            this.bLabel15.BssClass = "";
+            this.bLabel15.CustomTextAlign = "";
+            this.bLabel15.Dock = System.Windows.Forms.DockStyle.Left;
+            this.bLabel15.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.bLabel15.IsMultiLanguage = true;
+            this.bLabel15.Key = "";
+            this.bLabel15.Location = new System.Drawing.Point(0, 0);
+            this.bLabel15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.bLabel15.Name = "bLabel15";
+            this.bLabel15.Size = new System.Drawing.Size(69, 24);
+            this.bLabel15.TabIndex = 27;
+            this.bLabel15.Text = "Calc Count";
+            this.bLabel15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // gbAutoCalcSetting
             // 
@@ -1390,7 +1463,7 @@
             this.blblMinSampleCnt.Name = "blblMinSampleCnt";
             this.blblMinSampleCnt.Size = new System.Drawing.Size(80, 21);
             this.blblMinSampleCnt.TabIndex = 7;
-            this.blblMinSampleCnt.Text = "Lot/Wafer";
+            this.blblMinSampleCnt.Text = "Substrates";
             this.blblMinSampleCnt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btxtMinSamples
@@ -1821,79 +1894,6 @@
             this.bbtnCancel.UseVisualStyleBackColor = true;
             this.bbtnCancel.Click += new System.EventHandler(this.bbtnCancel_Click);
             // 
-            // panel7
-            // 
-            this.panel7.Controls.Add(this.bComboSpecOption);
-            this.panel7.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel7.Location = new System.Drawing.Point(259, 24);
-            this.panel7.Margin = new System.Windows.Forms.Padding(0);
-            this.panel7.Name = "panel7";
-            this.panel7.Padding = new System.Windows.Forms.Padding(0, 3, 0, 0);
-            this.panel7.Size = new System.Drawing.Size(131, 24);
-            this.panel7.TabIndex = 31;
-            // 
-            // panel8
-            // 
-            this.panel8.Controls.Add(this.bLabel5);
-            this.panel8.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel8.Location = new System.Drawing.Point(259, 48);
-            this.panel8.Margin = new System.Windows.Forms.Padding(0);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(131, 27);
-            this.panel8.TabIndex = 32;
-            // 
-            // panel9
-            // 
-            this.panel9.Controls.Add(this.bLabel15);
-            this.panel9.Location = new System.Drawing.Point(188, 0);
-            this.panel9.Margin = new System.Windows.Forms.Padding(0);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(71, 24);
-            this.panel9.TabIndex = 33;
-            // 
-            // panel10
-            // 
-            this.panel10.Controls.Add(this.btxtCalcCount);
-            this.panel10.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel10.Location = new System.Drawing.Point(259, 0);
-            this.panel10.Margin = new System.Windows.Forms.Padding(0);
-            this.panel10.Name = "panel10";
-            this.panel10.Padding = new System.Windows.Forms.Padding(0, 3, 0, 0);
-            this.panel10.Size = new System.Drawing.Size(131, 24);
-            this.panel10.TabIndex = 34;
-            // 
-            // bLabel15
-            // 
-            this.bLabel15.BssClass = "";
-            this.bLabel15.CustomTextAlign = "";
-            this.bLabel15.Dock = System.Windows.Forms.DockStyle.Left;
-            this.bLabel15.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.bLabel15.IsMultiLanguage = true;
-            this.bLabel15.Key = "";
-            this.bLabel15.Location = new System.Drawing.Point(0, 0);
-            this.bLabel15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.bLabel15.Name = "bLabel15";
-            this.bLabel15.Size = new System.Drawing.Size(69, 24);
-            this.bLabel15.TabIndex = 27;
-            this.bLabel15.Text = "Calc Count";
-            this.bLabel15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // btxtCalcCount
-            // 
-            this.btxtCalcCount.BssClass = "";
-            this.btxtCalcCount.Dock = System.Windows.Forms.DockStyle.Left;
-            this.btxtCalcCount.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.btxtCalcCount.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btxtCalcCount.InputDataType = BISTel.PeakPerformance.Client.BISTelControl.BTextBox.InputType.String;
-            this.btxtCalcCount.IsMultiLanguage = true;
-            this.btxtCalcCount.Key = "";
-            this.btxtCalcCount.Location = new System.Drawing.Point(0, 2);
-            this.btxtCalcCount.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.btxtCalcCount.Name = "btxtCalcCount";
-            this.btxtCalcCount.ReadOnly = true;
-            this.btxtCalcCount.Size = new System.Drawing.Size(77, 21);
-            this.btxtCalcCount.TabIndex = 18;
-            // 
             // AutoCalcConfigurationPopup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1910,9 +1910,14 @@
             this.gbSpecLimitAutoCalcSetting.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
+            this.panel10.ResumeLayout(false);
+            this.panel10.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
+            this.panel7.ResumeLayout(false);
+            this.panel8.ResumeLayout(false);
+            this.panel9.ResumeLayout(false);
             this.gbAutoCalcSetting.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.bsprAutoCalc)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsprAutoCalc_Sheet1)).EndInit();
@@ -1930,11 +1935,6 @@
             this.panel2.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.bapnlBottom.ResumeLayout(false);
-            this.panel7.ResumeLayout(false);
-            this.panel8.ResumeLayout(false);
-            this.panel9.ResumeLayout(false);
-            this.panel10.ResumeLayout(false);
-            this.panel10.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

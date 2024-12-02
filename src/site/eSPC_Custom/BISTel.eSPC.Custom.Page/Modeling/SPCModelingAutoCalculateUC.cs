@@ -34,6 +34,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         private LinkedList _llCondition;
         private string _showContextRuleYN = "N";
+        private int _spcRefreshCountLimit = 20;
         private DataSet _ds_ContextRule;
         private bool _bsprDataValidate = true;
 
@@ -241,7 +242,16 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                             if (DSUtil.CheckRowCount(ds))
                             {
                                 dt_tmp = ds.Tables[0].Copy();
+                                var groups = (from row in dt_tmp.AsEnumerable()
+                                              group row by row.Field<Decimal>("RAWID").ToString() into g
+                                              select new
+                                              {
+                                                  RAWID = g.Key,
+                                                  CONTEXT_INFO = string.Join(",", g.Select(r => $"{r.Field<string>("CONTEXT_KEY")}:{r.Field<string>("CONTEXT_VALUE")}").ToList())
+                                              }).ToList();
+                                dt_tmp = DataTableExtend.ToDataTable(groups);
                                 dt_tmp.TableName = "DT_CONTEXT";
+
                             }
                             return dt_tmp;
                         });
@@ -294,7 +304,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "MERGE", "MergeSpcAutoCalculateResult Start.");
                     var finalDt = (from a in dsReturn_tmp.Tables["DT_SPC_AUTO_CALCULATE"].AsEnumerable()
                                    join c in dsReturn_tmp.Tables["DT_CONTEXT"].AsEnumerable()
-                                   on a.Field<Decimal>("RAWID").ToString() equals c.Field<Decimal>("RAWID").ToString()
+                                   on a.Field<Decimal>("RAWID").ToString() equals c.Field<String>("RAWID")
                                    select new
                                    {
                                        RAWID = a["RAWID"],
@@ -420,6 +430,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         this._showContextRuleYN = name;
                     }
+
+                    if (CustomDefine.MODELING_STATUS_SPC_REFRESH_COUNT_LIMIT.Equals(code))
+                    {
+                        Int32.TryParse(name, out _spcRefreshCountLimit);
+                    }
                 }
             }
         }
@@ -500,27 +515,41 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         FarPoint.Win.Spread.CellType.ICellType ct = this.bsprData.ActiveSheet.ColumnHeader.Cells[e.Row, e.Column].CellType;
                         if (ct is FarPoint.Win.Spread.CellType.CheckBoxCellType)
                         {
-                            //this._Initialization.SetCheckColumnHeaderStatus(this.bsprData, e.Column);
-                            string colVal = bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Value.ToString();
-                            bool checkVal = true;
-                            if (!colVal.ToUpper().Equals("TRUE"))
+                            try
                             {
-                                if (!bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Locked)
+                                base.MsgShow(MSGHandler.GetMessage(Definition.LOADING_DATA));
+                                //this._Initialization.SetCheckColumnHeaderStatus(this.bsprData, e.Column);
+                                string colVal = bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Value.ToString();
+                                bool checkVal = true;
+                                if (!colVal.ToUpper().Equals("TRUE"))
                                 {
-                                    checkVal = true;
+                                    if (!bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Locked)
+                                    {
+                                        checkVal = true;
+                                    }
+                                }
+                                else
+                                {
+                                    if (!bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Locked)
+                                    {
+                                        checkVal = false;
+                                    }
+                                }
+                                bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Value = checkVal;
+                                for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
+                                {
+                                    if (!bsprData.ActiveSheet.Cells[i, e.Column].Locked)
+                                        bsprData.SetCellValue(i, e.Column, checkVal);
                                 }
                             }
-                            else
+                            catch(Exception ex)
                             {
-                                if (!bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Locked)
-                                {
-                                    checkVal = false;
-                                }
+                                base.MsgClose();
+                                MSGHandler.DisplayMessage(MSGType.Error, ex.Message);
                             }
-                            bsprData.ActiveSheet.ColumnHeader.Cells[0, e.Column].Value = checkVal;
-                            for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
+                            finally
                             {
-                                bsprData.SetCellValue(i, e.Column, checkVal);
+                                base.MsgClose();
                             }
                         }
                     }
@@ -1088,11 +1117,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     return;
                 }
 
-                ArrayList arrSaveData = new ArrayList();
-                ArrayList arrSpecMainYN = new ArrayList();
+                //ArrayList arrSaveData = new ArrayList();
+                //ArrayList arrSpecMainYN = new ArrayList();
                 ArrayList arrSpecRawId = new ArrayList();
 
                 bool validateFlag = true;
+                base.MsgShow(COMMON_MSG.Save_Data);
+                ArrayList finalData = new ArrayList();
+                finalData.Add(new LinkedList());
                 bool visibleMeanUcl = bsprData.ActiveSheet.ColumnHeader.Columns[_iUclExistColIndex].Visible;
                 bool visibleMeanLcl = bsprData.ActiveSheet.ColumnHeader.Columns[_iLclExistColIndex].Visible;
                 for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
@@ -1103,9 +1135,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     {
                         continue;
                     }
+
                     string chartId = CellValue(bsprData, i, _iChartIdColIndex);
-                    arrSpecRawId.Add(chartId);
-                    arrSpecMainYN.Add(CellValue(bsprData, i, _iMainYnColIndex));
+                    string mainYnInfo = CellValue(bsprData, i, _iMainYnColIndex);
+                    //arrSpecMainYN.Add(mainYnInfo);
 
                     string autoApplyYn = CellValue(bsprData, i, _iAutoApplyColIndex);
                     string autoCalcYn = CellValue(bsprData, i, _iAutoCalYnColIndex);
@@ -1200,7 +1233,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     llstConfig.Add(COLUMN.RAW_CENTER_LINE, sRawCenterFinal);
                     llstConfig.Add(COLUMN.AUTOCALC_YN, ("TRUE".Equals(autoCalcYn.ToUpper()) || "1".Equals(autoCalcYn.ToUpper())) ? "Y" : "N");
                     llstConfig.Add("AUTO_APPLY_YN", ("TRUE".Equals(autoApplyYn.ToUpper()) || "1".Equals(autoApplyYn.ToUpper())) ? "Y" : "N");
-                    arrSaveData.Add(llstConfig);
+                    //arrSaveData.Add(llstConfig);
                     if (applyCal)
                     {
                         StringBuilder sErrMsg = new StringBuilder();
@@ -1214,43 +1247,75 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         }
                     }
 
+                    if (validateFlag)
+                    {
+
+                        LinkedList llst = (LinkedList)finalData[finalData.Count - 1];
+                        ArrayList selChartId = GetItemInfo(ref llst, "SEL_CHART_ID");
+                        ArrayList mainYn = GetItemInfo(ref llst, "SPC_MAIN_YN");
+                        ArrayList saveData = GetItemInfo(ref llst, "SAVE_DATA");
+
+                        if (!selChartId.Contains(chartId))
+                        {
+                            selChartId.Add(chartId);
+                            mainYn.Add(mainYnInfo);
+                            saveData.Add(llstConfig);
+                            arrSpecRawId.Add(chartId);
+                        }
+
+                        if (selChartId.Count >= this._spcRefreshCountLimit)
+                        {
+                            finalData.Add(new LinkedList());
+                        }
+                    }
+
                 }
 
                 if (!validateFlag)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, "Data verification failed, please refer to the detailed information！！");
                     return;
                 }
 
-                if (arrSaveData.Count<=0)
+                if (arrSpecRawId.Count <= 0)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_NO_SELECTED_ROW)));
                     return;
                 }
 
-                LinkedList llstData = new LinkedList();
-                llstData.Add(TABLE.DATA_SAVE_UPDATE, arrSaveData);
-                llstData.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
-                llstData.Add("IS_AUTO_CAL_CONFIG", Definition.VARIABLE_N);
-                llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                bool bResult = _ws.SaveSPCModelConfigData(llstData.GetSerialData());
-
-                if (bResult)
+                for (int i = 0; i < finalData.Count; i++)
                 {
-                    LinkedList lnkLstRefresh = new LinkedList();
-                    lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                    lnkLstRefresh.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
-                    lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrSpecRawId);
-                    lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrSpecMainYN);
-                    bResult = this._ws.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
-                }
+                    LinkedList llst = (LinkedList)finalData[i];
+                    ArrayList selChartId = GetItemInfo(ref llst, "SEL_CHART_ID");
+                    ArrayList mainYn = GetItemInfo(ref llst, "SPC_MAIN_YN");
+                    ArrayList saveData = GetItemInfo(ref llst, "SAVE_DATA");
 
-                if (!bResult)
-                {
-                    base.MsgClose();
-                    MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
-                    return;
+                    LinkedList llstData = new LinkedList();
+                    llstData.Add(TABLE.DATA_SAVE_UPDATE, saveData);
+                    llstData.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                    llstData.Add("IS_AUTO_CAL_CONFIG", Definition.VARIABLE_N);
+                    llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                    bool bResult = _ws.SaveSPCModelConfigData(llstData.GetSerialData());
+
+                    if (bResult)
+                    {
+                        LinkedList lnkLstRefresh = new LinkedList();
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                        lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, selChartId);
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, mainYn);
+                        bResult = this._ws.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                    }
+
+                    if (!bResult)
+                    {
+                        base.MsgClose();
+                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                        return;
+                    }
                 }
 
                 base.MsgClose();
@@ -1279,6 +1344,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (alCheckRowIndex.Count == 0)
             {
                 MSGHandler.DisplayMessage(MSGType.Information, "SPC_INFO_SELECT_ROW", null, null);
+                return;
+            }
+
+            if (alCheckRowIndex.Count > 10)
+            {
+                base.MsgClose();
+                MSGHandler.DisplayMessage(MSGType.Information, "Exceeding the limit: 10");
                 return;
             }
 
@@ -1392,9 +1464,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     return;
                 }
 
-                ArrayList arrSaveData = new ArrayList();
-                ArrayList arrSpecMainYN = new ArrayList();
+                //ArrayList arrSaveData = new ArrayList();
+                //ArrayList arrSpecMainYN = new ArrayList();
                 ArrayList arrSpecRawId = new ArrayList();
+                ArrayList finalData = new ArrayList();
+                finalData.Add(new LinkedList());
 
                 for (int i = 0; i < bsprData.ActiveSheet.RowCount; i++)
                 {
@@ -1411,16 +1485,37 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                         continue;
                     }
                     string chartId = CellValue(bsprData, i, _iChartIdColIndex);
-                    arrSpecRawId.Add(chartId);
-                    arrSpecMainYN.Add(CellValue(bsprData, i, _iMainYnColIndex));
+                    string mainYnInfo = CellValue(bsprData, i, _iMainYnColIndex);
+                    //arrSpecRawId.Add(chartId);
+                    //arrSpecMainYN.Add(CellValue(bsprData, i, _iMainYnColIndex));
 
                     LinkedList llstConfig = new LinkedList();
                     llstConfig.Add(COLUMN.RAWID, chartId);
-                    arrSaveData.Add(llstConfig);
+                    //arrSaveData.Add(llstConfig);
+
+                    LinkedList llst = (LinkedList)finalData[finalData.Count - 1];
+                    ArrayList selChartId = GetItemInfo(ref llst, "SEL_CHART_ID");
+                    ArrayList mainYn = GetItemInfo(ref llst, "SPC_MAIN_YN");
+                    ArrayList saveData = GetItemInfo(ref llst, "SAVE_DATA");
+
+                    if (!selChartId.Contains(chartId))
+                    {
+                        selChartId.Add(chartId);
+                        mainYn.Add(mainYnInfo);
+                        saveData.Add(llstConfig);
+                        arrSpecRawId.Add(chartId);
+                    }
+
+                    if (selChartId.Count >= this._spcRefreshCountLimit)
+                    {
+                        finalData.Add(new LinkedList());
+                    }
+
                 }
 
-                if (arrSaveData.Count <= 0)
+                if (arrSpecRawId.Count <= 0)
                 {
+                    base.MsgClose();
                     MSGHandler.DisplayMessage(MSGType.Information, string.Format(MSGHandler.GetMessage(Definition.MSG_KEY_NO_SELECTED_ROW)));
                     return;
                 }
@@ -1431,7 +1526,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 {
                     return;
                 }
-
+                base.MsgShow(COMMON_MSG.Save_Data);
                 DataSet ds = _ws.GetSpcAutoCalculateTemplateConfig((new LinkedList()).GetSerialData());
 
                 if (!DSUtil.CheckRowCount(ds))
@@ -1441,9 +1536,14 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     return;
                 }
 
+                string autoApply = Definition.VARIABLE_N;
+                if (ds.Tables[0].Rows[0]["AUTO_APPLY_YN"] != null && !string.IsNullOrEmpty(ds.Tables[0].Rows[0]["AUTO_APPLY_YN"].ToString()))
+                {
+                    autoApply = ds.Tables[0].Rows[0]["AUTO_APPLY_YN"].ToString();
+                }
                 LinkedList calConfig = new LinkedList();
                 LinkedList resultConfig = new LinkedList();
-                resultConfig.Add("AUTO_APPLY_YN_1", ds.Tables[0].Rows[0]["AUTO_APPLY_YN"]);
+                resultConfig.Add("AUTO_APPLY_YN_1", autoApply);
                 resultConfig.Add("SPEC_LIMIT_1", ds.Tables[0].Rows[0]["SPEC_LIMIT"]);
                 resultConfig.Add("SPEC_LIMIT_OPTION_1", ds.Tables[0].Rows[0]["SPEC_LIMIT_OPTION"]);
                 resultConfig.Add("SPEC_THRESHOLD_1", ds.Tables[0].Rows[0]["SPEC_THRESHOLD"]);
@@ -1453,7 +1553,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 resultConfig.Add("SPEC_CALC_SIDED_1", ds.Tables[0].Rows[0]["SPEC_CALC_SIDED"]);
                 resultConfig.Add("SPEC_CALC_CNT_1", ds.Tables[0].Rows[0]["SPEC_CALC_CNT"]);
                 resultConfig.Add("SPEC_CL_YN_1", ds.Tables[0].Rows[0]["SPEC_CL_YN"]);
-                resultConfig.Add("AUTO_APPLY_YN_2", ds.Tables[0].Rows[0]["AUTO_APPLY_YN"]);
+                resultConfig.Add("AUTO_APPLY_YN_2", autoApply);
                 resultConfig.Add("SPEC_LIMIT_2", ds.Tables[0].Rows[0]["SPEC_LIMIT"]);
                 resultConfig.Add("SPEC_LIMIT_OPTION_2", ds.Tables[0].Rows[0]["SPEC_LIMIT_OPTION"]);
                 resultConfig.Add("SPEC_THRESHOLD_2", ds.Tables[0].Rows[0]["SPEC_THRESHOLD"]);
@@ -1620,33 +1720,41 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 calConfig.Add("SAMPLE_WITHOUT_OOS_YN_2", ds.Tables[0].Rows[0]["SAMPLE_WITHOUT_OOS_YN"]);
                 calConfig.Add("PRE_CL_COMPARISON_SKIP_YN_2", ds.Tables[0].Rows[0]["PRE_CL_COMPARISON_SKIP_YN"]);
 
-
-                LinkedList llstData = new LinkedList();
-                llstData.Add(TABLE.DATA_SAVE_UPDATE, arrSaveData);
-                llstData.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
-                llstData.Add("AUTOCALC_YN", ds.Tables[0].Rows[0]["AUTO_CAL_YN"]);
-                llstData.Add("IS_AUTO_CAL_CONFIG", Definition.VARIABLE_Y);
-                llstData.Add("AUTOCALC_RESULT_CONFIG", resultConfig);
-                llstData.Add("AUTO_CAL_CONFIG", calConfig);
-                llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                bool bResult = _ws.SaveSPCModelConfigData(llstData.GetSerialData());
-
-                if (bResult)
+                for (int i = 0; i < finalData.Count; i++)
                 {
-                    LinkedList lnkLstRefresh = new LinkedList();
-                    lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                    lnkLstRefresh.Add(Definition.CONDITION_KEY_FUNCTION, "update");
-                    lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
-                    lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrSpecRawId);
-                    lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrSpecMainYN);
-                    bResult = this._ws.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
-                }
 
-                if (!bResult)
-                {
-                    base.MsgClose();
-                    MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
-                    return;
+                    LinkedList llst = (LinkedList)finalData[i];
+                    ArrayList selChartId = GetItemInfo(ref llst, "SEL_CHART_ID");
+                    ArrayList mainYn = GetItemInfo(ref llst, "SPC_MAIN_YN");
+                    ArrayList saveData = GetItemInfo(ref llst, "SAVE_DATA");
+
+                    LinkedList llstData = new LinkedList();
+                    llstData.Add(TABLE.DATA_SAVE_UPDATE, saveData);
+                    llstData.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                    llstData.Add("AUTOCALC_YN", ds.Tables[0].Rows[0]["AUTO_CAL_YN"]);
+                    llstData.Add("IS_AUTO_CAL_CONFIG", Definition.VARIABLE_Y);
+                    llstData.Add("AUTOCALC_RESULT_CONFIG", resultConfig);
+                    llstData.Add("AUTO_CAL_CONFIG", calConfig);
+                    llstData.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                    bool bResult = _ws.SaveSPCModelConfigData(llstData.GetSerialData());
+
+                    if (bResult)
+                    {
+                        LinkedList lnkLstRefresh = new LinkedList();
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                        lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, selChartId);
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, mainYn);
+                        bResult = this._ws.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
+                    }
+
+                    if (!bResult)
+                    {
+                        base.MsgClose();
+                        MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_FAIL_SAVE_CHANGE_DATA));
+                        return;
+                    }
                 }
 
                 base.MsgClose();
@@ -1675,9 +1783,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 startRow = 0;
             if (endRow < 0 || endRow > bsprData.ActiveSheet.RowCount)
                 endRow = bsprData.ActiveSheet.RowCount;
-
+            Console.Out.WriteLine($"Cell Color Start: {DateTime.Now.ToString()}");
             do
             {
+                Console.Out.WriteLine($"Cell Color row:{startRow} begin time: {DateTime.Now.ToString()}");
                 string sLSL = CellValue(this.bsprData, startRow, _iLslExistColIndex);
                 string sUSL = CellValue(this.bsprData, startRow, _iUslExistColIndex);
                 string sRawUCL = CellValue(this.bsprData, startRow, _iRawUclExistColIndex);
@@ -1688,6 +1797,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                 string sRawUCLCal = CellValue(this.bsprData, startRow, _iRawUclCalColIndex);
                 string sRawLCLCal = CellValue(this.bsprData, startRow, _iRawLclCalColIndex);
                 string sCenterCal = CellValue(this.bsprData, startRow, _iCenterCalColIndex);
+                string sTargetCal = CellValue(this.bsprData, startRow, _iTargetCalColIndex);
 
                 if (string.IsNullOrEmpty(sLSLCal))
                 {
@@ -1714,6 +1824,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.ActiveSheet.Cells[startRow, _iApplyCenterColIndex].Locked = true;
                 }
 
+                if (string.IsNullOrEmpty(sTargetCal))
+                {
+                    this.bsprData.ActiveSheet.Cells[startRow, _iApplyTargetColIndex].Locked = true;
+                }
+
                 //usl
                 if (LimitCompare(sUSL, sUSLCal, true))
                 {
@@ -1738,7 +1853,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     this.bsprData.ActiveSheet.Cells[startRow, _iRawLclCalColIndex].BackColor = Color.Yellow;
                 }
                 startRow++;
+                Console.Out.WriteLine($"Cell Color row:{startRow} end time: {DateTime.Now.ToString()}");
             } while (startRow < endRow);
+
+            Console.Out.WriteLine($"Cell Color End: {DateTime.Now.ToString()}");
         }
 
         private bool LimitCompare(string valStr,string calStr,bool upperYN)
