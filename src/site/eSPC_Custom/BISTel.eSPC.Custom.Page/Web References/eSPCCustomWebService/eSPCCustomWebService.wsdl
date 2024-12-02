@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:element name="HelloWorld">
@@ -99,7 +99,7 @@
       <s:element name="GetModelMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -120,7 +120,7 @@
       <s:element name="GetModelConfigMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -141,7 +141,7 @@
       <s:element name="GetModelConfigOptMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -162,7 +162,7 @@
       <s:element name="GetModelContextMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -183,7 +183,7 @@
       <s:element name="GetModelRuleMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -204,7 +204,7 @@
       <s:element name="GetModelRuleOptMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -225,7 +225,7 @@
       <s:element name="GetModelSuspensionMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -246,7 +246,7 @@
       <s:element name="GetConfigPmRecalcMstSpc_Multi">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramJsonStr" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -267,7 +267,12 @@
       <s:element name="SaveSPCModelSpecData">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="saveDtJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dtRuleJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dtRuleOptJsonStr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="changeItems" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -281,7 +286,7 @@
       <s:element name="RefreshSPCModelSpecData">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -449,6 +454,57 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="GetGroupList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelOfLines">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="lineRawid" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="areaRawid" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="eqpModelName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paramTypeCD" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="filterValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetSPCModelOfLinesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCModelOfLinesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetOperationID">
         <s:complexType>
           <s:sequence>
@@ -558,6 +614,664 @@
                 </s:sequence>
               </s:complexType>
             </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelingStatusSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelingStatusSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTraceModelingStatusSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelingStatusDetailSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelingStatusDetailSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTraceModelingStatusDetailSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceDataBlobCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceDataBlobCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTraceDataBlobCountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcContextInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcContextInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcContextInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcContextInfoByOoc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcContextInfoByOocResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcContextInfoByOocResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsExistSpcModelConfigInfoByOoc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsExistSpcModelConfigInfoByOocResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsExistSpcModelConfigInfoByOocResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcRuleListInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcRuleListInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcRuleListInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTraceModelInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTraceModelInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteTraceModelInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLatestFaultTrxData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLatestFaultTrxDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLatestFaultTrxDataResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelingStatusSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelingStatusSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCModelingStatusSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelingDetailStatusSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelingDetailStatusSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCModelingDetailStatusSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCDataCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCDataCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCDataCountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSPCModelInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSPCModelInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteSPCModelInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RefreshTraceModelSpecData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RefreshTraceModelSpecDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RefreshTraceModelSpecDataResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLatestOocTrxData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLatestOocTrxDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLatestOocTrxDataResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelRuningSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelRuningSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTraceModelRuningSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelDetailRuningSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelDetailRuningSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTraceModelDetailRuningSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelDetailLOWRuningSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTraceModelDetailLOWRuningSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTraceModelDetailLOWRuningSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelRuningSummary_ModelConfigRawid">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelRuningSummary_ModelConfigRawidResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcModelRuningSummary_ModelConfigRawidResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelRuningSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelRuningSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcModelRuningSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelDetailRuningSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelDetailRuningSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcModelDetailRuningSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelWaferCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSPCModelWaferCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSPCModelWaferCountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelDetailLOWRuningSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcModelDetailLOWRuningSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcModelDetailLOWRuningSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteMainSPCModelInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteMainSPCModelInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteMainSPCModelInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSubSPCModelInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSubSPCModelInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteSubSPCModelInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteMainSubSPCModelInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteMainSubSPCModelInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteMainSubSPCModelInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcAutoCalculateResultResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcAutoCalculateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateOrUpdateSpcAutoCalculateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateOrUpdateSpcAutoCalculateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateOrUpdateSpcAutoCalculateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateTemplateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSpcAutoCalculateTemplateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSpcAutoCalculateTemplateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateOrUpdateSpcAutoCalculateTemplateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateOrUpdateSpcAutoCalculateTemplateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveSPCModelConfigData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveSPCModelConfigDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveSPCModelConfigDataResult" type="s:boolean" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -707,6 +1421,18 @@
   <wsdl:message name="GetSPCModelSoapOut">
     <wsdl:part name="parameters" element="tns:GetSPCModelResponse" />
   </wsdl:message>
+  <wsdl:message name="GetGroupListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupList" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelOfLinesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCModelOfLines" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelOfLinesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCModelOfLinesResponse" />
+  </wsdl:message>
   <wsdl:message name="GetOperationIDSoapIn">
     <wsdl:part name="parameters" element="tns:GetOperationID" />
   </wsdl:message>
@@ -742,6 +1468,198 @@
   </wsdl:message>
   <wsdl:message name="GetLastTRXDataDTTsSoapOut">
     <wsdl:part name="parameters" element="tns:GetLastTRXDataDTTsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelingStatusSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetTraceModelingStatusSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelingStatusSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetTraceModelingStatusSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelingStatusDetailSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetTraceModelingStatusDetailSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelingStatusDetailSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetTraceModelingStatusDetailSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceDataBlobCountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTraceDataBlobCount" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceDataBlobCountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTraceDataBlobCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcContextInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcContextInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcContextInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcContextInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcContextInfoByOocSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcContextInfoByOoc" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcContextInfoByOocSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcContextInfoByOocResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsExistSpcModelConfigInfoByOocSoapIn">
+    <wsdl:part name="parameters" element="tns:IsExistSpcModelConfigInfoByOoc" />
+  </wsdl:message>
+  <wsdl:message name="IsExistSpcModelConfigInfoByOocSoapOut">
+    <wsdl:part name="parameters" element="tns:IsExistSpcModelConfigInfoByOocResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcRuleListInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcRuleListInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcRuleListInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcRuleListInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTraceModelInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteTraceModelInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTraceModelInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteTraceModelInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLatestFaultTrxDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLatestFaultTrxData" />
+  </wsdl:message>
+  <wsdl:message name="GetLatestFaultTrxDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLatestFaultTrxDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelingStatusSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCModelingStatusSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelingStatusSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCModelingStatusSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelingDetailStatusSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCModelingDetailStatusSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelingDetailStatusSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCModelingDetailStatusSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCDataCountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCDataCount" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCDataCountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCDataCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSPCModelInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteSPCModelInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSPCModelInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteSPCModelInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RefreshTraceModelSpecDataSoapIn">
+    <wsdl:part name="parameters" element="tns:RefreshTraceModelSpecData" />
+  </wsdl:message>
+  <wsdl:message name="RefreshTraceModelSpecDataSoapOut">
+    <wsdl:part name="parameters" element="tns:RefreshTraceModelSpecDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLatestOocTrxDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLatestOocTrxData" />
+  </wsdl:message>
+  <wsdl:message name="GetLatestOocTrxDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLatestOocTrxDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelRuningSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetTraceModelRuningSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelRuningSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetTraceModelRuningSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelDetailRuningSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetTraceModelDetailRuningSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelDetailRuningSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetTraceModelDetailRuningSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelDetailLOWRuningSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetTraceModelDetailLOWRuningSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetTraceModelDetailLOWRuningSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetTraceModelDetailLOWRuningSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelRuningSummary_ModelConfigRawidSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcModelRuningSummary_ModelConfigRawid" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelRuningSummary_ModelConfigRawidSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcModelRuningSummary_ModelConfigRawidResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelRuningSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcModelRuningSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelRuningSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcModelRuningSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelDetailRuningSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcModelDetailRuningSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelDetailRuningSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcModelDetailRuningSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelWaferCountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSPCModelWaferCount" />
+  </wsdl:message>
+  <wsdl:message name="GetSPCModelWaferCountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSPCModelWaferCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelDetailLOWRuningSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcModelDetailLOWRuningSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcModelDetailLOWRuningSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcModelDetailLOWRuningSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMainSPCModelInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteMainSPCModelInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMainSPCModelInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteMainSPCModelInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSubSPCModelInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteSubSPCModelInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSubSPCModelInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteSubSPCModelInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMainSubSPCModelInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteMainSubSPCModelInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMainSubSPCModelInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteMainSubSPCModelInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateResultSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateResult" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateResultSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateConfig" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateOrUpdateSpcAutoCalculateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateConfig" />
+  </wsdl:message>
+  <wsdl:message name="CreateOrUpdateSpcAutoCalculateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateTemplateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateTemplateConfig" />
+  </wsdl:message>
+  <wsdl:message name="GetSpcAutoCalculateTemplateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSpcAutoCalculateTemplateConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateOrUpdateSpcAutoCalculateTemplateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateTemplateConfig" />
+  </wsdl:message>
+  <wsdl:message name="CreateOrUpdateSpcAutoCalculateTemplateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateOrUpdateSpcAutoCalculateTemplateConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveSPCModelConfigDataSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveSPCModelConfigData" />
+  </wsdl:message>
+  <wsdl:message name="SaveSPCModelConfigDataSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveSPCModelConfigDataResponse" />
   </wsdl:message>
   <wsdl:portType name="eSPCCustomWebServiceSoap">
     <wsdl:operation name="HelloWorld">
@@ -840,6 +1758,14 @@
       <wsdl:input message="tns:GetSPCModelSoapIn" />
       <wsdl:output message="tns:GetSPCModelSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="GetGroupList">
+      <wsdl:input message="tns:GetGroupListSoapIn" />
+      <wsdl:output message="tns:GetGroupListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelOfLines">
+      <wsdl:input message="tns:GetSPCModelOfLinesSoapIn" />
+      <wsdl:output message="tns:GetSPCModelOfLinesSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="GetOperationID">
       <wsdl:input message="tns:GetOperationIDSoapIn" />
       <wsdl:output message="tns:GetOperationIDSoapOut" />
@@ -863,6 +1789,134 @@
     <wsdl:operation name="GetLastTRXDataDTTs">
       <wsdl:input message="tns:GetLastTRXDataDTTsSoapIn" />
       <wsdl:output message="tns:GetLastTRXDataDTTsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelingStatusSummary">
+      <wsdl:input message="tns:GetTraceModelingStatusSummarySoapIn" />
+      <wsdl:output message="tns:GetTraceModelingStatusSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelingStatusDetailSummary">
+      <wsdl:input message="tns:GetTraceModelingStatusDetailSummarySoapIn" />
+      <wsdl:output message="tns:GetTraceModelingStatusDetailSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceDataBlobCount">
+      <wsdl:input message="tns:GetTraceDataBlobCountSoapIn" />
+      <wsdl:output message="tns:GetTraceDataBlobCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcContextInfo">
+      <wsdl:input message="tns:GetSpcContextInfoSoapIn" />
+      <wsdl:output message="tns:GetSpcContextInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcContextInfoByOoc">
+      <wsdl:input message="tns:GetSpcContextInfoByOocSoapIn" />
+      <wsdl:output message="tns:GetSpcContextInfoByOocSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsExistSpcModelConfigInfoByOoc">
+      <wsdl:input message="tns:IsExistSpcModelConfigInfoByOocSoapIn" />
+      <wsdl:output message="tns:IsExistSpcModelConfigInfoByOocSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcRuleListInfo">
+      <wsdl:input message="tns:GetSpcRuleListInfoSoapIn" />
+      <wsdl:output message="tns:GetSpcRuleListInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTraceModelInfo">
+      <wsdl:input message="tns:DeleteTraceModelInfoSoapIn" />
+      <wsdl:output message="tns:DeleteTraceModelInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestFaultTrxData">
+      <wsdl:input message="tns:GetLatestFaultTrxDataSoapIn" />
+      <wsdl:output message="tns:GetLatestFaultTrxDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelingStatusSummary">
+      <wsdl:input message="tns:GetSPCModelingStatusSummarySoapIn" />
+      <wsdl:output message="tns:GetSPCModelingStatusSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelingDetailStatusSummary">
+      <wsdl:input message="tns:GetSPCModelingDetailStatusSummarySoapIn" />
+      <wsdl:output message="tns:GetSPCModelingDetailStatusSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCDataCount">
+      <wsdl:input message="tns:GetSPCDataCountSoapIn" />
+      <wsdl:output message="tns:GetSPCDataCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSPCModelInfo">
+      <wsdl:input message="tns:DeleteSPCModelInfoSoapIn" />
+      <wsdl:output message="tns:DeleteSPCModelInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RefreshTraceModelSpecData">
+      <wsdl:input message="tns:RefreshTraceModelSpecDataSoapIn" />
+      <wsdl:output message="tns:RefreshTraceModelSpecDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestOocTrxData">
+      <wsdl:input message="tns:GetLatestOocTrxDataSoapIn" />
+      <wsdl:output message="tns:GetLatestOocTrxDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelRuningSummary">
+      <wsdl:input message="tns:GetTraceModelRuningSummarySoapIn" />
+      <wsdl:output message="tns:GetTraceModelRuningSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelDetailRuningSummary">
+      <wsdl:input message="tns:GetTraceModelDetailRuningSummarySoapIn" />
+      <wsdl:output message="tns:GetTraceModelDetailRuningSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelDetailLOWRuningSummary">
+      <wsdl:input message="tns:GetTraceModelDetailLOWRuningSummarySoapIn" />
+      <wsdl:output message="tns:GetTraceModelDetailLOWRuningSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelRuningSummary_ModelConfigRawid">
+      <wsdl:input message="tns:GetSpcModelRuningSummary_ModelConfigRawidSoapIn" />
+      <wsdl:output message="tns:GetSpcModelRuningSummary_ModelConfigRawidSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelRuningSummary">
+      <wsdl:input message="tns:GetSpcModelRuningSummarySoapIn" />
+      <wsdl:output message="tns:GetSpcModelRuningSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelDetailRuningSummary">
+      <wsdl:input message="tns:GetSpcModelDetailRuningSummarySoapIn" />
+      <wsdl:output message="tns:GetSpcModelDetailRuningSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelWaferCount">
+      <wsdl:input message="tns:GetSPCModelWaferCountSoapIn" />
+      <wsdl:output message="tns:GetSPCModelWaferCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelDetailLOWRuningSummary">
+      <wsdl:input message="tns:GetSpcModelDetailLOWRuningSummarySoapIn" />
+      <wsdl:output message="tns:GetSpcModelDetailLOWRuningSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMainSPCModelInfo">
+      <wsdl:input message="tns:DeleteMainSPCModelInfoSoapIn" />
+      <wsdl:output message="tns:DeleteMainSPCModelInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSubSPCModelInfo">
+      <wsdl:input message="tns:DeleteSubSPCModelInfoSoapIn" />
+      <wsdl:output message="tns:DeleteSubSPCModelInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMainSubSPCModelInfo">
+      <wsdl:input message="tns:DeleteMainSubSPCModelInfoSoapIn" />
+      <wsdl:output message="tns:DeleteMainSubSPCModelInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateResult">
+      <wsdl:input message="tns:GetSpcAutoCalculateResultSoapIn" />
+      <wsdl:output message="tns:GetSpcAutoCalculateResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateConfig">
+      <wsdl:input message="tns:GetSpcAutoCalculateConfigSoapIn" />
+      <wsdl:output message="tns:GetSpcAutoCalculateConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateConfig">
+      <wsdl:input message="tns:CreateOrUpdateSpcAutoCalculateConfigSoapIn" />
+      <wsdl:output message="tns:CreateOrUpdateSpcAutoCalculateConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateTemplateConfig">
+      <wsdl:input message="tns:GetSpcAutoCalculateTemplateConfigSoapIn" />
+      <wsdl:output message="tns:GetSpcAutoCalculateTemplateConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+      <wsdl:input message="tns:CreateOrUpdateSpcAutoCalculateTemplateConfigSoapIn" />
+      <wsdl:output message="tns:CreateOrUpdateSpcAutoCalculateTemplateConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveSPCModelConfigData">
+      <wsdl:input message="tns:SaveSPCModelConfigDataSoapIn" />
+      <wsdl:output message="tns:SaveSPCModelConfigDataSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="eSPCCustomWebServiceSoap" type="tns:eSPCCustomWebServiceSoap">
@@ -1083,6 +2137,24 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetGroupList">
+      <soap:operation soapAction="http://tempuri.org/GetGroupList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelOfLines">
+      <soap:operation soapAction="http://tempuri.org/GetSPCModelOfLines" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetOperationID">
       <soap:operation soapAction="http://tempuri.org/GetOperationID" style="document" />
       <wsdl:input>
@@ -1130,6 +2202,294 @@
     </wsdl:operation>
     <wsdl:operation name="GetLastTRXDataDTTs">
       <soap:operation soapAction="http://tempuri.org/GetLastTRXDataDTTs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelingStatusSummary">
+      <soap:operation soapAction="http://tempuri.org/GetTraceModelingStatusSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelingStatusDetailSummary">
+      <soap:operation soapAction="http://tempuri.org/GetTraceModelingStatusDetailSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceDataBlobCount">
+      <soap:operation soapAction="http://tempuri.org/GetTraceDataBlobCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcContextInfo">
+      <soap:operation soapAction="http://tempuri.org/GetSpcContextInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcContextInfoByOoc">
+      <soap:operation soapAction="http://tempuri.org/GetSpcContextInfoByOoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsExistSpcModelConfigInfoByOoc">
+      <soap:operation soapAction="http://tempuri.org/IsExistSpcModelConfigInfoByOoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcRuleListInfo">
+      <soap:operation soapAction="http://tempuri.org/GetSpcRuleListInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTraceModelInfo">
+      <soap:operation soapAction="http://tempuri.org/DeleteTraceModelInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestFaultTrxData">
+      <soap:operation soapAction="http://tempuri.org/GetLatestFaultTrxData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelingStatusSummary">
+      <soap:operation soapAction="http://tempuri.org/GetSPCModelingStatusSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelingDetailStatusSummary">
+      <soap:operation soapAction="http://tempuri.org/GetSPCModelingDetailStatusSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCDataCount">
+      <soap:operation soapAction="http://tempuri.org/GetSPCDataCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSPCModelInfo">
+      <soap:operation soapAction="http://tempuri.org/DeleteSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefreshTraceModelSpecData">
+      <soap:operation soapAction="http://tempuri.org/RefreshTraceModelSpecData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestOocTrxData">
+      <soap:operation soapAction="http://tempuri.org/GetLatestOocTrxData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelRuningSummary">
+      <soap:operation soapAction="http://tempuri.org/GetTraceModelRuningSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelDetailRuningSummary">
+      <soap:operation soapAction="http://tempuri.org/GetTraceModelDetailRuningSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelDetailLOWRuningSummary">
+      <soap:operation soapAction="http://tempuri.org/GetTraceModelDetailLOWRuningSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelRuningSummary_ModelConfigRawid">
+      <soap:operation soapAction="http://tempuri.org/GetSpcModelRuningSummary_ModelConfigRawid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelRuningSummary">
+      <soap:operation soapAction="http://tempuri.org/GetSpcModelRuningSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelDetailRuningSummary">
+      <soap:operation soapAction="http://tempuri.org/GetSpcModelDetailRuningSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelWaferCount">
+      <soap:operation soapAction="http://tempuri.org/GetSPCModelWaferCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelDetailLOWRuningSummary">
+      <soap:operation soapAction="http://tempuri.org/GetSpcModelDetailLOWRuningSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMainSPCModelInfo">
+      <soap:operation soapAction="http://tempuri.org/DeleteMainSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSubSPCModelInfo">
+      <soap:operation soapAction="http://tempuri.org/DeleteSubSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMainSubSPCModelInfo">
+      <soap:operation soapAction="http://tempuri.org/DeleteMainSubSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateResult">
+      <soap:operation soapAction="http://tempuri.org/GetSpcAutoCalculateResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateConfig">
+      <soap:operation soapAction="http://tempuri.org/GetSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateConfig">
+      <soap:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateTemplateConfig">
+      <soap:operation soapAction="http://tempuri.org/GetSpcAutoCalculateTemplateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+      <soap:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateTemplateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveSPCModelConfigData">
+      <soap:operation soapAction="http://tempuri.org/SaveSPCModelConfigData" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1356,6 +2716,24 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetGroupList">
+      <soap12:operation soapAction="http://tempuri.org/GetGroupList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelOfLines">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCModelOfLines" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetOperationID">
       <soap12:operation soapAction="http://tempuri.org/GetOperationID" style="document" />
       <wsdl:input>
@@ -1403,6 +2781,294 @@
     </wsdl:operation>
     <wsdl:operation name="GetLastTRXDataDTTs">
       <soap12:operation soapAction="http://tempuri.org/GetLastTRXDataDTTs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelingStatusSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetTraceModelingStatusSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelingStatusDetailSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetTraceModelingStatusDetailSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceDataBlobCount">
+      <soap12:operation soapAction="http://tempuri.org/GetTraceDataBlobCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcContextInfo">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcContextInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcContextInfoByOoc">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcContextInfoByOoc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsExistSpcModelConfigInfoByOoc">
+      <soap12:operation soapAction="http://tempuri.org/IsExistSpcModelConfigInfoByOoc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcRuleListInfo">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcRuleListInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTraceModelInfo">
+      <soap12:operation soapAction="http://tempuri.org/DeleteTraceModelInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestFaultTrxData">
+      <soap12:operation soapAction="http://tempuri.org/GetLatestFaultTrxData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelingStatusSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCModelingStatusSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelingDetailStatusSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCModelingDetailStatusSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCDataCount">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCDataCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSPCModelInfo">
+      <soap12:operation soapAction="http://tempuri.org/DeleteSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RefreshTraceModelSpecData">
+      <soap12:operation soapAction="http://tempuri.org/RefreshTraceModelSpecData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestOocTrxData">
+      <soap12:operation soapAction="http://tempuri.org/GetLatestOocTrxData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelRuningSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetTraceModelRuningSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelDetailRuningSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetTraceModelDetailRuningSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTraceModelDetailLOWRuningSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetTraceModelDetailLOWRuningSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelRuningSummary_ModelConfigRawid">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcModelRuningSummary_ModelConfigRawid" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelRuningSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcModelRuningSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelDetailRuningSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcModelDetailRuningSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSPCModelWaferCount">
+      <soap12:operation soapAction="http://tempuri.org/GetSPCModelWaferCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcModelDetailLOWRuningSummary">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcModelDetailLOWRuningSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMainSPCModelInfo">
+      <soap12:operation soapAction="http://tempuri.org/DeleteMainSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSubSPCModelInfo">
+      <soap12:operation soapAction="http://tempuri.org/DeleteSubSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMainSubSPCModelInfo">
+      <soap12:operation soapAction="http://tempuri.org/DeleteMainSubSPCModelInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateResult">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcAutoCalculateResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateConfig">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateConfig">
+      <soap12:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpcAutoCalculateTemplateConfig">
+      <soap12:operation soapAction="http://tempuri.org/GetSpcAutoCalculateTemplateConfig" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateOrUpdateSpcAutoCalculateTemplateConfig">
+      <soap12:operation soapAction="http://tempuri.org/CreateOrUpdateSpcAutoCalculateTemplateConfig" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveSPCModelConfigData">
+      <soap12:operation soapAction="http://tempuri.org/SaveSPCModelConfigData" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

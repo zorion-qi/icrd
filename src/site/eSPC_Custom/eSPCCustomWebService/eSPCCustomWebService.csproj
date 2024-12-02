@@ -43,6 +43,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Apache.NMS">
+      <HintPath>..\..\..\lib\eescommon\2.x\Apache.NMS.dll</HintPath>
+    </Reference>
+    <Reference Include="Apache.NMS.ActiveMQ">
+      <HintPath>..\..\..\lib\eescommon\2.x\Apache.NMS.ActiveMQ.dll</HintPath>
+    </Reference>
     <Reference Include="BISTel.eSPC.Common">
       <HintPath>..\..\..\common\eesclient\2.x\Web\src\EESWeb\DLLS\eSPC\BISTel.eSPC.Common.dll</HintPath>
     </Reference>

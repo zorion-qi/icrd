@@ -187,11 +187,12 @@ namespace BISTel.eSPC.Custom.Condition.Controls.Tree
                         btnRoot.Nodes.Add(btn);
                     }
                     
-                    btnRoot.ExpandAll();
+                    //btnRoot.ExpandAll();
                 }
             }
 
-            this.btnSPCModel.ExpandAll();
+            //this.btnSPCModel.ExpandAll();
+            this.btnSPCModel.Expand();
         }
 
         private void AddSPCModelNode(TreeNode tnCurrent)

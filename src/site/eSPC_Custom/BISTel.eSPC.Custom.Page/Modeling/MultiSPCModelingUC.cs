@@ -2578,6 +2578,7 @@ namespace BISTel.eSPC.Custom.Page.Modeling
 
         }
 
+
         private void ocapComboCheckBoxList_TextChanged(object sender, EventArgs e)
         {
             BCheckCombo cbo = sender as BCheckCombo;
@@ -2838,7 +2839,15 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (name.Equals("BTN_EXPAND_ALL"))
             {
                 //this.ExpandAll(true);
-                this.ExpandAllNew(true);
+                ////this.ExpandAllNew(true);
+                ///
+                LinkedList llPageInfo = new LinkedList();
+                llPageInfo.Add(Definition.PAGE_LINK_CODE.MESSAGE_TYPE, Definition.PAGE_LINK_CODE.SHOW_SPC_CHART);
+                llPageInfo.Add(Definition.PAGE_LINK_CODE.SPC_MODEL_RAWID, 115);
+                llPageInfo.Add(Definition.PAGE_LINK_CODE.SPC_OCAP_RAWID, 2);
+                llPageInfo.Add(Definition.PAGE_LINK_CODE.START_DTTS, DateTime.Parse("2024-3-17"));
+                llPageInfo.Add(Definition.PAGE_LINK_CODE.END_DTTS, DateTime.Parse("2024-7-17"));
+                SendMessage("SPC_CONTROL_CHART", true, llPageInfo, GetHashCode());
             }
             if (name.Equals("BTN_COLLAPSE_ALL"))
             {
@@ -2948,18 +2957,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     arrTempSpecMainYN.Add(bsprData.ActiveSheet.Cells[i, this._ColIdx_MAIN_YN].Value);
                 }
 
-                //LinkedList lnkLst = new LinkedList();
-                //lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                //lnkLst.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
-                //lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
-                //lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
-                string arrTempSpecRawIDJsonStr = JsonConvert.SerializeObject(arrTempSpecRawID);
-                //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecRawIDJsonStr：", arrTempSpecRawIDJsonStr);
-                string arrTempSpecMainYNJsonStr = JsonConvert.SerializeObject(arrTempSpecMainYN);
-                //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecRawIDJsonStr：", arrTempSpecMainYNJsonStr);
-
-                //bool bResult = _wsSPCCustom.RefreshSPCModelSpecData(lnkLst.GetSerialData());
-                bool bResult = _wsSPCCustom.RefreshSPCModelSpecData(arrTempSpecRawIDJsonStr, arrTempSpecMainYNJsonStr, this.sessionData.UserId, "Config,Limit");
+                LinkedList lnkLst = new LinkedList();
+                lnkLst.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                lnkLst.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                lnkLst.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                lnkLst.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                lnkLst.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                bool bResult = _wsSPCCustom.RefreshSPCModelSpecData(lnkLst.GetSerialData());
                 if (!bResult)
                 {
                     base.MsgClose();
@@ -3554,17 +3558,13 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     if (bResult)
                     {
 
-                        //LinkedList lnkLstRefresh = new LinkedList();
-                        //lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
-                        //lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
-                        //lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
-                        //lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
-                        //bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
-                        string arrTempSpecRawIDJsonStr = JsonConvert.SerializeObject(arrTempSpecRawID);
-                        string arrTempSpecMainYNJsonStr = JsonConvert.SerializeObject(arrTempSpecMainYN);
-                        //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecRawIDJsonStr：", arrTempSpecRawIDJsonStr);
-                        //LogHandler.LogWritePPCF(LogHandler.LogType.Trace, "arrTempSpecMainYNJsonStr：", arrTempSpecMainYNJsonStr);
-                        bResult = this._wsSPCCustom.RefreshSPCModelSpecData(arrTempSpecRawIDJsonStr, arrTempSpecMainYNJsonStr, this.sessionData.UserId, "Config,Limit");
+                        LinkedList lnkLstRefresh = new LinkedList();
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_USER_ID, this.sessionData.UserId);
+                        lnkLstRefresh.Add(Definition.CONDITION_KEY_FUNCTION, "update");
+                        lnkLstRefresh.Add(COLUMN.CHANGED_ITEMS, "Config,Limit");
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.RAWID, arrTempSpecRawID);
+                        lnkLstRefresh.Add(Definition.DynamicCondition_Condition_key.MAIN_YN, arrTempSpecMainYN);
+                        bResult = this._wsSPCCustom.RefreshSPCModelSpecData(lnkLstRefresh.GetSerialData());
                     }
 
                     if (!bResult)

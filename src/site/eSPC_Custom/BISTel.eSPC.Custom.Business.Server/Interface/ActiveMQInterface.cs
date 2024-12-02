@@ -23,6 +23,14 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
         public static string _sDestinationType = "";
         public static string _sSubject = "";
 
+        private string _resultMessage = "";
+        public string ResultMessage
+        {
+            get
+            {
+                return _resultMessage;
+            }
+        }
 
         public ActiveMQInterface()
         {
@@ -75,16 +83,20 @@ namespace BISTel.eSPC.Custom.Business.Server.Interface
             }
         }
 
-        public void Send(string sMessage)
+        public bool Send(string sMessage)
         {
+            bool isSuccess = false;
             try
             {
                 this.mMsgAgent.Send(_sBrokerUrl, _sDestinationType, _sSubject, sMessage);
+                isSuccess = true;
             }
             catch (Exception ex)
             {
+                _resultMessage = ex.Message;
                 LogHandler.ExceptionLogWrite("ActiveMQInterface Send", ex);
             }
+            return isSuccess;
         }
     }
 

@@ -10,13 +10,14 @@
     <RootNamespace>EESMainContainer</RootNamespace>
     <AssemblyName>EES</AssemblyName>
     <SignManifests>true</SignManifests>
-    <ManifestCertificateThumbprint>798E261B3F5A13407F676525F6A31159782AEC49</ManifestCertificateThumbprint>
-    <ManifestKeyFile>Sign\bistelcert_20200306-20230423.pfx</ManifestKeyFile>
+    <ManifestCertificateThumbprint>8A09A4A06AF75715F7C33B3715EE8626849CD42B</ManifestCertificateThumbprint>
+    <ManifestKeyFile>futurefabsign20221028-20251029.pfx</ManifestKeyFile>
     <TargetZone>LocalIntranet</TargetZone>
     <GenerateManifests>true</GenerateManifests>
     <IsWebBootstrapper>true</IsWebBootstrapper>
     <ApplicationIcon>EES_Sys.ico</ApplicationIcon>
-    <ManifestTimestampUrl>http://timestamp.digicert.com</ManifestTimestampUrl>
+    <ManifestTimestampUrl>
+    </ManifestTimestampUrl>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
     <OldToolsVersion>2.0</OldToolsVersion>
@@ -612,6 +613,7 @@
     <EmbeddedResource Include="VersionAlertPopup.resx">
       <DependentUpon>VersionAlertPopup.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="futurefabsign20221028-20251029.pfx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -329,6 +329,9 @@ namespace BISTel.eSPC.Custom.Data.Server
                 case "MultiSPCModelData":
                     server = new BISTel.eSPC.Custom.Data.Server.Gauss.Modeling.MultiSPCModelData();
                     break;
+                case "ModelingCustomData":
+                    server = new BISTel.eSPC.Custom.Data.Server.Gauss.Modeling.ModelingCustomData();
+                    break;
                 case "MultiConditionData":
                     server = new BISTel.eSPC.Custom.Data.Server.Gauss.Common.MultiConditionData();
                     break;
