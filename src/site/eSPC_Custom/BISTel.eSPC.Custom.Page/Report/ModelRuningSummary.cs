@@ -675,6 +675,14 @@ namespace BISTel.eSPC.Custom.Page.Report
                                     if (DSUtil.CheckRowCount(ds))
                                     {
                                         dt_tmp = ds.Tables[0].Copy();
+                                        var groups = (from row in dt_tmp.AsEnumerable()
+                                                      group row by row.Field<Decimal>("RAWID").ToString() into g
+                                                      select new
+                                                      {
+                                                          RAWID = g.Key,
+                                                          CONTEXT_INFO = string.Join(",", g.Select(r => $"{r.Field<string>("CONTEXT_KEY")}:{r.Field<string>("CONTEXT_VALUE")}").ToList())
+                                                      }).ToList();
+                                        dt_tmp = DataTableExtend.ToDataTable(groups);
                                         dt_tmp.TableName = "DT_CONTEXT";
                                     }
                                     return dt_tmp;
@@ -739,7 +747,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                                                join b in dsReturn_tmp.Tables["DT_WAFER_COUNT"].AsEnumerable()
                                                on a.Field<Decimal>("RAWID").ToString() equals b.Field<Decimal>("MODEL_CONFIG_RAWID").ToString()
                                                join c in dsReturn_tmp.Tables["DT_CONTEXT"].AsEnumerable()
-                                               on a.Field<Decimal>("RAWID").ToString() equals c.Field<Decimal>("RAWID").ToString()
+                                               on a.Field<Decimal>("RAWID").ToString() equals c.Field<String>("RAWID")
                                                select new
                                                {
                                                    RAWID = a["RAWID"],
