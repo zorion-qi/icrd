@@ -2839,15 +2839,15 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (name.Equals("BTN_EXPAND_ALL"))
             {
                 //this.ExpandAll(true);
-                ////this.ExpandAllNew(true);
+                this.ExpandAllNew(true);
                 ///
-                LinkedList llPageInfo = new LinkedList();
-                llPageInfo.Add(Definition.PAGE_LINK_CODE.MESSAGE_TYPE, Definition.PAGE_LINK_CODE.SHOW_SPC_CHART);
-                llPageInfo.Add(Definition.PAGE_LINK_CODE.SPC_MODEL_RAWID, 115);
-                llPageInfo.Add(Definition.PAGE_LINK_CODE.SPC_OCAP_RAWID, 2);
-                llPageInfo.Add(Definition.PAGE_LINK_CODE.START_DTTS, DateTime.Parse("2024-3-17"));
-                llPageInfo.Add(Definition.PAGE_LINK_CODE.END_DTTS, DateTime.Parse("2024-7-17"));
-                SendMessage("SPC_CONTROL_CHART", true, llPageInfo, GetHashCode());
+                //LinkedList llPageInfo = new LinkedList();
+                //llPageInfo.Add(Definition.PAGE_LINK_CODE.MESSAGE_TYPE, Definition.PAGE_LINK_CODE.SHOW_SPC_CHART);
+                //llPageInfo.Add(Definition.PAGE_LINK_CODE.SPC_MODEL_RAWID, 115);
+                //llPageInfo.Add(Definition.PAGE_LINK_CODE.SPC_OCAP_RAWID, 2);
+                //llPageInfo.Add(Definition.PAGE_LINK_CODE.START_DTTS, DateTime.Parse("2024-3-17"));
+                //llPageInfo.Add(Definition.PAGE_LINK_CODE.END_DTTS, DateTime.Parse("2024-7-17"));
+                //SendMessage("SPC_CONTROL_CHART", true, llPageInfo, GetHashCode());
             }
             if (name.Equals("BTN_COLLAPSE_ALL"))
             {
