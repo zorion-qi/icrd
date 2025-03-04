@@ -3252,11 +3252,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
             if (targetObj == null || string.IsNullOrEmpty(targetObj.ToString()))
                 isNulltarget = true;
 
+            //修复BUG
             if (!isNullUsl && !double.TryParse(uslObj.ToString(), out usl))
                 returnMsg.Append("USL ");
-            if (!isNulllsl && !double.TryParse(targetObj.ToString(), out target))
+            if (!isNulltarget && !double.TryParse(targetObj.ToString(), out target))
                 returnMsg.Append("TARGET ");
-            if (!isNulltarget && !double.TryParse(lslObj.ToString(), out lsl))
+            if (!isNulllsl && !double.TryParse(lslObj.ToString(), out lsl))
                 returnMsg.Append("LSL ");
 
             if (returnMsg.Length > 0)
