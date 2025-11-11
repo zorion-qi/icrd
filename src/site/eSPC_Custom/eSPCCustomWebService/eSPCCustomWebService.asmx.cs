@@ -1116,6 +1116,21 @@ namespace eSPCCustomWebService
             }
             return result;
         }
+
+        [WebMethod]
+        public DataSet DeleteSpcAutoCalculateConfig(byte[] baData)
+        {
+            try
+            {
+                ModelingCustomData server = (ModelingCustomData)DataServerFactory.GetInstance().GetDataServer("ModelingCustomData");
+                this._ds = server.DeleteSpcAutoCalculateConfig(baData);
+            }
+            catch (Exception ex)
+            {
+                EESUtil.ThrowExceptionMessage(ex.Message, ex.StackTrace);
+            }
+            return this._ds;
+        }
         #endregion
     }
 }

@@ -2241,6 +2241,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sb.Append(" 	DELETE FROM MODEL_CHART_UDC_MST_SPC WHERE  MODEL_CONFIG_RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC WHERE MODEL_RAWID = v_model_rawid);    ");
                     sb.Append(" 	UPDATE MODEL_AUTOCALC_MST_SPC X SET X.LAST_UPDATE_BY = v_user_id ,  X.LAST_UPDATE_DTTS = v_update_dtts WHERE  MODEL_CONFIG_RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC WHERE MODEL_RAWID = v_model_rawid) ;        ");
                     sb.Append(" 	DELETE FROM MODEL_AUTOCALC_MST_SPC WHERE  MODEL_CONFIG_RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC WHERE MODEL_RAWID = v_model_rawid);     ");
+                    sb.Append(" 	DELETE FROM MODEL_AUTOCALC_RESULT_SPC WHERE  MODEL_CONFIG_RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC WHERE MODEL_RAWID = v_model_rawid);     ");
                     sb.Append(" 	UPDATE MODEL_CONFIG_MST_SPC X SET X.LAST_UPDATE_BY = v_user_id ,  X.LAST_UPDATE_DTTS = v_update_dtts WHERE MODEL_RAWID = v_model_rawid;                                                                             ");
                     sb.Append(" 	DELETE FROM MODEL_CONFIG_MST_SPC WHERE MODEL_RAWID = v_model_rawid;                                                                             ");
                     sb.Append(" 	UPDATE  MODEL_MST_SPC SET LAST_UPDATE_DTTS = v_update_dtts,LAST_UPDATE_BY=v_user_id WHERE RAWID = v_model_rawid;                                ");
@@ -2353,6 +2354,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     sb.AppendFormat(" 	DELETE FROM MODEL_CHART_UDC_MST_SPC WHERE  MODEL_CONFIG_RAWID IN ({0});               ", modelConfigRawid);
                     sb.AppendFormat(" 	UPDATE MODEL_AUTOCALC_MST_SPC X SET X.LAST_UPDATE_BY = v_user_id ,  X.LAST_UPDATE_DTTS = v_update_dtts WHERE  MODEL_CONFIG_RAWID IN ({0});   ", modelConfigRawid);
                     sb.AppendFormat(" 	DELETE FROM MODEL_AUTOCALC_MST_SPC WHERE  MODEL_CONFIG_RAWID IN ({0});                ", modelConfigRawid);
+                    sb.AppendFormat(" 	DELETE FROM MODEL_AUTOCALC_RESULT_SPC WHERE  MODEL_CONFIG_RAWID IN ({0});                ", modelConfigRawid);
                     sb.AppendFormat(" 	UPDATE MODEL_CONFIG_MST_SPC X SET X.LAST_UPDATE_BY = v_user_id ,  X.LAST_UPDATE_DTTS = v_update_dtts WHERE  RAWID IN ({0});   ", modelConfigRawid);
                     sb.AppendFormat(" 	DELETE FROM MODEL_CONFIG_MST_SPC WHERE RAWID IN ({0});                                ", modelConfigRawid);
                     sb.Append(" END;                                                                                                                                                ");
@@ -2423,6 +2425,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     modelChartUdcMstTblName = TABLE.MODEL_CHART_UDC_MST_SPC;
                     modelConfigPmrecalcMstTblName = TABLE.MODEL_PMRECALC_MST_SPC;
                 }
+
+
+                string modelAutoCalcResultTblName = "MODEL_AUTOCALC_RESULT_SPC";
 
                 LinkedList llstParam = new LinkedList();
                 llstParam.SetSerialData(param);
@@ -2584,6 +2589,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                             return dsResult;
                         }
 
+                        base.Delete(modelAutoCalcResultTblName, sWhereQuery, llstDeleteWhereData);
+
                         if (base.ErrorMessage.Length > 0)
                         {
                             DSUtil.SetResult(dsResult, 0, "", base.ErrorMessage);
@@ -2676,6 +2683,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     modelChartUdcMstTblName = TABLE.MODEL_CHART_UDC_MST_SPC;
                     modelConfigPmrecalcMstTblName = TABLE.MODEL_PMRECALC_MST_SPC;
                 }
+                string modelAutoCalcResultTblName = "MODEL_AUTOCALC_RESULT_SPC";
 
                 LinkedList llstParam = new LinkedList();
                 llstParam.SetSerialData(param);
@@ -2876,6 +2884,16 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                             return dsResult;
                         }
 
+                        base.Delete(modelAutoCalcResultTblName, sWhereQuery, llstDeleteWhereData);
+
+                        if (base.ErrorMessage.Length > 0)
+                        {
+                            DSUtil.SetResult(dsResult, 0, "", base.ErrorMessage);
+                            if (userTrans)
+                                base.RollBack();
+                            return dsResult;
+                        }
+
                         sb.Clear();
                         sb.Append("WHERE RAWID IN (SELECT RAWID FROM MODEL_CONFIG_MST_SPC_TEMP) ");
                         //base.Update(modelConfigMstTblName, llfieldData, sb.ToString(), llstWhereData);
@@ -3005,6 +3023,8 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     modelConfigPmrecalcMstTblName = TABLE.MODEL_PMRECALC_MST_SPC;
                 }
 
+                string modelAutoCalcResultTblName = "MODEL_AUTOCALC_RESULT_SPC";
+
                 LinkedList llstParam = new LinkedList();
                 llstParam.SetSerialData(param);
                 llfieldData.Add(string.Format("{0}+SYSTIMESTAMP", COLUMN.LAST_UPDATE_DTTS), "");
@@ -3131,6 +3151,9 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     base.Update(modelAutoCalcMstTblName, llfieldData, sWhereQuery, llstWhereData);
                     base.Delete(modelAutoCalcMstTblName, sWhereQuery, llstWhereData);
 
+
+                    base.Delete(modelAutoCalcResultTblName, sWhereQuery, llstWhereData);
+
                     if (base.ErrorMessage.Length > 0)
                     {
                         DSUtil.SetResult(dsResult, 0, "", base.ErrorMessage);
@@ -3256,7 +3279,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 }
 
                 sb.Append(" WITH BASE_DATA AS (                                                  ");
-                sb.Append(" SELECT SUBSTRATE_ID,                                                  ");
+                sb.Append(" SELECT LOT_ID,SUBSTRATE_ID,                                                  ");
                 sb.Append(groupColumn);
                 sb.Append(" 	,SUM(CASE WHEN COALESCE(A.VALUE, 0) > COALESCE(A.USL, VALUE) OR COALESCE(A.VALUE, 0) < COALESCE(A.LSL, VALUE) THEN 1 ELSE 0 END) OOS,  ");
                 sb.Append(" 	SUM(CASE WHEN (COALESCE(A.VALUE, 0) <= COALESCE(A.USL, VALUE) AND COALESCE(A.VALUE, 0) > COALESCE(A.UCL, VALUE))                     ");
@@ -3329,7 +3352,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         sb.AppendFormat(" AND a.MODULE_ID IN ({0}) ", moduleId);
                     }
                 }
-                sb.Append(" GROUP BY ").Append(groupLevel).Append(",SUBSTRATE_ID");
+                sb.Append(" GROUP BY ").Append(groupLevel).Append(",LOT_ID,SUBSTRATE_ID");
                 sb.Append(" ) ");
                 sb.Append(" SELECT GROUP_LEVEL,GROUP_VALUE,SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS, ");
                 sb.Append(" SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC FROM BASE_DATA ");
@@ -3419,7 +3442,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                     }
                 }
                 sb.Append(" WITH WAFER_DATA AS (                                                                                                                  ");
-                sb.Append(" SELECT DISTINCT A.EQP_MODULE_ID,A.SUBSTRATE_ID FROM EQP_TRACE_TRX_FDC A                 ");
+                sb.Append(" SELECT DISTINCT A.EQP_MODULE_ID,A.LOT_ID,A.SUBSTRATE_ID FROM EQP_TRACE_TRX_FDC A                 ");
                 sb.Append(" JOIN EQP_MST_PP C ON A.EQP_MODULE_ID =C.MODULE_ID                            ");
 
                 //sb.Append(" 	WHERE ((A.START_DTTS >= :vSTART_DTTS_1                        ");
@@ -3449,7 +3472,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
                 sb.Append(" BASE_DATA AS (                                                                                                                  ");
                 sb.Append(" SELECT                                                                                                                               ");
-                sb.Append(" 	B.RAWID,A.SUBSTRATE_ID,C.EQP_ID,B.EQP_MODULE_ID,C.ALIAS,                                                                                        ");
+                sb.Append(" 	B.RAWID,A.LOT_ID,A.SUBSTRATE_ID,C.EQP_ID,B.EQP_MODULE_ID,C.ALIAS,                                                                                        ");
                 sb.Append(" 	B.EQP_PARAM_ALIAS,B.PRODUCT_ID,B.EQP_RECIPE_ID,B.EQP_STEP_ID,VALUE,USL,UCL,LCL,LSL,                                              ");
                 sb.Append(" 	CASE WHEN COALESCE(A.VALUE, 0) > COALESCE(A.USL, VALUE) OR COALESCE(A.VALUE, 0) < COALESCE(A.LSL, VALUE) THEN 1 ELSE 0 END OOS,  ");
                 sb.Append(" 	CASE WHEN (COALESCE(A.VALUE, 0) <= COALESCE(A.USL, VALUE) AND COALESCE(A.VALUE, 0) > COALESCE(A.UCL, VALUE))                     ");
@@ -3470,7 +3493,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" 	RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,                    ");
                 sb.Append(" 	CASE WHEN SUM(OOS)>0 THEN 1 ELSE 0 END OOS,CASE WHEN SUM(OOS)<1 AND SUM(OOC)>0 THEN 1 ELSE 0 END  OOC     ");
                 sb.Append(" FROM BASE_DATA                                                                                                ");
-                sb.Append(" GROUP BY RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,SUBSTRATE_ID   ");
+                sb.Append(" GROUP BY RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,LOT_ID,SUBSTRATE_ID   ");
                 sb.Append(" ),FAULT_COUNT AS (                                                                                            ");
                 sb.Append(" SELECT                                                                                                        ");
                 sb.Append(" 	RAWID,EQP_ID,EQP_MODULE_ID,ALIAS,EQP_PARAM_ALIAS,PRODUCT_ID,EQP_RECIPE_ID,EQP_STEP_ID,                    ");
@@ -3629,7 +3652,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
 
                 sb.Append(" BASE_DATA AS (                                                                                                                  ");
                 sb.Append(" SELECT                                                                                                                               ");
-                sb.Append(" 	B.RAWID,A.").Append(type).Append(",C.EQP_ID,B.EQP_MODULE_ID,C.ALIAS,D.AREA,C.EQP_MODEL,                                                      ");
+                sb.Append(" 	B.RAWID,").Append(type).Append(",C.EQP_ID,B.EQP_MODULE_ID,C.ALIAS,D.AREA,C.EQP_MODEL,                                                      ");
                 sb.Append(" 	B.EQP_PARAM_ALIAS,A.PRODUCT_ID,A.RECIPE_ID,A.STEP_ID,VALUE,USL,UCL,LCL,LSL,                                              ");
                 sb.Append(" 	CASE WHEN COALESCE(A.VALUE, 0) > COALESCE(A.USL, VALUE) OR COALESCE(A.VALUE, 0) < COALESCE(A.LSL, VALUE) THEN 1 ELSE 0 END OOS,  ");
                 sb.Append(" 	CASE WHEN (COALESCE(A.VALUE, 0) <= COALESCE(A.USL, VALUE) AND COALESCE(A.VALUE, 0) > COALESCE(A.UCL, VALUE))                     ");
@@ -3832,7 +3855,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" 	ROMS.RULE_RAWID = RMS.RAWID                                                   ");
                 sb.Append(" ),                                                           ");
                 sb.Append(" BASE_DATA AS (                                               ");
-                sb.Append(" SELECT  SUBSTRATE_ID,                                        ");
+                sb.Append(" SELECT  LOT_ID,SUBSTRATE_ID,                                        ");
                 sb.Append(groupColumn);
                 sb.Append(" ,SUM(CASE WHEN FAULT_LEVEL='OOS' THEN 0 ELSE 1 END) OOC,                    ");
                 sb.Append(" SUM(CASE WHEN FAULT_LEVEL='OOS' THEN 1 ELSE 0 END) OOS                     ");
@@ -3905,7 +3928,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                         sb.AppendFormat(" AND a.MODULE_ID IN ({0}) ", moduleId);
                     }
                 }
-                sb.Append(" GROUP BY ").Append(groupLevel).Append(",SUBSTRATE_ID");
+                sb.Append(" GROUP BY ").Append(groupLevel).Append(",LOT_ID,SUBSTRATE_ID");
                 sb.Append(" ) ");
                 sb.Append(" SELECT GROUP_LEVEL,GROUP_VALUE,SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS, ");
                 sb.Append(" SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC FROM BASE_DATA ");
@@ -4006,7 +4029,7 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 sb.Append(" 	ROMS.RULE_RAWID = RMS.RAWID                                                   ");
                 sb.Append(" ),                                                                                                                              ");
                 sb.Append(" BASE_DATA AS (                                                                                                                  ");
-                sb.Append(" SELECT SUBSTRATE_ID,RULE_NO,MODEL_CONFIG_RAWID,A.MODULE_ID, AREA AS GROUP_LEVEL                                                 ");
+                sb.Append(" SELECT LOT_ID,SUBSTRATE_ID,RULE_NO,MODEL_CONFIG_RAWID,A.MODULE_ID, AREA AS GROUP_LEVEL                                                 ");
                 sb.Append(" FROM OOC_TRX_SPC A JOIN EQP_MST_PP C ON A.MODULE_ID = C.MODULE_ID                                                               ");
                 sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                                                                                    ");
 
@@ -4042,17 +4065,17 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 //sb.Append(" GROUP BY MODEL_CONFIG_RAWID,SUBSTRATE_ID )GROUP BY MODEL_CONFIG_RAWID                                                           ");
                 sb.Append(" ),                                                                                                                              ");
                 sb.Append(" FAULT_DATA AS (                                                                                                                 ");
-                sb.Append(" SELECT MC.RAWID,M.SPC_MODEL_NAME,MC.PARAM_ALIAS ,MC.MAIN_YN ,SUBSTRATE_ID,GROUP_LEVEL,                                          ");
+                sb.Append(" SELECT MC.RAWID,M.SPC_MODEL_NAME,MC.PARAM_ALIAS ,MC.MAIN_YN ,LOT_ID,SUBSTRATE_ID,GROUP_LEVEL,                                          ");
                 sb.Append(" SUM(CASE WHEN FAULT_LEVEL='OOS' THEN 0 ELSE 1 END) OOC,                    ");
                 sb.Append(" SUM(CASE WHEN FAULT_LEVEL='OOS' THEN 1 ELSE 0 END) OOS                     ");
                 sb.Append(" FROM BASE_DATA A JOIN MODEL_CONFIG_MST_SPC MC ON A.MODEL_CONFIG_RAWID = MC.RAWID                                                ");
                 sb.Append(" JOIN MODEL_MST_SPC M ON MC.MODEL_RAWID =M.RAWID LEFT JOIN RULE_INFO RO ON A.RULE_NO = RO.SPC_RULE_NO                            ");
-                sb.Append(" GROUP BY MC.RAWID,M.SPC_MODEL_NAME,MC.PARAM_ALIAS,MC.MAIN_YN, SUBSTRATE_ID,GROUP_LEVEL)	                                        ");
+                sb.Append(" GROUP BY MC.RAWID,M.SPC_MODEL_NAME,MC.PARAM_ALIAS,MC.MAIN_YN,LOT_ID, SUBSTRATE_ID,GROUP_LEVEL)	                                        ");
                 //sb.Append(" ),FAULT_COUNT AS (                                                                                                                ");
                 sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,GROUP_LEVEL,SUM(OOS) OOS_COUNT,SUM(OOC) OOC_COUNT,COUNT(1) OOC_OOS_COUNT FROM (  ");
-                sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,SUBSTRATE_ID,GROUP_LEVEL,                                                      ");
+                sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,LOT_ID,SUBSTRATE_ID,GROUP_LEVEL,                                                      ");
                 sb.Append(" SUM(CASE WHEN OOS>0 THEN 1 ELSE 0 END) OOS, SUM(CASE WHEN OOS<1 AND OOC>0 THEN 1 ELSE 0 END) OOC                                ");
-                sb.Append(" FROM FAULT_DATA GROUP BY RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN ,SUBSTRATE_ID,GROUP_LEVEL                                    ");
+                sb.Append(" FROM FAULT_DATA GROUP BY RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN ,LOT_ID,SUBSTRATE_ID,GROUP_LEVEL                                    ");
                 sb.Append(" )GROUP BY RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN,GROUP_LEVEL                                                                 ");
                 //sb.Append(" )                                                                                                                               ");
                 //sb.Append(" SELECT RAWID,SPC_MODEL_NAME,PARAM_ALIAS ,MAIN_YN ,GROUP_LEVEL,OOS_COUNT,OOC_COUNT,OOS_COUNT + OOC_COUNT AS OOC_OOS_COUNT,       ");
@@ -4174,10 +4197,10 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
                 LinkedList whereFieldData = new LinkedList();
 
                 sb.Append(" SELECT MODEL_CONFIG_RAWID,COUNT(1) WAFER_COUNT FROM (                                                     ");
-                sb.Append(" SELECT DISTINCT TMP.MODEL_CONFIG_RAWID,TMP.SUBSTRATE_ID                           ");
+                sb.Append(" SELECT DISTINCT TMP.MODEL_CONFIG_RAWID,TMP.LOT_ID,TMP.SUBSTRATE_ID                           ");
                 sb.Append(" FROM (                                                                                        ");
-                sb.Append(" SELECT T1.EQP_MODULE_ID,T1.SUBSTRATE_ID, T2.MODEL_CONFIG_RAWID FROM (                         ");
-                sb.Append(" SELECT DISTINCT EQP_MODULE_ID, SUBSTRATE_ID FROM EQP_TRACE_TRX_FDC A JOIN EQP_MST_PP C ON A.EQP_MODULE_ID = C.MODULE_ID                                                               ");
+                sb.Append(" SELECT T1.EQP_MODULE_ID,T1.LOT_ID,T1.SUBSTRATE_ID, T2.MODEL_CONFIG_RAWID FROM (                         ");
+                sb.Append(" SELECT DISTINCT EQP_MODULE_ID,LOT_ID, SUBSTRATE_ID FROM EQP_TRACE_TRX_FDC A JOIN EQP_MST_PP C ON A.EQP_MODULE_ID = C.MODULE_ID                                                               ");
                 sb.Append(" JOIN AREA_MST_PP D ON C.AREA_RAWID = D.RAWID                                                                                    ");
                 sb.Append(" 	WHERE A.START_DTTS >= :vSTART_DTTS_1                        ");
                 sb.Append(" 		AND A.START_DTTS <= :vEND_DTTS_1                   ");
@@ -4715,6 +4738,51 @@ namespace BISTel.eSPC.Custom.Data.Server.Modeling
             }
 
             base.Commit();
+
+            return dsReturn;
+        }
+
+        public DataSet DeleteSpcAutoCalculateConfig(byte[] param)
+        {
+            DataSet dsReturn = new DataSet();
+            LinkedList llstParam = new LinkedList();
+            StringBuilder sb = new StringBuilder();
+            try
+            {
+                LinkedList llstDeleteWhereData = new LinkedList();
+                llstParam.SetSerialData(param);
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_RAWID))
+                {
+                    sb.AppendFormat(" MODEL_CONFIG_RAWID IN (SELECT RAWID FROM " + TABLE.MODEL_CONFIG_MST_SPC + " WHERE MODEL_RAWID = :vMODEL_RAWID) ");
+                    llstDeleteWhereData.Add("vMODEL_RAWID", llstParam[Definition.CONDITION_KEY_MODEL_RAWID]);
+                }
+
+                if (llstParam.Contains(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID))
+                {
+                    if (sb.Length > 0)
+                        sb.Append(" OR ");
+
+                    string modelConfigRawid = Common.CommonUtil.MakeVariablesNumberList((ArrayList)llstParam[Definition.CONDITION_KEY_MODEL_CONFIG_RAWID]);
+
+                    sb.AppendFormat(" MODEL_CONFIG_RAWID IN ({0}) ", modelConfigRawid);
+                }
+
+                string sWhereQuery = "WHERE " + sb.ToString();
+                base.BeginTrans();
+                base.Delete("MODEL_AUTOCALC_RESULT_SPC", sWhereQuery, llstDeleteWhereData);
+
+                if (base.ErrorMessage.Length > 0)
+                {
+                    base.RollBack();
+                    DSUtil.SetResult(dsReturn, 0, "", base.ErrorMessage);
+                }
+                base.Commit();
+            }
+            catch (Exception ex)
+            {
+                base.RollBack();
+                LogHandler.ExceptionLogWrite(Definition.APPLICATION_NAME, ex);
+            }
 
             return dsReturn;
         }

@@ -9,7 +9,7 @@ namespace BISTel.eSPC.Custom.Page.Common
     public class CustomDefine
     {
 
-        public const int WEBSERVICE_TIMEOUT = 300000;
+        public const int WEBSERVICE_TIMEOUT = 600000;
 
         public const string CONDITION_SEARCH_KEY_TYPE = "EFDC_TYPE";
         public const string CONDITION_SEARCH_KEY_CHART_TYPE = "EFDC_SPC_TYPE";

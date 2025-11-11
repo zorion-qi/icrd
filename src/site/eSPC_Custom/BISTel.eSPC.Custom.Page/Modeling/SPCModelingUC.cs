@@ -24,6 +24,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System.Linq;
 using BISTel.eSPC.Page.Modeling;
+using BISTel.eSPC.Custom.Page.Common;
 
 namespace BISTel.eSPC.Custom.Page.Modeling
 {
@@ -567,6 +568,12 @@ namespace BISTel.eSPC.Custom.Page.Modeling
         public void InitializePage()
         {
             this._wsSPC = new WebServiceController<FacadeCallWS.eSPCWebService.eSPCWebService>().Create();
+            if (this._wsSPCCustom == null)
+            {
+                this._wsSPCCustom = new WebServiceController<eSPCCustomWebService.eSPCCustomWebService>().Create();
+            }
+            this._wsSPC.Timeout= CustomDefine.WEBSERVICE_TIMEOUT;
+            this._wsSPCCustom.Timeout = CustomDefine.WEBSERVICE_TIMEOUT;
             this._mlthandler = MultiLanguageHandler.getInstance();
             this._lang = MultiLanguageHandler.getInstance();
 
@@ -1378,6 +1385,11 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                     else
                     {
+
+                        _llstSearchCondition.Clear();
+                        _llstSearchCondition.Add(Definition.CONDITION_KEY_MODEL_CONFIG_RAWID, arrTempModelConfigRawID);
+                        _wsSPCCustom.DeleteSpcAutoCalculateConfig(_llstSearchCondition.GetSerialData());
+
                         MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
 
                         this.ConfigListDataBinding();
@@ -1410,6 +1422,10 @@ namespace BISTel.eSPC.Custom.Page.Modeling
                     }
                     else
                     {
+                        _llstSearchCondition.Clear();
+                        _llstSearchCondition.Add(Definition.CONDITION_KEY_MODEL_RAWID, this._sSPCModelRawid);
+                        _wsSPCCustom.DeleteSpcAutoCalculateConfig(_llstSearchCondition.GetSerialData());
+
                         MSGHandler.DisplayMessage(MSGType.Information, MSGHandler.GetMessage(Definition.MSG_KEY_SUCCESS_SAVE_CHANGE_DATA));
 
 

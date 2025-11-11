@@ -582,7 +582,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     DataTable dt = new DataTable();
                     LinkedList llst = new LinkedList();
                     llst.SetSerialData(searchParam.GetSerialData());
-                    llst.Add("DATA_TYPE", "SUBSTRATE_ID");
+                    llst.Add("DATA_TYPE", "LOT_ID,SUBSTRATE_ID");
                     DataSet ds = _ws.GetTraceModelDetailLOWRuningSummary(llst.GetSerialData());
                     if (DSUtil.CheckRowCount(ds))
                     {
@@ -836,7 +836,7 @@ namespace BISTel.eSPC.Custom.Page.Report
                     DataTable dt = new DataTable();
                     LinkedList llst = new LinkedList();
                     llst.SetSerialData(searchParam.GetSerialData());
-                    llst.Add("DATA_TYPE", "SUBSTRATE_ID");
+                    llst.Add("DATA_TYPE", "LOT_ID,SUBSTRATE_ID");
                     DataSet ds = _ws.GetSpcModelDetailLOWRuningSummary(llst.GetSerialData());
                     if (DSUtil.CheckRowCount(ds))
                     {

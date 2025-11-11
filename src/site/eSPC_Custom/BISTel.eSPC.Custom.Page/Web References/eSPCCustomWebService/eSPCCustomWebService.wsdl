@@ -1275,6 +1275,27 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="DeleteSpcAutoCalculateConfig">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="baData" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteSpcAutoCalculateConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteSpcAutoCalculateConfigResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
     </s:schema>
   </wsdl:types>
   <wsdl:message name="HelloWorldSoapIn">
@@ -1661,6 +1682,12 @@
   <wsdl:message name="SaveSPCModelConfigDataSoapOut">
     <wsdl:part name="parameters" element="tns:SaveSPCModelConfigDataResponse" />
   </wsdl:message>
+  <wsdl:message name="DeleteSpcAutoCalculateConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteSpcAutoCalculateConfig" />
+  </wsdl:message>
+  <wsdl:message name="DeleteSpcAutoCalculateConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteSpcAutoCalculateConfigResponse" />
+  </wsdl:message>
   <wsdl:portType name="eSPCCustomWebServiceSoap">
     <wsdl:operation name="HelloWorld">
       <wsdl:input message="tns:HelloWorldSoapIn" />
@@ -1917,6 +1944,10 @@
     <wsdl:operation name="SaveSPCModelConfigData">
       <wsdl:input message="tns:SaveSPCModelConfigDataSoapIn" />
       <wsdl:output message="tns:SaveSPCModelConfigDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSpcAutoCalculateConfig">
+      <wsdl:input message="tns:DeleteSpcAutoCalculateConfigSoapIn" />
+      <wsdl:output message="tns:DeleteSpcAutoCalculateConfigSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="eSPCCustomWebServiceSoap" type="tns:eSPCCustomWebServiceSoap">
@@ -2497,6 +2528,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="DeleteSpcAutoCalculateConfig">
+      <soap:operation soapAction="http://tempuri.org/DeleteSpcAutoCalculateConfig" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="eSPCCustomWebServiceSoap12" type="tns:eSPCCustomWebServiceSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
@@ -3069,6 +3109,15 @@
     </wsdl:operation>
     <wsdl:operation name="SaveSPCModelConfigData">
       <soap12:operation soapAction="http://tempuri.org/SaveSPCModelConfigData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteSpcAutoCalculateConfig">
+      <soap12:operation soapAction="http://tempuri.org/DeleteSpcAutoCalculateConfig" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

@@ -158,6 +158,8 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         private System.Threading.SendOrPostCallback SaveSPCModelConfigDataOperationCompleted;
         
+        private System.Threading.SendOrPostCallback DeleteSpcAutoCalculateConfigOperationCompleted;
+        
         private bool useDefaultCredentialsSetExplicitly;
         
         /// <remarks/>
@@ -387,6 +389,9 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         
         /// <remarks/>
         public event SaveSPCModelConfigDataCompletedEventHandler SaveSPCModelConfigDataCompleted;
+        
+        /// <remarks/>
+        public event DeleteSpcAutoCalculateConfigCompletedEventHandler DeleteSpcAutoCalculateConfigCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/HelloWorld", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -2256,6 +2261,35 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteSpcAutoCalculateConfig", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet DeleteSpcAutoCalculateConfig([System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary")] byte[] baData) {
+            object[] results = this.Invoke("DeleteSpcAutoCalculateConfig", new object[] {
+                        baData});
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DeleteSpcAutoCalculateConfigAsync(byte[] baData) {
+            this.DeleteSpcAutoCalculateConfigAsync(baData, null);
+        }
+        
+        /// <remarks/>
+        public void DeleteSpcAutoCalculateConfigAsync(byte[] baData, object userState) {
+            if ((this.DeleteSpcAutoCalculateConfigOperationCompleted == null)) {
+                this.DeleteSpcAutoCalculateConfigOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteSpcAutoCalculateConfigOperationCompleted);
+            }
+            this.InvokeAsync("DeleteSpcAutoCalculateConfig", new object[] {
+                        baData}, this.DeleteSpcAutoCalculateConfigOperationCompleted, userState);
+        }
+        
+        private void OnDeleteSpcAutoCalculateConfigOperationCompleted(object arg) {
+            if ((this.DeleteSpcAutoCalculateConfigCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DeleteSpcAutoCalculateConfigCompleted(this, new DeleteSpcAutoCalculateConfigCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         public new void CancelAsync(object userState) {
             base.CancelAsync(userState);
         }
@@ -3912,6 +3946,32 @@ namespace BISTel.eSPC.Custom.Page.eSPCCustomWebService {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    public delegate void DeleteSpcAutoCalculateConfigCompletedEventHandler(object sender, DeleteSpcAutoCalculateConfigCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DeleteSpcAutoCalculateConfigCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DeleteSpcAutoCalculateConfigCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
             }
         }
     }
